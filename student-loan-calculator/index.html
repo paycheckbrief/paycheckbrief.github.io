@@ -198,5 +198,20 @@
   </div>
 </footer>
 <style>.pb-invalid{border-color:#b3261e !important;box-shadow:0 0 0 3px rgba(179,38,30,.16) !important;outline:none !important}</style>
+<script>
+(function(){
+  function hideHints(btn){
+    var out=document.getElementById('calc-out'); if(!out||out.hidden) return;
+    var scope=(btn&&btn.parentNode)?btn.parentNode:document;
+    Array.prototype.forEach.call(scope.querySelectorAll('.calc-hint'),function(h){
+      if(/^Press (Calculate|the button)/i.test(h.textContent.trim())) h.style.display='none';
+    });
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target; if(!t||!t.closest||!t.closest('#calc-go')) return;
+    setTimeout(function(){hideHints(t.closest('#calc-go'));},60);
+  },true);
+})();
+</script>
 </body>
 </html>

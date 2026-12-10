@@ -231,12 +231,12 @@
 
 <h2 id="spread">The same $60,000, state by state</h2>
 <p>The top of the table is crowded. Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington and Wyoming all leave $50,390, because none of them taxes wages. New Hampshire and Tennessee tax investment income rather than wages, which is why they sit with the states that have no income tax at all on this measure.</p>
-<p>The bottom is where the differences show. Maryland leaves $46,145, the lowest of the 51, after $4,245 of state tax. Oregon leaves $46,416, Hawaii $47,357, Illinois $47,561, Massachusetts $47,610, New York $47,768, DC $47,865 and California $48,587. The gap between the best and the worst state for this salary is $4,245 a year, about $354 a month, and $163 every two weeks.</p>
+<p>The bottom is where the differences show. Maryland leaves $46,145, the lowest of the 51, after $4,245 of state tax. Oregon leaves $46,416, Hawaii $47,357, Illinois $47,565, Massachusetts $47,610, New York $47,768, DC $47,865 and California $48,587. The gap between the best and the worst state for this salary is $4,245 a year, about $354 a month, and $163 every two weeks.</p>
 <p>In the middle sit the states with flat rates and generous standard deductions, which is most of the country: a 4% to 5% rate on income after a deduction lands somewhere between $1,500 and $2,500 of tax at this salary.</p>
 
 <h2 id="structures">Three kinds of state income tax</h2>
 <p>Graduated states apply brackets, so the rate rises with income. California, Oregon, Hawaii, New Jersey and New York are the obvious ones, and at $60,000 the top bracket you touch is not the rate you pay on the whole salary. Flat states apply one rate to income above their standard deduction: 13 states in this calculator work that way, including Colorado, Illinois, Massachusetts, Michigan, North Carolina, Pennsylvania and Utah. Nine states apply nothing to wages.</p>
-<p>That structure explains why a state with a high top rate is not always the worst place for a given salary, and why a flat state with a small deduction can cost more than a graduated state with a big one. At $60,000, Illinois at a flat 4.95% costs $2,829, more than California's graduated schedule costs at the same salary.</p>
+<p>That structure explains why a state with a high top rate is not always the worst place for a given salary, and why a flat state with a small deduction can cost more than a graduated state with a big one. At $60,000, Illinois at a flat 4.95% costs $2,825, more than California's graduated schedule costs at the same salary.</p>
 
 <h2 id="caveats">What this comparison leaves out</h2>
 <p>State income tax is one line on the bill, not the whole bill. Property tax, sales tax, car registration and local income tax vary just as much, and a state with no income tax usually raises the money somewhere else. Texas has no wage tax and some of the highest property tax rates in the country; New Hampshire has no wage tax and a property tax that funds most of local government. A comparison of take-home pay is a comparison of one tax, not of the cost of living.</p>
@@ -349,5 +349,20 @@
   </div>
 </footer>
 <style>.pb-invalid{border-color:#b3261e !important;box-shadow:0 0 0 3px rgba(179,38,30,.16) !important;outline:none !important}</style>
+<script>
+(function(){
+  function hideHints(btn){
+    var out=document.getElementById('calc-out'); if(!out||out.hidden) return;
+    var scope=(btn&&btn.parentNode)?btn.parentNode:document;
+    Array.prototype.forEach.call(scope.querySelectorAll('.calc-hint'),function(h){
+      if(/^Press (Calculate|the button)/i.test(h.textContent.trim())) h.style.display='none';
+    });
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target; if(!t||!t.closest||!t.closest('#calc-go')) return;
+    setTimeout(function(){hideHints(t.closest('#calc-go'));},60);
+  },true);
+})();
+</script>
 </body>
 </html>
