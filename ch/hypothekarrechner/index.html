@@ -127,33 +127,56 @@
   f.addEventListener('input',function(){if(!out.hidden)run();});
 })();
 </script>
-    <h2>Was der Rechner ausrechnet</h2>
-  <p>Zwei verschiedene Dinge. Erstens die monatliche Zahlung: Die Hypothek wird über die Laufzeit mit gleichbleibender Rate zurückgezahlt (Annuität). Am Anfang besteht die Rate fast nur aus Zinsen, gegen Ende fast nur aus Kapital. Zweitens die Tragbarkeit: die jährlichen Kosten der Liegenschaft im Verhältnis zum Bruttoeinkommen. Das ist die Zahl, an der die Bank entscheidet, nicht die Höhe der Hypothek.</p>
-  <p>Formel für die Rate: R = P × i ÷ (1 − (1 + i)<sup>−n</sup>), mit i = Zinssatz ÷ 12 und n = Laufzeit in Monaten. Bei null Prozent Zins ist es einfach P ÷ n.</p>
+    <h2>Was der Hypothekarrechner ausrechnet</h2>
+  <p>Der Rechner beantwortet zwei Fragen, die im Alltag ständig verwechselt werden. Die erste ist die Höhe der Rate: Was kostet die Hypothek pro Monat, wenn ich sie über die gewählte Laufzeit mit gleichbleibender Rate zurückzahle? Die zweite ist die Tragbarkeit: Trägt mein Einkommen diese Liegenschaft überhaupt, wenn man nicht mit dem heutigen Zins rechnet, sondern mit einem, der auch in zehn Jahren noch bezahlbar ist?</p>
+  <p>Die Rate folgt der Annuitätenformel. Bei einem Zinssatz von 1,6 Prozent pro Jahr und einer Hypothek von 600'000 Franken beträgt der Monatszins 0,1333 Prozent, die Laufzeit 300 Monate. Die Rate bleibt über alle 300 Monate gleich; was sich verschiebt, ist die Zusammensetzung. In der ersten Rate stecken 800 Franken Zins und 1'627.91 Franken Kapital, in der letzten Rate fast nur Kapital. Genau deshalb ist die Zinslast am Anfang am höchsten und die Tilgung am tiefsten.</p>
+  <p>Formel: R = P × i ÷ (1 − (1 + i)<sup>−n</sup>), mit P als Hypothek, i als Jahreszins geteilt durch 12 und n als Laufzeit in Monaten. Bei einem Zins von null ist die Rate einfach P ÷ n.</p>
+  <p><strong>Was der Rechner nicht ausrechnet:</strong> Handänderungskosten, Grundbuchgebühr und Grundstückgewinnsteuer beim Verkauf; die laufenden Nebenkosten wie Heizung, Strom, Versicherung und Reparaturen im Haushaltbudget; die Steuerfolge des Eigenmietwerts; eine Vorfälligkeitsentschädigung bei vorzeitiger Ablösung; die Anschlussfinanzierung nach Ablauf der Laufzeit; und den Weg über die indirekte Amortisation, bei der die Rückzahlung in die Säule 3a fliesst statt an die Bank. Diese Punkte verändern die tatsächliche Belastung, sie stehen aber nicht in dieser Rechnung.</p>
 
   <h2>Woher die Zahlen kommen</h2>
-  <p>Hypothek, Zinssatz, Laufzeit und Einkommen geben Sie ein. Für den Zinssatz gibt es keinen amtlichen Satz, nur die Kondition Ihrer Bank. Kalkulatorischer Zins (hier 5 Prozent), Unterhalt (1 Prozent des Werts) und die Amortisation der zweiten Hypothek über 15 Jahre sind Bankenpraxis, kein Gesetz: Die Richtlinien der Bankiervereinigung verlangen eine langfristig tragende Finanzierung, die konkreten Werte legt jedes Institut selbst fest. Üblich sind 4,5 bis 5 Prozent kalkulatorischer Zins und eine Grenze von einem Drittel des nachhaltigen Einkommens.</p>
+  <p>Hypothek, Zinssatz, Laufzeit und Einkommen sind Ihre Eingaben. Für den Zinssatz gibt es keinen amtlichen Satz: Er ist die Kondition, die Ihre Bank oder Ihr Vermittler offeriert, und er hängt von Belehnung, Laufzeit und Bonität ab.</p>
+  <p>Die drei Werte der Tragbarkeit sind dagegen keine Gesetzeszahlen, sondern Bankenpraxis. Der kalkulatorische Zins liegt bei den meisten Instituten zwischen 4,5 und 5 Prozent, hier rechnet der Rechner mit 5 Prozent. Dazu kommt 1 Prozent des Liegenschaftswerts für Unterhalt und Nebenkosten, und die zweite Hypothek, also der Teil über zwei Dritteln des Verkehrswerts, wird über 15 Jahre amortisiert. Die Grenze liegt bei einem Drittel des nachhaltigen Einkommens. Die Richtlinien der Bankiervereinigung verlangen, dass die Tragbarkeit langfristig gegeben ist; mit welchem Zins, welchem Abschlag beim Einkommen und welcher Grenze jede Bank rechnet, legt sie selbst fest.</p>
+  <p>Quelle für diese Werte: der Ratgeber Tragbarkeit von Hypotheken Schweiz, gelesen am 10. Dezember 2026 (Link unter Quellen). Der Rechner selbst rechnet mit denselben Annahmen; weicht Ihre Bank ab, ändern Sie den kalkulatorischen Zins im Formular und die Tragbarkeit rechnet mit Ihrem Wert.</p>
 
-  <h2>Ein Beispiel mit Zahlen</h2>
-  <p>600'000 Franken zu 1,6 Prozent über 25 Jahre ergeben 2'427.91 Franken pro Monat, 128'373.37 Franken Zinskosten und 728'373.37 Franken Gesamtzahlung.</p>
-  <p>Bei 140'000 Franken Bruttoeinkommen rechnet die Tragbarkeit anders: 30'000 Franken kalkulatorische Zinsen (5 Prozent), 6'000 Franken Unterhalt (1 Prozent), 13'332 Franken Amortisation der zweiten Hypothek. Das sind 49'332 Franken pro Jahr oder 35,2 Prozent des Einkommens. Nach der Drittelregel trägt das nicht; nötig wären rund 149'500 Franken Einkommen. Der Abstand zwischen 1,6 und 5 Prozent zeigt, warum die Tragbarkeit der strengere Test ist als die Rate.</p>
+  <h2>Ein Beispiel Schritt für Schritt</h2>
+  <p>Angenommen werden 600'000 Franken Hypothek, 1,6 Prozent Zins, 25 Jahre Laufzeit und 140'000 Franken Bruttoeinkommen.</p>
+  <p><strong>Schritt 1, Monatszins:</strong> 1,6 Prozent pro Jahr sind 0,1333 Prozent pro Monat, als Faktor 0,0013333.</p>
+  <p><strong>Schritt 2, Rate:</strong> 600'000 × 0,0013333 ÷ (1 − 1,0013333<sup>−300</sup>) = 2'427.91 Franken pro Monat.</p>
+  <p><strong>Schritt 3, Zinskosten:</strong> 2'427.91 × 300 = 728'373.37 Franken Gesamtzahlung, davon 128'373.37 Franken Zins.</p>
+  <p><strong>Schritt 4, kalkulatorische Zinsen:</strong> 600'000 × 5 Prozent = 30'000 Franken pro Jahr.</p>
+  <p><strong>Schritt 5, Unterhalt:</strong> 600'000 × 1 Prozent = 6'000 Franken pro Jahr.</p>
+  <p><strong>Schritt 6, Amortisation der zweiten Hypothek:</strong> ein Drittel der Hypothek über 15 Jahre = 13'332 Franken pro Jahr.</p>
+  <p><strong>Schritt 7, Summe:</strong> 30'000 + 6'000 + 13'332 = 49'332 Franken pro Jahr. Das sind 4'111 Franken pro Monat.</p>
+  <p><strong>Schritt 8, Anteil am Einkommen:</strong> 49'332 ÷ 140'000 = 35,2 Prozent. Damit liegt die Liegenschaft über der Drittelgrenze und gilt nach dieser Rechnung als nicht tragbar. Für 33 Prozent wären 49'332 ÷ 0,33 = 149'491 Franken Einkommen nötig, also rund 9'500 Franken mehr als vorhanden.</p>
+  <p>Der Vergleich der beiden Zahlen ist der eigentliche Punkt: Die Rate von 2'427.91 Franken wirkt bei 140'000 Franken Einkommen bequem, die Tragbarkeit sagt trotzdem Nein. Der Unterschied kommt vom kalkulatorischen Zins von 5 statt 1,6 Prozent und von den 13'332 Franken Amortisation, die zusätzlich zum Zins anfallen.</p>
 
-  <h2>Warum die Bank mit 5 Prozent rechnet</h2>
-  <p>Der kalkulatorische Zins ist eine Sicherheitsmarge: Die Tragbarkeit soll auch dann noch stimmen, wenn die Zinsen nach Ablauf der Festhypothek deutlich steigen. Deshalb ist die Zahl, die z&auml;hlt, nicht die aktuelle Rate, sondern die Rechnung mit dem h&ouml;heren Zins.</p>
+  <h2>Fünf Fehler, die immer wieder passieren</h2>
+  <p><strong>Erstens:</strong> mit dem effektiven Zins statt dem kalkulatorischen rechnen. Wer 1,6 Prozent einsetzt, bekommt eine Tragbarkeit, die keine Bank akzeptiert. Die Sicherheitsmarge ist der ganze Zweck der Rechnung.</p>
+  <p><strong>Zweitens:</strong> Unterhalt und Nebenkosten vergessen. Ein Prozent des Werts klingt wenig, sind bei 600'000 Franken aber 6'000 Franken pro Jahr, also 500 Franken pro Monat.</p>
+  <p><strong>Drittens:</strong> das zweite Einkommen voll mitzählen. Fällt es weg, trägt die Liegenschaft nicht mehr; viele Banken rechnen es deshalb nur teilweise oder mit Abschlag an.</p>
+  <p><strong>Viertens:</strong> nur die Rate prüfen und die Tragbarkeit als Formsache behandeln. Die Bank prüft die Tragbarkeit, nicht Ihre Rate.</p>
+  <p><strong>Fünftens:</strong> das Eigenkapital nur auf den Kaufpreis beziehen. Handänderungskosten und Grundbuchgebühr kommen obendrauf und müssen aus eigenen Mitteln bezahlt werden, nicht aus der Hypothek.</p>
+
   <h2>Direkte und indirekte Amortisation</h2>
-  <p>Bei der direkten Amortisation sinkt die Hypothek. Bei der indirekten fliesst der gleiche Betrag in eine S&auml;ule 3a, und die Hypothek bleibt stehen. Die zweite Variante ist steuerlich interessant, weil die Einzahlung in die S&auml;ule 3a abzugsf&auml;hig ist, w&auml;hrend die Hypothekarzinsen abgezogen werden k&ouml;nnen.</p>
-  <h2>Nicht enthalten</h2>
-  <p>Hand&auml;nderungskosten, Grundbuchgeb&uuml;hr und die kantonale Grundst&uuml;ckgewinnsteuer beim Verkauf. Diese Rechnung zeigt die Hypothek und die Tragbarkeit, nicht die Kaufnebenkosten.</p>
-  <p>Weiter: <a href="https://paycheckbrief.github.io/ch/nettolohn-rechner/">Nettolohn-Rechner</a> und <a href="https://paycheckbrief.github.io/ch/70000-franken-brutto-netto/">70.000 Franken brutto netto</a>.</p>
-  <div class="sources">
-<h2>Häufige Fragen</h2>
-  
+  <p>Bei der direkten Amortisation geht das Geld an die Bank: Die Hypothek sinkt Jahr für Jahr, die Zinslast auch. Bei der indirekten Amortisation bleibt die Hypothek stehen und derselbe Betrag fliesst in eine Säule 3a. Die Schuld wird erst bei der Pensionierung oder beim Verkauf getilgt, dafür wächst gleichzeitig ein Vorsorgeguthaben.</p>
+  <p>Der Unterschied ist steuerlich und psychologisch. Einzahlungen in die Säule 3a sind vom steuerbaren Einkommen abziehbar, Hypothekarzinsen sind es ebenfalls, solange die Schuld besteht. Wer indirekt amortisiert, behält also länger eine hohe Schuld und damit einen höheren Abzug, baut aber auch ein gebundenes Guthaben auf, über das er nicht frei verfügen kann. Die Tragbarkeitsrechnung der Bank ändert das nicht: Sie rechnet in beiden Fällen mit derselben Jahreslast.</p>
+
+  <h2>Häufige Fragen</h2>
+  <h3>Was bedeutet Tragbarkeit genau?</h3>
+  <p>Das Verhältnis zwischen den jährlichen Kosten der Liegenschaft und dem nachhaltigen Bruttoeinkommen. Kosten heisst hier: kalkulatorische Zinsen, Unterhalt und Amortisation, nicht die tatsächliche Rate.</p>
+  <h3>Warum wird mit 5 Prozent gerechnet, wenn der Zins 1,6 Prozent ist?</h3>
+  <p>Weil die Hypothek 25 Jahre läuft. Die Bank prüft, ob die Finanzierung auch bei deutlich höherem Zins trägt. Steigt der Zins nicht, war die Reserve einfach nicht nötig.</p>
   <h3>Was ist die zweite Hypothek?</h3>
-  <p>Alles über zwei Dritteln des Verkehrswerts. Dieser Teil muss innert 15 Jahren amortisiert werden. Die erste Hypothek bis zwei Drittel wird in der Regel nicht amortisiert, solange die Liegenschaft gehalten wird.</p>
-  <h3>Zählt das Einkommen meines Partners?</h3>
-  <p>Meist nur, wenn beide für die Hypothek solidarisch haften und das Einkommen nachhaltig ist. Viele Banken rechnen beim zweiten Einkommen mit einem Abschlag, weil es bei Trennung oder Arbeitslosigkeit wegfällt.</p>
-  <h3>Was, wenn die Tragbarkeit über 33 Prozent liegt?</h3>
-  <p>Dann hilft mehr Eigenkapital (kleinere Hypothek), ein tieferer Kaufpreis oder mehr Einkommen. Eine Bank kann im Einzelfall anders rechnen; die 33 Prozent sind die gängige Grenze, keine Vorschrift.</p>
+  <p>Der Teil der Hypothek über zwei Dritteln des Verkehrswerts. Er muss innert 15 Jahren amortisiert werden; die erste Hypothek bis zwei Drittel wird in der Regel nicht zurückgezahlt, solange die Liegenschaft gehalten wird.</p>
+  <h3>Was zählt als Einkommen?</h3>
+  <p>Ein nachhaltiges Bruttoeinkommen aus unselbständiger oder selbständiger Arbeit. Boni und variable Löhne zählen Banken meist nur mit einem Abschlag, weil sie nicht garantiert sind.</p>
+  <h3>Wie viel Eigenkapital brauche ich?</h3>
+  <p>In der Praxis verlangen die Banken mindestens 20 Prozent des Kaufpreises; ein Teil davon kann aus der zweiten Säule kommen. Kaufnebenkosten sind zusätzlich aus eigenen Mitteln zu bezahlen.</p>
+  <h3>Was passiert, wenn die Zinsen steigen?</h3>
+  <p>Bei einer Festhypothek bleibt die Rate bis zum Ablauf gleich, danach wird zu den neuen Konditionen weiterfinanziert. Genau diese Anschlussfinanzierung ist das Risiko, das die Tragbarkeitsrechnung vorwegnimmt.</p>
+
+  <h2>Weiterrechnen</h2>
+  <p>Das Einkommen, das in die Tragbarkeit eingeht, ist das Bruttoeinkommen. Was davon nach Abzügen übrig bleibt, zeigt der <a href="https://paycheckbrief.github.io/ch/nettolohn-rechner/">Nettolohn-Rechner Schweiz</a>; die Steuerlast auf Bundesebene rechnet der <a href="https://paycheckbrief.github.io/ch/bundessteuer-rechner/">Bundessteuer-Rechner</a>. Wer die Amortisation über die Säule 3a plant, findet die Grenzen im <a href="https://paycheckbrief.github.io/ch/saeule-3a-rechner/">Säule-3a-Rechner</a>. Für Sparguthaben neben der Hypothek: <a href="https://paycheckbrief.github.io/ch/sparzinsen-rechner/">Sparzinsen-Rechner</a>. Alle Schweizer Rechner stehen unter <a href="https://paycheckbrief.github.io/calculators/#ch">Schweiz</a>.</p>
 <h2 id="sources">Quellen</h2>
 <ul>
   <li>Hypotheken Schweiz, Ratgeber Tragbarkeit: Grenze von einem Drittel des nachhaltigen Einkommens, kalkulatorischer Zins von meist 4,5 bis 5 Prozent, Unterhalt rund 1 Prozent, Amortisation der 2. Hypothek &uuml;ber 15 Jahre; die Werte legt jede Bank selbst fest &mdash; <a href="https://www.hypotheken-schweiz.ch/ratgeber/grundlagen/tragbarkeit/" rel="nofollow" target="_blank">hypotheken-schweiz.ch</a></li>

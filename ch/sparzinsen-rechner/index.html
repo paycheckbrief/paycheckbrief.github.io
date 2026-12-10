@@ -110,30 +110,48 @@
   f.addEventListener('input',function(){if(!out.hidden)run();});
 })();
 </script>
-    <h2>Was der Rechner ausrechnet</h2>
-  <p>Das Guthaben nach einer festen Zahl von Jahren aus einem Startkapital und einer monatlichen Einzahlung, mit Zinseszins. Vom Zinsertrag zieht er die Verrechnungssteuer von 35 Prozent ab und zeigt beide Zahlen: vor und nach Abzug.</p>
+    <h2>Was der Sparzinsen-Rechner ausrechnet</h2>
+  <p>Der Rechner zeigt, was aus einem Startkapital und einer monatlichen Einzahlung über eine feste Zahl von Jahren wird, wenn der Zins jedes Jahr wieder mitverzinst wird. Er zeigt das Guthaben vor und nach Steuern, den einbezahlten Betrag, den Zinsertrag brutto und den Ertrag nach Abzug der Verrechnungssteuer.</p>
+  <p>Die Rechnung ist eine Sparratenformel mit Zinseszins: Jede Einzahlung verzinst sich ab dem Monat, in dem sie auf dem Konto liegt, bis zum Ende der Laufzeit. Deshalb bringt eine Einzahlung im ersten Jahr mehr als eine im letzten. Bei 20'000 Franken Startkapital, 500 Franken pro Monat und 1,2 Prozent Zins über zehn Jahre ergibt das 80'000 Franken Einzahlungen und 6'263.21 Franken Zins vor Steuern.</p>
+  <p><strong>Was der Rechner nicht ausrechnet:</strong> die Einkommenssteuer auf dem Zins (sie hängt von Ihrem Steuersatz und Wohnkanton ab und kommt erst in der Steuererklärung dazu); einen Zinswechsel während der Laufzeit, obwohl Sparkonten variabel verzinst werden; Kontoführungsgebühren; Inflation, die den realen Wert des Guthabens senkt; und Säule-3a-Konten, für die andere Regeln gelten als für ein normales Sparkonto.</p>
 
   <h2>Woher die Zahlen kommen</h2>
-  <p>Der Zinssatz ist Ihre Eingabe. Für Sparkonten gibt es keinen amtlichen Satz, jedes Institut setzt ihn selbst und darf ihn anpassen. Die 35 Prozent sind die eidgenössische Verrechnungssteuer auf dem Ertrag des beweglichen Kapitalvermögens (ESTV). Sie ist keine definitive Steuer: Wer in der Schweiz wohnt und die Zinsen in der Steuererklärung angibt, bekommt sie zurück und versteuert den Ertrag mit dem persönlichen Satz.</p>
+  <p>Der Zinssatz ist Ihre Eingabe. Für Sparkonten gibt es keinen amtlichen Satz: Jedes Institut setzt ihn selbst fest und darf ihn jederzeit senken. Der Rechner nimmt deshalb einen konstanten Zins an, was in der Realität die freundlichere Annahme ist.</p>
+  <p>Die 35 Prozent sind die eidgenössische Verrechnungssteuer auf dem Ertrag des beweglichen Kapitalvermögens. Sie wird von der Bank direkt an den Bund abgeführt, bevor der Zins gutgeschrieben wird. Rechtsgrundlage ist das Verrechnungssteuergesetz, Höhe und Rückerstattung sind bei der Eidgenössischen Steuerverwaltung dokumentiert; die Werte auf dieser Seite wurden am 10. Dezember 2026 dort gelesen (Link unter Quellen).</p>
+  <p>Wichtig für die Einordnung: Die Verrechnungssteuer ist eine Sicherungssteuer, keine Endsteuer. Wer in der Schweiz wohnt und die Zinsen korrekt deklariert, bekommt die 35 Prozent zurück und versteuert den Ertrag mit dem persönlichen Satz. Wer nicht deklariert, verliert den Abzug endgültig.</p>
 
-  <h2>Ein Beispiel mit Zahlen</h2>
-  <p>20'000 Franken Startkapital plus 500 Franken pro Monat zu 1,2 Prozent über 10 Jahre: Einbezahlt werden 80'000 Franken, der Zinsertrag ist 6'263.21 Franken brutto, das Guthaben vor Steuern 86'263.21 Franken. Die Verrechnungssteuer zieht 2'192.12 Franken ab, übrig bleiben 84'071.09 Franken und ein Ertrag nach Abzug von 4'071.09 Franken.</p>
-  <p>Das zeigt die Grössenordnung: Zehn Jahre Zins auf 80'000 Franken bringen rund 6'260 Franken. Der grösste Teil des Endguthabens ist eingezahltes Geld, nicht Ertrag, und bei tieferen Zinsen wird der Unterschied noch deutlicher.</p>
+  <h2>Ein Beispiel Schritt für Schritt</h2>
+  <p>Angenommen werden 20'000 Franken Startkapital, 500 Franken pro Monat, 1,2 Prozent Zins und zehn Jahre Laufzeit.</p>
+  <p><strong>Schritt 1, Einzahlungen:</strong> 20'000 + 500 × 120 Monate = 80'000 Franken.</p>
+  <p><strong>Schritt 2, Zins vor Steuern:</strong> Der Zinseszins auf Startkapital und Raten ergibt 6'263.21 Franken, das Guthaben vor Steuern also 86'263.21 Franken.</p>
+  <p><strong>Schritt 3, Verrechnungssteuer:</strong> 35 Prozent von 6'263.21 = 2'192.12 Franken.</p>
+  <p><strong>Schritt 4, Guthaben nach Abzug:</strong> 86'263.21 − 2'192.12 = 84'071.09 Franken.</p>
+  <p><strong>Schritt 5, Ertrag nach Abzug:</strong> 84'071.09 − 80'000 = 4'071.09 Franken.</p>
+  <p>Das Verhältnis ist die eigentliche Lehre aus der Rechnung: Auf 80'000 Franken eingezahltes Geld kommen in zehn Jahren bei 1,2 Prozent rund 6'260 Franken Zins, und nach der Verrechnungssteuer bleiben davon 4'071 Franken übrig. Der Zins ist hier ein Zubrot, kein Einkommen. Wer den Ertrag als Einkommen einplant, plant mit einer Zahl, die erst nach der Steuererklärung wirklich existiert.</p>
 
-  <h2>Die Verrechnungssteuer verstehen</h2>
-  <p>Die Bank beh&auml;lt 35 Prozent der Zinsen ein und f&uuml;hrt sie dem Bund ab. Das ist eine Sicherungssteuer, keine Endabgabe: Wer die Zinsen korrekt deklariert, bekommt sie zur&uuml;ck und zahlt stattdessen die ordentliche Einkommenssteuer auf den Verm&ouml;gensertrag. Wer nicht deklariert, verliert die 35 Prozent.</p>
-  <p>Auf einem Sparkonto mit 1,2 Prozent Zins ist das der Unterschied zwischen 1,2 und 0,78 Prozent, wenn man die R&uuml;ckerstattung nicht beantragt. Deshalb geh&ouml;rt der Steuerauszug der Bank in die Steuererkl&auml;rung.</p>
-  <h2>Was es in der Schweiz nicht gibt</h2>
-  <p>Keine Kapitalgewinnsteuer f&uuml;r private Anleger auf Wertschriften, daf&uuml;r eine Verm&ouml;genssteuer, die je nach Kanton und Gemeinde unterschiedlich hoch ist. Der Rechner zeigt nur den Zins, nicht die Verm&ouml;genssteuer.</p>
-  <p>Weiter: <a href="https://paycheckbrief.github.io/ch/nettolohn-rechner/">Nettolohn-Rechner</a> und <a href="https://paycheckbrief.github.io/ch/kantone/">Steuern nach Kanton</a>.</p>
-  <div class="sources">
-<h2>Häufige Fragen</h2>
+  <h2>Fünf Fehler, die immer wieder passieren</h2>
+  <p><strong>Erstens:</strong> den Sparkonto-Zins wie eine Garantie für zehn Jahre behandeln. Sparkonten sind variabel verzinst; der heutige Satz ist keine Zusage für das nächste Jahr.</p>
+  <p><strong>Zweitens:</strong> die Verrechnungssteuer als endgültige Steuer verbuchen und den Ertrag nach Abzug als Nettorendite feiern. Zurück kommt sie nur mit der Deklaration, und dann fällt Einkommenssteuer an.</p>
+  <p><strong>Drittens:</strong> Zins und Rendite verwechseln. Ein Aktien-ETF und ein Sparkonto sind nicht vergleichbar; der eine schwankt, der andere ist nominal sicher.</p>
+  <p><strong>Viertens:</strong> die Inflation ignorieren. Bei 1,2 Prozent Zins und höherer Teuerung ist der reale Wert des Guthabens tiefer als am Anfang, obwohl die Zahl auf dem Konto wächst.</p>
+  <p><strong>Fünftens:</strong> nur das Endguthaben anschauen statt den einbezahlten Betrag. Der grösste Teil des Ergebnisses ist eigenes Geld, nicht Ertrag.</p>
+
+  <h2>Häufige Fragen</h2>
   <h3>Ist die Verrechnungssteuer eine Steuer, die ich verliere?</h3>
   <p>Nur wenn Sie die Zinsen nicht deklarieren oder im Ausland wohnen. In der Schweiz wohnhafte Personen erhalten die 35 Prozent mit der Steuererklärung zurück; versteuert wird der Ertrag dann zum persönlichen Satz.</p>
   <h3>Bekomme ich die 35 Prozent automatisch zurück?</h3>
   <p>Nein. Konto und Zinsen müssen in der Steuererklärung stehen. Ohne Angabe bleibt der Abzug beim Bund.</p>
   <h3>Rechnet der Rechner die Einkommenssteuer ein?</h3>
-  <p>Nein, er zeigt den Abzug der Verrechnungssteuer. Die Einkommenssteuer auf dem Ertrag hängt von Ihrem Steuersatz ab und kommt erst in der Steuererklärung dazu.</p>
+  <p>Nein, er zeigt nur den Abzug der Verrechnungssteuer. Die Einkommenssteuer auf dem Ertrag hängt von Ihrem Satz ab und kommt erst in der Steuererklärung dazu.</p>
+  <h3>Was passiert, wenn der Zins während der Laufzeit sinkt?</h3>
+  <p>Dann ist das Endguthaben tiefer als hier berechnet. Der Rechner hält den Zins konstant; für einen sinkenden Zins rechnen Sie mit dem tieferen Satz und vergleichen die beiden Ergebnisse.</p>
+  <h3>Gilt die Rechnung auch für eine Kassenobligation?</h3>
+  <p>Für den Zinseszins ja, für die Verfügbarkeit nein: Kassenobligationen haben feste Laufzeiten, eine vorzeitige Kündigung ist meist nicht oder nur mit Verlust möglich.</p>
+  <h3>Zahlt man auf dem Sparkonto Kirchensteuer?</h3>
+  <p>Auf der Verrechnungssteuer nicht, die ist eine Bundessteuer. Die Kirchensteuer fällt, wenn überhaupt, in der ordentlichen Steuererklärung auf dem deklarierten Ertrag an.</p>
+
+  <h2>Weiterrechnen</h2>
+  <p>Wer weiss, was nach Abzügen vom Lohn übrig bleibt, kann den Sparbetrag realistisch ansetzen: <a href="https://paycheckbrief.github.io/ch/nettolohn-rechner/">Nettolohn-Rechner Schweiz</a>. Wie viel Steuern auf dem Einkommen lasten, zeigt der <a href="https://paycheckbrief.github.io/ch/bundessteuer-rechner/">Bundessteuer-Rechner</a>, und ob ein Kantonswechsel etwas ändert, die <a href="https://paycheckbrief.github.io/ch/kantone/">Kantonsübersicht</a>. Für die gebundene Vorsorge: <a href="https://paycheckbrief.github.io/ch/saeule-3a-rechner/">Säule-3a-Rechner</a>. Alle Schweizer Rechner stehen unter <a href="https://paycheckbrief.github.io/calculators/#ch">Schweiz</a>.</p>
 <h2 id="sources">Quellen</h2>
 <ul>
   <li>Eidgen&ouml;ssische Steuerverwaltung ESTV, Verrechnungssteuer: 35 Prozent auf dem Ertrag des beweglichen Kapitalverm&ouml;gens, R&uuml;ckerstattung an in der Schweiz wohnhafte Personen bei korrekter Deklaration &mdash; <a href="https://www.estv.admin.ch/de/verrechnungssteuer" rel="nofollow" target="_blank">estv.admin.ch</a></li>
