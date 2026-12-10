@@ -23,7 +23,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=20261211c">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=20261211h">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/", "description": "Practical money guides for people paid weekly, every two weeks, or twice a month."}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
@@ -52,301 +52,46 @@
   </div>
 </header>
 <main id="main">
-<div class="ad-slot" data-ad-slot="below-header" hidden></div>
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="kicker">Paycheck-first money guides</p>
-      <h1>Your bills do not arrive on a monthly schedule. Your budget shouldn't either.</h1>
-      <p>Paycheck Brief is a small library of guides for people paid weekly, every two weeks, or twice a month. There is no product to sell here, and no guide assumes a salary lands on the first.</p>
-      <p>There are no affiliate links on this site yet. When one goes live, the guide that carries it says so above the first such link, and no ranking or recommendation is sold. <a href="https://paycheckbrief.github.io/how-we-make-money/">How we make money</a>.</p>
-      <div class="actions">
-        <a class="btn" href="https://paycheckbrief.github.io/paycheck/how-to-budget-when-paid-weekly/">Start with: budgeting on weekly pay</a>
-        <a class="btn ghost" href="https://paycheckbrief.github.io/about/">What this site is</a>
-      </div>
-    </div>
-    <aside class="hero-panel">
-      <h2>The three rules behind every guide</h2>
-      <ol>
-        <li>Bills go to paydays, not to months.</li>
-        <li>A bill bigger than one paycheck gets two paychecks and its own account.</li>
-        <li>Every example is arithmetic you can copy with your own numbers.</li>
-      </ol>
-    </aside>
+  <div class="wrap">
+    <h1>Paycheck and tax calculators for 20 countries</h1>
+    <p class="hero-line">Every calculator runs on the rules that country publishes: income tax brackets, social contributions and the 2026 rates, with the official source cited on the page.</p>
+    <form class="hero-search" action="https://paycheckbrief.github.io/calculators/" method="get" role="search">
+      <label class="sr" for="heroq">Search calculators</label>
+      <input id="heroq" name="q" type="search" placeholder="Search 188 calculators" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+    <p class="hero-links">Try <a href="https://paycheckbrief.github.io/calculators/?q=mortgage">mortgage</a>,
+      <a href="https://paycheckbrief.github.io/calculators/?q=VAT">VAT</a>,
+      <a href="https://paycheckbrief.github.io/calculators/?q=net+pay">net pay</a> or
+      <a href="https://paycheckbrief.github.io/calculators/?q=raise">raise</a>.</p>
   </div>
 </section>
 
-<section class="section" id="calculator">
+<section class="section" id="countries">
   <div class="wrap">
-    <h2>What does your paycheck actually leave you?</h2>
-    <p class="sub">Put in your pay and your state. The estimate uses the official federal brackets for 2026 and 2027, Social Security and Medicare, plus state tax for the states we can cite. No sign-up, nothing saved.</p>
-    
-<div class="calc" id="paycheck-calculator-widget">
-  <div class="calc-grid">
-    <div>
-      <label for="calc-amount" id="calc-amount-label">Amount per paycheck</label>
-      <input id="calc-amount" type="number" inputmode="decimal" min="0" step="0.01">
-      <span class="calc-hint" id="calc-amount-hint">Gross, before tax and deductions</span>
-    </div>
-    <div>
-      <label for="calc-freq">How often</label>
-      <select id="calc-freq">
-        <option value="hourly">per hour</option>
-        <option value="weekly">per week</option>
-        <option value="biweekly" selected>every two weeks</option>
-        <option value="semimonthly">twice a month</option>
-        <option value="monthly">per month</option><option value="annual">per year</option>
-      </select>
-    </div>
-    <div id="calc-hours-wrap" style="display:none">
-      <label for="calc-hours">Hours per week</label>
-      <input id="calc-hours" type="number" inputmode="decimal" min="1" max="100" step="0.5" value="40">
-    </div>
-    <div>
-      <label for="calc-year">Tax year</label>
-      <select id="calc-year"><option value="2026">2026</option><option value="2027">2027</option></select>
-    </div>
-    <div>
-      <label for="calc-state">State</label>
-      <select id="calc-state"><option value="" selected>Choose your state</option><option value="AL">Alabama</option><option value="AK">Alaska — no wage tax</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="DC">District of Columbia</option><option value="FL">Florida — no wage tax</option><option value="GA">Georgia</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MS">Mississippi</option><option value="NV">Nevada — no wage tax</option><option value="NH">New Hampshire — no wage tax</option><option value="NJ">New Jersey</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="OH">Ohio</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SD">South Dakota — no wage tax</option><option value="TN">Tennessee — no wage tax</option><option value="TX">Texas — no wage tax</option><option value="UT">Utah</option><option value="VA">Virginia</option><option value="WA">Washington — no wage tax until 2028</option><option value="WY">Wyoming — no wage tax</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="HI">Hawaii</option><option value="MD">Maryland</option><option value="MN">Minnesota</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NM">New Mexico</option><option value="ND">North Dakota</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="SC">South Carolina</option><option value="VT">Vermont</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option></select>
-    </div>
-    <div>
-      <label for="calc-status">Filing status</label>
-      <select id="calc-status">
-        <option value="single" selected>Single</option>
-        <option value="mfj">Married, filing jointly</option>
-        <option value="mfs">Married, filing separately</option>
-        <option value="hoh">Head of household</option>
-      </select>
-    </div>
-    <div>
-      <label for="calc-kids">Qualifying children</label>
-      <select id="calc-kids">
-        <option value="0" selected>0</option><option value="1">1</option>
-        <option value="2">2</option><option value="3">3</option>
-        <option value="4">4</option><option value="5">5</option>
-      </select>
-    </div>
-  </div>
-  <div class="calc-actions">
-    <button type="button" id="calc-go" class="calc-go">Calculate take-home pay</button>
-    <span class="calc-hint">Press Calculate to see your take-home pay.</span>
-  </div>
-  <p class="calc-warn" id="calc-warn" hidden></p>
-  <div class="calc-out" id="calc-out" hidden>
-    <div class="calc-row"><span>Gross pay, a year</span><b id="o-gross">—</b></div>
-    <div class="calc-row"><span>Federal income tax</span><b id="o-fed">—</b></div>
-    <div class="calc-row"><span>Social Security (6.2%)</span><b id="o-ss">—</b></div>
-    <div class="calc-row"><span>Medicare (1.45%)</span><b id="o-med">—</b></div>
-    <div class="calc-row"><span>State income tax</span><b id="o-state">—</b></div>
-    <div class="calc-row"><span>Take-home, a year</span><b id="o-net">—</b></div>
-    <div class="calc-row total"><span>Take-home, each paycheck</span><b id="o-period">—</b></div>
-  </div>
-  <p class="calc-warn" id="calc-state-note" hidden></p>
-  <p class="calc-note">This is an estimate for <b id="calc-year-label">2026</b>, not tax advice. It does not know about your deductions, credits, pre-tax benefits, city or local taxes. How it is calculated, and every source, is on <a href="/paycheck-calculator/#how">the calculator page</a>.</p>
-</div>
-<script src="/assets/states.js?v=20261210"></script>
-<script>
-(function(){
-  
-  var Y = {
-    2026: {
-      b: {
-        single:[[0,.10,0],[12400,.12,1240],[50400,.22,5800],[105700,.24,17966],[201775,.32,41024],[256225,.35,58448],[640600,.37,192979.25]],
-        mfj:[[0,.10,0],[24800,.12,2480],[100800,.22,11600],[211400,.24,35932],[403550,.32,82048],[512450,.35,116896],[768700,.37,206583.5]],
-        mfs:[[0,.10,0],[12400,.12,1240],[50400,.22,5800],[105700,.24,17966],[201775,.32,41024],[256225,.35,58448],[384350,.37,103291.75]],
-        hoh:[[0,.10,0],[17700,.12,1770],[67450,.22,7740],[105700,.24,16155],[201750,.32,39207],[256200,.35,56631],[640600,.37,191171]]
-      },
-      std:{single:16100,mfj:32200,mfs:16100,hoh:24150}, ctc:2200, ssb:184500
-    },
-    2027: {
-      b: {
-        single:[[0,.10,0],[12800,.12,1280],[52025,.22,5987],[109125,.24,18549],[208325,.32,42357],[264550,.35,60349],[661375,.37,199237.75]],
-        mfj:[[0,.10,0],[25600,.12,2560],[104050,.22,11974],[218250,.24,37098],[416650,.32,84714],[529100,.35,120698],[793650,.37,213290.5]],
-        mfs:[[0,.10,0],[12800,.12,1280],[52025,.22,5987],[109125,.24,18549],[208325,.32,42357],[264550,.35,60349],[396825,.37,106645.25]],
-        hoh:[[0,.10,0],[18250,.12,1825],[69650,.22,7993],[109100,.24,16672],[208300,.32,40480],[264550,.35,58480],[661350,.37,197360]]
-      },
-      std:{single:16600,mfj:33200,mfs:16600,hoh:24925}, ctc:2300, ssb:192300
-    }
-  };
-  var AM={single:200000,mfj:250000,mfs:125000,hoh:200000};
-  var SSR=.062, MR=.0145, AMR=.009;
-  ;
-  function tax(ti,br){var out=0;for(var i=0;i<br.length;i++){if(ti>br[i][0]){out=br[i][2]+(ti-br[i][0])*br[i][1];}}return Math.max(0,out);}
-  function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
-  function netCalc(gross, opt){
-    opt = opt || {};
-    var st = opt.status || 'single';
-    var kids = opt.kids || 0;
-    var state = opt.state || '';
-    var yr = String(opt.year || '2026');
-    var d = Y[yr] || Y[2027];
-    var ti = Math.max(0, gross - d.std[st]);
-    var fed = Math.max(0, tax(ti, d.b[st]) - Math.min(kids * d.ctc, tax(ti, d.b[st])));
-    var ss = Math.min(gross, d.ssb) * SSR;
-    var med = gross * MR;
-    var am = Math.max(0, gross - AM[st]) * AMR;
-    var medTotal = med + am;
-    var stateTax = null, sd = ST[state];
-    if (sd && yr === '2026') {
-      var stdv = function (sd, st, g) { if (sd.stdc) { var rows = sd.stdc[st] || sd.stdc.single; for (var i = 0; i < rows.length; i++) { if (g <= rows[i][0]) { return rows[i][1]; } } return rows[rows.length - 1][1]; } return sd.std ? sd.std[st] : 0; };
-      var exAmt = 0;
-      if (sd.ex) { exAmt = sd.ex * ((st === 'mfj') ? 2 : 1); if (sd.exp && gross > (st === 'mfj' ? sd.expj : sd.exp)) { exAmt = 0; } }
-      if (sd.t === 'none') { stateTax = 0; }
-      else if (sd.t === 'or') {
-        var po = (sd.po && (sd.po[st] || sd.po.single)) || [[50000, 8750]];
-        var cap = 8750;
-        for (var pi = 0; pi < po.length; pi++) { if (gross >= po[pi][0]) { cap = po[pi][1]; break; } }
-        var ob = Math.max(0, gross - Math.min(cap, fed) - (sd.std ? sd.std[st] : 0));
-        stateTax = tax(ob, Array.isArray(sd.b) ? sd.b : (sd.b[st] || sd.b.single || []));
-      }
-      else if (sd.t === 'ut') {
-        var ucr = 0.06 * ((sd.pe || 0) * kids + (d.std[st] || 0));
-        var uov = Math.max(0, gross - ((sd.pb && (sd.pb[st] || sd.pb.single)) || 18696));
-        ucr = Math.max(0, ucr - 0.013 * uov);
-        stateTax = Math.max(0, gross * sd.r - ucr);
-      }
-      else if (sd.t === 'ar') {
-        var arT = Math.max(0, gross - (sd.std ? sd.std[st] : 0));
-        var arB = Array.isArray(sd.b) ? sd.b : (sd.b[st] || sd.b.single || []);
-        if (arT <= 94700) { stateTax = tax(arT, arB); }
-        else if (arT <= 97800) { stateTax = 0.039 * arT - Math.max(89.30, 399.30 - 10 * Math.floor((arT - 94701) / 100)); }
-        else { stateTax = 0.039 * arT - 89.30; }
-      }
-      else if (sd.t === 'ct') {
-        var ctEx = Math.max(0, 12000 - Math.max(0, gross - 24000));
-        var ctB = tax(Math.max(0, gross - ctEx), sd.b);
-        var ctC = gross >= 50250 ? Math.min(250, 25 * (Math.floor((gross - 50250) / 2500) + 1)) : 0;
-        var ctD = 0;
-        if (sd.d) { for (var di = 0; di < sd.d.length; di++) { ctD = sd.d[di][1]; if (gross <= sd.d[di][0]) { break; } } }
-        var ctE = 0;
-        if (sd.e) { for (var ei = 0; ei < sd.e.length; ei++) { if (gross >= sd.e[ei][0] && gross < sd.e[ei][1]) { ctE = sd.e[ei][2]; break; } } }
-        stateTax = (ctB + ctC + ctD) * (1 - ctE);
-      }
-      else if (sd.t === 'scp') {
-        var scT = Math.max(0, gross - (sd.ex || 0) - Math.min(sd.pcap || 0, (sd.pr || 0) * gross));
-        stateTax = tax(scT, sd.b[st] || sd.b.single || []);
-      }
-      else if (sd.t === 'ar') {
-        var arT = Math.max(0, gross - (sd.std ? sd.std[st] : 0));
-        var arB = Array.isArray(sd.b) ? sd.b : (sd.b[st] || sd.b.single || []);
-        if (arT <= 94700) { stateTax = tax(arT, arB); }
-        else if (arT <= 97800) { stateTax = 0.039 * arT - Math.max(89.30, 399.30 - 10 * Math.floor((arT - 94701) / 100)); }
-        else { stateTax = 0.039 * arT - 89.30; }
-      }
-      else if (sd.t === 'flat') { var b1 = gross; if (sd.std || sd.stdc) { b1 = Math.max(0, gross - stdv(sd, st, gross)); } b1 = Math.max(0, b1 - exAmt); stateTax = b1 * sd.r; }
-      else if (sd.t === 'brk') { var br = Array.isArray(sd.b) ? sd.b : (sd.b[st] || sd.b.single || []); var b2 = gross; if (sd.std || sd.stdc) { b2 = Math.max(0, gross - stdv(sd, st, gross)); } b2 = Math.max(0, b2 - exAmt); stateTax = tax(b2, br); }
-      if (stateTax !== null && sd.c) { var cr = (sd.c[st] || 0) + kids * (sd.dc || 0); stateTax = Math.max(0, stateTax - cr); }
-    }
-    var net = gross - fed - ss - medTotal - (stateTax === null ? 0 : stateTax);
-    return { gross: gross, fed: fed, ss: ss, medTotal: medTotal, stateTax: stateTax, net: net,
-             bracket: d, stateData: sd || null };
-  }
-
-  function run(){
-    var amt=parseFloat(document.getElementById('calc-amount').value)||0;
-    var freq=document.getElementById('calc-freq').value;
-    var hrs=parseFloat(document.getElementById('calc-hours').value)||40;
-    var st=document.getElementById('calc-status').value;
-    var kids=parseInt(document.getElementById('calc-kids').value,10)||0;
-    var state=document.getElementById('calc-state').value;
-    var yr=document.getElementById('calc-year').value;
-    var d=Y[yr]||Y[2027];
-    document.getElementById('calc-hours-wrap').style.display = (freq==='hourly')?'':'none';
-    var lbl=document.getElementById('calc-amount-label');
-    if(lbl){lbl.textContent=(freq==='hourly')?'Hourly rate':'Amount per paycheck';}
-    var hint=document.getElementById('calc-amount-hint');
-    if(hint){hint.textContent=(freq==='hourly')?'Gross hourly rate, before tax':'Gross, before tax and deductions';}
-    document.getElementById('calc-year-label').textContent=yr;
-    var gross, periods;
-    if(freq==='hourly'){gross=amt*hrs*52;periods=52;}
-    else if(freq==='weekly'){gross=amt*52;periods=52;}
-    else if(freq==='biweekly'){gross=amt*26;periods=26;}
-    else if(freq==='semimonthly'){gross=amt*24;periods=24;}
-    else if(freq==='annual'){gross=amt;periods=1;}
-    else {gross=amt*12;periods=12;}
-    var r=netCalc(gross,{status:st,kids:kids,state:state,year:yr});
-    var fed=r.fed, ss=r.ss, medTotal=r.medTotal, stateTax=r.stateTax, net=r.net, sd=r.stateData;
-    function ded(v){return v>0?('-'+money(v)):money(0);}
-    document.getElementById('o-gross').textContent=money(gross);
-    document.getElementById('o-fed').textContent=ded(fed);
-    document.getElementById('o-ss').textContent=ded(ss);
-    document.getElementById('o-med').textContent=ded(medTotal);
-    document.getElementById('o-state').textContent=(stateTax===null)?'not included':ded(stateTax);
-    document.getElementById('o-net').textContent=money(net);
-    document.getElementById('o-period').textContent=money(net/periods)+(freq==='hourly'?' / week':'');
-    if(stateTax===null){
-      stateNote.hidden=false;
-      stateNote.textContent = (sd && yr!=='2026')
-        ? 'State figures on this site are for tax year 2026. For '+yr+' the state line is left out rather than carried over.'
-        : 'State income tax for '+document.getElementById('calc-state').selectedOptions[0].text.replace(' — not yet','')+' is not in the estimate yet, so the take-home figure is the federal-only number.';
-    } else { stateNote.hidden=true; }
-  }
-  function syncHours(){ var w=document.getElementById('calc-hours-wrap'); if(w) w.style.display=(document.getElementById('calc-freq').value==='hourly')?'':'none'; }
-  var stateNote=document.getElementById('calc-state-note');
-  var outBox=document.getElementById('calc-out');
-  function hideResults(){
-    if(outBox) outBox.hidden=true;
-    var sn=document.getElementById('calc-state-note'); if(sn) sn.hidden=true;
-  }
-  var go=document.getElementById('calc-go');
-  var amtField=document.getElementById('calc-amount');
-  var calcWarn=document.getElementById('calc-warn');
-  function clearInvalid(){ if(amtField) amtField.classList.remove('pb-invalid'); if(calcWarn) calcWarn.hidden=true; }
-  if(go){go.addEventListener('click',function(e){
-    e.preventDefault();
-    var av=amtField?parseFloat(amtField.value):NaN;
-    if(!amtField||amtField.value.trim()===''||!isFinite(av)||av<=0){
-      if(amtField) amtField.classList.add('pb-invalid');
-      if(calcWarn){calcWarn.textContent='Enter your pay first.'; calcWarn.hidden=false;}
-      hideResults();
-      return;
-    }
-    var stField=document.getElementById('calc-state');
-    if(stField&&!stField.value){
-      stField.classList.add('pb-invalid');
-      if(calcWarn){calcWarn.textContent='Choose your state.'; calcWarn.hidden=false;}
-      hideResults();
-      return;
-    }
-    if(stField) stField.classList.remove('pb-invalid');
-    clearInvalid();
-    run();
-    if(outBox) outBox.hidden=false;
-    if(outBox&&outBox.scrollIntoView) outBox.scrollIntoView({block:'nearest'});
-  });}
-  ['calc-amount','calc-freq','calc-hours','calc-status','calc-kids','calc-state','calc-year'].forEach(function(id){
-    var el=document.getElementById(id); if(el){el.addEventListener('input',hideResults);el.addEventListener('change',hideResults);el.addEventListener('input',clearInvalid);}
-  });
-  var fq=document.getElementById('calc-freq'); if(fq) fq.addEventListener('change',syncHours);
-  (function(){
-    var now=new Date().getFullYear(), sel=document.getElementById('calc-year');
-    if(sel && Y[now]){sel.value=String(now);} else if(sel){sel.value='2027';}
-  })();
-  var q=new URLSearchParams(window.location.search);
-  var map={amount:'calc-amount',freq:'calc-freq',hours:'calc-hours',state:'calc-state',status:'calc-status',kids:'calc-kids',year:'calc-year'};
-  Object.keys(map).forEach(function(k){ var v=q.get(k); if(v!==null){var el=document.getElementById(map[k]); if(el) el.value=v;} });
-  syncHours();
-  hideResults();
-})();
-</script>
-
+    <h2>Countries <span class="count">20 countries &middot; 179 calculators</span></h2>
+    <p class="sub">Pick a country to see its calculators and the rules behind them. Europe first, then the Americas and Australia.</p>
+    <h3 class="gridlabel">Europe</h3>
+    <div class="countrygrid"><a class="countrycard" href="https://paycheckbrief.github.io/de/"><img class="flag" src="/assets/flags/de.svg" alt="" width="26" height="18" loading="lazy" decoding="async"><span class="cname">Germany</span><span class="ccount">13</span></a><a class="countrycard" href="https://paycheckbrief.github.io/at/"><img class="flag" src="/assets/flags/at.svg" alt="" width="26" height="18" loading="lazy" decoding="async"><span class="cname">Austria</span><span class="ccount">4</span></a><a class="countrycard" href="https://paycheckbrief.github.io/nl/"><img class="flag" src="/assets/flags/nl.svg" alt="" width="26" height="18" loading="lazy" decoding="async"><span class="cname">Netherlands</span><span class="ccount">4</span></a><a class="countrycard" href="https://paycheckbrief.github.io/lu/"><img class="flag" src="/assets/flags/lu.svg" alt="" width="26" height="18" loading="lazy" decoding="async"><span class="cname">Luxembourg</span><span class="ccount">16</span></a><a class="countrycard" href="https://paycheckbrief.github.io/ie/"><img class="flag" src="/assets/flags/ie.svg" alt="" width="26" height="18" loading="lazy" decoding="async"><span class="cname">Ireland</span><span class="ccount">5</span></a><a class="countrycard" href="https://paycheckbrief.github.io/ch/"><img class="flag" src="/assets/flags/ch.svg" alt="" width="26" height="18" loading="lazy" decoding="async"><span class="cname">Switzerland</span><span class="ccount">10</span></a><a class="countrycard" href="https://paycheckbrief.github.io/uk/"><img class="flag" src="/assets/flags/gb.svg" alt="" width="26" height="18" loading="lazy" decoding="async"><span class="cname">United Kingdom</span><span class="ccount">14</span></a><a class="countrycard" href="https://paycheckbrief.github.io/be/"><img class="flag" src="/assets/flags/be.svg" alt="" width="26" height="18" loading="lazy" decoding="async"><span class="cname">Belgium</span><span class="ccount">5</span></a><a class="countrycard" href="https://paycheckbrief.github.io/fr/"><img class="flag" src="/assets/flags/fr.svg" alt="" width="26" height="18" loading="lazy" decoding="async"><span class="cname">France</span><span class="ccount">4</span></a><a class="countrycard" href="https://paycheckbrief.github.io/es/"><img class="flag" src="/assets/flags/es.svg" alt="" width="26" height="18" loading="lazy" decoding="async"><span class="cname">Spain</span><span class="ccount">4</span></a><a class="countrycard" href="https://paycheckbrief.github.io/it/"><img class="flag" src="/assets/flags/it.svg" alt="" width="26" height="18" loading="lazy" decoding="async"><span class="cname">Italy</span><span class="ccount">4</span></a><a class="countrycard" href="https://paycheckbrief.github.io/pl/"><img class="flag" src="/assets/flags/pl.svg" alt="" width="26" height="18" loading="lazy" decoding="async"><span class="cname">Poland</span><span class="ccount">4</span></a><a class="countrycard" href="https://paycheckbrief.github.io/sv/"><img class="flag" src="/assets/flags/se.svg" alt="" width="26" height="18" loading="lazy" decoding="async"><span class="cname">Sweden</span><span class="ccount">4</span></a><a class="countrycard" href="https://paycheckbrief.github.io/dk/"><img class="flag" src="/assets/flags/dk.svg" alt="" width="26" height="18" loading="lazy" decoding="async"><span class="cname">Denmark</span><span class="ccount">4</span></a><a class="countrycard" href="https://paycheckbrief.github.io/no/"><img class="flag" src="/assets/flags/no.svg" alt="" width="26" height="18" loading="lazy" decoding="async"><span class="cname">Norway</span><span class="ccount">4</span></a><a class="countrycard" href="https://paycheckbrief.github.io/fi/"><img class="flag" src="/assets/flags/fi.svg" alt="" width="26" height="18" loading="lazy" decoding="async"><span class="cname">Finland</span><span class="ccount">4</span></a><a class="countrycard" href="https://paycheckbrief.github.io/pt/"><img class="flag" src="/assets/flags/pt.svg" alt="" width="26" height="18" loading="lazy" decoding="async"><span class="cname">Portugal</span><span class="ccount">4</span></a></div>
+    <h3 class="gridlabel">Americas &amp; Oceania</h3>
+    <div class="countrygrid"><a class="countrycard" href="https://paycheckbrief.github.io/us/"><img class="flag" src="/assets/flags/us.svg" alt="" width="26" height="18" loading="lazy" decoding="async"><span class="cname">United States</span><span class="ccount">70</span></a><a class="countrycard" href="https://paycheckbrief.github.io/canada-paycheck-calculator/"><img class="flag" src="/assets/flags/ca.svg" alt="" width="26" height="18" loading="lazy" decoding="async"><span class="cname">Canada</span><span class="ccount">1</span></a><a class="countrycard" href="https://paycheckbrief.github.io/australia-paycheck-calculator/"><img class="flag" src="/assets/flags/au.svg" alt="" width="26" height="18" loading="lazy" decoding="async"><span class="cname">Australia</span><span class="ccount">1</span></a></div>
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="popular">
   <div class="wrap">
-    <div class="ad-slot ad-slot-inline" data-ad-slot="mid-article" hidden></div>
-<h2>Guides</h2>
-    <p class="sub">Written to be used, not skimmed. Every guide has a worked example with real numbers.</p>
-    <div class="grid three"><a class="card" href="https://paycheckbrief.github.io/paycheck/fica-tax-what-comes-out-of-your-paycheck/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>FICA Tax in 2026: The 7.65% Taken From Every Paycheck</h3><p>FICA takes 6.2% for Social Security up to $184,500 of wages and 1.45% for Medicare with no ceiling. At $60,000 that is $4,590 of your pay.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/paycheck/how-to-read-a-pay-stub/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>How to Read a Pay Stub in 2026, Line by Line</h3><p>A $60,000 salary in Illinois is $1,981.71 per semi-monthly check. What every line means, from gross pay and FICA to year-to-date, with 2026 rates.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/paycheck/illinois-paycheck-calculator/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>Illinois Paycheck Calculator 2026: 4.95% Flat Tax</h3><p>Illinois taxes wages at a flat 4.95% after a $2,925 exemption allowance. On a $60,000 salary that is $2,825 of state tax, leaving $47,565 a year, or $1,829.42 every two weeks, after federal income tax, Social Security and Medicare.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/paycheck/nevada-paycheck-calculator/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>Nevada Paycheck Calculator 2026: No State Income Tax</h3><p>Nevada does not tax wages. A $60,000 salary leaves $50,390 a year, or $1,938.08 every two weeks, after federal income tax, Social Security and Medicare in 2026.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/paycheck/what-a-30k-raise-leaves-you/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>What a $30,000 Raise Actually Leaves You in 2026</h3><p>A $30,000 raise from $90,000 to $120,000 leaves $18,315 in California and $21,105 in Texas. Same raise, same federal tax, $2,790 difference.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/paycheck/what-each-state-takes-from-a-60k-salary/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>What Each State Takes From a $60,000 Salary in 2026</h3><p>At $60,000 a year, a single filer pays $0 of state income tax in nine states and $2,825.21 in Illinois. The headline rate does not tell you which end of that range you land on.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/money-law/washington-2028-income-tax-guide/"><p class="eyebrow">Rights &amp; Rules</p><h3>Washington&#x27;s 2028 Income Tax: How the 9.9% Tax Works</h3><p>Washington has no income tax on wages today. On January 1, 2028, a 9.9% tax begins on Washington taxable income above a $1,000,000 standard deduction, and the first returns are due in April 2029.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/paycheck/virginia-paycheck-calculator/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>Virginia Paycheck Calculator 2026: Four Brackets to 5.75%</h3><p>Virginia taxes wages on four brackets from 2% to 5.75%, after an $8,750 standard deduction and a $930 personal exemption. On a $60,000 salary that is $2,636 of state tax, leaving $47,754 a year, or $1,836.70 every two weeks, after federal income tax, Social Security and Medicare.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/paycheck/indiana-paycheck-calculator/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>Indiana Paycheck Calculator 2026: 2.95% and the County Tax</h3><p>Indiana taxes wages at 2.95% for 2026 after a $1,000 personal exemption, so the state takes $1,741 on a $60,000 salary. That leaves $48,650 a year, or $1,871.13 every two weeks, after federal income tax, Social Security and Medicare.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/paycheck/michigan-paycheck-calculator/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>Michigan Paycheck Calculator 2026: 4.25% Flat Tax</h3><p>Michigan taxes wages at a flat 4.25% after a $5,900 personal exemption, so the state takes $2,299 on a $60,000 salary. That leaves $48,091 a year, or $1,849.64 every two weeks, after federal income tax, Social Security and Medicare.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/paycheck/ohio-paycheck-calculator/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>Ohio Paycheck Calculator 2026: 2.75% and the $332 Base</h3><p>Ohio&#x27;s highest rate fell to 2.75% for 2026, charged as $332.00 plus 2.750% above $26,050. On a $60,000 salary that is $1,412 of Ohio tax, leaving $48,978 a year, or 1,883.75 every two weeks, after federal income tax, Social Security and Medicare.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/paycheck/pennsylvania-paycheck-calculator/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>Pennsylvania Paycheck Calculator 2026: 3.07% Flat Tax</h3><p>Pennsylvania taxes wages at a flat 3.07% with no standard deduction and no personal exemption, so the state takes $1,842 on a $60,000 salary in 2026. That leaves $48,548 a year, or $1,867.23 every two weeks, after federal income tax, Social Security and Medicare.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/paycheck/florida-paycheck-calculator/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>Florida Paycheck Calculator 2026: No State Income Tax</h3><p>Florida does not tax wages, so the state line on a Florida paycheck is zero. A $60,000 salary leaves $50,390 a year in 2026, or $1,938.08 every two weeks, after federal income tax, Social Security and Medicare.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/paycheck/georgia-paycheck-calculator/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>Georgia Paycheck Calculator 2026: 4.99% Flat Tax</h3><p>Georgia taxes wages at a flat 4.99% after a $15,000 standard deduction for a single filer. On a $60,000 salary that is $2,246 of state tax, leaving $48,145 a year, or $1,851.71 every two weeks, in 2026.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/paycheck/new-york-paycheck-calculator/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>New York Paycheck Calculator 2026: State Tax by Salary</h3><p>New York taxes wages on nine brackets from 3.9% to 10.9%. A $60,000 salary leaves $47,747 a year, or $1,837.24 every two weeks, after federal income tax, Social Security, Medicare and $2,622 of New York State tax in 2026.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/paycheck/california-paycheck-calculator/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>California Paycheck Calculator 2026: State Tax by Salary</h3><p>California taxes wages on nine brackets, from 1% to 12.3%. A $60,000 salary leaves $48,817 a year, or $1,868.71 every two weeks, after federal income tax, Social Security, Medicare and $1,803 of California income tax in 2026.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/paycheck/texas-paycheck-calculator/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>Texas Paycheck Calculator 2026: No State Income Tax</h3><p>Texas does not tax wages. A $60,000 salary leaves $50,390 a year, or $1,938.08 every two weeks, after federal income tax, Social Security and Medicare in 2026. The state line is zero, which is $1,803 more than the same salary leaves in California.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/money-law/read-the-contract-before-you-sign/"><p class="eyebrow">Rights &amp; Rules</p><h3>Read the Contract Before You Sign</h3><p>The signature is the commitment. These are the clauses worth reading first, and the narrow set of sales where the law does give you three days.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/money-law/where-to-complain-and-what-happens-next/"><p class="eyebrow">Rights &amp; Rules</p><h3>Where to Complain, and What Happens Next</h3><p>The right agency turns a complaint into a deadline for the company. The wrong one files it and moves on. Here is the map, and the four details every complaint needs.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/money-law/bank-fees-you-did-not-agree-to/"><p class="eyebrow">Rights &amp; Rules</p><h3>The Bank Fees You Never Agreed To</h3><p>Most bank fees are optional in a way nobody explains at account opening. Two federal rules decide the expensive ones, and both are on your side.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/money-law/what-a-debt-collector-can-and-cannot-do/"><p class="eyebrow">Rights &amp; Rules</p><h3>What a Debt Collector Can and Cannot Do</h3><p>Federal law sets the hours, the paperwork and the limits on who a collector may talk to. The 30 days after the first notice are the ones that count.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/money-law/credit-repair-what-is-legal-and-what-is-a-scam/"><p class="eyebrow">Rights &amp; Rules</p><h3>Credit Repair: What Is Legal and What Is a Scam</h3><p>Credit repair sells a letter you can write yourself. The law bans the fee until the work is finished, and it bans the promise that a score will jump.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/insurance/home-and-renters-insurance-what-is-actually-covered/"><p class="eyebrow">Policies &amp; Claims</p><h3>Home and Renters Insurance: What Is Actually Covered</h3><p>A homeowners policy is a package of limits, and renters insurance covers the contents of a home the landlord already insures. Both leave the same two gaps.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/insurance/policy-words-that-decide-what-you-pay/"><p class="eyebrow">Policies &amp; Claims</p><h3>The Policy Words That Decide What You Pay</h3><p>Most of a claim is decided by six words printed before anything went wrong. Here is what each one does, and where it costs money.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/insurance/deductible-vs-out-of-pocket-maximum/"><p class="eyebrow">Policies &amp; Claims</p><h3>Deductible vs Out-of-Pocket Maximum: What You Actually Pay</h3><p>One number starts your payments, the other stops them. Mixing them up is how people end up surprised by a hospital bill they thought was covered.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/insurance/auto-insurance-state-minimum-is-not-full-coverage/"><p class="eyebrow">Policies &amp; Claims</p><h3>Auto Insurance: Why the State Minimum Is Not Full Coverage</h3><p>The coverage the law requires protects the person you hit. Your own car is a separate purchase, and the words on the quote do not mean what most people assume.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/paycheck/how-to-budget-when-paid-weekly/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>How to Budget When You Get Paid Weekly</h3><p>Monthly budgets assume the money arrives before the bills do. When you are paid every Friday, it often does not. Here is the version that survives a weekly pay cycle.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/budgeting-systems/cash-envelope-system-with-a-debit-card/"><p class="eyebrow">Budgeting systems</p><h3>Cash Envelope System With a Debit Card</h3><p>The envelope system was never really about paper money. It is about a hard limit per category that cannot borrow from the next one. You can build that with a debit card.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/budgeting-systems/sinking-fund-categories-list/"><p class="eyebrow">Budgeting systems</p><h3>Sinking Fund Categories: A Practical List With Amounts</h3><p>A sinking fund is a bill you have not been sent yet. Here are the categories worth funding, what they usually cost, and the math for turning them into a weekly transfer.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/paycheck/how-to-budget-when-paid-on-the-1st-and-15th/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>How to Budget When You Get Paid on the 1st and 15th</h3><p>Two paychecks a month looks like the easiest schedule there is. It has one problem weekly pay does not: no spare payday anywhere in the year.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/paycheck/why-is-my-paycheck-smaller-than-salary-divided-by-26/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>Why Is My Paycheck Smaller Than My Salary Divided by 26?</h3><p>Dividing your salary by 26 and taking off about 25% for taxes gives a number that is almost always too high. Here is exactly where the rest goes.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/paycheck/how-to-catch-up-on-bills-after-a-missed-paycheck/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>How to Catch Up on Bills After a Missed Paycheck</h3><p>One missing paycheck turns into three months of damage when the bills are paid in the wrong order. The order below is by consequence, not by amount.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/deductions-and-your-employer/employer-paid-me-the-wrong-amount/"><p class="eyebrow">Deductions &amp; Your Employer</p><h3>Employer Paid Me the Wrong Amount: What to Do</h3><p>A short paycheck is a records problem before it is a legal one. Name the exact difference, ask once in writing, and keep every stub.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/deductions-and-your-employer/how-is-severance-pay-calculated/"><p class="eyebrow">Deductions &amp; Your Employer</p><h3>How Is Severance Pay Calculated? Weeks per Year</h3><p>Severance follows your policy or agreement, not federal law: weeks per year of service times your weekly base pay, then a flat 22% federal withholding.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/paycheck/how-to-split-bills-with-a-partner-who-earns-more/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>How to Split Bills With a Partner Who Earns More</h3><p>50/50 and proportional splitting are answers to two different questions. Deciding which question you are asking is most of the work.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/budgeting-systems/how-to-do-a-no-spend-month-without-failing/"><p class="eyebrow">Budgeting systems</p><h3>How to Do a No-Spend Month Without Failing</h3><p>Most no-spend months die in week two, because they ban the wrong thing. Banning three categories you actually overspend on is the version that finishes.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/budgeting-systems/free-budget-spreadsheet-for-biweekly-pay/"><p class="eyebrow">Budgeting systems</p><h3>Free Spreadsheet vs YNAB vs EveryDollar for Biweekly Pay</h3><p>A spreadsheet is enough for most people paid every two weeks. Pay for an app only when the spreadsheet is the thing you stop opening. Here is what each one costs and where each one breaks.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/budgeting-systems/how-to-do-a-weekly-money-check-in/"><p class="eyebrow">Budgeting systems</p><h3>How to Do a Weekly Money Check-In in 20 Minutes</h3><p>A monthly review happens after the damage. Twenty minutes on payday happens while there is still room to move money or a date.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/fees-and-banks/why-was-i-charged-a-monthly-maintenance-fee/"><p class="eyebrow">Fees &amp; banks</p><h3>Why Was I Charged a Monthly Maintenance Fee?</h3><p>The fee is almost always a condition you did not meet, not a mistake. The fee schedule names the condition, and the statement names the reason.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/fees-and-banks/how-to-get-overdraft-fees-refunded/"><p class="eyebrow">Fees &amp; banks</p><h3>How to Get Overdraft Fees Refunded</h3><p>Banks reverse overdraft fees routinely, but not randomly. The call works when it names the fee and gives the agent the reason they need.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/fees-and-banks/how-to-switch-banks-without-missing-a-payment/"><p class="eyebrow">Fees &amp; banks</p><h3>How to Switch Banks Without Missing a Payment</h3><p>Switching banks goes wrong in the same three places every time, and all of them are caused by closing the old account too early.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/debt/what-happens-if-you-dont-pay-a-medical-bill-in-collections/"><p class="eyebrow">Debt mechanics</p><h3>What Happens If You Don&#x27;t Pay a Medical Bill in Collections</h3><p>A medical bill in collections is not automatically a credit problem, and the amount matters. Here is the timeline, and what to ask for at each stage.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/debt/how-to-ask-a-credit-card-company-for-a-lower-interest-rate/"><p class="eyebrow">Debt mechanics</p><h3>How to Ask a Credit Card Company for a Lower Interest Rate</h3><p>You cannot negotiate the index the rate is built on. The margin is the part that moves, and the request is a policy request rather than an argument.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/paycheck/how-a-bonus-is-taxed/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>How a Bonus Is Taxed (and Why the Check Looks Smaller)</h3><p>Your employer withholds 22% on a bonus, or folds it into a paycheck and withholds on the total. Neither is the tax you actually owe, and the difference decides your April.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/paycheck/how-overtime-is-taxed/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>How Overtime Is Taxed (and What You Actually Keep)</h3><p>There is no special overtime tax. The premium is wages, stacked on top of your normal pay, and the withholding on a big overtime check usually overshoots what you owe.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/paycheck/401k-before-tax-what-it-changes-on-your-paycheck/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>401(k) Before Tax: What It Changes on Your Paycheck</h3><p>A 401(k) contribution lowers this year&#x27;s taxable pay, not this year&#x27;s payroll tax. Here is the arithmetic on one paycheck, and the 2026 limits it runs against.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/paycheck/hsa-triple-tax-advantage/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>Best HSA Providers: Fees, Minimums and What to Compare</h3><p>Two providers publish no account fee for an individual HSA: Fidelity and Lively. The cheaper place to put the money is usually your own payroll, because that contribution also skips Social Security and Medicare tax.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/paycheck/self-employment-tax-quarterly-payments/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>Self-Employment Tax and the Four Payments a Year</h3><p>Being self-employed means paying both halves of Social Security and Medicare, and paying income tax yourself, four times a year. Both are arithmetic, and both can be planned.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/paycheck/weekly-pay-is-52-checks-not-48/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>Weekly Pay Is 52 Checks a Year, Not 48</h3><p>Almost every weekly-pay budget problem starts with a year counted as twelve months of four weeks. It is 52 checks, and the difference is real money.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/insurance-and-paycheck/cobra-after-a-job-ends/"><p class="eyebrow">Insurance &amp; Your Paycheck</p><h3>COBRA vs Marketplace: Which Is Cheaper After a Job Ends</h3><p>COBRA charges the whole premium. The marketplace charges the plan price minus whatever credit your income earns. Compare both before you pay the first COBRA bill.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/insurance-and-paycheck/health-premium-before-or-after-tax/"><p class="eyebrow">Insurance &amp; Your Paycheck</p><h3>Is Your Health Premium Deducted Before or After Tax?</h3><p>The same premium can cost you the full amount or about 80% of it, depending on one word in the plan documents: cafeteria.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/insurance-and-paycheck/health-premium-deduction-when-you-can-change-it/"><p class="eyebrow">Insurance &amp; Your Paycheck</p><h3>How the Health Premium Deduction Works, and When You Can Change It</h3><p>The deduction is arithmetic. Changing it is a legal procedure with a short list of permitted reasons.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/deductions-and-your-employer/what-your-employer-can-deduct-from-your-pay/"><p class="eyebrow">Deductions &amp; Your Employer</p><h3>Which Pay Deductions Are Legal? Cash Shortage, Uniform and Breakage Compared</h3><p>Same deduction, different answer. What separates a lawful deduction from a wage violation is the arithmetic left in the paycheck, and in two states a signature.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/deductions-and-your-employer/an-unlawful-deduction-how-to-object-and-where-to-file/"><p class="eyebrow">Deductions &amp; Your Employer</p><h3>An Unlawful Deduction: How to Object, and Where to File</h3><p>A deduction dispute is won on records and dates, not on the strength of the argument in the room.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/deductions-and-your-employer/your-last-paycheck-when-its-due-and-what-can-be-deducted/"><p class="eyebrow">Deductions &amp; Your Employer</p><h3>Your Last Paycheck: When It Is Due, and What Can Come Out of It</h3><p>The last paycheck is a state-law question with a state-law deadline, and the answer changes at the state line.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/budgeting-systems/best-budgeting-apps-for-biweekly-pay/"><p class="eyebrow">Budgeting systems</p><h3>Best Budgeting Apps for Biweekly Pay (2026)</h3><p>For biweekly pay the cheapest app that works is EveryDollar&#x27;s free plan, which has no time limit. The one most people keep paying for is YNAB at $108.96 a year.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/paycheck/best-free-tax-filing-options/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>Best Free Ways to File Your Federal Taxes (2026)</h3><p>If your adjusted gross income is $95,000 or less, IRS Free File gives you guided software at no cost. Above that, FreeTaxUSA still files a federal return free.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/deductions-and-your-employer/best-payroll-software/"><p class="eyebrow">Deductions &amp; Your Employer</p><h3>Best Payroll Software for a Small Business (2026)</h3><p>For one employee, QuickBooks Payroll publishes $15 a month plus $7 per employee and Gusto publishes $49 a month plus $6 a person. The yearly total is decided by what each tier includes.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/insurance-and-paycheck/hsa-vs-fsa/"><p class="eyebrow">Insurance &amp; Your Paycheck</p><h3>HSA vs FSA: Which One Takes Less From Your Paycheck</h3><p>An HSA is the better account if you are eligible for one: it takes $4,400 out of a paycheck tax-free in 2026, rolls over in full, and follows you between jobs.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/debt/avalanche-vs-snowball-vs-consolidation/"><p class="eyebrow">Debt mechanics</p><h3>Avalanche vs Snowball vs Consolidation: What Each Costs</h3><p>On the same three debts and the same $500 a month, the avalanche costs $2,420 in interest and finishes in 30 months, the snowball costs $2,661, and a 12% consolidation loan costs $2,031.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/deductions-and-your-employer/nanny-payroll-cost-and-tax-forms/"><p class="eyebrow">Deductions &amp; Your Employer</p><h3>Payroll for a Nanny: What It Really Costs in 2026</h3><p>Paying a nanny costs the wage plus 7.65% for Social Security and Medicare, 0.6% federal unemployment on the first $7,000, and your state&#x27;s unemployment tax. The federal part starts at $3,000 of cash wages in 2026.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/deductions-and-your-employer/gusto-vs-quickbooks-payroll-one-employee/"><p class="eyebrow">Deductions &amp; Your Employer</p><h3>Gusto vs QuickBooks Payroll for One Employee (2026 Prices)</h3><p>Gusto&#x27;s entry tier is $55 a month for one employee and QuickBooks Payroll is $57 at list price, discounted to $22 for the first three months. The discount is worth $105, and the list-price gap is $24 a year, so QuickBooks is cheaper for about four years and Gusto after that.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/fees-and-banks/where-to-keep-an-emergency-fund/"><p class="eyebrow">Fees &amp; banks</p><h3>Where to Keep an Emergency Fund: Accounts Compared</h3><p>A savings account at an FDIC-insured bank or an NCUA-insured credit union is the right home for an emergency fund, up to the insurance limit.</p><span class="more">Read the guide</span></a><a class="card" href="https://paycheckbrief.github.io/paycheck/best-invoicing-software-for-freelancers/"><p class="eyebrow">Paycheck &amp; cash flow</p><h3>Best Invoicing Software for Freelancers (Free Options First)</h3><p>The cheapest working setup is free. You pay only when you need more clients, recurring invoices or bookkeeping in the same tool.</p><span class="more">Read the guide</span></a></div>
+    <h2>Most used <span class="count">8 calculators</span></h2>
+    <p class="sub">The ones people open first. None of them repeats a country card above.</p>
+    <div class="calccards"><a class="calc-card" href="https://paycheckbrief.github.io/paycheck-calculator/" data-c="United States" data-cat="salary"><p class="cc-name"><strong>Take-home pay</strong> <span class="cc-tag">US</span></p><p class="cc-desc">Work out what your paycheck leaves after federal income tax, Social Security and Medicare. 2026…</p></a><a class="calc-card" href="https://paycheckbrief.github.io/income-tax-calculator/" data-c="United States" data-cat="tax"><p class="cc-name"><strong>Income tax</strong> <span class="cc-tag">US</span></p><p class="cc-desc">Work out federal income tax on a salary for 2026: taxable income, the bracket you land in, the…</p></a><a class="calc-card" href="https://paycheckbrief.github.io/calculators/mortgage-calculator/" data-c="United States" data-cat="loans"><p class="cc-name"><strong>Mortgage</strong> <span class="cc-tag">US</span></p><p class="cc-desc">Estimate a monthly mortgage payment with principal, interest, property tax, insurance, HOA dues and…</p></a><a class="calc-card" href="https://paycheckbrief.github.io/net-pay-by-state-calculator/" data-c="United States" data-cat="salary"><p class="cc-name"><strong>Net pay in all 50 states</strong> <span class="cc-tag">US</span></p><p class="cc-desc">See what the same salary leaves in every state. Enter a salary, a filing status and children, and…</p></a><a class="calc-card" href="https://paycheckbrief.github.io/self-employment-tax-calculator/" data-c="United States" data-cat="tax"><p class="cc-name"><strong>Self-employment tax (1099)</strong> <span class="cc-tag">US</span></p><p class="cc-desc">Work out self-employment tax on 1099 income for 2026: the 92.35% base, the Social Security cap, the…</p></a><a class="calc-card" href="https://paycheckbrief.github.io/calculators/raise-calculator/" data-c="United States" data-cat="tax"><p class="cc-name"><strong>Raise after tax</strong> <span class="cc-tag">US</span></p><p class="cc-desc">See what a raise is worth after federal income tax, Social Security, Medicare and state tax: the…</p></a><a class="calc-card" href="https://paycheckbrief.github.io/401k-calculator/" data-c="United States" data-cat="retirement"><p class="cc-name"><strong>401(k)</strong> <span class="cc-tag">US</span></p><p class="cc-desc">Work out what a 401(k) is worth at retirement. 2026 contribution limits, employer match, growth and…</p></a><a class="calc-card" href="https://paycheckbrief.github.io/calculators/overtime-calculator/" data-c="United States" data-cat="time"><p class="cc-name"><strong>Overtime</strong> <span class="cc-tag">US</span></p><p class="cc-desc">Overtime pay at 1.5 times your regular rate, the take-home after tax, and the 2026 deduction for…</p></a></div>
   </div>
 </section>
-<section class="section">
+
+<section class="section" id="topics">
   <div class="wrap">
-    <h2>Sections</h2>
-    <p class="sub">Start with the section that matches how you get paid.</p>
-    <div class="grid two"><a class="card" href="https://paycheckbrief.github.io/paycheck/"><h3>Paycheck &amp; cash flow</h3><p>How to run a budget when money arrives weekly, every two weeks, or twice a month.</p><span class="more">27 guide(s)</span></a><a class="card" href="https://paycheckbrief.github.io/budgeting-systems/"><h3>Budgeting systems</h3><p>Envelopes, sinking funds and the systems people actually keep running past month three.</p><span class="more">6 guide(s)</span></a><a class="card" href="https://paycheckbrief.github.io/fees-and-banks/"><h3>Fees &amp; banks</h3><p>The small charges that leak money every month, and how to stop them.</p><span class="more">4 guide(s)</span></a><a class="card" href="https://paycheckbrief.github.io/insurance/"><h3>Policies &amp; Claims</h3><p>What comes out of your paycheck before tax, what a policy actually covers, and the words that confuse everyone.</p><span class="more">4 guide(s)</span></a><a class="card" href="https://paycheckbrief.github.io/money-law/"><h3>Rights &amp; Rules</h3><p>What the law says about debt collectors, credit repair, contracts, complaints and bank fees.</p><span class="more">6 guide(s)</span></a><a class="card" href="https://paycheckbrief.github.io/debt/"><h3>Debt mechanics</h3><p>Which bill to pay first, what happens when one goes unpaid, and how to negotiate.</p><span class="more">3 guide(s)</span></a><a class="card" href="https://paycheckbrief.github.io/insurance-and-paycheck/"><h3>Insurance &amp; Your Paycheck</h3><p>What health coverage does to a paycheck: premiums before and after tax, COBRA after a job ends, and the deduction itself.</p><span class="more">4 guide(s)</span></a><a class="card" href="https://paycheckbrief.github.io/deductions-and-your-employer/"><h3>Deductions &amp; Your Employer</h3><p>What an employer can take out of your pay, what it cannot, and what the rules are when the job ends.</p><span class="more">8 guide(s)</span></a></div>
+    <h2>Browse by topic <span class="count">8 groups</span></h2>
+    <p class="sub">Every calculator on the site, sorted by what it answers.</p>
+    <div class="topicgrid"><a class="topiccard" href="https://paycheckbrief.github.io/calculators/#salary"><span class="ticon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v10H3z"/><circle cx="12" cy="12" r="2.6"/></svg></span><span class="tbody"><strong>Salary &amp; net pay</strong><span class="tsub">gross to net, net to gross, per hour and per month</span><span class="tcount">56 calculators</span></span></a><a class="topiccard" href="https://paycheckbrief.github.io/calculators/#tax"><span class="ticon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><span class="tbody"><strong>Taxes</strong><span class="tsub">income tax, VAT, withholding and what comes back</span><span class="tcount">66 calculators</span></span></a><a class="topiccard" href="https://paycheckbrief.github.io/calculators/#loans"><span class="ticon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6 8 6"/><path d="M6 11v9h12v-9"/><path d="M10 20v-5h4v5"/></svg></span><span class="tbody"><strong>Loans &amp; mortgage</strong><span class="tsub">monthly payment, total interest, affordability</span><span class="tcount">21 calculators</span></span></a><a class="topiccard" href="https://paycheckbrief.github.io/calculators/#savings"><span class="ticon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 9.5h4a2 2 0 010 4h-4"/></svg></span><span class="tbody"><strong>Interest &amp; savings</strong><span class="tsub">compound growth, deposits, real return</span><span class="tcount">13 calculators</span></span></a><a class="topiccard" href="https://paycheckbrief.github.io/calculators/#fees"><span class="ticon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></span><span class="tbody"><strong>Fees &amp; platform costs</strong><span class="tsub">what a platform, bank or card takes</span><span class="tcount">6 calculators</span></span></a><a class="topiccard" href="https://paycheckbrief.github.io/calculators/#retirement"><span class="ticon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9"/><path d="M4 12a8 8 0 0016 0"/><path d="M12 12l4-4"/></svg></span><span class="tbody"><strong>Retirement &amp; benefits</strong><span class="tsub">pension pots, state pension, drawdown</span><span class="tcount">12 calculators</span></span></a><a class="topiccard" href="https://paycheckbrief.github.io/calculators/#time"><span class="ticon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3.5 2"/></svg></span><span class="tbody"><strong>Hours, dates &amp; time</strong><span class="tsub">overtime, time cards, hourly to salary</span><span class="tcount">10 calculators</span></span></a><a class="topiccard" href="https://paycheckbrief.github.io/calculators/#health"><span class="ticon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9a4 4 0 017-2.6A4 4 0 0119 11c0 4.6-7 9-7 9z"/></svg></span><span class="tbody"><strong>Health &amp; pregnancy</strong><span class="tsub">BMI, calories, due dates</span><span class="tcount">4 calculators</span></span></a></div>
   </div>
 </section>
 
