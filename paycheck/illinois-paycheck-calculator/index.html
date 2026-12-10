@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=20261211a">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=20261211b">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Illinois Paycheck Calculator 2026: 4.95% Flat Tax", "description": "Illinois takes $2,825 on a $60,000 salary in 2026, leaving $47,565. The $2,925 exemption, four salaries, and the $250,000 cut-off on the allowance.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}, "publisher": {"@type": "Organization", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://paycheckbrief.github.io/paycheck/illinois-paycheck-calculator/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://paycheckbrief.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Paycheck & cash flow", "item": "https://paycheckbrief.github.io/paycheck/"}, {"@type": "ListItem", "position": 3, "name": "Illinois Paycheck Calculator 2026: 4.95% Flat Tax", "item": "https://paycheckbrief.github.io/paycheck/illinois-paycheck-calculator/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much Illinois tax is owed on a $60,000 salary?", "acceptedAnswer": {"@type": "Answer", "text": "$2,825.21, which rounds to $2,825. Illinois subtracts a $2,925 exemption allowance, leaving $57,075, and 4.95% of that is $2,825.21."}}, {"@type": "Question", "name": "What is the Illinois income tax rate?", "acceptedAnswer": {"@type": "Answer", "text": "4.95% of net income, unchanged since July 1, 2017. It is a flat rate, so there are no brackets."}}, {"@type": "Question", "name": "Does Illinois have a standard deduction?", "acceptedAnswer": {"@type": "Answer", "text": "No. Illinois uses an exemption allowance instead: $2,925 for a single filer, $5,850 for a married couple filing jointly."}}, {"@type": "Question", "name": "When does the Illinois exemption allowance disappear?", "acceptedAnswer": {"@type": "Answer", "text": "When federal adjusted gross income is greater than $250,000 for a single filer or $500,000 filing jointly. The IL-1040 instructions say to enter zero on Line 10 in that case."}}, {"@type": "Question", "name": "Why does Illinois take more than Michigan at the same salary?", "acceptedAnswer": {"@type": "Answer", "text": "Illinois charges 4.95% and subtracts $2,925; Michigan charges 4.25% and subtracts $5,900. Both differences work against Illinois, which takes $526 more on $60,000."}}]}</script>
@@ -313,13 +313,13 @@
 
 <p>Illinois has one of the shortest state calculations in the country: one rate, one exemption, no bracket schedule and no standard deduction. The exemption is the only amount taken off before the rate is applied, and it disappears entirely once federal adjusted gross income passes $250,000 for a single filer.</p>
 
-<div class="tablewrap"><table>
+<div class="tablewrap"><table data-stack>
 <thead><tr><th>Salary</th><th>Federal income tax</th><th>Social Security + Medicare</th><th>Illinois tax</th><th>Take-home</th><th>Share taken</th></tr></thead>
 <tbody>
-<tr><td>$40,000</td><td>$2,620</td><td>$3,060</td><td>$1,835</td><td><strong>$32,485</strong></td><td>18.8%</td></tr>
-<tr><td>$60,000</td><td>$5,020</td><td>$4,590</td><td>$2,825</td><td><strong>$47,565</strong></td><td>20.7%</td></tr>
-<tr><td>$90,000</td><td>$10,970</td><td>$6,885</td><td>$4,310</td><td><strong>$67,835</strong></td><td>24.6%</td></tr>
-<tr><td>$120,000</td><td>$17,570</td><td>$9,180</td><td>$5,795</td><td><strong>$87,455</strong></td><td>27.1%</td></tr>
+<tr><td data-label="Salary">$40,000</td><td data-label="Federal income tax">$2,620</td><td data-label="Social Security + Medicare">$3,060</td><td data-label="Illinois tax">$1,835</td><td data-label="Take-home"><strong>$32,485</strong></td><td data-label="Share taken">18.8%</td></tr>
+<tr><td data-label="Salary">$60,000</td><td data-label="Federal income tax">$5,020</td><td data-label="Social Security + Medicare">$4,590</td><td data-label="Illinois tax">$2,825</td><td data-label="Take-home"><strong>$47,565</strong></td><td data-label="Share taken">20.7%</td></tr>
+<tr><td data-label="Salary">$90,000</td><td data-label="Federal income tax">$10,970</td><td data-label="Social Security + Medicare">$6,885</td><td data-label="Illinois tax">$4,310</td><td data-label="Take-home"><strong>$67,835</strong></td><td data-label="Share taken">24.6%</td></tr>
+<tr><td data-label="Salary">$120,000</td><td data-label="Federal income tax">$17,570</td><td data-label="Social Security + Medicare">$9,180</td><td data-label="Illinois tax">$5,795</td><td data-label="Take-home"><strong>$87,455</strong></td><td data-label="Share taken">27.1%</td></tr>
 </tbody></table></div>
 
 <p>Single filer, no children, no pre-tax deductions, 26 checks. The figures are the output of the same engine as the <a href="/paycheck-calculator/">paycheck calculator</a>. State figures are 2026 only.</p>
@@ -343,14 +343,14 @@
 <p>Then Illinois: $60,000 &minus; $2,925 = $57,075, and $57,075 &times; 4.95% = <strong>$2,825.21</strong>, which is the $2,825 in the table. Add the four lines: $5,020 + $4,590 + $2,825.21 = $12,435.21, so take-home is $60,000 &minus; $12,435.21 = $47,564.79, or $1,829.42 per biweekly check. Weekly it is $914.71 across 52 checks; twice a month $1,981.86 across 24; monthly $3,963.73 across 12.</p>
 
 <h2 id="the-same-salary-in-five-states">The same salary in five states</h2>
-<div class="tablewrap"><table>
+<div class="tablewrap"><table data-stack>
 <thead><tr><th>State</th><th>State tax on $60,000</th><th>Take-home</th><th>Difference from Illinois</th></tr></thead>
 <tbody>
-<tr><td>Texas</td><td>$0</td><td>$50,390</td><td>+$2,825</td></tr>
-<tr><td>Ohio</td><td>$1,412</td><td>$48,978</td><td>+$1,413</td></tr>
-<tr><td>Pennsylvania</td><td>$1,842</td><td>$48,548</td><td>+$983</td></tr>
-<tr><td>Illinois</td><td>$2,825</td><td>$47,565</td><td>&mdash;</td></tr>
-<tr><td>Michigan</td><td>$2,299</td><td>$48,091</td><td>+$526</td></tr>
+<tr><td data-label="State">Texas</td><td data-label="State tax on $60,000">$0</td><td data-label="Take-home">$50,390</td><td data-label="Difference from Illinois">+$2,825</td></tr>
+<tr><td data-label="State">Ohio</td><td data-label="State tax on $60,000">$1,412</td><td data-label="Take-home">$48,978</td><td data-label="Difference from Illinois">+$1,413</td></tr>
+<tr><td data-label="State">Pennsylvania</td><td data-label="State tax on $60,000">$1,842</td><td data-label="Take-home">$48,548</td><td data-label="Difference from Illinois">+$983</td></tr>
+<tr><td data-label="State">Illinois</td><td data-label="State tax on $60,000">$2,825</td><td data-label="Take-home">$47,565</td><td data-label="Difference from Illinois">&mdash;</td></tr>
+<tr><td data-label="State">Michigan</td><td data-label="State tax on $60,000">$2,299</td><td data-label="Take-home">$48,091</td><td data-label="Difference from Illinois">+$526</td></tr>
 </tbody></table></div>
 <p>The federal $9,610 is identical in every row, so the whole difference is the state line. Illinois charges a higher rate than Michigan, 4.95% against 4.25%, and it also subtracts less: $2,925 against $5,900. Both differences point the same way, which is why Illinois takes $526 more at $60,000. The rate you see on a state&rsquo;s website is only half of what decides the number that comes out of your check.</p>
 
