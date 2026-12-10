@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Income Tax Calculator 2026: Federal Tax, Brackets and Effective Rate | Paycheck Brief</title>
+<meta name="description" content="Work out federal income tax on a salary for 2026: taxable income, the bracket you land in, the child tax credit, the effective rate and what is left.">
+<link rel="canonical" href="https://paycheckbrief.github.io/income-tax-calculator/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paycheck Brief">
+<meta property="og:title" content="Income Tax Calculator 2026: Federal Tax, Brackets and Effective Rate | Paycheck Brief">
+<meta property="og:description" content="Work out federal income tax on a salary for 2026: taxable income, the bracket you land in, the child tax credit, the effective rate and what is left.">
+<meta property="og:url" content="https://paycheckbrief.github.io/income-tax-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://paycheckbrief.github.io/assets/icon-180.png">
+<meta property="og:image" content="https://paycheckbrief.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=9c4e21b7">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Income tax calculator", "url": "https://paycheckbrief.github.io/income-tax-calculator/", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Paycheck calculator", "url": "https://paycheckbrief.github.io/paycheck-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "description": "Estimates take-home pay from salary or hourly pay using 2026 and 2027 federal figures, FICA and state tax for 35 states.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
+<script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap bar">
+    <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+    <input type="checkbox" id="navtoggle" class="navtoggle">
+    <label class="navbtn" for="navtoggle">Menu <span aria-hidden="true">&#9776;</span></label>
+    <nav class="nav" aria-label="Sections">
+      <a href="https://paycheckbrief.github.io/calculators/">Calculators</a>
+      <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+      <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+      <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+      <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+      <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+      <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+      <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+      <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      <a href="https://paycheckbrief.github.io/about/">About</a>
+      <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/calculators/">Calculators</a> <span>/</span> <span aria-current="page">Income tax calculator</span></nav>
+    <div class="ad-slot" data-ad-slot="below-header" hidden></div>
+    <h1>Income tax calculator</h1>
+    <div class="body">
+      <p class="lede">Work out the federal income tax on a year of pay using the 2026 brackets and the 2026 standard deduction, and see the bracket you land in, the credit that comes off, and the rate you actually pay.</p>
+
+<div class="calc" id="tax-widget">
+  <div class="calc-grid">
+    <div>
+      <label for="t-income">Income for the year</label>
+      <input id="t-income" type="number" inputmode="decimal" min="0" step="1000" value="60000" placeholder="60000">
+      <span class="calc-hint">Wages, before tax and before any pre-tax deductions.</span>
+    </div>
+    <div>
+      <label for="t-status">Filing status</label>
+      <select id="t-status">
+        <option value="single" selected>Single</option>
+        <option value="mfj">Married, filing jointly</option>
+        <option value="mfs">Married, filing separately</option>
+        <option value="hoh">Head of household</option>
+      </select>
+    </div>
+    <div>
+      <label for="t-kids">Children under 17</label>
+      <input id="t-kids" type="number" inputmode="numeric" min="0" max="10" step="1" value="0" placeholder="0">
+      <span class="calc-hint">Each one is worth a $2,200 credit.</span>
+    </div>
+    <div>
+      <label for="t-ded">Itemised deductions</label>
+      <input id="t-ded" type="number" inputmode="decimal" min="0" step="100" value="0" placeholder="0">
+      <span class="calc-hint">Leave 0 to take the standard deduction.</span>
+    </div>
+  </div>
+  <div class="calc-actions">
+    <button type="button" id="calc-go" class="calc-go">Calculate the tax</button>
+    <span class="calc-hint">Press Calculate to see the tax and the rate.</span>
+  </div>
+  <p class="calc-warn" id="t-warn" hidden></p>
+  <div class="calc-out" id="calc-out" hidden>
+    <div class="calc-row"><span>Income</span><b id="o-income">&mdash;</b></div>
+    <div class="calc-row"><span>Deduction taken</span><b id="o-ded">&mdash;</b></div>
+    <div class="calc-row"><span>Taxable income</span><b id="o-taxable">&mdash;</b></div>
+    <div class="calc-row"><span>Federal income tax before credits</span><b id="o-before">&mdash;</b></div>
+    <div class="calc-row"><span>Child tax credit</span><b id="o-ctc">&mdash;</b></div>
+    <div class="calc-row total"><span>Federal income tax</span><b id="o-tax">&mdash;</b></div>
+    <div class="calc-row"><span>Effective rate on income</span><b id="o-eff">&mdash;</b></div>
+    <div class="calc-row"><span>Rate on the next dollar</span><b id="o-marg">&mdash;</b></div>
+    <div class="calc-row"><span>Social Security and Medicare</span><b id="o-fica">&mdash;</b></div>
+    <div class="calc-row"><span>Left after federal tax and FICA</span><b id="o-net">&mdash;</b></div>
+  </div>
+  <p class="calc-note">Federal only. State tax, credits other than the child tax credit, and pre-tax deductions such as a 401(k) or a health premium are not in this figure.</p>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var money=function(n){return '$'+Math.round(n).toLocaleString('en-US');};
+  var Y={b:{single:[[0,.10,0],[12400,.12,1240],[50400,.22,5800],[105700,.24,17966],[201775,.32,41024],[256225,.35,58448],[640600,.37,192979.25]],
+            mfj:[[0,.10,0],[24800,.12,2480],[100800,.22,11600],[211400,.24,35932],[403550,.32,82048],[512450,.35,116896],[768700,.37,206583.5]],
+            mfs:[[0,.10,0],[12400,.12,1240],[50400,.22,5800],[105700,.24,17966],[201775,.32,41024],[256225,.35,58448],[384350,.37,103291.75]],
+            hoh:[[0,.10,0],[17700,.12,1770],[67450,.22,7740],[105700,.24,16155],[201750,.32,39207],[256200,.35,56631],[640600,.37,191171]]},
+         std:{single:16100,mfj:32200,mfs:16100,hoh:24150},ctc:2200,ssb:184500};
+  function tax(t,br){var out=0;for(var i=0;i<br.length;i++){if(t>br[i][0]){out=br[i][2]+(t-br[i][0])*br[i][1];}}return Math.max(0,out);}
+  function marginal(t,br){var r=0;for(var i=0;i<br.length;i++){if(t>br[i][0]){r=br[i][1];}}return r;}
+  $('calc-go').addEventListener('click',function(){
+    ['t-income','t-kids','t-ded'].forEach(function(i){$(i).classList.remove('pb-invalid');});
+    var inc=parseFloat($('t-income').value), kids=parseFloat($('t-kids').value)||0, ded=parseFloat($('t-ded').value)||0;
+    var st=$('t-status').value, bad=[];
+    if(!(inc>0)) bad.push('t-income');
+    if(!(kids>=0&&kids<=10)) bad.push('t-kids');
+    if(!(ded>=0)) bad.push('t-ded');
+    var warn=$('t-warn');
+    if(bad.length){bad.forEach(function(i){$(i).classList.add('pb-invalid');});warn.textContent='Check the highlighted boxes: the income has to be more than zero.';warn.hidden=false;$('calc-out').hidden=true;return;}
+    warn.hidden=true;
+    var std=Y.std[st], used=Math.max(std,ded);
+    var taxable=Math.max(0,inc-used);
+    var br=Y.b[st], before=tax(taxable,br);
+    var ctc=Math.min(kids*Y.ctc,before);
+    var after=Math.max(0,before-ctc);
+    var ss=Math.min(inc,Y.ssb)*0.062, med=inc*0.0145;
+    var net=inc-after-ss-med;
+    $('o-income').textContent=money(inc);
+    $('o-ded').textContent=money(used)+(ded>std?' (itemised)':' (standard)');
+    $('o-taxable').textContent=money(taxable);
+    $('o-before').textContent=money(before);
+    $('o-ctc').textContent=money(ctc);
+    $('o-tax').textContent=money(after);
+    $('o-eff').textContent=(inc>0?(after/inc*100).toFixed(1):'0.0')+'%';
+    $('o-marg').textContent=(marginal(taxable,br)*100).toFixed(0)+'%';
+    $('o-fica').textContent=money(ss+med);
+    $('o-net').textContent=money(net);
+    $('calc-out').hidden=false;
+  });
+})();
+</script>
+
+<h2 id="how">How the federal tax is worked out</h2>
+<p>Federal income tax is charged in layers, not at one rate. The first slice of taxable income is taxed at 10%, the next slice at 12%, and so on up to 37%. The tax is the sum of every slice, which is why the rate you pay on your whole income is always lower than the rate on your last dollar.</p>
+<p>Before any of that, the standard deduction comes off. For 2026 it is $16,100 for a single filer, $32,200 for a married couple filing jointly, $16,100 for a married person filing separately and $24,150 for a head of household. The calculator uses the larger of the standard deduction and whatever itemised figure you enter, because that is what the return does.</p>
+<p>The child tax credit then comes off the tax itself, not off the income. At $2,200 per child under 17 it is worth more than a deduction of the same size, because it reduces the bill dollar for dollar. The calculator caps it at the tax owed, which is the refundable-limit simplification: in reality part of the credit can be refundable, and the phase-out above $200,000 of income for a single filer is not modelled here.</p>
+
+<h2 id="brackets">The 2026 brackets</h2>
+<div class="tablewrap"><table class="statetable"><thead><tr><th>Rate</th><th>Single, taxable income</th><th>Married filing jointly</th></tr></thead><tbody>
+<tr><td data-label="Rate">10%</td><td data-label="Single">$0 to $12,400</td><td data-label="Joint">$0 to $24,800</td></tr>
+<tr><td data-label="Rate">12%</td><td data-label="Single">$12,400 to $50,400</td><td data-label="Joint">$24,800 to $100,800</td></tr>
+<tr><td data-label="Rate">22%</td><td data-label="Single">$50,400 to $105,700</td><td data-label="Joint">$100,800 to $211,400</td></tr>
+<tr><td data-label="Rate">24%</td><td data-label="Single">$105,700 to $201,775</td><td data-label="Joint">$211,400 to $403,550</td></tr>
+<tr><td data-label="Rate">32%</td><td data-label="Single">$201,775 to $256,225</td><td data-label="Joint">$403,550 to $512,450</td></tr>
+<tr><td data-label="Rate">35%</td><td data-label="Single">$256,225 to $640,600</td><td data-label="Joint">$512,450 to $768,700</td></tr>
+<tr><td data-label="Rate">37%</td><td data-label="Single">over $640,600</td><td data-label="Joint">over $768,700</td></tr>
+</tbody></table></div>
+<p>Those thresholds are on taxable income, after the deduction. A single filer on $60,000 has $43,900 of taxable income, so they are in the 22% bracket but pay 10% on the first $12,400, 12% on the next $38,000 and 22% on the last $5,500. The total is about $5,020, which is 8.4% of the salary. That gap between the bracket and the effective rate is the single most misunderstood thing about federal income tax.</p>
+
+<h2 id="fica">Social Security and Medicare</h2>
+<p>FICA is separate from income tax and is charged at a flat rate on wages, with no deduction in front of it. Employees pay 6.2% for Social Security up to the wage base, which is $184,500 for 2026, and 1.45% for Medicare with no cap. Above $200,000 of wages for a single filer an extra 0.9% of Medicare applies, which the calculator does not model.</p>
+<p>Because FICA is flat and income tax is graduated, the two behave differently as income rises. On a $40,000 salary FICA is larger than the income tax; on $120,000 the income tax is more than twice as large. The line at the bottom of the calculator shows both together, which is the number that matters if you are working out what a raise is actually worth.</p>
+
+<h2 id="leaves-out">What this calculator leaves out</h2>
+<p>It is federal only. State income tax is on the same paycheck and in some states is larger than the federal figure at low incomes; the <a href="https://paycheckbrief.github.io/paycheck-calculator/">take-home pay calculator</a> covers all 50 states and DC. It also leaves out pre-tax deductions such as a 401(k) contribution or a health premium, which reduce the income that reaches the tax, and every credit other than the child tax credit.</p>
+<p>The child tax credit is modelled simply: $2,200 per child, capped at the tax owed, with no phase-out and no refundable portion. For a family with two children and $60,000 of income the answer is close to right; for a family near $200,000 or one that relies on the refundable part it is not.</p>
+
+<h2 id="questions">Questions</h2>
+<h3>Why is my effective rate lower than my bracket?</h3>
+<p>Because only the income inside a bracket is taxed at that bracket\u2019s rate. The 22% bracket starts at $50,400 of taxable income for a single filer, so a salary of $60,000 pays 22% only on the last few thousand dollars.</p>
+<h3>Is the standard deduction better than itemising?</h3>
+<p>Usually. Itemising only helps if mortgage interest, state and local taxes, charitable gifts and medical costs add up to more than $16,100 for a single filer. The calculator takes whichever is larger, so you can enter an itemised figure and see.</p>
+<h3>Does a raise ever leave me with less money?</h3>
+<p>No, not from federal income tax. A raise moves you into a higher bracket only for the dollars above the threshold, so the extra pay is always worth more than the extra tax.</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li>IRS, <a href="https://www.irs.gov/newsroom/working-families-tax-cuts-individuals-and-workers">tax year 2026 standard deduction and tax brackets</a>: $16,100 single, $32,200 joint, $24,150 head of household, and the 10% to 37% rate thresholds.</li>
+<li>IRS, <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf">Revenue Procedure 2025-32</a>: the 2026 rate schedules in full.</li>
+<li>IRS, <a href="https://www.irs.gov/credits-deductions/individuals/child-tax-credit">Child tax credit</a>: $2,200 per qualifying child and the income phase-out.</li>
+<li>Social Security Administration, <a href="https://www.ssa.gov/oact/cola/cbb.html">contribution and benefit base</a>: $184,500 for 2026.</li>
+</ul>
+<p class="byline">Reviewed 10 December 2026. Every rate, threshold and credit is the published 2026 federal figure. This is general information, not tax advice.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+        <p>Money systems that fit how you actually get paid. Practical guides for people paid weekly, every two weeks, or twice a month.</p>
+      </div>
+      <div>
+        <h3>Sections</h3>
+        <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+        <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+        <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+        <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+        <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+        <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+        <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+        <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      </div>
+      <div>
+        <h3>The site</h3>
+        <a href="https://paycheckbrief.github.io/about/">About</a>
+        <a href="https://paycheckbrief.github.io/how-we-make-money/">How we make money</a>
+        <a href="https://paycheckbrief.github.io/editorial-policy/">Editorial policy</a>
+        <a href="https://paycheckbrief.github.io/privacy/">Privacy</a>
+        <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 Paycheck Brief</span>
+      <span>General information, not financial advice.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
