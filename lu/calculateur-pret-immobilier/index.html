@@ -99,7 +99,7 @@
     h+='<tr class="total"><th>Mensualit&eacute;</th><td>'+eur(M)+'</td></tr>';
     h+=row('Int&eacute;r&ecirc;ts sur toute la dur&eacute;e',eur(interest));
     h+=row('Co&ucirc;t total du cr&eacute;dit',eur(total));
-    h+=row('Part des int&eacute;r&ecirc;ts',(interest/total*100).toFixed(1)+' %');
+    h+=row('Part des int&eacute;r&ecirc;ts',(interest/total*100).toFixed(1).replace('.',',')+' %');
     if(app>0){
       h+=row('Prix du bien',eur(P+app));
       h+=row('Quote-part de l&rsquo;apport',(app/(P+app)*100).toFixed(1).replace('.',',')+' %');
