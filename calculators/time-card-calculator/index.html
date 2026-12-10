@@ -284,6 +284,27 @@
         ucr = Math.max(0, ucr - 0.013 * uov);
         stateTax = Math.max(0, gross * sd.r - ucr);
       }
+      else if (sd.t === 'ct') {
+        var ctEx = Math.max(0, 12000 - Math.max(0, gross - 24000));
+        var ctB = tax(Math.max(0, gross - ctEx), sd.b);
+        var ctC = gross >= 50250 ? Math.min(250, 25 * (Math.floor((gross - 50250) / 2500) + 1)) : 0;
+        var ctD = 0;
+        if (sd.d) { for (var di = 0; di < sd.d.length; di++) { ctD = sd.d[di][1]; if (gross <= sd.d[di][0]) { break; } } }
+        var ctE = 0;
+        if (sd.e) { for (var ei = 0; ei < sd.e.length; ei++) { if (gross >= sd.e[ei][0] && gross < sd.e[ei][1]) { ctE = sd.e[ei][2]; break; } } }
+        stateTax = (ctB + ctC + ctD) * (1 - ctE);
+      }
+      else if (sd.t === 'scp') {
+        var scT = Math.max(0, gross - (sd.ex || 0) - Math.min(sd.pcap || 0, (sd.pr || 0) * gross));
+        stateTax = tax(scT, sd.b[st] || sd.b.single || []);
+      }
+      else if (sd.t === 'ar') {
+        var arT = Math.max(0, gross - (sd.std ? sd.std[st] : 0));
+        var arB = Array.isArray(sd.b) ? sd.b : (sd.b[st] || sd.b.single || []);
+        if (arT <= 94700) { stateTax = tax(arT, arB); }
+        else if (arT <= 97800) { stateTax = 0.039 * arT - Math.max(89.30, 399.30 - 10 * Math.floor((arT - 94701) / 100)); }
+        else { stateTax = 0.039 * arT - 89.30; }
+      }
       else if (sd.t === 'flat') { var b1 = gross; if (sd.std || sd.stdc) { b1 = Math.max(0, gross - stdv(sd, st, gross)); } b1 = Math.max(0, b1 - exAmt); stateTax = b1 * sd.r; }
       else if (sd.t === 'brk') { var br = Array.isArray(sd.b) ? sd.b : (sd.b[st] || sd.b.single || []); var b2 = gross; if (sd.std || sd.stdc) { b2 = Math.max(0, gross - stdv(sd, st, gross)); } b2 = Math.max(0, b2 - exAmt); stateTax = tax(b2, br); }
       if (stateTax !== null && sd.c) { var cr = (sd.c[st] || 0) + kids * (sd.dc || 0); stateTax = Math.max(0, stateTax - cr); }
