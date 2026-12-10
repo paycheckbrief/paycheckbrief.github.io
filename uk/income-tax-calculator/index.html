@@ -133,7 +133,52 @@
   <h2>What is not included</h2>
   <p>Pension contributions, student loan repayments, salary sacrifice, benefits in kind, and the marriage allowance. All of them change the taxable amount. For a full take-home figure including student loans and pension, use the <a href="https://paycheckbrief.github.io/uk/35000-salary-after-tax/">worked example</a> or the <a href="https://paycheckbrief.github.io/uk/student-loan-and-pension-deductions/">student loan and pension guide</a>.</p>
   <div class="sources">
-<h2 id="sources">Sources</h2>
+<h2>What this calculator works out</h2>
+  <p>You enter a salary and the calculator shows the income tax band by band, the National Insurance, and what is left. It uses the 2026/27 tax year: a personal allowance of 12,570 pounds, then 20 per cent up to 50,270, 40 per cent up to 125,140, and 45 per cent above that. National Insurance is 8 per cent between 12,570 and 50,270 and 2 per cent above.</p>
+  <p>It also shows the effective rate and the marginal rate. The effective rate is total income tax divided by gross salary. The marginal rate is what comes off the next pound. Those two numbers are often confused, and they answer different questions.</p>
+  <p><strong>What it does not do:</strong> it does not include pension contributions, student loan repayments, the marriage allowance, child benefit, the high income child benefit charge, blind person's allowance, or any salary sacrifice arrangement. It does not handle Scottish rates, which differ, or Welsh rates, which follow the English bands. It also does not model the personal allowance taper above 100,000 pounds.</p>
+
+  <h2>Where the figures come from</h2>
+  <p>The bands and the personal allowance come from GOV.UK's income tax rates page: 12,570 pounds allowance, 20, 40 and 45 per cent bands, and the rule that the allowance drops by one pound for every two pounds of income above 100,000. National Insurance comes from GOV.UK's rates and categories page: Class 1 employee contributions at 8 per cent between the primary threshold and the upper earnings limit, and 2 per cent above it.</p>
+  <p>Both pages were read on 10 December 2026 and are linked under Sources. If a threshold changes, those pages decide, not this paragraph.</p>
+
+  <h2>A worked example, step by step</h2>
+  <p>Take a salary of 45,000 pounds.</p>
+  <p><strong>Step 1, the personal allowance:</strong> 12,570 pounds is tax free, so taxable income is 45,000 minus 12,570 = 32,430 pounds.</p>
+  <p><strong>Step 2, income tax:</strong> all of it falls in the basic band, so 32,430 times 20 per cent = 6,486 pounds.</p>
+  <p><strong>Step 3, National Insurance:</strong> 8 per cent on the 32,430 pounds between the two thresholds is 2,594.40 pounds.</p>
+  <p><strong>Step 4, what is left:</strong> 45,000 minus 6,486 minus 2,594.40 = 35,919.60 pounds a year.</p>
+  <p><strong>Step 5, the rates:</strong> income tax is 14.41 per cent of the gross, and the next pound is taxed at 20 per cent.</p>
+  <p>What the example shows: at this salary the effective rate and the marginal rate are far apart, because the allowance shields the first 12,570 pounds. Anyone who budgets using the marginal rate alone overestimates their tax.</p>
+
+  <h2>Why the allowance matters more than the bands</h2>
+  <p>For most salaries under about 50,000 pounds, the personal allowance does more work than the band structure. Every pound of allowance is a pound that is never taxed at 20 per cent. Above 100,000 pounds the allowance starts to disappear, one pound for every two earned, which pushes the effective marginal rate to 60 per cent on that stretch. This calculator does not model that taper, so treat its figures above 100,000 pounds with care.</p>
+
+  <h2>Five common mistakes</h2>
+  <p><strong>One:</strong> applying 20 per cent to the whole salary. The first 12,570 pounds are not taxed.</p>
+  <p><strong>Two:</strong> forgetting National Insurance. It is not income tax and it is not in the tax bands.</p>
+  <p><strong>Three:</strong> using the Scottish bands for a job in England, or the reverse. Scotland has its own rates and bands.</p>
+  <p><strong>Four:</strong> treating the marginal rate as the average. A 40 per cent marginal rate does not mean 40 per cent of the salary goes in tax.</p>
+  <p><strong>Five:</strong> ignoring pension contributions taken by salary sacrifice, which reduce the salary this calculator starts from.</p>
+
+  <h2>Questions</h2>
+  <h3>Is this the same as my payslip?</h3>
+  <p>Close, but not identical. A payslip also has pension, student loan and any benefits in kind, and the tax code can differ from the standard allowance.</p>
+  <h3>Why is National Insurance separate from income tax?</h3>
+  <p>They are two different charges with different thresholds and different rules. National Insurance is calculated per pay period, income tax per year.</p>
+  <h3>Does Scotland use these numbers?</h3>
+  <p>No. Scotland has its own income tax rates and bands on the same personal allowance. The four nations page covers the difference.</p>
+  <h3>What happens above 100,000 pounds?</h3>
+  <p>The personal allowance is reduced by one pound for every two pounds above 100,000, and it disappears completely at 125,140. This calculator does not include that taper.</p>
+  <h3>Is the 45 per cent rate the top rate?</h3>
+  <p>Yes, for income above 125,140 pounds in England, Wales and Northern Ireland. Scotland has different top rates.</p>
+  <h3>Do I pay National Insurance on a pension?</h3>
+  <p>No. National Insurance stops when you reach state pension age, whatever you earn after that.</p>
+
+  <h2>Keep going</h2>
+  <p>Take-home pay with pension and student loan: <a href="https://paycheckbrief.github.io/uk/">UK take-home pay</a>. The bands in detail: <a href="https://paycheckbrief.github.io/uk/income-tax-bands-2026-27/">income tax bands 2026/27</a>. National Insurance rates: <a href="https://paycheckbrief.github.io/uk/national-insurance-2026-27/">National Insurance 2026-27</a>. VAT on a price: <a href="https://paycheckbrief.github.io/uk/vat-calculator/">VAT calculator</a>. All calculators: <a href="https://paycheckbrief.github.io/calculators/#uk">United Kingdom</a>.</p>
+
+  <h2 id="sources">Sources</h2>
 <ul>
   <li>GOV.UK, Income Tax rates and Personal Allowances (Personal Allowance &pound;12,570; 20 %, 40 % and 45 % bands; allowance reduced by &pound;1 for every &pound;2 above &pound;100,000) &mdash; <a href="https://www.gov.uk/income-tax-rates" rel="nofollow" target="_blank">gov.uk</a></li>
   <li>GOV.UK, National Insurance rates and categories (employee Class 1: 8 % between the Primary Threshold and the Upper Earnings Limit, 2 % above) &mdash; <a href="https://www.gov.uk/national-insurance-rates-letters" rel="nofollow" target="_blank">gov.uk</a></li>
