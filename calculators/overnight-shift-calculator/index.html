@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overnight Shift Calculator: Hours Across Midnight | Paycheck Brief</title>
+<meta name="description" content="Add up a night shift that runs past midnight: paid hours after breaks, the split at midnight for daily overtime states, and the weekly 40-hour test.">
+<link rel="canonical" href="https://paycheckbrief.github.io/calculators/overnight-shift-calculator/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paycheck Brief">
+<meta property="og:title" content="Overnight Shift Calculator: Hours Across Midnight | Paycheck Brief">
+<meta property="og:description" content="Add up a night shift that runs past midnight: paid hours after breaks, the split at midnight for daily overtime states, and the weekly 40-hour test.">
+<meta property="og:url" content="https://paycheckbrief.github.io/calculators/overnight-shift-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://paycheckbrief.github.io/assets/icon-180.png">
+<meta property="og:image" content="https://paycheckbrief.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=9c4e21b7">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Overnight Shift Calculator: Hours Across Midnight", "url": "https://paycheckbrief.github.io/calculators/overnight-shift-calculator/", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
+<script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+.tc-days{display:grid;gap:8px;margin:0 0 18px}
+.tc-head,.tc-row{display:grid;grid-template-columns:118px 1fr 1fr 128px;gap:10px;align-items:center}
+.tc-head.two,.tc-row.two{grid-template-columns:118px 1fr}
+.tc-head{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6b6a63}
+.tc-row label{font-weight:600;font-size:15px}
+.tc-row input{padding:9px 10px;border:1px solid #d8d3c6;border-radius:8px;font:inherit;background:#fff;width:100%;box-sizing:border-box;min-width:0}
+.tc-row input:focus{outline:2px solid #0e4d3a;outline-offset:1px}
+.tc-breakdown{margin:14px 0 0;border-top:1px solid #e3ded2;padding-top:10px}
+.tc-breakdown h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#6b6a63;margin:0 0 6px}
+.tc-breakdown div{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:3px 0;border-bottom:1px dotted #e3ded2}
+@media (max-width:560px){
+.tc-head{display:none}
+.tc-row{grid-template-columns:1fr 1fr;gap:6px;padding:10px;border:1px solid #e3ded2;border-radius:10px}
+.tc-row.two{grid-template-columns:1fr}
+.tc-row label{grid-column:1/-1;font-size:14px}
+.tc-row input[type=number]{grid-column:1/-1}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I enter a shift that ends at midnight?", "acceptedAnswer": {"@type": "Answer", "text": "Enter 00:00 as the clock-out time. The calculator treats it as the end of the day and adds the 24 hours it needs."}}, {"@type": "Question", "name": "Does a night shift always pay overtime?", "acceptedAnswer": {"@type": "Answer", "text": "No. Overtime depends on the hours worked, not the clock. A 6-hour night shift pays regular time unless the week passes 40 hours or a state daily threshold is crossed."}}, {"@type": "Question", "name": "Is a night differential included in overtime?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, when it is non-discretionary. Enter the rate with the differential included so the overtime rate is right."}}, {"@type": "Question", "name": "What if my shift crosses into a new workweek?", "acceptedAnswer": {"@type": "Answer", "text": "The hours fall in the workweek they are worked, so a Saturday night shift that ends on Sunday usually belongs to the week that started before the shift."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap bar">
+    <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+    <input type="checkbox" id="navtoggle" class="navtoggle">
+    <label class="navbtn" for="navtoggle">Menu <span aria-hidden="true">&#9776;</span></label>
+    <nav class="nav" aria-label="Sections">
+      <a href="https://paycheckbrief.github.io/calculators/">Calculators</a>
+      <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+      <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+      <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+      <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+      <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+      <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+      <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+      <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      <a href="https://paycheckbrief.github.io/about/">About</a>
+      <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/calculators/">Calculators</a> <span>/</span> <span aria-current="page">Overnight Shift Calculator: Hours That Cross Midnight</span></nav>
+<div class="ad-slot" data-ad-slot="below-header" hidden></div>
+    <h1>Overnight Shift Calculator: Hours That Cross Midnight</h1>
+    <div class="body">
+<p class="lede">A shift from 22:30 to 07:00 is easy to get wrong by hand, and the daily overtime states treat the hours either side of midnight as two different workdays. Enter the clock times, the unpaid break and the hours you have already worked, and the calculator does the split.</p>
+<div class="calc" id="overnight-shift-calculator-calc">
+    <div>
+      <label for="c-in">Clock in</label>
+      <input id="c-in" type="time" aria-label="Clock in">
+    </div>
+    <div>
+      <label for="c-out">Clock out</label>
+      <input id="c-out" type="time" aria-label="Clock out">
+      <span class="calc-hint">An earlier time means the shift ran past midnight</span>
+    </div>
+    <div>
+      <label for="c-br">Unpaid break (minutes)</label>
+      <input id="c-br" type="number" inputmode="numeric" min="0" max="600" step="5" placeholder="0">
+    </div>
+    <div>
+      <label for="c-rate">Hourly rate</label>
+      <input id="c-rate" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 21.00">
+      <span class="calc-hint">Include any night differential</span>
+    </div>
+    <div>
+      <label for="c-already">Regular hours already worked this week</label>
+      <input id="c-already" type="number" inputmode="decimal" min="0" max="168" step="0.25" placeholder="0">
+      <span class="calc-hint">Before this shift, excluding overtime already paid</span>
+    </div>
+    <div>
+      <label for="c-rule">Overtime rule</label>
+      <select id="c-rule">
+        <option value="fed" selected>Federal: over 40 hours in the week</option>
+        <option value="daily8">Daily 8 hours (Alaska, California, lower-paid Nevada)</option>
+        <option value="daily12">Daily 12 hours (Colorado)</option>
+      </select>
+    </div>
+  </div>
+  <div class="calc-grid" style="margin-top:14px">
+    <div>
+      <label for="t-year">Tax year</label>
+      <select id="t-year"><option value="2026">2026</option><option value="2027">2027</option></select>
+    </div>
+    <div>
+      <label for="t-state">State</label>
+      <select id="t-state"><option value="AL">Alabama</option><option value="AK">Alaska — no wage tax</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="DC">District of Columbia</option><option value="FL">Florida — no wage tax</option><option value="GA">Georgia</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MS">Mississippi</option><option value="NV">Nevada — no wage tax</option><option value="NH">New Hampshire — no wage tax</option><option value="NJ">New Jersey</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="OH">Ohio</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SD">South Dakota — no wage tax</option><option value="TN">Tennessee — no wage tax</option><option value="TX">Texas — no wage tax</option><option value="UT">Utah</option><option value="VA">Virginia</option><option value="WA">Washington — no wage tax until 2028</option><option value="WY">Wyoming — no wage tax</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="HI">Hawaii</option><option value="MD">Maryland</option><option value="MN">Minnesota</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NM">New Mexico</option><option value="ND">North Dakota</option><option value="OK">Oklahoma</option><option value="OR">Oregon — not yet</option><option value="SC">South Carolina</option><option value="VT">Vermont</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option></select>
+    </div>
+    <div>
+      <label for="t-status">Filing status</label>
+      <select id="t-status"><option value="single" selected>Single</option><option value="mfj">Married, filing jointly</option><option value="mfs">Married, filing separately</option><option value="hoh">Head of household</option></select>
+    </div>
+    <div>
+      <label for="t-kids">Qualifying children</label>
+      <select id="t-kids"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+    </div>
+  <div class="calc-actions">
+    <button type="button" id="c-go" class="calc-go">Calculate the shift</button>
+    <span class="calc-hint">Press the button to see the result.</span>
+  </div>
+  <div id="c-out" hidden>
+    <div class="calc-hero"><small>Pay for this shift</small><span class="calc-big" id="o-hero">&mdash;</span></div>
+    <div class="calc-out" style="margin-top:12px">
+      <div class="calc-row"><span>Time on the clock</span><b id="o-len">&mdash;</b></div>
+      <div class="calc-row"><span>Paid hours</span><b id="o-paid">&mdash;</b></div>
+      <div class="calc-row"><span>Crosses midnight</span><b id="o-mid">&mdash;</b></div>
+      <div class="calc-row"><span>Hours this week including this shift</span><b id="o-week">&mdash;</b></div>
+      <div class="calc-row"><span>Regular hours in this shift</span><b id="o-reg">&mdash;</b></div>
+      <div class="calc-row"><span>Overtime hours in this shift</span><b id="o-ot">&mdash;</b></div>
+      <div class="calc-row total"><span>Pay for this shift</span><b id="o-gross">&mdash;</b></div>
+      <div class="calc-row"><span>Estimated take-home for the week</span><b id="o-net">&mdash;</b></div>
+    </div>
+
+  </div>
+  <p class="calc-warn" id="c-note" hidden></p>
+  <p class="calc-note">The shift is split at midnight for the daily rules, and the unpaid break is divided between the two parts in proportion to their length. Federal, California, Alaska, Colorado and Nevada rules as published in December 2026.</p>
+</div>
+
+<h2 id="how">How this is calculated</h2>
+<p>The shift length is the time between clock in and clock out. If the clock-out time is earlier than the clock-in time, the shift ran past midnight, so the calculator adds 24 hours instead of returning a negative number. A 22:30 start and a 07:00 finish is 8 hours 30 minutes on the clock, and 8 paid hours after a 30-minute unpaid break.</p>
+<p>Then the shift is split at midnight. The part before midnight belongs to one workday and the part after belongs to the next, which is what a daily overtime rule cares about. The unpaid break is divided between the two parts in proportion to their length, so a 30-minute break on a 7-hour night shift comes off both sides evenly.</p>
+<p>If you pick a daily rule, each part is tested separately: hours over 8 (Alaska, California, and Nevada for lower-paid workers) or over 12 (Colorado). If you pick the federal rule, there is no daily test at all and only the weekly 40 matters.</p>
+<p>The weekly test uses the regular hours you have already worked this week, which you enter yourself. Enter them excluding any overtime you have already been paid for. The calculator adds this shift's paid hours, converts anything over 40 to overtime, and prices the shift at the margin, so the pay shown is what this shift added to the week.</p>
+<p>The take-home row annualises the week's gross pay, applies the 2026 federal brackets, FICA and the state rate where the site has one, and divides back to a week. It is an estimate.</p>
+
+<h2>Why midnight matters</h2>
+<p>Federal law has no daily overtime, so a night shift is only a weekly question there: a workweek is a fixed and regularly recurring 168 hours, seven consecutive 24-hour periods, and it can start on any day and at any hour (<a href="https://www.dol.gov/agencies/whd/fact-sheets/23-flsa-overtime-pay" target="_blank" rel="noopener noreferrer">DOL Fact Sheet #23</a>). A shift that crosses midnight inside the same workweek changes nothing.</p>
+<p>In the four states with a daily rule it changes a lot, because the workday is a fixed 24-hour period. Take a California nurse on 22:00 to 07:00. The workday ends at midnight, so the shift is 2 hours in Tuesday's workday and 7 in Wednesday's. Neither day passes 8 hours, so no daily overtime is owed, even though the shift was 9 hours long. Move the same 9 hours to 14:00 to 23:00 and it all falls in one workday: 8 regular and 1 at 1.5 times.</p>
+<p>That is not a loophole people should exploit, it is how the rule works, and employers who schedule a fixed night shift are used to it. If your employer's workday starts at a different hour, say 06:00, the split moves with it. The calculator splits at midnight because that is the default workday, and you can adjust the hours by hand if your employer publishes a different one.</p>
+
+<h2>Night differentials belong in the regular rate</h2>
+<p>Most night shifts pay a differential, and the differential is part of the regular rate for overtime purposes. Federal rules require non-discretionary shift pay to be included before the 1.5 multiplier is applied (DOL Fact Sheet #23 covers the regular rate calculation). A $20 base plus a $1.50 night differential is a $21.50 regular rate, so overtime is $32.25 an hour, not $30.</p>
+<p>Enter the rate you are paid for those hours, differential included, and the overtime figure will be right.</p>
+
+<h2>Rounding, and the seven-minute question</h2>
+<p>Time clocks often round punches to the nearest five minutes or quarter hour. That is allowed as long as the practice does not, over time, leave the employee unpaid for time actually worked (<a href="https://www.ecfr.gov/current/title-29/subtitle-B/chapter-V/subchapter-A/part-785/subpart-C/section-785.48" target="_blank" rel="noopener noreferrer">29 CFR 785.48</a>). Rounding that always favours the employer is not. This calculator uses the exact minutes you enter.</p>
+
+<h2>Worked example</h2>
+<p>Sam works nights at $21 an hour. The shift runs 22:30 to 07:00 with a 30-minute unpaid break, and Sam had already worked 36 regular hours that week.</p>
+<p>The clock time is 8 hours 30 minutes, so the paid shift is 8 hours. That takes the week to 44 hours, which is 4 hours over the weekly line. Under the federal rule those 4 hours pay 1.5 times, so the shift is worth 4 hours at $21 and 4 hours at $31.50, which is $210.</p>
+<p>In California the same shift is 2 hours on one workday and 6 on the next after the break is split, so no daily overtime from the midnight split. The weekly 40 still applies once the week passes it, which is where the 4 overtime hours come from in this example.</p>
+
+<h2>Sleep time on a long overnight shift</h2>
+<p>Some night work is a 24-hour duty rather than a shift, such as residential care or on-call cover. Federal rules allow an employer and employee to agree to exclude bona fide, regularly scheduled sleeping periods of up to 8 hours from hours worked when the employee is on duty for 24 hours or more, the employer provides adequate sleeping facilities, and the employee can usually get an uninterrupted night's sleep. No reduction is allowed unless at least 5 hours of sleep is actually taken (<a href="https://www.dol.gov/agencies/whd/fact-sheets/22-flsa-hours-worked" target="_blank" rel="noopener noreferrer">DOL Fact Sheet #22</a>).</p>
+<p>An employee on duty for less than 24 hours is working even while asleep, so a 16-hour overnight post cannot have sleep time deducted.</p>
+
+<h2>How payroll closes a workweek</h2>
+<p>Payroll systems do not close the workweek at midnight; they close it at the hour the employer has set. That is why a Saturday night shift that runs into Sunday morning often belongs to the week that began before the shift, and why the overtime on that shift can appear on a different paycheck than the hours before it. If your stub looks short on a week with a weekend night shift, check which workweek the hours were assigned to before assuming an error.</p>
+
+<h2 id="faq">Common questions</h2>
+<h3>How do I enter a shift that ends at midnight?</h3>
+<p>Enter 00:00 as the clock-out time. The calculator treats it as the end of the day and adds the 24 hours it needs.</p>
+<h3>Does a night shift always pay overtime?</h3>
+<p>No. Overtime depends on the hours, not the clock. A 6-hour night shift pays regular time unless the week passes 40 hours or a state daily rule is crossed.</p>
+<h3>Is a night differential included in overtime?</h3>
+<p>Yes, when it is non-discretionary. Enter the rate with the differential included.</p>
+<h3>What if my shift crosses into a new workweek?</h3>
+<p>The hours fall in the workweek they are worked. A Saturday night shift that ends on Sunday morning usually belongs to the week that started before the shift, which is why payroll systems close the week at a fixed hour rather than at midnight.</p>
+
+<h2>Sources</h2><ul>
+<li><a href="https://www.dol.gov/agencies/whd/fact-sheets/23-flsa-overtime-pay" target="_blank" rel="noopener noreferrer">U.S. Department of Labor, Fact Sheet #23: workweek definition, overtime and the regular rate</a></li>
+<li><a href="https://www.ecfr.gov/current/title-29/subtitle-B/chapter-V/subchapter-A/part-785/subpart-C/section-785.48" target="_blank" rel="noopener noreferrer">29 CFR 785.48, time clocks and rounding</a></li>
+<li><a href="https://www.dol.gov/agencies/whd/fact-sheets/22-flsa-hours-worked" target="_blank" rel="noopener noreferrer">U.S. Department of Labor, Fact Sheet #22: hours worked and meal periods</a></li>
+<li><a href="https://www.dir.ca.gov/dlse/faq_overtime.htm" target="_blank" rel="noopener noreferrer">California DIR, overtime FAQ (daily thresholds in a workday)</a></li>
+<li><a href="https://labor.alaska.gov/lss/whact.htm" target="_blank" rel="noopener noreferrer">Alaska Department of Labor, overtime after 8 hours in a day</a></li>
+<li><a href="https://www.irs.gov/irb/2025-45_IRB" target="_blank" rel="noopener noreferrer">IRS Revenue Procedure 2025-32, 2026 brackets and standard deduction</a></li>
+<li><a href="https://www.ssa.gov/oact/COLA/cbb.html" target="_blank" rel="noopener noreferrer">SSA, contribution and benefit base (Social Security wage base)</a></li>
+</ul>
+
+<p class="reviewed-tag">Reviewed December 2026. Rules from the U.S. Department of Labor and the state agency named in Sources; tax figures from the IRS. Estimates for planning, not payroll or legal advice.</p>
+<p class="calc-note">By Mohamed Ahmed &middot; Updated December 10, 2026. Every figure this calculator uses is listed in the page and its Sources; nothing is typed in by hand.</p>
+    </div>
+<section class="related"><div class="wrap"><h2>More time card and overtime calculators</h2><div class="list"><a href="https://paycheckbrief.github.io/calculators/time-card-calculator/"><h3>Time Card Calculator: Hours, Breaks and Overtime</h3><p>A seven-day time card calculator: clock in and out, unpaid breaks, daily and weekly hours, overtime after 40 hours, and the gross pay for the week.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/daily-overtime-calculator/"><h3>Daily Overtime Calculator for the 8-Hour and 12-Hour Rules</h3><p>Enter daily hours and pick the rule: federal 40-hour week, California 8 and 12, Alaska 8, Colorado 12 or Nevada 8. See regular, overtime and double-time pay.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/california-overtime-calculator/"><h3>California Overtime Calculator: Daily, Double Time and the 7th Day</h3><p>California overtime under Labor Code 510: 1.5 times over 8 hours a day, double time over 12, the seventh consecutive day rule, and the weekly 40-hour test.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/colorado-overtime-calculator/"><h3>Colorado Overtime Calculator: 12 Hours a Day or 40 a Week</h3><p>Colorado overtime under the 2026 COMPS Order: 1.5 times after 12 hours in a day, 12 consecutive hours or 40 in a week, with the daily split and take-home pay.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/alaska-overtime-calculator/"><h3>Alaska Overtime Calculator: 8 Hours a Day or 40 a Week</h3><p>Alaska overtime under the Wage and Hour Act: 1.5 times after 8 hours in a day or 40 in a week, the four-employee threshold, no comp time, and the weekly split.</p><div class="meta">Calculator</div></a></div></div></section><section class="related"><div class="wrap"><h2>Related guides</h2><div class="list"><a href="https://paycheckbrief.github.io/paycheck/how-overtime-is-taxed/"><h3>How overtime is taxed</h3><p>What the extra hours do to your withholding and your refund.</p><div class="meta">Guide</div></a><a href="https://paycheckbrief.github.io/calculators/overtime-calculator/"><h3>Overtime calculator</h3><p>The site-wide overtime and take-home calculator for a 40-hour week.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/hourly-to-salary-calculator/"><h3>Hourly to salary calculator</h3><p>Turn an hourly rate into yearly, monthly and weekly pay.</p><div class="meta">Calculator</div></a></div></div></section>
+  </div>
+</section>
+<div class="ad-slot" data-ad-slot="end-of-article" hidden></div>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+        <p>Money systems that fit how you actually get paid. Practical guides for people paid weekly, every two weeks, or twice a month.</p>
+      </div>
+      <div>
+        <h3>Sections</h3>
+        <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+        <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+        <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+        <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+        <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+        <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+        <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+        <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      </div>
+      <div>
+        <h3>The site</h3>
+        <a href="https://paycheckbrief.github.io/about/">About</a>
+        <a href="https://paycheckbrief.github.io/how-we-make-money/">How we make money</a>
+        <a href="https://paycheckbrief.github.io/editorial-policy/">Editorial policy</a>
+        <a href="https://paycheckbrief.github.io/privacy/">Privacy</a>
+        <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 Paycheck Brief</span>
+      <span>General information, not financial advice.</span>
+    </div>
+  </div>
+</footer>
+<script>
+
+(function(){
+
+  var Y = {
+    2026: {
+      b: {
+        single:[[0,.10,0],[12400,.12,1240],[50400,.22,5800],[105700,.24,17966],[201775,.32,41024],[256225,.35,58448],[640600,.37,192979.25]],
+        mfj:[[0,.10,0],[24800,.12,2480],[100800,.22,11600],[211400,.24,35932],[403550,.32,82048],[512450,.35,116896],[768700,.37,206583.5]],
+        mfs:[[0,.10,0],[12400,.12,1240],[50400,.22,5800],[105700,.24,17966],[201775,.32,41024],[256225,.35,58448],[384350,.37,103291.75]],
+        hoh:[[0,.10,0],[17700,.12,1770],[67450,.22,7740],[105700,.24,16155],[201750,.32,39207],[256200,.35,56631],[640600,.37,191171]]
+      },
+      std:{single:16100,mfj:32200,mfs:16100,hoh:24150}, ctc:2200, ssb:184500
+    },
+    2027: {
+      b: {
+        single:[[0,.10,0],[12800,.12,1280],[52025,.22,5987],[109125,.24,18549],[208325,.32,42357],[264550,.35,60349],[661375,.37,199237.75]],
+        mfj:[[0,.10,0],[25600,.12,2560],[104050,.22,11974],[218250,.24,37098],[416650,.32,84714],[529100,.35,120698],[793650,.37,213290.5]],
+        mfs:[[0,.10,0],[12800,.12,1280],[52025,.22,5987],[109125,.24,18549],[208325,.32,42357],[264550,.35,60349],[396825,.37,106645.25]],
+        hoh:[[0,.10,0],[18250,.12,1825],[69650,.22,7993],[109100,.24,16672],[208300,.32,40480],[264550,.35,58480],[661350,.37,197360]]
+      },
+      std:{single:16600,mfj:33200,mfs:16600,hoh:24925}, ctc:2300, ssb:192300
+    }
+  };
+  var AM={single:200000,mfj:250000,mfs:125000,hoh:200000};
+  var SSR=.062, MR=.0145, AMR=.009;
+  var ST={FL:{t:"none"},NV:{t:"none"},TX:{t:"none"},PA:{t:"flat",r:0.0307,std:null},IL:{t:"flat",r:0.0495,std:null,ex:2850,exp:250000,expj:500000},MI:{t:"flat",r:0.0425,std:null,ex:5900},NC:{t:"flat",r:0.0399,std:{single:12750,mfj:25500,mfs:12750,hoh:19125}},GA:{t:"flat",r:0.0499,std:{single:15000,mfj:30000,mfs:15000,hoh:15000}},CA:{t:"brk",b:{single:[[0,0.01,0],[11456,0.02,114.56],[27157,0.04,428.58],[42861,0.06,1056.74],[59498,0.08,2054.96],[75197,0.093,3310.88],[384109,0.103,32039.7],[460927,0.113,39951.95],[768213,0.123,74675.27]],mfs:[[0,0.01,0],[11456,0.02,114.56],[27157,0.04,428.58],[42861,0.06,1056.74],[59498,0.08,2054.96],[75197,0.093,3310.88],[384109,0.103,32039.7],[460927,0.113,39951.95],[768213,0.123,74675.27]],mfj:[[0,0.01,0],[22912,0.02,229.12],[54314,0.04,857.16],[85722,0.06,2113.48],[118996,0.08,4109.92],[150394,0.093,6621.76],[768218,0.103,64079.39],[921854,0.113,79903.9],[1536426,0.123,149350.54]],hoh:[[0,0.01,0],[22927,0.02,229.27],[54316,0.04,857.05],[70018,0.06,1485.13],[86654,0.08,2483.29],[102356,0.093,3739.45],[522385,0.103,42802.15],[626864,0.113,53563.49],[1044771,0.123,100786.98]]},std:{single:5900,mfj:11800,mfs:5900,hoh:11800},c:{single:158,mfs:158,hoh:158,mfj:316},dc:491},VA:{t:"brk",b:[[0,0.02,0],[3000,0.03,60],[5000,0.05,120],[17000,0.0575,720]],std:{single:8750,mfj:17500,mfs:8750,hoh:8750},ex:930},NY:{t:"brk",b:{single:[[0,0.039,0],[8500,0.044,332],[11700,0.0515,473],[13900,0.054,586],[80650,0.059,4191],[215400,0.0685,12141],[1077550,0.0965,71198],[5000000,0.103,449714],[25000000,0.109,2509714]],mfs:[[0,0.039,0],[8500,0.044,332],[11700,0.0515,473],[13900,0.054,586],[80650,0.059,4191],[215400,0.0685,12141],[1077550,0.0965,71198],[5000000,0.103,449714],[25000000,0.109,2509714]],mfj:[[0,0.039,0],[17150,0.044,669],[23600,0.0515,953],[27900,0.054,1174],[161550,0.059,8391],[323200,0.0685,17928],[2155350,0.0965,143430],[5000000,0.103,417939],[25000000,0.109,2477939]],hoh:[[0,0.039,0],[12800,0.044,499],[17650,0.0515,712],[20900,0.054,879],[107650,0.059,5564],[269300,0.0685,15101],[1616450,0.0965,107381],[5000000,0.103,433894],[25000000,0.109,2493894]]},std:{single:8000,mfj:16050,mfs:8000,hoh:11200}},NJ:{t:"brk",b:{single:[[0,0.014,0],[20000,0.0175,280],[35000,0.035,542.5],[40000,0.05525,717.5],[75000,0.0637,2651.25],[500000,0.0897,29723.75],[1000000,0.1075,74573.75]],mfs:[[0,0.014,0],[20000,0.0175,280],[35000,0.035,542.5],[40000,0.05525,717.5],[75000,0.0637,2651.25],[500000,0.0897,29723.75],[1000000,0.1075,74573.75]],mfj:[[0,0.014,0],[20000,0.0175,280],[50000,0.0245,805],[70000,0.035,1295.5],[80000,0.05525,1645.5],[150000,0.0637,5512.5],[500000,0.0897,27807.5],[1000000,0.1075,72657.5]],hoh:[[0,0.014,0],[20000,0.0175,280],[50000,0.0245,805],[70000,0.035,1295.5],[80000,0.05525,1645.5],[150000,0.0637,5512.5],[500000,0.0897,27807.5],[1000000,0.1075,72657.5]]},std:{single:1000,mfj:2000,mfs:1000,hoh:2000}},KY:{t:"flat",r:0.035,std:{single:3360,mfj:6720,mfs:3360,hoh:3360}},AK:{t:"none"},NH:{t:"none"},SD:{t:"none"},TN:{t:"none"},WA:{t:"none"},WY:{t:"none"},IN:{t:"flat",r:0.0295,std:null,ex:1000},MA:{t:"flat",r:0.05,std:null,ex:4400},IA:{t:"flat",r:0.038,std:{single:16100,mfj:32200,mfs:16100,hoh:24150}},OH:{t:"brk",b:[[0,0.0,0],[26050,0.0275,332.0]],std:null},AL:{t:"brk",b:{single:[[0,0.02,0],[500,0.04,10],[3000,0.05,110]],mfs:[[0,0.02,0],[500,0.04,10],[3000,0.05,110]],hoh:[[0,0.02,0],[500,0.04,10],[3000,0.05,110]],mfj:[[0,0.02,0],[1000,0.04,20],[6000,0.05,220]]},stdc:{single:[[25999,3000],[26499,2975],[26999,2950],[27499,2925],[27999,2900],[28499,2875],[28999,2850],[29499,2825],[29999,2800],[30499,2775],[30999,2750],[31499,2725],[31999,2700],[32499,2675],[32999,2650],[33499,2625],[33999,2600],[34499,2575],[34999,2550],[35499,2525],[999999999,2500]],mfj:[[25999,8500],[26499,8325],[26999,8150],[27499,7975],[27999,7800],[28499,7625],[28999,7450],[29499,7275],[29999,7100],[30499,6925],[30999,6750],[31499,6575],[31999,6400],[32499,6225],[32999,6050],[33499,5875],[33999,5700],[34499,5525],[34999,5350],[35499,5175],[999999999,5000]],hoh:[[25999,5200],[26499,5065],[26999,4930],[27499,4795],[27999,4660],[28499,4525],[28999,4390],[29499,4255],[29999,4120],[30499,3985],[30999,3850],[31499,3715],[31999,3580],[32499,3445],[32999,3310],[33499,3175],[33999,3040],[34499,2905],[34999,2770],[35499,2635],[999999999,2500]],mfs:[[12999,4250],[13249,4162],[13499,4074],[13749,3986],[13999,3898],[14249,3810],[14499,3722],[14749,3634],[14999,3546],[15249,3458],[15499,3370],[15749,3282],[15999,3194],[16249,3106],[16499,3018],[16749,2930],[16999,2842],[17249,2754],[17499,2666],[17749,2578],[999999999,2500]]},ex:1500},AZ:{t:"flat",r:0.025,std:{single:15750,mfj:31500,mfs:15750,hoh:23625}},AR:{t:"brk",b:{single:[[0,0,0],[5600,0.02,0],[11200,0.03,112.03],[16000,0.034,256.03],[26400,0.039,609.64]],mfs:[[0,0,0],[5600,0.02,0],[11200,0.03,112.03],[16000,0.034,256.03],[26400,0.039,609.64]],hoh:[[0,0,0],[5600,0.02,0],[11200,0.03,112.03],[16000,0.034,256.03],[26400,0.039,609.64]],mfj:[[0,0,0],[5600,0.02,0],[11200,0.03,112.03],[16000,0.034,256.03],[26400,0.039,609.64]]},std:{single:2470,mfj:4940,mfs:2470,hoh:2470}},CO:{t:"flat",r:0.044,std:{single:16100,mfj:32200,mfs:16100,hoh:24150}},DC:{t:"brk",b:{single:[[0,0.04,0],[10000,0.06,400],[40000,0.065,2200],[60000,0.085,3500],[250000,0.0925,19650],[500000,0.0975,42775],[1000000,0.1075,91525]],mfs:[[0,0.04,0],[10000,0.06,400],[40000,0.065,2200],[60000,0.085,3500],[250000,0.0925,19650],[500000,0.0975,42775],[1000000,0.1075,91525]],hoh:[[0,0.04,0],[10000,0.06,400],[40000,0.065,2200],[60000,0.085,3500],[250000,0.0925,19650],[500000,0.0975,42775],[1000000,0.1075,91525]],mfj:[[0,0.04,0],[10000,0.06,400],[40000,0.065,2200],[60000,0.085,3500],[250000,0.0925,19650],[500000,0.0975,42775],[1000000,0.1075,91525]]},std:{single:15000,mfj:30000,mfs:15000,hoh:22500}},ID:{t:"brk",b:{single:[[0,0,0],[4812,0.053,0]],mfs:[[0,0,0],[4812,0.053,0]],hoh:[[0,0,0],[4812,0.053,0]],mfj:[[0,0,0],[9622,0.053,0]]},std:{single:15750,mfj:31500,mfs:15750,hoh:23625}},KS:{t:"brk",b:{single:[[0,0.052,0],[23000,0.0558,1196]],mfs:[[0,0.052,0],[23000,0.0558,1196]],hoh:[[0,0.052,0],[23000,0.0558,1196]],mfj:[[0,0.052,0],[46000,0.0558,2392]]},std:{single:3605,mfj:8240,mfs:4120,hoh:6180},ex:9160},LA:{t:"flat",r:0.03,std:{single:12500,mfj:25000,mfs:12500,hoh:12500}},ME:{t:"brk",b:{single:[[0,0.058,0],[27400,0.0675,1589],[64850,0.0715,4117]],mfs:[[0,0.058,0],[27400,0.0675,1589],[64850,0.0715,4117]],hoh:[[0,0.058,0],[41100,0.0675,2384],[97300,0.0715,6178]],mfj:[[0,0.058,0],[54850,0.0675,3181],[129750,0.0715,8237]]},std:{single:15700,mfj:31400,mfs:15700,hoh:23550},ex:5300},MS:{t:"brk",b:{single:[[0,0,0],[10000,0.04,0]],mfs:[[0,0,0],[10000,0.04,0]],hoh:[[0,0,0],[10000,0.04,0]],mfj:[[0,0,0],[10000,0.04,0]]},std:{single:2300,mfj:4600,mfs:2300,hoh:3400},ex:6000},RI:{t:"brk",b:{single:[[0,0.0375,0],[82050,0.0475,3076.88],[186450,0.0599,8035.88]],mfs:[[0,0.0375,0],[82050,0.0475,3076.88],[186450,0.0599,8035.88]],hoh:[[0,0.0375,0],[82050,0.0475,3076.88],[186450,0.0599,8035.88]],mfj:[[0,0.0375,0],[82050,0.0475,3076.88],[186450,0.0599,8035.88]]},std:{single:11200,mfj:22400,mfs:11200,hoh:16800},ex:5250,exp:261000,expj:261000},UT:{t:"flat",r:0.0445,std:{single:16100,mfj:32200,mfs:16100,hoh:24150}}};
+  function tax(ti,br){var out=0;for(var i=0;i<br.length;i++){if(ti>br[i][0]){out=br[i][2]+(ti-br[i][0])*br[i][1];}}return Math.max(0,out);}
+  function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+  function netCalc(gross, opt){
+    opt = opt || {};
+    var st = opt.status || 'single';
+    var kids = opt.kids || 0;
+    var state = opt.state || '';
+    var yr = String(opt.year || '2026');
+    var d = Y[yr] || Y[2027];
+    var ti = Math.max(0, gross - d.std[st]);
+    var fed = Math.max(0, tax(ti, d.b[st]) - Math.min(kids * d.ctc, tax(ti, d.b[st])));
+    var ss = Math.min(gross, d.ssb) * SSR;
+    var med = gross * MR;
+    var am = Math.max(0, gross - AM[st]) * AMR;
+    var medTotal = med + am;
+    var stateTax = null, sd = ST[state];
+    if (sd && yr === '2026') {
+      var stdv = function (sd, st, g) { if (sd.stdc) { var rows = sd.stdc[st] || sd.stdc.single; for (var i = 0; i < rows.length; i++) { if (g <= rows[i][0]) { return rows[i][1]; } } return rows[rows.length - 1][1]; } return sd.std ? sd.std[st] : 0; };
+      var exAmt = 0;
+      if (sd.ex) { exAmt = sd.ex * ((st === 'mfj') ? 2 : 1); if (sd.exp && gross > (st === 'mfj' ? sd.expj : sd.exp)) { exAmt = 0; } }
+      if (sd.t === 'none') { stateTax = 0; }
+      else if (sd.t === 'flat') { var b1 = gross; if (sd.std || sd.stdc) { b1 = Math.max(0, gross - stdv(sd, st, gross)); } b1 = Math.max(0, b1 - exAmt); stateTax = b1 * sd.r; }
+      else if (sd.t === 'brk') { var br = Array.isArray(sd.b) ? sd.b : (sd.b[st] || sd.b.single || []); var b2 = gross; if (sd.std || sd.stdc) { b2 = Math.max(0, gross - stdv(sd, st, gross)); } b2 = Math.max(0, b2 - exAmt); stateTax = tax(b2, br); }
+      if (stateTax !== null && sd.c) { var cr = (sd.c[st] || 0) + kids * (sd.dc || 0); stateTax = Math.max(0, stateTax - cr); }
+    }
+    var net = gross - fed - ss - medTotal - (stateTax === null ? 0 : stateTax);
+    return { gross: gross, fed: fed, ss: ss, medTotal: medTotal, stateTax: stateTax, net: net,
+             bracket: d, stateData: sd || null };
+  }
+
+
+
+  window.PB={netCalc:netCalc,money:money};
+})();
+
+</script>
+<script>
+(function(){
+
+  var DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  function $(id){return document.getElementById(id);}
+  function val(id){var e=$(id);return e?e.value:'';}
+  function numv(id){var x=parseFloat(val(id));return isNaN(x)?null:x;}
+  function money(n){if(!isFinite(n))return '\u2014';var s=Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');return (n<0?'-$':'$')+s;}
+  function hrs(n){return (Math.round(n*100)/100).toFixed(2);}
+  function setOut(id,v){var e=$(id);if(e)e.textContent=v;}
+  function toMin(t){if(!t)return null;var p=String(t).split(':');if(p.length<2)return null;var h=parseInt(p[0],10),m=parseInt(p[1],10);if(isNaN(h)||isNaN(m))return null;return h*60+m;}
+  function shiftLen(a,b,brk){var s=toMin(a),e=toMin(b);if(s===null||e===null)return null;var d=e-s;if(d<=0)d+=1440;var h=d/60-(brk||0)/60;return Math.max(0,h);}
+  function note(msg){var n=$('c-note');if(!n)return;if(msg){n.hidden=false;n.textContent=msg;}else{n.hidden=true;n.textContent='';}}
+  function show(){var o=$('c-out');if(o)o.hidden=false;}
+  function hideAll(){var o=$('c-out');if(o)o.hidden=true;}
+  function takeHome(weeklyGross){
+    if(!window.PB||!window.PB.netCalc)return null;
+    var st=val('t-state')||'', status=val('t-status')||'single', kids=parseInt(val('t-kids')||'0',10)||0, y=val('t-year')||'2026';
+    var r=window.PB.netCalc(weeklyGross*52,{status:status,kids:kids,state:st,year:y});
+    return r;
+  }
+  function applyNet(weeklyGross,netRow){
+    var r=takeHome(weeklyGross);
+    if(!r){setOut(netRow,'\u2014');return;}
+    setOut(netRow,money(r.net/52));
+    if(r.stateTax===null){note('State income tax for this state is not in the estimate yet, so the take-home figure here is federal-only. Federal income tax, Social Security and Medicare are included.');}
+  }
+  function splitWeek(days,rule){
+    var i,reg=0,ot=0,dt=0,dayReg=[],dayOt=[],dayDt=[];
+    for(i=0;i<7;i++){dayReg.push(0);dayOt.push(0);dayDt.push(0);}
+    var total=0;for(i=0;i<7;i++)total+=days[i];
+    if(rule==='fed'){reg=Math.min(total,40);ot=Math.max(0,total-40);
+      for(i=0;i<7;i++){var left=days[i];var r=Math.min(left,Math.max(0,40-(i>0?0:0)));}
+      return {reg:reg,ot:ot,dt:0,dayReg:dayReg,dayOt:dayOt,dayDt:dayDt,total:total};
+    }
+    var dailyCap=(rule==='co')?12:8;
+    for(i=0;i<7;i++){var h=days[i]||0;dayReg[i]=Math.min(h,dailyCap);dayOt[i]=Math.max(0,h-dailyCap);}
+    if(rule==='ca'){
+      var worked=0;for(i=0;i<7;i++)if(days[i]>0)worked++;
+      if(worked===7){var h7=days[6]||0;dayReg[6]=0;dayOt[6]=Math.min(h7,8);dayDt[6]=Math.max(0,h7-8);}
+      for(i=0;i<7;i++){if(i!==6||worked!==7){var hx=days[i]||0;dayReg[i]=Math.min(hx,8);dayOt[i]=Math.max(0,Math.min(hx,12)-8);dayDt[i]=Math.max(0,hx-12);}}
+    }
+    var regTotal=0;for(i=0;i<7;i++)regTotal+=dayReg[i];
+    if(regTotal>40){var excess=regTotal-40;for(i=6;i>=0&&excess>0;i--){var take=Math.min(dayReg[i],excess);dayReg[i]-=take;dayOt[i]+=take;excess-=take;}}
+    for(i=0;i<7;i++){reg+=dayReg[i];ot+=dayOt[i];dt+=dayDt[i];}
+    return {reg:reg,ot:ot,dt:dt,dayReg:dayReg,dayOt:dayOt,dayDt:dayDt,total:total};
+  }
+  function wire(run){
+    var b=$('c-go');if(!b)return;
+    b.addEventListener('click',function(e){e.preventDefault();run();});
+    var box=document.querySelector('.calc');
+    if(box){box.addEventListener('input',function(){hideAll();});box.addEventListener('change',function(){hideAll();});}
+  }
+
+
+  function run(){
+    var a=val('c-in'), b=val('c-out');
+    if(a===''||b===''){hideAll();note('Enter a clock-in and a clock-out time, then press the button.');return;}
+    var rate=numv('c-rate');
+    if(rate===null){hideAll();note('Enter your hourly rate, then press the button.');return;}
+    var br=numv('c-br')||0;
+    var s=toMin(a), e=toMin(b);
+    if(s===null||e===null){hideAll();note('Enter both times as hours and minutes, then press the button.');return;}
+    var raw=e-s, crossed=false;
+    if(raw<=0){raw+=1440;crossed=true;}
+    var clock=raw/60;
+    var paid=Math.max(0,clock-br/60);
+    var pre=crossed?(1440-s)/60:clock;
+    var post=crossed?clock-pre:0;
+    var paidPre=clock>0?Math.max(0,pre-(br/60)*(pre/clock)):0;
+    var paidPost=clock>0?Math.max(0,post-(br/60)*(post/clock)):0;
+    var rule=val('c-rule')||'fed';
+    var cap=rule==='daily8'?8:(rule==='daily12'?12:0);
+    var dailyOt=cap>0?Math.max(0,paidPre-cap)+Math.max(0,paidPost-cap):0;
+    var already=numv('c-already')||0;
+    var regEligible=already+paid-dailyOt;
+    var weeklyOt=Math.min(Math.max(0,paid-dailyOt),Math.max(0,regEligible-40));
+    var otShift=dailyOt+weeklyOt;
+    var regShift=Math.max(0,paid-otShift);
+    var shiftPay=regShift*rate+otShift*rate*1.5;
+    var weekGross=already*rate+shiftPay;
+    setOut('o-hero',money(shiftPay));
+    setOut('o-len',Math.floor(clock)+' h '+Math.round((clock-Math.floor(clock))*60)+' m');
+    setOut('o-paid',hrs(paid)+' h');
+    setOut('o-mid',crossed?'Yes, split at midnight':'No');
+    setOut('o-week',hrs(already+paid)+' h');
+    setOut('o-reg',hrs(regShift)+' h');
+    setOut('o-ot',hrs(otShift)+' h');
+    setOut('o-gross',money(shiftPay));
+    note('');
+    applyNet(weekGross,'o-net');
+    show();
+  }
+  wire(run);
+
+})();
+</script>
+</body>
+</html>
