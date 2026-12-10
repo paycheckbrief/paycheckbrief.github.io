@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 """Generate /status/ from the site tree. Run after every publish."""
 import os, re, glob, datetime, html
@@ -48,6 +49,7 @@ mis=''.join('<li>%s (%s)</li>'%(html.escape(n),ab) for n,ab in missing)
 HEAD=open(os.path.join(ROOT,'calculators','index.html'),encoding='utf-8').read()
 head=HEAD.split('</head>')[0].replace('<title>Calculators | Paycheck Brief</title>','<title>Build status | Paycheck Brief</title>')
 head=head.replace('<link rel="canonical" href="%s/calculators/">'%BASE,'<link rel="canonical" href="%s/status/">'%BASE)
+head=re.sub(r'<meta name="robots" content="[^"]*">','<meta name="robots" content="noindex,nofollow">',head,count=1)
 head=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="Every calculator on Paycheck Brief with its live URL, its section and its current state, plus the state paycheck pages and the ones still missing.">',head)
 head=re.sub(r'<meta property="og:url" content="[^"]*">','<meta property="og:url" content="%s/status/">'%BASE,head)
 header=re.search(r'<header class="masthead">.*?</header>', HEAD, re.S).group(0)
