@@ -33,7 +33,7 @@
     <input type="checkbox" id="navtoggle" class="navtoggle">
     <label class="navbtn" for="navtoggle">Menu <span aria-hidden="true">&#9776;</span></label>
     <nav class="nav" aria-label="Sections">
-      <div class="navdrop"><a href="https://paycheckbrief.github.io/calculators/" aria-haspopup="true">Calculators</a><ul class="navsub"><li><a href="https://paycheckbrief.github.io/de/">Germany</a></li><li><a href="https://paycheckbrief.github.io/at/">Austria</a></li><li><a href="https://paycheckbrief.github.io/nl/">Netherlands</a></li><li><a href="https://paycheckbrief.github.io/lu/">Luxembourg</a></li><li><a href="https://paycheckbrief.github.io/ie/">Ireland</a></li><li><a href="https://paycheckbrief.github.io/ch/">Switzerland</a></li><li><a href="https://paycheckbrief.github.io/uk/">United Kingdom</a></li><li><a href="https://paycheckbrief.github.io/be/">Belgium</a></li><li><a href="https://paycheckbrief.github.io/calculators/">United States</a></li><li><a href="https://paycheckbrief.github.io/canada-paycheck-calculator/">Canada</a></li><li><a href="https://paycheckbrief.github.io/australia-paycheck-calculator/">Australia</a></li><li><a href="https://paycheckbrief.github.io/calculators/">General tools</a></li><li><a href="https://paycheckbrief.github.io/countries/">All countries</a></li></ul></div>
+      <div class="navdrop"><a href="https://paycheckbrief.github.io/calculators/" aria-haspopup="true">Calculators</a><ul class="navsub"><li><a href="https://paycheckbrief.github.io/de/">Germany</a></li><li><a href="https://paycheckbrief.github.io/at/">Austria</a></li><li><a href="https://paycheckbrief.github.io/nl/">Netherlands</a></li><li><a href="https://paycheckbrief.github.io/lu/">Luxembourg</a></li><li><a href="https://paycheckbrief.github.io/ie/">Ireland</a></li><li><a href="https://paycheckbrief.github.io/ch/">Switzerland</a></li><li><a href="https://paycheckbrief.github.io/uk/">United Kingdom</a></li><li><a href="https://paycheckbrief.github.io/be/">Belgium</a></li><li><a href="https://paycheckbrief.github.io/fr/">France</a></li><li><a href="https://paycheckbrief.github.io/calculators/">United States</a></li><li><a href="https://paycheckbrief.github.io/canada-paycheck-calculator/">Canada</a></li><li><a href="https://paycheckbrief.github.io/australia-paycheck-calculator/">Australia</a></li><li><a href="https://paycheckbrief.github.io/calculators/">General tools</a></li><li><a href="https://paycheckbrief.github.io/countries/">All countries</a></li></ul></div>
       <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
       <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
       <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
@@ -94,7 +94,7 @@ var RES='Votre r\u00e9sultat';
     var apec=cadre?0.00024*Math.min(B,CEIL):0;
     return {vieil:vieil,csg:csg,crds:crds,arrco:arrco,ceg:ceg,cet:cet,apec:apec,
             total:vieil+csg+crds+arrco+ceg+cet+apec,
-            deduct:vieil+arrco+ceg+cet+apec+0.024*base};
+            deduct:vieil+arrco+ceg+cet+apec+0.068*base};
   }
   function bareme(q){
     return Math.max(Math.min(q,29579)-11600,0)*0.11+Math.max(Math.min(q,84577)-29579,0)*0.30
@@ -102,7 +102,7 @@ var RES='Votre r\u00e9sultat';
   }
   function full(B,parts,cadre){
     var c=cot(B,cadre), ns=B-c.total, ni=B-c.deduct;
-    var ab=Math.min(Math.max(0.10*ni,509),14555), rev=Math.max(ni-ab,0);
+    var ab=Math.min(Math.max(0.10*ni,509),14555), rev=Math.round(Math.max(ni-ab,0));
     var taxb=bareme(rev/parts)*parts;
     var seuil=(parts>=2)?1483:897;
     var dec=Math.max(0,seuil-0.4525*taxb);
@@ -151,10 +151,10 @@ var RES='Votre r\u00e9sultat';
   <p>Prenons un salaire brut de 3 000 &euro; par mois, soit 36 000,00 par an, non-cadre, une part.</p>
   <p><strong>Cotisations.</strong> Vieillesse 2 628,00, CSG 3 254,04, CRDS 176,85, Agirc-Arrco 1 134,00, CEG 309,60. Total 7 502,49, soit 20,84 % du brut.</p>
   <p><strong>Net avant imp&ocirc;t.</strong> 36 000 &euro; moins 7 502,49 donne 28 497,51.</p>
-  <p><strong>Revenu imposable.</strong> On ne d&eacute;duit que la part d&eacute;ductible des cotisations, soit 4 920,48. Le revenu net imposable est de 31 079,52. L'abattement de 10 % vaut 3 107,95, donc le revenu imposable est de 27 971,57.</p>
-  <p><strong>Imp&ocirc;t.</strong> Avec une part, le quotient est 27 971,57. La tranche &agrave; 0 % couvre 11 600 &euro;, la tranche &agrave; 11 % couvre le reste: 16 371,57 &agrave; 11 %, soit 1 718,77.</p>
-  <p><strong>Net final.</strong> 28 497,51 moins 1 718,77 donne 26 778,74 par an, soit 2 231,56 par mois. Le taux moyen d'imposition est de 6,5 % du revenu imposable.</p>
-  <p>M&ecirc;me salaire en tant que cadre: les cotisations montent &agrave; 7 511,13 &agrave; cause de l'APEC et des taux de retraite compl&eacute;mentaire l&eacute;g&egrave;rement diff&eacute;rents, et le net apr&egrave;s imp&ocirc;t descend &agrave; 26 771,35 par an.</p>
+  <p><strong>Revenu imposable.</strong> On ne d&eacute;duit que la part d&eacute;ductible des cotisations, soit 6 476,76. Le revenu net imposable est de 29 523,24. L'abattement de 10 % vaut 2 952,32, donc le revenu imposable est de 26 571,00.</p>
+  <p><strong>Imp&ocirc;t.</strong> Avec une part, le quotient est 26 571,00. La tranche &agrave; 0 % couvre 11 600 &euro;, la tranche &agrave; 11 % couvre le reste: 14 971,00 &agrave; 11 %, soit 1 494,99.</p>
+  <p><strong>Net final.</strong> 28 497,51 moins 1 494,99 donne 27 002,52 par an, soit 2 250,21 par mois. Le taux moyen d'imposition est de 5.63 % du revenu imposable.</p>
+  <p>M&ecirc;me salaire en tant que cadre: les cotisations montent &agrave; 7 511,13 &agrave; cause de l'APEC et des taux de retraite compl&eacute;mentaire l&eacute;g&egrave;rement diff&eacute;rents, et le net apr&egrave;s imp&ocirc;t descend &agrave; 26 995,16 par an.</p>
   <h2>Le quotient familial, comment &ccedil;a marche</h2>
   <p>Le revenu imposable est divis&eacute; par le nombre de parts, le bar&egrave;me est appliqu&eacute; au quotient, puis le r&eacute;sultat est multipli&eacute; par le nombre de parts. Un couple mari&eacute; avec 60 000 &euro; de revenu imposable a un quotient de 30 000 &euro;, un imp&ocirc;t par part de 2 103,99 &euro;, donc 4 207,98 &euro; au total. C'est exactement ce que donne l'exemple officiel de Service-Public.</p>
   <p>Chaque demi-part suppl&eacute;mentaire ne divise pas l'imp&ocirc;t par deux: elle &eacute;largit le bas du bar&egrave;me, et l'avantage est plafonn&eacute;. Un c&eacute;libataire avec un enfant passe &agrave; 1,5 part; un couple avec un enfant reste &agrave; 2 parts, parce que la demi-part du premier enfant est d&eacute;j&agrave; incluse dans le quotient du couple mari&eacute;.</p>

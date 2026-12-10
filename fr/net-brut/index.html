@@ -33,7 +33,7 @@
     <input type="checkbox" id="navtoggle" class="navtoggle">
     <label class="navbtn" for="navtoggle">Menu <span aria-hidden="true">&#9776;</span></label>
     <nav class="nav" aria-label="Sections">
-      <div class="navdrop"><a href="https://paycheckbrief.github.io/calculators/" aria-haspopup="true">Calculators</a><ul class="navsub"><li><a href="https://paycheckbrief.github.io/de/">Germany</a></li><li><a href="https://paycheckbrief.github.io/at/">Austria</a></li><li><a href="https://paycheckbrief.github.io/nl/">Netherlands</a></li><li><a href="https://paycheckbrief.github.io/lu/">Luxembourg</a></li><li><a href="https://paycheckbrief.github.io/ie/">Ireland</a></li><li><a href="https://paycheckbrief.github.io/ch/">Switzerland</a></li><li><a href="https://paycheckbrief.github.io/uk/">United Kingdom</a></li><li><a href="https://paycheckbrief.github.io/be/">Belgium</a></li><li><a href="https://paycheckbrief.github.io/calculators/">United States</a></li><li><a href="https://paycheckbrief.github.io/canada-paycheck-calculator/">Canada</a></li><li><a href="https://paycheckbrief.github.io/australia-paycheck-calculator/">Australia</a></li><li><a href="https://paycheckbrief.github.io/calculators/">General tools</a></li><li><a href="https://paycheckbrief.github.io/countries/">All countries</a></li></ul></div>
+      <div class="navdrop"><a href="https://paycheckbrief.github.io/calculators/" aria-haspopup="true">Calculators</a><ul class="navsub"><li><a href="https://paycheckbrief.github.io/de/">Germany</a></li><li><a href="https://paycheckbrief.github.io/at/">Austria</a></li><li><a href="https://paycheckbrief.github.io/nl/">Netherlands</a></li><li><a href="https://paycheckbrief.github.io/lu/">Luxembourg</a></li><li><a href="https://paycheckbrief.github.io/ie/">Ireland</a></li><li><a href="https://paycheckbrief.github.io/ch/">Switzerland</a></li><li><a href="https://paycheckbrief.github.io/uk/">United Kingdom</a></li><li><a href="https://paycheckbrief.github.io/be/">Belgium</a></li><li><a href="https://paycheckbrief.github.io/fr/">France</a></li><li><a href="https://paycheckbrief.github.io/calculators/">United States</a></li><li><a href="https://paycheckbrief.github.io/canada-paycheck-calculator/">Canada</a></li><li><a href="https://paycheckbrief.github.io/australia-paycheck-calculator/">Australia</a></li><li><a href="https://paycheckbrief.github.io/calculators/">General tools</a></li><li><a href="https://paycheckbrief.github.io/countries/">All countries</a></li></ul></div>
       <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
       <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
       <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
@@ -92,7 +92,7 @@ var RES='Votre brut';
     var t1=Math.min(B,PASS), t2=Math.max(Math.min(B,T2MAX)-PASS,0);
     var arrco=0.0315*t1+0.0864*t2, ceg=0.0086*t1+0.0108*t2, cet=0.0014*t2;
     var apec=cadre?0.00024*Math.min(B,CEIL):0;
-    return {total:vieil+csg+crds+arrco+ceg+cet+apec, deduct:vieil+arrco+ceg+cet+apec+0.024*base};
+    return {total:vieil+csg+crds+arrco+ceg+cet+apec, deduct:vieil+arrco+ceg+cet+apec+0.068*base};
   }
   function bareme(q){
     return Math.max(Math.min(q,29579)-11600,0)*0.11+Math.max(Math.min(q,84577)-29579,0)*0.30
@@ -100,7 +100,7 @@ var RES='Votre brut';
   }
   function full(B,parts,cadre){
     var c=cot(B,cadre), ns=B-c.total, ni=B-c.deduct;
-    var ab=Math.min(Math.max(0.10*ni,509),14555), rev=Math.max(ni-ab,0);
+    var ab=Math.min(Math.max(0.10*ni,509),14555), rev=Math.round(Math.max(ni-ab,0));
     var taxb=bareme(rev/parts)*parts;
     var seuil=(parts>=2)?1483:897;
     var dec=Math.max(0,seuil-0.4525*taxb);
@@ -141,12 +141,12 @@ var RES='Votre brut';
   <p>Les taux de cotisations viennent de la fiche Service-Public F2302 v&eacute;rifi&eacute;e le 1<sup>er</sup> janvier 2026, le bar&egrave;me de la fiche F1419 v&eacute;rifi&eacute;e le 12 novembre 2026, la d&eacute;cote du BOFiP BOI-IR-LIQ-20-20-30 et l'abattement de 10 % d'impots.gouv.fr. V&eacute;rification faite le 10 d&eacute;cembre 2026.</p>
   <h2>Un exemple chiffr&eacute;, &eacute;tape par &eacute;tape</h2>
   <p>Vous voulez 2 200 &euro; net apr&egrave;s imp&ocirc;t par mois, soit 26 400 &euro; par an, une part, non-cadre.</p>
-  <p><strong>Brut trouv&eacute;.</strong> Le calculateur trouve 2 952,71 par mois, soit 35 432,56 par an.</p>
-  <p><strong>Cotisations.</strong> 7 384,23 sur l'ann&eacute;e, soit 20,84 % du brut.</p>
-  <p><strong>Net avant imp&ocirc;t.</strong> 28 048,32.</p>
-  <p><strong>Imp&ocirc;t.</strong> Apr&egrave;s l'abattement, le revenu imposable est de 27 530,67. L'imp&ocirc;t brut est de 1 752,37, la d&eacute;cote de 104,05, donc 1 648,32 &agrave; payer.</p>
+  <p><strong>Brut trouv&eacute;.</strong> Le calculateur trouve 2 925,47 par mois, soit 35 105,64 par an.</p>
+  <p><strong>Cotisations.</strong> 7 316,10 sur l'ann&eacute;e, soit 20,84 % du brut.</p>
+  <p><strong>Net avant imp&ocirc;t.</strong> 27 789,54.</p>
+  <p><strong>Imp&ocirc;t.</strong> Apr&egrave;s l'abattement, le revenu imposable est de 25 911,00. L'imp&ocirc;t brut est de 1 574,21, la d&eacute;cote de 184,67, donc 1 389,54 &agrave; payer.</p>
   <p><strong>Net final.</strong> 26 400,00 par an, soit 2 200,00 par mois. Le compte est bon.</p>
-  <p>Pour toucher 2 200 &euro; net, il faut donc demander environ 2 952,71 brut, soit 25.5 % de plus que le net. Ce ratio se d&eacute;grade quand le salaire monte: &agrave; 4 000 &euro; net, l'&eacute;cart atteint 52 %, et 57 % &agrave; 5 000 &euro; net.</p>
+  <p>Pour toucher 2 200 &euro; net, il faut donc demander environ 2 925,47 brut, soit 24.8 % de plus que le net. Ce ratio se d&eacute;grade quand le salaire monte: &agrave; 4 000 &euro; net, l'&eacute;cart atteint 52 %, et 57 % &agrave; 5 000 &euro; net.</p>
   <h2>Pourquoi le brut n&eacute;cessaire grimpe si vite</h2>
   <p>Trois m&eacute;canismes se cumulent. Les cotisations prennent 20,84 % d&egrave;s le premier euro. Le bar&egrave;me ajoute 11 % puis 30 % sur les tranches suivantes. Et la d&eacute;cote, qui aide les petits salaires, dispara&icirc;t progressivement. &Agrave; partir de 2 500 &euro; net, chaque euro net suppl&eacute;mentaire co&ucirc;te entre 1,50 &euro; et 1,60 &euro; de brut.</p>
   <h2>Le pi&egrave;ge des avantages en nature</h2>
