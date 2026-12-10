@@ -59,16 +59,16 @@
   <div class="calc-grid">
     <div>
       <label for="bal">Balance</label>
-      <input id="bal" type="number" inputmode="decimal" min="0" step="50" value="5000">
+      <input id="bal" type="number" inputmode="decimal" min="0" step="50" value="">
     </div>
     <div>
       <label for="apr">APR</label>
-      <input id="apr" type="number" inputmode="decimal" min="0" step="0.1" value="24">
+      <input id="apr" type="number" inputmode="decimal" min="0" step="0.1" value="">
       <span class="calc-hint">The rate on the statement, as a percent</span>
     </div>
     <div>
       <label for="pay">Monthly payment</label>
-      <input id="pay" type="number" inputmode="decimal" min="0" step="10" value="250">
+      <input id="pay" type="number" inputmode="decimal" min="0" step="10" value="">
     </div>
   </div>
   <div class="calc-actions">
@@ -186,10 +186,19 @@ function run(){
     set('o-interest',money(interest)); set('o-total',money(paid)); set('o-first',money(first)); set('o-last',money(last));
   }
   var _btn=document.getElementById('c-go');
-  if(_btn) _btn.addEventListener('click',function(e){e.preventDefault(); run(); var o=document.getElementById('c-out'); if(o){o.hidden=false; if(o.scrollIntoView) o.scrollIntoView({block:'nearest'});} var _hh=document.querySelector('.calc-hint'); if(_hh) _hh.style.display='none'; });
-  var _box=document.getElementById('credit-card-payoff-calculator-calc');
-  if(_box){ _box.addEventListener('input',function(){ run(); }); _box.addEventListener('change',function(){ run(); }); }
-  try{ run(); var _o=document.getElementById('c-out'); if(_o) _o.hidden=false; var _h0=document.querySelector('.calc-hint'); if(_h0) _h0.style.display='none'; }catch(e){}
+  function _guard(){
+    var bad=false;
+    document.querySelectorAll('#credit-card-payoff-calculator-calc input[type=number]').forEach(function(el){ if(String(el.value).trim()==='') bad=true; });
+    return bad;
+  }
+  if(_btn) _btn.addEventListener('click',function(e){
+    e.preventDefault();
+    var o=document.getElementById('c-out'), n=document.getElementById('c-note');
+    if(_guard()){ if(o) o.hidden=true; if(n){n.hidden=false; n.textContent='Enter your numbers above, then press the button to see the result.';} return; }
+    run();
+    if(o){o.hidden=false; if(o.scrollIntoView) o.scrollIntoView({block:'nearest'});}
+    var _hh=document.querySelector('.calc-hint'); if(_hh) _hh.style.display='none';
+  });
 
 })();
 </script>

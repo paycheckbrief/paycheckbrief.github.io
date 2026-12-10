@@ -59,12 +59,12 @@
   <div class="calc-grid">
     <div>
       <label for="cur">Current salary, a year</label>
-      <input id="cur" type="number" inputmode="decimal" min="0" step="100" value="60000">
+      <input id="cur" type="number" inputmode="decimal" min="0" step="100" value="">
       <span class="calc-hint">Gross pay before tax</span>
     </div>
     <div>
       <label for="raise">Raise</label>
-      <input id="raise" type="number" inputmode="decimal" min="0" step="0.1" value="5">
+      <input id="raise" type="number" inputmode="decimal" min="0" step="0.1" value="">
       <span class="calc-hint">Percent of your current salary</span>
     </div>
     <div>
@@ -254,10 +254,19 @@ function run(){
     stateNote(b);
   }
   var _btn=document.getElementById('c-go');
-  if(_btn) _btn.addEventListener('click',function(e){e.preventDefault(); run(); var o=document.getElementById('c-out'); if(o){o.hidden=false; if(o.scrollIntoView) o.scrollIntoView({block:'nearest'});} var _hh=document.querySelector('.calc-hint'); if(_hh) _hh.style.display='none'; });
-  var _box=document.getElementById('raise-calculator-calc');
-  if(_box){ _box.addEventListener('input',function(){ run(); }); _box.addEventListener('change',function(){ run(); }); }
-  try{ run(); var _o=document.getElementById('c-out'); if(_o) _o.hidden=false; var _h0=document.querySelector('.calc-hint'); if(_h0) _h0.style.display='none'; }catch(e){}
+  function _guard(){
+    var bad=false;
+    document.querySelectorAll('#raise-calculator-calc input[type=number]').forEach(function(el){ if(String(el.value).trim()==='') bad=true; });
+    return bad;
+  }
+  if(_btn) _btn.addEventListener('click',function(e){
+    e.preventDefault();
+    var o=document.getElementById('c-out'), n=document.getElementById('c-note');
+    if(_guard()){ if(o) o.hidden=true; if(n){n.hidden=false; n.textContent='Enter your numbers above, then press the button to see the result.';} return; }
+    run();
+    if(o){o.hidden=false; if(o.scrollIntoView) o.scrollIntoView({block:'nearest'});}
+    var _hh=document.querySelector('.calc-hint'); if(_hh) _hh.style.display='none';
+  });
 
 })();
 </script>

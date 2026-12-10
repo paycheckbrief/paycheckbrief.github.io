@@ -60,22 +60,22 @@
   <div class="calc-grid">
     <div>
       <label for="c-p">Starting amount</label>
-      <input id="c-p" type="number" inputmode="decimal" min="0" step="1" value="5000">
+      <input id="c-p" type="number" inputmode="decimal" min="0" step="1">
       <span class="calc-hint">What you put in on day one</span>
     </div>
     <div>
       <label for="c-c">Monthly contribution</label>
-      <input id="c-c" type="number" inputmode="decimal" min="0" step="1" value="200">
+      <input id="c-c" type="number" inputmode="decimal" min="0" step="1">
       <span class="calc-hint">Added every month; use 0 if you only invest once</span>
     </div>
     <div>
       <label for="c-r">Annual rate (%)</label>
-      <input id="c-r" type="number" inputmode="decimal" min="0" step="0.01" value="7">
+      <input id="c-r" type="number" inputmode="decimal" min="0" step="0.01">
       <span class="calc-hint">Your assumption, not a promise. See below.</span>
     </div>
     <div>
       <label for="c-y">Years</label>
-      <input id="c-y" type="number" inputmode="decimal" min="0" max="60" step="1" value="20">
+      <input id="c-y" type="number" inputmode="decimal" min="0" max="60" step="1">
     </div>
     <div>
       <label for="c-when">Contribution timing</label>
@@ -218,5 +218,21 @@
     </div>
   </div>
 </footer>
+<script>
+(function(){
+  var b=document.getElementById('c-go'); if(!b) return;
+  b.addEventListener('click',function(e){
+    var empty=false;
+    document.querySelectorAll('.calc input[type=number]').forEach(function(el){ if(String(el.value).trim()==='') empty=true; });
+    if(empty){
+      e.preventDefault(); e.stopImmediatePropagation();
+      var o=document.getElementById('c-out'); if(o) o.hidden=true;
+      var n=document.getElementById('c-note');
+      if(!n){ n=document.createElement('p'); n.id='c-note'; n.className='calc-warn'; b.parentNode.parentNode.appendChild(n); }
+      n.hidden=false; n.textContent='Enter your numbers above, then press the button to see the result.';
+    }
+  },true);
+})();
+</script>
 </body>
 </html>

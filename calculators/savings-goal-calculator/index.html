@@ -59,19 +59,19 @@
   <div class="calc-grid">
     <div>
       <label for="goal">Goal</label>
-      <input id="goal" type="number" inputmode="decimal" min="0" step="500" value="20000">
+      <input id="goal" type="number" inputmode="decimal" min="0" step="500" value="">
     </div>
     <div>
       <label for="have">Already saved</label>
-      <input id="have" type="number" inputmode="decimal" min="0" step="100" value="2000">
+      <input id="have" type="number" inputmode="decimal" min="0" step="100" value="">
     </div>
     <div>
       <label for="mo">Added each month</label>
-      <input id="mo" type="number" inputmode="decimal" min="0" step="25" value="500">
+      <input id="mo" type="number" inputmode="decimal" min="0" step="25" value="">
     </div>
     <div>
       <label for="ret">Annual return</label>
-      <input id="ret" type="number" inputmode="decimal" min="0" step="0.1" value="4">
+      <input id="ret" type="number" inputmode="decimal" min="0" step="0.1" value="">
       <span class="calc-hint">0 for a plain savings account</span>
     </div>
   </div>
@@ -194,10 +194,19 @@ function run(){
     set('o-contrib',money(contrib)); set('o-growth',money(Math.max(0,bal-have-contrib))); set('o-final',money(bal)); set('o-date',reached?dt:'&mdash;');
   }
   var _btn=document.getElementById('c-go');
-  if(_btn) _btn.addEventListener('click',function(e){e.preventDefault(); run(); var o=document.getElementById('c-out'); if(o){o.hidden=false; if(o.scrollIntoView) o.scrollIntoView({block:'nearest'});} var _hh=document.querySelector('.calc-hint'); if(_hh) _hh.style.display='none'; });
-  var _box=document.getElementById('savings-goal-calculator-calc');
-  if(_box){ _box.addEventListener('input',function(){ run(); }); _box.addEventListener('change',function(){ run(); }); }
-  try{ run(); var _o=document.getElementById('c-out'); if(_o) _o.hidden=false; var _h0=document.querySelector('.calc-hint'); if(_h0) _h0.style.display='none'; }catch(e){}
+  function _guard(){
+    var bad=false;
+    document.querySelectorAll('#savings-goal-calculator-calc input[type=number]').forEach(function(el){ if(String(el.value).trim()==='') bad=true; });
+    return bad;
+  }
+  if(_btn) _btn.addEventListener('click',function(e){
+    e.preventDefault();
+    var o=document.getElementById('c-out'), n=document.getElementById('c-note');
+    if(_guard()){ if(o) o.hidden=true; if(n){n.hidden=false; n.textContent='Enter your numbers above, then press the button to see the result.';} return; }
+    run();
+    if(o){o.hidden=false; if(o.scrollIntoView) o.scrollIntoView({block:'nearest'});}
+    var _hh=document.querySelector('.calc-hint'); if(_hh) _hh.style.display='none';
+  });
 
 })();
 </script>
