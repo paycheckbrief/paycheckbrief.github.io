@@ -108,14 +108,47 @@
   f.addEventListener('input',function(){if(!out.hidden)run();});
 })();
 </script>
-  <h2>Qui est frontalier</h2>
-  <p>Un frontalier habite dans un pays voisin et travaille au Luxembourg. Il cotise au Luxembourg pour la maladie, la pension et la d&eacute;pendance, et il y paie l&rsquo;imp&ocirc;t sur son salaire luxembourgeois. Ce qui change d&rsquo;un pays &agrave; l&rsquo;autre, c&rsquo;est la fa&ccedil;on dont l&rsquo;&Eacute;tat de r&eacute;sidence traite ce salaire d&eacute;j&agrave; impos&eacute;.</p>
-  <h2>Le t&eacute;l&eacute;travail: 34 jours</h2>
-  <p>Les conventions conclues avec l&rsquo;Allemagne, la Belgique et la France pr&eacute;voient un seuil de tol&eacute;rance de 34 jours par an. En dessous, le salaire entier reste impos&eacute; au Luxembourg. Au-dessus, les jours travaill&eacute;s depuis le pays de r&eacute;sinence peuvent y devenir imposables, et il faut alors regarder la convention et la situation concr&egrave;te. Ce seuil &eacute;tait plus bas avant 2023&ndash;2024 (19 jours pour l&rsquo;Allemagne, 24 pour la Belgique, 29 pour la France) et a &eacute;t&eacute; relev&eacute; progressivement.</p>
-  <h2>Ce que la page ne fait pas</h2>
-  <p>Elle ne calcule pas l&rsquo;imp&ocirc;t du pays de r&eacute;sidence, parce que celui-ci d&eacute;pend de la convention applicable, du type de revenus du m&eacute;nage et des cr&eacute;dits d&rsquo;imp&ocirc;t. Elle ne traite pas non plus la s&eacute;curit&eacute; sociale europ&eacute;enne: un frontalier reste en principe affili&eacute; au Luxembourg s&rsquo;il y travaille, avec les r&egrave;gles de coordination europ&eacute;ennes.</p>
-  <p>Pour la partie luxembourgeoise compl&egrave;te, voir le <a href="https://paycheckbrief.github.io/lu/calculateur-salaire-net/">calculateur de salaire net</a> et les <a href="https://paycheckbrief.github.io/lu/classes-impot-et-frontaliers/">classes d&rsquo;imp&ocirc;t</a>. La d&eacute;claration se fait aupr&egrave;s de l&rsquo;Administration des contributions directes, et pour la partie &eacute;trang&egrave;re aupr&egrave;s de l&rsquo;administration fiscale de votre pays de r&eacute;sidence.</p>
-  <div class="sources">
+  <h2>Ce que le calculateur calcule</h2>
+  <p>Il calcule ce qui reste d’un salaire brut luxembourgeois pour un frontalier : les cotisations sociales de 12,95 pour cent, l’impôt luxembourgeois estimé sur le salaire, et le reste après ces deux déductions. Il vérifie aussi le nombre de jours de télétravail par rapport au seuil de tolérance de 34 jours.</p>
+  <p>Le point à comprendre : un frontalier paie ses cotisations sociales au Luxembourg et y paie l’impôt sur son salaire luxembourgeois. Ce n’est pas une estimation du net français, belge ou allemand : c’est le net après les prélèvements luxembourgeois. Les règles du pays de résidence s’appliquent ensuite à d’autres revenus, pas à ce salaire déjà imposé au Luxembourg.</p>
+  <p><strong>Ce que le calculateur ne fait pas :</strong> il ne détermine pas votre classe d’impôté réelle, ne calcule pas les crédits d’impôt, ne traite pas les rémunérations de dirigeants, ni les jours au-delà du seuil de télétravail, ni l’imposition dans le pays de résidence. Il ne remplace pas l’attestation de retenue d’impôt que délivre l’employeur.</p>
+
+  <h2>D’où viennent les chiffres</h2>
+  <p>Le taux de cotisations sociales de 12,95 pour cent vient du Centre commun de la sécurité sociale, taux salariaux applicables au 1er janvier 2026 : maladie 2,80, majoration 0,25, pension 8,50, dépendance 1,40.</p>
+  <p>Le seuil de 34 jours de télétravail vient de l’Administration des contributions directes, informations pour les non-résidents : jusqu’à 34 jours par an, le salaire entier reste imposé au Luxembourg pour les résidents d’Allemagne, de Belgique et de France. Les valeurs ont été lues le 10 décembre 2026, le lien figure sous Sources.</p>
+  <p>L’impôt affiché est celui d’un célibataire sans personne à charge, classe 1. C’est une estimation prudente : la classe réelle, les crédits et la situation familiale changent le montant.</p>
+
+  <h2>Un exemple étape par étape</h2>
+  <p>Prenons 70 000 euros brut et 20 jours de télétravail dans l’année.</p>
+  <p><strong>Étape 1, cotisations :</strong> 70 000 × 12,95 % = 9 065 euros.</p>
+  <p><strong>Étape 2, impôt luxembourgeois estimé :</strong> 11 529,15 euros pour un célibataire sans crédit.</p>
+  <p><strong>Étape 3, reste :</strong> 70 000 − 9 065 − 11 529,15 = 49 405,85 euros par an, soit environ 4 117 euros par mois sur douze mois.</p>
+  <p><strong>Étape 4, télétravail :</strong> 20 jours sur 34, le seuil est respecté, donc le salaire reste imposé au Luxembourg.</p>
+  <p>Au-delà de 34 jours, la situation change : les jours excédentaires peuvent être imposés dans le pays de résidence, avec un recalcul dans les deux pays. C’est le point que beaucoup de frontaliers découvrent trop tard, quand l’employeur demande le décompte des jours.</p>
+
+  <h2>Cinq erreurs fréquentes</h2>
+  <p><strong>Un :</strong> croire que le net affiché est le net du pays de résidence. Il s’agit du net après prélèvements luxembourgeois.</p>
+  <p><strong>Deux :</strong> dépasser 34 jours de télétravail sans le déclarer : l’imposition peut être partagée entre les deux pays.</p>
+  <p><strong>Trois :</strong> ignorer la classe d’impôté : elle change fortement la retenue.</p>
+  <p><strong>Quatre :</strong> oublier que les cotisations luxembourgeoises ouvrent des droits au Luxembourg, pas dans le pays de résidence.</p>
+  <p><strong>Cinq :</strong> comparer un salaire frontalier et un salaire local sur le seul net : la fiscalité du pays de résidence et les déplacements pèsent aussi.</p>
+
+  <h2>Questions fréquentes</h2>
+  <h3>Où paie-t-on l’impôt quand on est frontalier ?</h3>
+  <p>Sur le salaire luxembourgeois, au Luxembourg, par retenue à la source. Les autres revenus relèvent du pays de résidence.</p>
+  <h3>Combien de jours de télétravail sont tolérés ?</h3>
+  <p>34 jours par an pour les résidents d’Allemagne, de Belgique et de France, selon l’Administration des contributions directes.</p>
+  <h3>Que se passe-t-il au-delà ?</h3>
+  <p>Les jours excédentaires peuvent être imposés dans le pays de résidence ; le calcul dépend alors de la convention fiscale applicable.</p>
+  <h3>Les cotisations sociales sont-elles les mêmes que pour un résident ?</h3>
+  <p>Oui, le taux salarial de 12,95 pour cent s’applique de la même manière.</p>
+  <h3>Le calcul inclut-il la classe d’impôté 1a ?</h3>
+  <p>Non. L’impôt affiché est celui de la classe 1, sans personne à charge.</p>
+  <h3>Puis-je déduire mes frais de déplacement ?</h3>
+  <p>Ils se traitent dans la déclaration, pas dans la retenue sur salaire. Le calculateur ne les inclut pas.</p>
+
+  <h2>Pour aller plus loin</h2>
+  <p>Le net d’un résident, avec les mêmes cotisations : <a href="https://paycheckbrief.github.io/lu/calculateur-salaire-net/">calculateur de salaire net</a>. L’impôt sur le revenu : <a href="https://paycheckbrief.github.io/lu/calculateur-impot-revenu/">calculateur d’impôt</a>. Tous les calculateurs : <a href="https://paycheckbrief.github.io/calculators/#lu">Luxembourg</a>.</p>
 <h2 id="sources">Sources</h2>
 <ul>
   <li>Administration des contributions directes, informations pour les non-r&eacute;sidents: seuils de tol&eacute;rance pour le t&eacute;l&eacute;travail de 34 jours pour les r&eacute;sidents d&rsquo;Allemagne, de Belgique et de France &mdash; <a href="https://impotsdirects.public.lu/fr/support/foire-aux-questions/faq-fr/non-residents.html" rel="nofollow" target="_blank">impotsdirects.public.lu</a></li>

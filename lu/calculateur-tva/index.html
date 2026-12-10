@@ -110,27 +110,48 @@ var RES='R&eacute;sultat';
   f.addEventListener('input',function(){if(!out.hidden)run();});
 })();
 </script>
-  <h2>Les quatre taux</h2>
-  <div class="tablewrap"><table>
-  <thead><tr><th>Taux</th><th>Pour</th></tr></thead>
-  <tbody>
-  <tr><td>17 % normal</td><td>toutes les op&eacute;rations imposables qui ne rel&egrave;vent pas d'un autre taux</td></tr>
-  <tr><td>14 % interm&eacute;diaire</td><td>les biens et services de l'annexe C de la loi TVA</td></tr>
-  <tr><td>8 % r&eacute;duit</td><td>les biens et services de l'annexe A de la loi TVA</td></tr>
-  <tr><td>3 % super-r&eacute;duit</td><td>les biens et services de l'annexe B de la loi TVA</td></tr>
-  </tbody></table></div>
-  <p>Le Luxembourg est l'un des rares pays europ&eacute;ens &agrave; avoir quatre taux. Le taux normal est pass&eacute; &agrave; 17 % au 1<sup>er</sup> janvier 2024, contre 16 % auparavant; le taux interm&eacute;diaire de 14 % a &eacute;t&eacute; introduit &agrave; la m&ecirc;me date.</p>
-  <div class="tablewrap"><table>
-  <thead><tr><th>Net</th><th>TVA 17 %</th><th>Brut</th></tr></thead>
-  <tbody>
-  <tr><td>100,00 &euro;</td><td>17,00 &euro;</td><td>117,00 &euro;</td></tr>
-  <tr><td>500,00 &euro;</td><td>85,00 &euro;</td><td>585,00 &euro;</td></tr>
-  <tr><td>1.000,00 &euro;</td><td>170,00 &euro;</td><td>1.170,00 &euro;</td></tr>
-  <tr><td>2.500,00 &euro;</td><td>425,00 &euro;</td><td>2.925,00 &euro;</td></tr>
-  </tbody></table></div>
-  <h2>Qui la paie</h2>
-  <p>La TVA est support&eacute;e par le consommateur final et collect&eacute;e par l'entreprise, qui la reverse &agrave; l'Administration de l'enregistrement, des domaines et de la TVA. Une entreprise assujettie r&eacute;cup&egrave;re la TVA sur ses achats; pour un particulier, le prix brut est le prix final.</p>
-  <h2 id="sources">Sources</h2>
+  <h2>Ce que le calculateur calcule</h2>
+  <p>Il convertit un montant hors taxe en montant TVA comprise, ou l’inverse, avec les quatre taux luxembourgeois : 17 pour cent au taux normal, 14, 8 et 3 pour cent aux taux réduits.</p>
+  <p>Dans le sens net vers brut, la TVA est le net multiplié par le taux : 1 000 euros à 17 pour cent donnent 170 euros de TVA et 1 170 euros brut. Dans l’autre sens, il ne faut pas retirer 17 pour cent du brut : il faut diviser par 1,17. Sur 1 170 euros brut, la TVA est de 170 euros et le net de 1 000 euros, mais 170 représente 14,53 pour cent du brut, pas 17. C’est l’erreur la plus fréquente sur les factures.</p>
+  <p><strong>Ce que le calculateur ne fait pas :</strong> il ne détermine pas le taux applicable à votre activité, ne gère ni l’autoliquidation, ni les opérations intracommunautaires, ni les exportations, ni la déduction de la TVA en amont, ni les régimes d’exonération. Il ne calcule pas non plus la TVA due sur une déclaration périodique.</p>
+
+  <h2>D’où viennent les chiffres</h2>
+  <p>Les taux viennent de l’Administration de l’enregistrement, des domaines et de la TVA : taux nationaux applicables de 17, 14, 8 et 3 pour cent. La page a été lue le 10 décembre 2026, le lien figure sous Sources.</p>
+  <p>Le taux normal de 17 pour cent s’applique par défaut. Les taux réduits couvrent des catégories précises de biens et de services, et le taux de 3 pour cent est le plus étroit. Aucun de ces taux n’est déduit ni estimé : le calculateur reprend les valeurs officielles.</p>
+  <p>La TVA est un impôt sur la consommation : elle est supportée par le client final et collectée par l’entreprise, qui la reverse. Pour une entreprise assujettie avec droit à déduction, elle est un poste de passage ; pour un particulier, le prix brut est le prix final.</p>
+
+  <h2>Un exemple étape par étape</h2>
+  <p>Prenons 1 000 euros net et le taux normal de 17 pour cent.</p>
+  <p><strong>Étape 1, TVA :</strong> 1 000 × 17 % = 170 euros.</p>
+  <p><strong>Étape 2, brut :</strong> 1 000 + 170 = 1 170 euros.</p>
+  <p><strong>Étape 3, retour :</strong> 1 170 ÷ 1,17 = 1 000 euros de net, donc 170 euros de TVA.</p>
+  <p><strong>Étape 4, part de la TVA dans le brut :</strong> 170 ÷ 1 170 = 14,53 pour cent.</p>
+  <p>La quatrième étape est celle qui provoque des erreurs de facture. Une entreprise qui retire 17 pour cent de 1 170 euros obtient 971,10 euros de net et 198,90 euros de TVA : elle facture 28,90 euros de trop et déclare une TVA qui ne correspond pas.</p>
+
+  <h2>Cinq erreurs fréquentes</h2>
+  <p><strong>Un :</strong> soustraire le taux du montant brut au lieu de diviser par 1 + taux.</p>
+  <p><strong>Deux :</strong> appliquer le taux normal à une opération qui relève d’un taux réduit, ou l’inverse.</p>
+  <p><strong>Trois :</strong> oublier que la TVA déductible en amont se récupère : la TVA collectée n’est pas la TVA due.</p>
+  <p><strong>Quatre :</strong> traiter une exportation ou une livraison intracommunautaire comme une opération taxée au taux normal.</p>
+  <p><strong>Cinq :</strong> arrondir la TVA à l’euro sur chaque ligne au lieu d’arrondir le total.</p>
+
+  <h2>Questions fréquentes</h2>
+  <h3>Quel est le taux normal au Luxembourg ?</h3>
+  <p>17 pour cent. Les taux réduits sont de 14, 8 et 3 pour cent, chacun pour des catégories définies.</p>
+  <h3>Pourquoi 14,53 pour cent et pas 17 pour cent du brut ?</h3>
+  <p>Parce que le taux s’applique au net : 17 ÷ 117 = 14,53 pour cent du brut.</p>
+  <h3>Comment calculer la TVA sur un prix TTC ?</h3>
+  <p>Divisez le prix TTC par 1,17 (ou 1,14, 1,08, 1,03) pour obtenir le net ; la différence est la TVA.</p>
+  <h3>La TVA est-elle due si je suis indépendant ?</h3>
+  <p>Si votre activité est assujettie et que vous dépassez le seuil, oui. Le régime dépend de votre situation ; ce calculateur ne le détermine pas.</p>
+  <h3>Les prix affichés en magasin incluent-ils la TVA ?</h3>
+  <p>Oui, les prix destinés aux consommateurs sont affichés TVA comprise.</p>
+  <h3>Ce calcul vaut-il pour une facture étrangère ?</h3>
+  <p>Non. Chaque pays a ses taux et ses règles de territorialité.</p>
+
+  <h2>Pour aller plus loin</h2>
+  <p>Ce qu’il reste du salaire après cotisations et impôt : <a href="https://paycheckbrief.github.io/lu/calculateur-salaire-net/">calculateur de salaire net</a>. L’impôt sur le revenu : <a href="https://paycheckbrief.github.io/lu/calculateur-impot-revenu/">calculateur d’impôt</a>. Tous les calculateurs : <a href="https://paycheckbrief.github.io/calculators/#lu">Luxembourg</a>.</p>
+<h2 id="sources">Sources</h2>
 <ul>
   <li>Administration de l&rsquo;enregistrement, des domaines et de la TVA, taux nationaux applicables: 17 %, 14 %, 8 % et 3 % &mdash; <a href="https://pfi.public.lu/fr/professionnel/tva/taxe-valeur-ajoutee/taux-nationaux-applicables.html" rel="nofollow" target="_blank">pfi.public.lu</a></li>
 </ul>
