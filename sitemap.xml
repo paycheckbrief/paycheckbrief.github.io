@@ -365,4 +365,10 @@
   <url><loc>https://paycheckbrief.github.io/dk/skattesatser/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://paycheckbrief.github.io/dk/am-bidrag/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://paycheckbrief.github.io/dk/netto-brutto/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
+  <url><loc>https://paycheckbrief.github.io/no/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paycheckbrief.github.io/no/lonn-etter-skatt/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paycheckbrief.github.io/no/trinnskatt-og-trygdeavgift/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paycheckbrief.github.io/no/minstefradrag/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paycheckbrief.github.io/no/netto-brutto/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
