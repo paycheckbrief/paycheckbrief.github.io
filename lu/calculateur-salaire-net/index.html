@@ -106,12 +106,48 @@
   f.addEventListener('input',function(){ if(!out.hidden) run(); });
 })();
 </script>
-  <h2>Ce que le calcul fait</h2>
-  <p>Il d&eacute;duit du brut les quatre cotisations salariales au taux du 1<sup>er</sup> janvier 2026: maladie-maternit&eacute; 2,80 %, majoration pour prestations en esp&egrave;ces 0,25 %, pension 8,50 % et d&eacute;pendance 1,40 %, soit 12,95 % au total. Sur le revenu restant, il applique le tarif de base de l'imp&ocirc;t sur le revenu.</p>
-  <h2>Ce que le calcul ne fait pas</h2>
-  <p>Il ne d&eacute;duit ni les frais d'obtention, ni les frais de d&eacute;placement, ni les d&eacute;penses sp&eacute;ciales, ni l'&eacute;pargne-logement, ni les cr&eacute;dits d'imp&ocirc;t. Tous r&eacute;duisent l'imp&ocirc;t, donc le net r&eacute;el est g&eacute;n&eacute;ralement un peu plus &eacute;lev&eacute; que celui affich&eacute; ici. Il ne remplace pas la fiche de retenue d'imp&ocirc;t &eacute;tablie par l'Administration des contributions.</p>
-  <p>La classe 2 est calcul&eacute;e par splitting: l'imp&ocirc;t du tarif de base sur la moiti&eacute; du revenu imposable, multipli&eacute; par deux. C'est le m&eacute;canisme l&eacute;gal, mais la classe 2 comporte aussi des abattements propres que ce calculateur ne conna&icirc;t pas.</p>
-  <div class="sources">
+  <h2>Ce que le calculateur calcule</h2>
+  <p>Il transforme un salaire brut annuel en net : d’abord les cotisations sociales, puis l’impôt sur le revenu, puis ce qui reste par an et par mois. Trois étapes, trois nombres, et chacun répond à une question différente.</p>
+  <p>Les cotisations sociales sont proportionnelles : 12,95 pour cent du brut en 2026 pour un salarié, soit 2,80 pour cent d’assurance maladie, 0,25 pour cent de majoration, 8,50 pour cent de pension et 1,40 pour cent de dépendance. Le revenu imposable est ici le brut moins ces cotisations, sans autres abattements. L’impôt suit ensuite le tarif de base progressif, et le net est le brut moins les cotisations moins l’impôt.</p>
+  <p><strong>Ce que le calculateur ne fait pas :</strong> il ne déduit pas les frais d’obtention, les frais de déplacement, les dépenses spéciales, l’épargne-logement et les crédits d’impôt. Tous ces postes réduisent l’impôt dans la déclaration, donc le net réel est généralement un peu plus élevé que celui affiché. Il ne traite pas non plus la classe d’impôté, le 13e mois, les avantages en nature, les bons de participation ni la retenue pour un frontalier.</p>
+
+  <h2>D’où viennent les chiffres</h2>
+  <p>Le taux de cotisation vient du Centre commun de la sécurité sociale, avis aux employeurs pour les taux applicables au 1er janvier 2026 : maladie 2,80 pour cent, majoration 0,25 pour cent, pension 8,50 pour cent, dépendance 1,40 pour cent. Cela fait 12,95 pour cent à charge du salarié.</p>
+  <p>Le barème de l’impôt vient de l’Administration des contributions directes : tarif de base applicable aux personnes physiques, tranches à partir de l’année d’imposition 2025, page mise à jour le 17 janvier 2025. Les deux sources ont été lues le 10 décembre 2026 et figurent sous Sources.</p>
+  <p>Ce calculateur donne donc le net « avant déclaration », celui qui correspond à la retenue sur salaire quand aucun élément personnel n’est connu. C’est la bonne base pour comparer deux offres d’emploi, et une base prudente pour un budget : le net définitif après déclaration sera égal ou supérieur.</p>
+
+  <h2>Un exemple étape par étape</h2>
+  <p>Prenons 60 000 euros brut par an.</p>
+  <p><strong>Étape 1, cotisations :</strong> 60 000 × 12,95 % = 7 770 euros.</p>
+  <p><strong>Étape 2, revenu imposable :</strong> 60 000 − 7 770 = 52 230 euros.</p>
+  <p><strong>Étape 3, impôt :</strong> le tarif de base sur 52 230 euros donne 8 152,80 euros.</p>
+  <p><strong>Étape 4, net annuel :</strong> 60 000 − 7 770 − 8 152,80 = 44 077,20 euros.</p>
+  <p><strong>Étape 5, net mensuel :</strong> 44 077,20 ÷ 12 = 3 673,10 euros.</p>
+  <p>Ce que l’exemple montre : sur 60 000 euros brut, il reste 73,5 pour cent. Les cotisations prennent 13 pour cent, l’impôt 13,6 pour cent. Et attention au 13e mois : le net mensuel affiché est une moyenne sur douze mois. Si l’employeur verse un 13e mois, le salaire mensuel ordinaire est plus bas et le mois de décembre plus haut, pour un total annuel identique.</p>
+
+  <h2>Cinq erreurs fréquentes</h2>
+  <p><strong>Un :</strong> comparer le net mensuel d’une offre avec 13e mois et d’une offre sans 13e mois. Comparez toujours le net annuel.</p>
+  <p><strong>Deux :</strong> oublier que la classe d’impôté change le net. Un célibataire (classe 1) et un marié (classe 2) ne paient pas le même impôt sur le même brut.</p>
+  <p><strong>Trois :</strong> traiter le net affiché comme définitif. Après déclaration, les frais et dépenses spéciales font baisser l’impôt.</p>
+  <p><strong>Quatre :</strong> oublier les avantages en nature, voiture de fonction en tête. Ils font partie du brut imposable et ne sont pas du cash.</p>
+  <p><strong>Cinq :</strong> confondre le net d’un résident et celui d’un frontalier : ce dernier relève d’un autre calcul.</p>
+
+  <h2>Questions fréquentes</h2>
+  <h3>Le net affiché est-il celui de ma fiche de paie ?</h3>
+  <p>Il s’en approche si votre situation est simple : célibataire, sans avantage en nature, sans 13e mois. Sinon, l’écart vient de la classe d’impôté et des éléments personnels.</p>
+  <h3>Pourquoi 12,95 pour cent de cotisations ?</h3>
+  <p>C’est la somme des quatre cotisations salariales 2026 : maladie 2,80, majoration 0,25, pension 8,50, dépendance 1,40.</p>
+  <h3>Le 13e mois est-il compté ?</h3>
+  <p>Le calculateur raisonne en annuel et divise par 12. Un 13e mois change la répartition mensuelle, pas le total annuel.</p>
+  <h3>Et la classe d’impôté ?</h3>
+  <p>Le calcul utilise le tarif de base, sans classe. Pour un couple ou une classe 1a, l’impôt réel est plus bas.</p>
+  <h3>Les frais de déplacement sont-ils déduits ?</h3>
+  <p>Non. Ils se déduisent dans la déclaration, pas dans la retenue sur salaire.</p>
+  <h3>Puis-je utiliser ce calcul pour un frontalier ?</h3>
+  <p>Non. Un frontalier a sa propre situation fiscale ; utilisez la page frontaliers.</p>
+
+  <h2>Pour aller plus loin</h2>
+  <p>L’impôt seul, avec le taux moyen et le taux marginal : <a href="https://paycheckbrief.github.io/lu/calculateur-impot-revenu/">calculateur d’impôt</a>. Si vous habitez hors du Luxembourg : <a href="https://paycheckbrief.github.io/lu/frontaliers/">frontaliers</a>. Pour la TVA sur une facture : <a href="https://paycheckbrief.github.io/lu/calculateur-tva/">calculateur de TVA</a>. Tous les calculateurs : <a href="https://paycheckbrief.github.io/calculators/#lu">Luxembourg</a>.</p>
 <h2 id="sources">Sources</h2>
 <ul>
   <li>Administration des contributions directes, Tarif de base applicable aux personnes physiques (tranches &agrave; partir de l'ann&eacute;e d'imposition 2025, page mise &agrave; jour le 17 janvier 2025) &mdash; <a href="https://impotsdirects.public.lu/fr/az/t/tarif_pers.html" rel="nofollow" target="_blank">impotsdirects.public.lu</a></li>

@@ -104,21 +104,47 @@
   f.addEventListener('input',function(){if(!out.hidden)run();});
 })();
 </script>
-  <h2>Ce que le calcul montre</h2>
-  <p>L'imp&ocirc;t calcul&eacute; sur le revenu imposable avec le tarif de base, le taux moyen et le taux marginal. Le taux moyen est le rapport entre l'imp&ocirc;t et le revenu total; le taux marginal est celui de la derni&egrave;re tranche atteinte, donc ce que co&ucirc;te un euro suppl&eacute;mentaire.</p>
-  <div class="tablewrap"><table>
-  <thead><tr><th>Revenu imposable</th><th>Imp&ocirc;t</th><th>Taux moyen</th></tr></thead>
-  <tbody>
-  <tr><td>20.000 &euro;</td><td>612,40 &euro;</td><td>3,06 %</td></tr>
-  <tr><td>30.000 &euro;</td><td>1.998,90 &euro;</td><td>6,66 %</td></tr>
-  <tr><td>50.000 &euro;</td><td>7.341,30 &euro;</td><td>14,68 %</td></tr>
-  <tr><td>75.000 &euro;</td><td>17.014,50 &euro;</td><td>22,69 %</td></tr>
-  <tr><td>100.000 &euro;</td><td>26.764,50 &euro;</td><td>26,76 %</td></tr>
-  </tbody></table></div>
-  <h2>Revenu imposable, pas salaire brut</h2>
-  <p>Le revenu imposable est ce qui reste apr&egrave;s d&eacute;duction des cotisations sociales (12,95 % du brut) et des abattements auxquels on a droit. Un salaire brut de 60.000 euros donne un revenu imposable de 52.230 euros avant les frais d'obtention et les d&eacute;penses sp&eacute;ciales.</p>
-  <p>Pour le calcul complet du net: <a href="https://paycheckbrief.github.io/lu/calculateur-salaire-net/">calculateur de salaire net</a>. Pour le d&eacute;tail des tranches: <a href="https://paycheckbrief.github.io/lu/impot-sur-le-revenu-2026/">tarif de l'imp&ocirc;t</a>.</p>
-  <div class="sources">
+  <h2>Ce que le calculateur calcule</h2>
+  <p>Il applique le tarif de base de l’impôt sur le revenu des personnes physiques à un revenu imposable et affiche trois nombres : l’impôt, le taux moyen et le taux marginal.</p>
+  <p>Le taux moyen est l’impôt divisé par le revenu imposable. Le taux marginal est le taux de la tranche la plus haute atteinte : ce que coûte le prochain euro de revenu. Les deux sont utiles, mais pas pour la même décision : le taux moyen sert à comparer des niveaux de revenu, le taux marginal à évaluer une hausse de salaire ou une déduction supplémentaire.</p>
+  <p><strong>Ce que le calculateur ne fait pas :</strong> il ne calcule pas les crédits d’impôt, les abattements, les dépenses spéciales, les frais d’obtention ni les charges extraordinaires. Il ne traite pas non plus les classes d’impôté, l’imposition collective des époux, le prélèvement libératoire ni la retenue sur salaire. Il donne l’impôt du barème, pas l’impôt final d’une déclaration complète.</p>
+
+  <h2>D’où viennent les chiffres</h2>
+  <p>Le barème est le tarif de base applicable aux personnes physiques publié par l’Administration des contributions directes, tranches applicables à partir de l’année d’imposition 2025, page mise à jour le 17 janvier 2025. Le barème est progressif et compte plus de vingt tranches ; le taux marginal monte jusqu’à 42 pour cent au sommet.</p>
+  <p>Les valeurs de cette page ont été lues le 10 décembre 2026, le lien figure sous Sources. Aucun taux n’est estimé ni interpolé : le calculateur reprend les tranches telles quelles.</p>
+  <p>Un point de vocabulaire : le revenu imposable n’est pas le salaire brut. Entre les deux il y a les cotisations sociales et les abattements. Qui saisit son brut obtient un impôt trop élevé, parfois de plusieurs milliers d’euros.</p>
+
+  <h2>Un exemple étape par étape</h2>
+  <p>Prenons 50 000 euros de revenu imposable.</p>
+  <p><strong>Étape 1, tranche :</strong> 50 000 euros se situent dans les tranches intermédiaires du barème, dont la dernière atteinte est taxée à 36 pour cent.</p>
+  <p><strong>Étape 2, impôt :</strong> l’application tranche par tranche donne 7 341,30 euros.</p>
+  <p><strong>Étape 3, taux moyen :</strong> 7 341,30 ÷ 50 000 = 14,68 pour cent.</p>
+  <p><strong>Étape 4, taux marginal :</strong> 36 pour cent, parce que la tranche suivante commence là.</p>
+  <p>La différence entre 14,68 et 36 pour cent surprend souvent. Elle est normale dans un barème progressif : le taux marginal ne s’applique qu’à la dernière tranche, pas à tout le revenu. Concrètement, 1 000 euros de revenu imposable en plus coûtent environ 360 euros d’impôt supplémentaire, pas 147 euros.</p>
+
+  <h2>Cinq erreurs fréquentes</h2>
+  <p><strong>Un :</strong> croire que le taux marginal s’applique à tout le revenu. Il ne s’applique qu’à la tranche concernée.</p>
+  <p><strong>Deux :</strong> saisir le brut au lieu du revenu imposable. Les cotisations sociales se déduisent avant.</p>
+  <p><strong>Trois :</strong> comparer deux pays sur le seul impôt sur le revenu, sans les cotisations sociales ni la TVA.</p>
+  <p><strong>Quatre :</strong> oublier que les déductions se valorisent au taux marginal : une déduction de 1 000 euros économise 360 euros à ce niveau de revenu, pas 147.</p>
+  <p><strong>Cinq :</strong> ignorer la classe d’impôté : le même revenu, dans une autre classe, donne un autre impôt.</p>
+
+  <h2>Questions fréquentes</h2>
+  <h3>Le barème est-il celui de 2026 ?</h3>
+  <p>Le calculateur reprend le tarif de base publié par l’Administration des contributions directes, tranches applicables à partir de l’année d’imposition 2025.</p>
+  <h3>Quelle différence entre taux moyen et taux marginal ?</h3>
+  <p>Le taux moyen est l’impôt divisé par le revenu. Le taux marginal est le taux de la dernière tranche atteinte.</p>
+  <h3>L’impôt comprend-il la contribution au fonds pour l’emploi ?</h3>
+  <p>Non. Le calculateur donne l’impôt du barème ; les majorations légales s’ajoutent selon la situation.</p>
+  <h3>Pourquoi mon impôt réel est-il plus bas ?</h3>
+  <p>Parce que la déclaration déduit les frais, les dépenses spéciales et applique les crédits d’impôt.</p>
+  <h3>Et pour un couple ?</h3>
+  <p>Le calcul est individuel. L’imposition collective des époux suit une autre méthode et n’est pas couverte ici.</p>
+  <h3>Peut-on l’utiliser pour un indépendant ?</h3>
+  <p>Partiellement : le barème est le même, mais le revenu imposable d’un indépendant se calcule autrement.</p>
+
+  <h2>Pour aller plus loin</h2>
+  <p>Du brut au net, avec les cotisations : <a href="https://paycheckbrief.github.io/lu/calculateur-salaire-net/">calculateur de salaire net</a>. La TVA sur une facture : <a href="https://paycheckbrief.github.io/lu/calculateur-tva/">calculateur de TVA</a>. Les intérêts d’épargne et la retenue libératoire : <a href="https://paycheckbrief.github.io/lu/calculateur-interets-epargne/">calculateur d’intérêts</a>. Tous les calculateurs : <a href="https://paycheckbrief.github.io/calculators/#lu">Luxembourg</a>.</p>
 <h2 id="sources">Sources</h2>
 <ul>
   <li>Administration des contributions directes, Tarif de base applicable aux personnes physiques (tranches &agrave; partir de l'ann&eacute;e d'imposition 2025, page mise &agrave; jour le 17 janvier 2025) &mdash; <a href="https://impotsdirects.public.lu/fr/az/t/tarif_pers.html" rel="nofollow" target="_blank">impotsdirects.public.lu</a></li>
