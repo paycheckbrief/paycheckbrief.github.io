@@ -100,8 +100,8 @@
     <button type="submit" class="calc-go">Netto berechnen</button>
   </form>
   <div id="out" class="calc-out single-col" hidden></div>
-  <p class="calc-hint">Hinweis: Der Arbeitnehmer-Pauschbetrag von 1.230 Euro und der Sonderausgaben-Pauschbetrag von 36 Euro sind hier nicht abgezogen. Werden beide ber&uuml;cksichtigt, sinkt das zu versteuernde Einkommen um 1.266 Euro und das Netto steigt entsprechend, je nach Steuersatz um etwa 200 bis 500 Euro im Jahr.</p>
-  <p class="calc-hint">Sch&auml;tzung nach dem Tarif &sect; 32a EStG 2026 und den Beitragss&auml;tzen 2026. Der Arbeitgeber rechnet den Lohnsteuerabzug mit Vorsorgepauschale und Arbeitnehmer-Pauschbetrag; deshalb kann Ihr tats&auml;chlicher Abzug etwas niedriger sein. Der amtliche <a href="https://www.bmf-steuerrechner.de/" rel="nofollow" target="_blank">Lohnsteuerrechner des BMF</a> ist die Referenz.</p>
+  <p class="calc-hint">Hinweis: Der Rechner zieht den Arbeitnehmer-Pauschbetrag von 1.230 Euro (&sect; 9a EStG) und den Sonderausgaben-Pauschbetrag von 36 Euro (&sect; 10c EStG) ab. Die Vorsorgepauschale des Lohnsteuerabzugs ist nicht nachgebildet, deshalb kann der echte Abzug um ein paar Euro abweichen.</p>
+  <p class="calc-hint">Sch&auml;tzung nach dem Tarif &sect; 32a EStG 2026 und den Beitragss&auml;tzen 2026. Der Arbeitgeber rechnet den Lohnsteuerabzug &uuml;ber die Vorsorgepauschale, die hier nicht nachgebildet ist; deshalb kann Ihr tats&auml;chlicher Abzug etwas niedriger sein. Der amtliche <a href="https://www.bmf-steuerrechner.de/" rel="nofollow" target="_blank">Lohnsteuerrechner des BMF</a> ist die Referenz.</p>
 </div>
 <script>
 (function(){
@@ -143,7 +143,7 @@
     var pv=bkv*((sn?2.3:1.8)+(klos?0.6:0))/100;
     var rv=brv*0.093, av=brv*0.013;
     var svs=kv+pv+rv+av;
-    var zve=b-svs;
+    var zve=Math.max(0,b-svs-1230-36);
     var st=Math.floor(tarif(zve));
     if(kl==='III'){st=Math.floor(tarif(zve/2)*2);}
     var kist=st*kir/100;
@@ -154,6 +154,8 @@
     h+=row('Rentenversicherung (9,3 %)',eur(rv));
     h+=row('Arbeitslosenversicherung (1,3 %)',eur(av));
     h+='<tr class="sub"><th>Summe Arbeitnehmerbeitr&auml;ge</th><td>'+eur(svs)+'</td></tr>';
+    h+=row('Arbeitnehmer-Pauschbetrag (&sect; 9a EStG)','&minus;'+eur(1230));
+    h+=row('Sonderausgaben-Pauschbetrag (&sect; 10c EStG)','&minus;'+eur(36));
     h+=row('Zu versteuerndes Einkommen (gesch&auml;tzt)',eur(zve));
     h+=row('Einkommensteuer nach &sect; 32a'+(kl==='III'?' (Splittingtarif)':''),eur(st));
     if(kist>0) h+=row('Kirchensteuer',eur(kist));
@@ -170,25 +172,25 @@
   <h2>Was der Rechner macht</h2>
   <p>Er zieht vom Bruttogehalt die vier Arbeitnehmerbeitr&auml;ge ab und wendet auf das Ergebnis den Tarif des &sect; 32a Einkommensteuergesetz 2026 an. Die Beitragss&auml;tze sind die gesetzlichen: 7,3 Prozent Krankenversicherung plus die H&auml;lfte des Zusatzbeitrags Ihrer Kasse, 1,8 Prozent Pflegeversicherung (2,3 Prozent in Sachsen) plus 0,6 Prozent f&uuml;r Kinderlose, 9,3 Prozent Rentenversicherung und 1,3 Prozent Arbeitslosenversicherung.</p>
   <h2>Was er nicht macht</h2>
-  <p>Er ist keine Lohnabrechnung. Der Arbeitgeber rechnet den Lohnsteuerabzug &uuml;ber die Vorsorgepauschale und zieht dabei den Arbeitnehmer-Pauschbetrag ab. Deshalb liegt der echte Abzug oft ein paar Euro niedriger als diese Sch&auml;tzung. Wer den verbindlichen Wert braucht, nimmt den amtlichen Lohnsteuerrechner des Bundesfinanzministeriums. Dieser Rechner hier ist f&uuml;r die Frage gedacht, die vor der Gehaltsverhandlung kommt: was bleibt &uuml;brig.</p>
-  <p>Nicht enthalten sind Werbungskosten &uuml;ber dem Pauschbetrag, Sonderausgaben, au&szlig;ergew&ouml;hnliche Belastungen, Kinderfreibetr&auml;ge und der Arbeitgeberzuschuss. Alle vier senken die Steuer, keiner davon l&auml;sst sich pauschal sch&auml;tzen.</p>
+  <p>Er ist keine Lohnabrechnung. Arbeitnehmer-Pauschbetrag und Sonderausgaben-Pauschbetrag sind abgezogen, die Vorsorgepauschale des Lohnsteuerabzugs ist dagegen nicht nachgebildet. Deshalb liegt der echte Abzug oft ein paar Euro niedriger als diese Sch&auml;tzung. Wer den verbindlichen Wert braucht, nimmt den amtlichen Lohnsteuerrechner des Bundesfinanzministeriums. Dieser Rechner hier ist f&uuml;r die Frage gedacht, die vor der Gehaltsverhandlung kommt: was bleibt &uuml;brig.</p>
+  <p>Nicht enthalten sind Werbungskosten &uuml;ber dem Arbeitnehmer-Pauschbetrag, Sonderausgaben, au&szlig;ergew&ouml;hnliche Belastungen, Kinderfreibetr&auml;ge und der Arbeitgeberzuschuss. Alle vier senken die Steuer, keiner davon l&auml;sst sich pauschal sch&auml;tzen.</p>
   <h2>Woher die Zahlen kommen</h2>
   <p>Tarif, Rechengr&ouml;&szlig;en und Beitragss&auml;tze stammen aus den amtlichen Quellen, die unten verlinkt sind, gelesen am 10. Dezember 2026. Die Formel des &sect; 32a ist im <a href="https://paycheckbrief.github.io/de/einkommensteuer-tarif-2026/">Tarif-Artikel</a> Zeile f&uuml;r Zeile erkl&auml;rt, die Grenzen im <a href="https://paycheckbrief.github.io/de/sozialversicherungsbeitraege-2026/">Beitragsartikel</a>.</p>
   <div class="sources">
   <h2>Ein Beispiel Schritt für Schritt</h2>
-  <p>Nehmen wir 50.000 Euro brutto, Steuerklasse I, Zusatzbeitrag 1,45 Prozent, keine Kinder, keine Kirchensteuer.</p>
+  <p>Nehmen wir 50.000 Euro brutto, Steuerklasse I, Zusatzbeitrag der Kasse 2,9 Prozent (Arbeitnehmeranteil 1,45 Prozent), keine Kinder, keine Kirchensteuer.</p>
   <p><strong>Schritt 1, die Krankenversicherung:</strong> 8,75 Prozent von 50.000 sind 4.375,00 Euro.</p>
   <p><strong>Schritt 2, die Pflegeversicherung:</strong> 2,4 Prozent als Kinderloser sind 1.200,00 Euro.</p>
   <p><strong>Schritt 3, Rente und Arbeitslosigkeit:</strong> 9,3 Prozent sind 4.650,00 Euro, 1,3 Prozent sind 650,00 Euro.</p>
   <p><strong>Schritt 4, die Sozialbeiträge zusammen:</strong> 10.875,00 Euro, also 21,75 Prozent des Gehalts.</p>
-  <p><strong>Schritt 5, das zu versteuernde Einkommen:</strong> 50.000 minus 10.875 ergibt 39.125,00 Euro.</p>
-  <p><strong>Schritt 6, die Steuer:</strong> Der Tarif rechnet mit z gleich 2,1326 und ergibt 6.933,90 Euro, abgerundet 6.933,00 Euro.</p>
-  <p><strong>Schritt 7, das Netto:</strong> 39.125 minus 6.933 ergibt 32.192,00 Euro im Jahr, also 2.682,67 Euro im Monat.</p>
+  <p><strong>Schritt 5, das zu versteuernde Einkommen:</strong> 50.000 minus 10.875 minus 1.266 ergibt 37.859,00 Euro. Die 1.266 Euro sind Arbeitnehmer-Pauschbetrag (1.230) und Sonderausgaben-Pauschbetrag (36).</p>
+  <p><strong>Schritt 6, die Steuer:</strong> Der Tarif rechnet mit z gleich 2,0060 und ergibt 6.539,81 Euro, abgerundet 6.539,00 Euro.</p>
+  <p><strong>Schritt 7, das Netto:</strong> 50.000 minus 10.875 minus 6.539 ergibt 32.586,00 Euro im Jahr, also 2.715,50 Euro im Monat.</p>
 
-  <p>Ein zweiter Vergleich zeigt, was eine Gehaltserhöhung bringt: Bei 51.000 Euro steigen die Sozialbeiträge auf 11.092,50 Euro, das zu versteuernde Einkommen auf 39.907,50 Euro und die Steuer auf 7.180,00 Euro. Netto bleiben 32.727,50 Euro, also 535,50 Euro mehr als bei 50.000 Euro. Von 1.000 Euro brutto kommen hier 53,55 Prozent an.</p>
+  <p>Ein zweiter Vergleich zeigt, was eine Gehaltserhöhung bringt: Bei 51.000 Euro steigen die Sozialbeiträge auf 11.092,50 Euro, das zu versteuernde Einkommen auf 38.641,50 Euro und die Steuer auf 6.782,00 Euro. Netto bleiben 33.125,50 Euro, also 539,50 Euro mehr als bei 50.000 Euro. Von 1.000 Euro brutto kommen hier 53,95 Prozent an.</p>
 
   <h2>Fünf häufige Fehler</h2>
-  <p><strong>Eins:</strong> das Netto aus dem Rechner mit der Lohnabrechnung gleichsetzen. Der Arbeitgeber rechnet mit Vorsorgepauschale und Arbeitnehmer-Pauschbetrag, deshalb ist sein Abzug etwas niedriger.</p>
+  <p><strong>Eins:</strong> das Netto aus dem Rechner mit der Lohnabrechnung gleichsetzen. Der Arbeitgeber rechnet mit der Vorsorgepauschale, deshalb ist sein Abzug etwas niedriger.</p>
   <p><strong>Zwei:</strong> den Zusatzbeitrag der Kasse vergessen. Er schwankt und verändert das Netto um einen dreistelligen Betrag im Jahr.</p>
   <p><strong>Drei:</strong> die Steuerklasse für die Jahressumme halten. Sie verteilt den Abzug über das Jahr, die Veranlagung gleicht aus.</p>
   <p><strong>Vier:</strong> 3 Prozent Kirchensteuer annehmen. Es sind 8 oder 9 Prozent der Lohnsteuer, nicht des Gehalts.</p>
@@ -196,7 +198,7 @@
 
   <h2>Häufige Fragen</h2>
   <h3>Warum weicht mein Netto von der Abrechnung ab?</h3>
-  <p>Weil der Arbeitgeber den Lohnsteuerabzug mit Vorsorgepauschale und Arbeitnehmer-Pauschbetrag rechnet. Der amtliche Lohnsteuerrechner des BMF ist die Referenz für den genauen Betrag.</p>
+  <p>Weil der Arbeitgeber den Lohnsteuerabzug &uuml;ber die Vorsorgepauschale rechnet und diese hier nicht nachgebildet ist. Der amtliche Lohnsteuerrechner des BMF ist die Referenz für den genauen Betrag.</p>
   <h3>Welche Steuerklasse soll ich wählen?</h3>
   <p>Die, die zu Ihrer Lebenssituation gehört. Bei Verheirateten mit ähnlichem Einkommen ist IV meist die ruhigere Wahl, bei großem Unterschied III und V.</p>
   <h3>Ist die Kirchensteuer im Netto enthalten?</h3>
@@ -213,7 +215,9 @@
 
 <h2 id="sources">Quellen</h2>
 <ul>
-  <li>Bundesministerium der Finanzen, Lohnsteuer-Handbuch 2026, &sect; 32a EStG (Einkommensteuertarif 2026: Grundfreibetrag 12.348 Euro, Zonen bis 17.799, 69.878 und 277.825 Euro) &mdash; <a href="https://lsth.bundesfinanzministerium.de/lsth/2026/A-Einkommensteuergesetz/IV-Tarif-31-34b/Paragraf-32a/paragraf-32a.html" rel="nofollow" target="_blank">lsth.bundesfinanzministerium.de</a></li>
+<li>Einkommensteuergesetz, &sect; 9a: Arbeitnehmer-Pauschbetrag 1.230 Euro &mdash; <a href="https://www.gesetze-im-internet.de/estg/__9a.html" rel="nofollow" target="_blank">gesetze-im-internet.de</a></li>
+  <li>Einkommensteuergesetz, &sect; 10c: Sonderausgaben-Pauschbetrag 36 Euro &mdash; <a href="https://www.gesetze-im-internet.de/estg/__10c.html" rel="nofollow" target="_blank">gesetze-im-internet.de</a></li>
+    <li>Bundesministerium der Finanzen, Lohnsteuer-Handbuch 2026, &sect; 32a EStG (Einkommensteuertarif 2026: Grundfreibetrag 12.348 Euro, Zonen bis 17.799, 69.878 und 277.825 Euro) &mdash; <a href="https://lsth.bundesfinanzministerium.de/lsth/2026/A-Einkommensteuergesetz/IV-Tarif-31-34b/Paragraf-32a/paragraf-32a.html" rel="nofollow" target="_blank">lsth.bundesfinanzministerium.de</a></li>
   <li>Bundesministerium f&uuml;r Arbeit und Soziales, Sozialversicherungsrechengr&ouml;&szlig;en-Verordnung 2026 (Beitragsbemessungsgrenze KV/PV 5.812,50 Euro im Monat bzw. 69.750 Euro im Jahr, RV/AV 8.450 Euro im Monat bzw. 101.400 Euro im Jahr) &mdash; <a href="https://www.bmas.de/DE/Service/Gesetze-und-Gesetzesvorhaben/sozialversicherungs-rechengroessenverordnung-2026.html" rel="nofollow" target="_blank">bmas.de</a></li>
   <li>Bundesministerium f&uuml;r Gesundheit, Beitr&auml;ge der gesetzlichen Krankenversicherung (allgemeiner Beitragssatz 14,6 Prozent, durchschnittlicher Zusatzbeitragssatz 2026: 2,9 Prozent) &mdash; <a href="https://www.bundesgesundheitsministerium.de/beitraege/seite" rel="nofollow" target="_blank">bundesgesundheitsministerium.de</a></li>
   <li>Bundesministerium f&uuml;r Gesundheit, Finanzierung der Pflegeversicherung (Beitragssatz 3,6 Prozent, 4,2 Prozent f&uuml;r Kinderlose, Sachsen 2,3 Prozent Arbeitnehmeranteil) &mdash; <a href="https://www.bundesgesundheitsministerium.de/themen/pflege/online-ratgeber-pflege/die-pflegeversicherung/finanzierung" rel="nofollow" target="_blank">bundesgesundheitsministerium.de</a></li>

@@ -63,7 +63,7 @@
       <span>Mis &agrave; jour <time datetime="2026-12-10">10 d&eacute;cembre 2026</time></span>
       <span>6 min de lecture</span>
     </div>
-  <p class="lede">Ce que rapporte vraiment la classe 2 : le net du couple avec splitting, compar&eacute; &agrave; ce que chacun paierait seul en classe 1.</p>
+  <p class="lede">Ce que rapporte vraiment la classe 2 : le net du couple avec splitting, compar&eacute; &agrave; titre de rep&egrave;re &agrave; ce que chacun paierait seul en classe 1.</p>
   <div class="calc" id="calc">
   <form id="calcform" autocomplete="off">
     <div class="calc-grid">
@@ -115,7 +115,7 @@
     h+=row('Brut du couple',eur(brut));
     h+=row('Cotisations sociales (12,95 %)',eur(cot));
     h+=row('Revenu imposable du couple',eur(tot));
-    h+=row('Imp\u00f4t si chacun \u00e9tait en classe 1 (avec solidarit\u00e9)',eur(sep));
+    h+=row('Imp\u00f4t si chacun \u00e9tait en classe 1, hypoth\u00e8se de comparaison (avec solidarit\u00e9)',eur(sep));
     h+=row('Imp\u00f4t de solidarit\u00e9 en classe 2',eur(solC));
     h+='<tr class="total"><th>Imp\u00f4t en classe 2 (splitting)</th><td>'+eur(cpl)+'</td></tr>';
     h+=row('Gain du splitting par an',eur(sep-cpl));
@@ -143,11 +143,11 @@
   <p>Prenons un couple avec 60 000 euros brut pour la première personne et 30 000 euros pour la seconde.</p>
   <p><strong>Étape 1, cotisations :</strong> 60 000 × 12,95 % = 7 770 euros et 30 000 × 12,95 % = 3 885 euros.</p>
   <p><strong>Étape 2, revenus imposables :</strong> 52 230 euros et 26 115 euros, soit 78 345 euros pour le couple.</p>
-  <p><strong>Étape 3, imposition séparée en classe 1 :</strong> 8 723,50 euros sur le premier revenu (8 152,80 d'impôt et 570,70 de solidarité) et 1 458,30 euros sur le second, donc 10 181,80 euros.</p>
+  <p><strong>Étape 3, la comparaison :</strong> ce que le couple paierait si chaque partenaire était imposé séparément en classe 1 — une situation qui n'existe pas pour un couple marié au Luxembourg, mais qui sert de repère pour mesurer l'avantage du splitting. Sur le premier revenu, 8 723,50 euros (8 152,80 d'impôt et 570,70 de solidarité) ; sur le second, 1 458,30 euros ; donc 10 181,80 euros au total.</p>
   <p><strong>Étape 4, splitting en classe 2 :</strong> 78 345 ÷ 2 = 39 172,50 euros, dont l'impôt est 4 017,15 euros ; doublé, cela donne 8 034,30 euros, plus 562,40 euros de solidarité, soit 8 596,70 euros.</p>
   <p><strong>Étape 5, gain du splitting :</strong> 10 181,80 − 8 596,70 = 1 585,10 euros par an.</p>
   <p><strong>Étape 6, net du couple :</strong> 90 000 − 11 655 − 8 596,70 = 69 748,30 euros par an, soit 5 812,36 euros par mois.</p>
-  <p>Ce que l'exemple montre : le splitting rapporte d'autant plus que les revenus des deux partenaires sont différents. Avec deux salaires égaux, le gain tombe presque à zéro, parce que la moyenne est alors égale à chaque revenu.</p>
+  <p>Deux remarques sur cet exemple. Un couple marié est toujours imposé collectivement en classe 2 : le chiffre de 10 181,80 euros en classe 1 n'est pas une option fiscale, c'est le repère qui permet de chiffrer le gain du splitting, soit 1 585,10 euros par an. Et les montants viennent du tarif de base officiel de l'Administration des contributions directes, dont les tranches sont reprises dans le calculateur ci-dessus. Ce que l'exemple montre : le splitting rapporte d'autant plus que les revenus des deux partenaires sont différents. Avec deux salaires égaux, le gain tombe presque à zéro, parce que la moyenne est alors égale à chaque revenu.</p>
   <h2>Cinq erreurs fréquentes</h2>
   <p><strong>Un :</strong> croire que le splitting s’applique à un couple non marié. Sans imposition collective, chaque partenaire reste en classe 1 ou 1a.</p>
   <p><strong>Deux :</strong> oublier que la classe 1a existe : un parent seul avec enfant à charge n’est pas en classe 1.</p>
@@ -176,7 +176,7 @@
   <li>Administration des contributions directes, Fonds pour l&rsquo;emploi : majoration de 7 % de l&rsquo;imp&ocirc;t, port&eacute;e &agrave; 9 % au-del&agrave; d&rsquo;un revenu imposable ajust&eacute; de 150.000 &euro; en classes 1 et 1a et de 300.000 &euro; en classe 2 (page mise &agrave; jour le 13 f&eacute;vrier 2024) &mdash; <a href="https://impotsdirects.public.lu/fr/az/f/fond_empl.html" rel="nofollow" target="_blank">impotsdirects.public.lu</a></li>
   <li>Administration des contributions directes, &laquo; Splitting &raquo; : la classe 2 correspond au double de la cote du tarif de base appliqu&eacute; &agrave; la moiti&eacute; du revenu imposable ajust&eacute; (exemple officiel 100 000 &euro;), page mise &agrave; jour le 22 janvier 2025 &mdash; <a href="https://impotsdirects.public.lu/fr/az/s/splitting.html" rel="nofollow" target="_blank">impotsdirects.public.lu</a></li>
   <li>Administration des contributions directes, &laquo; Classes d&rsquo;imp&ocirc;t des contribuables r&eacute;sidents &raquo; : d&eacute;finition des classes 1, 1a et 2 &mdash; <a href="https://impotsdirects.public.lu/fr/az/c/class_resid.html" rel="nofollow" target="_blank">impotsdirects.public.lu</a></li>
-  <li>Administration des contributions directes, tarif de base applicable aux personnes physiques (tranches &agrave; partir de l&rsquo;ann&eacute;e d&rsquo;imposition 2025) &mdash; <a href="https://impotsdirects.public.lu/fr/baremes.html" rel="nofollow" target="_blank">impotsdirects.public.lu</a></li>
+  <li>Administration des contributions directes, tarif de base applicable aux personnes physiques : tranches de 0 &agrave; 42 % &agrave; partir de 13 230 &euro;, la classe 1 &eacute;tant calcul&eacute;e sur ce tarif de base (page mise &agrave; jour le 17 janvier 2025) &mdash; <a href="https://impotsdirects.public.lu/fr/az/t/tarif_pers.html" rel="nofollow" target="_blank">impotsdirects.public.lu</a></li>
   <li>Centre commun de la s&eacute;curit&eacute; sociale, taux de cotisation salari&eacute;s au 01.01.2026 : maladie 2,80 %, majoration 0,25 %, pension 8,50 %, d&eacute;pendance 1,40 % &mdash; <a href="https://www.ccss.public.lu/fr/employeurs/cotisations" rel="nofollow" target="_blank">ccss.public.lu</a></li>
 </ul>
 <p class="calc-hint">Tous les montants de cette page ont &eacute;t&eacute; lus dans ces sources le 10 d&eacute;cembre 2026.</p>

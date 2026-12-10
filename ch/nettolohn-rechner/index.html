@@ -109,6 +109,7 @@
     var b=parseFloat(document.getElementById('brutto').value);
     if(!isFinite(b)||b<=0){showErr();return;}
     var age=parseInt(document.getElementById('alter').value,10);
+    var ALTER_LABEL={'30':'25\u201334','35':'35\u201344','45':'45\u201354','55':'55\u201365'};
     var ahv=b*5.3/100;
     var alv=Math.min(b,148200)*1.1/100;
     var koord=b<22680?0:Math.min(Math.max(Math.min(b,90720)-26460,0),64260);
@@ -120,7 +121,7 @@
     var h='<h2>Ergebnis</h2><div class="tablewrap"><table><tbody>';
     h+=row('AHV/IV/EO (5,3 %)',eur(ahv));
     h+=row('Arbeitslosenversicherung (1,1 %)',eur(alv));
-    h+=row('Pensionskasse, Arbeitnehmeranteil (koordinierter Lohn '+eur(koord)+')',eur(bvg));
+    h+=row('Pensionskasse, Arbeitnehmeranteil (Alter '+(ALTER_LABEL[age]||'')+', koordinierter Lohn '+eur(koord)+')',eur(bvg));
     h+='<tr class="sub"><th>Summe Sozialabz&uuml;ge</th><td>'+eur(svs)+'</td></tr>';
     h+=row('Steuerbares Einkommen (vereinfacht)',eur(zve));
     h+=row('Direkte Bundessteuer (Alleinstehende)',eur(tax));
