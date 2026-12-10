@@ -383,4 +383,7 @@
   <url><loc>https://paycheckbrief.github.io/pt/escaloes-irs/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://paycheckbrief.github.io/pt/seguranca-social/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://paycheckbrief.github.io/pt/liquido-bruto/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paycheckbrief.github.io/us/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paycheckbrief.github.io/us/fica-medicare-calculator/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paycheckbrief.github.io/us/estimated-tax-calculator/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
