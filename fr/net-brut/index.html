@@ -38,7 +38,8 @@
             <li><a href="https://paycheckbrief.github.io/sv/">Sweden</a></li>
             <li><a href="https://paycheckbrief.github.io/dk/">Denmark</a></li>
             <li><a href="https://paycheckbrief.github.io/no/">Norway</a></li>
-            <li><a href="https://paycheckbrief.github.io/fi/">Finland</a></li><li><a href="https://paycheckbrief.github.io/calculators/">United States</a></li><li><a href="https://paycheckbrief.github.io/canada-paycheck-calculator/">Canada</a></li><li><a href="https://paycheckbrief.github.io/australia-paycheck-calculator/">Australia</a></li><li><a href="https://paycheckbrief.github.io/calculators/">General tools</a></li><li><a href="https://paycheckbrief.github.io/countries/">All countries</a></li></ul></div>
+            <li><a href="https://paycheckbrief.github.io/fi/">Finland</a></li>
+            <li><a href="https://paycheckbrief.github.io/pt/">Portugal</a></li><li><a href="https://paycheckbrief.github.io/calculators/">United States</a></li><li><a href="https://paycheckbrief.github.io/canada-paycheck-calculator/">Canada</a></li><li><a href="https://paycheckbrief.github.io/australia-paycheck-calculator/">Australia</a></li><li><a href="https://paycheckbrief.github.io/calculators/">General tools</a></li><li><a href="https://paycheckbrief.github.io/countries/">All countries</a></li></ul></div>
       <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
       <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
       <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
@@ -113,12 +114,23 @@ var RES='Votre brut';
     return {c:c,ns:ns,ni:ni,ab:ab,rev:rev,taxb:taxb,dec:dec,tax:tax,net:ns-tax};
   }
   var f=document.getElementById('calcform'),out=document.getElementById('out');
+  function showErr(){
+    if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
+      if(inp){inp.style.borderColor='#b42318';inp.style.boxShadow='0 0 0 1px #b42318';inp.setAttribute('aria-invalid','true');}}
+    out.innerHTML='<p class="calc-error" role="alert" style="color:#b42318;font-weight:600;margin:8px 0">Saisissez un nombre supérieur à zéro pour voir le résultat.</p>';
+    out.hidden=false;
+  }
+  function clearErr(){
+    if(document.querySelectorAll){var inps=document.querySelectorAll('#calcform input');
+      for(var i=0;i<inps.length;i++){inps[i].style.borderColor='';inps[i].style.boxShadow='';inps[i].removeAttribute('aria-invalid');}}
+  }
+
   function run(ev){
     if(ev) ev.preventDefault();
     var target=parseFloat(document.getElementById('net').value);
     var parts=parseFloat(document.getElementById('parts').value)||1;
     var cadre=document.getElementById('cadre').value==='1';
-    if(!isFinite(target)||target<=0){out.hidden=true;return;}
+    if(!isFinite(target)||target<=0){showErr();return;}
     var lo=0,hi=60000,mid,r;
     for(var i=0;i<120;i++){mid=(lo+hi)/2;r=full(mid*12,parts,cadre);if(r.net/12<target){lo=mid;}else{hi=mid;}}
     var m=(lo+hi)/2; r=full(m*12,parts,cadre);
@@ -132,7 +144,7 @@ var RES='Votre brut';
     h+=row('Imp&ocirc;t net',eur(-r.tax));
     h+=row('Contr&ocirc;le, net par mois',eur(r.net/12));
     h+='</tbody></table></div>';
-    out.innerHTML=h;out.hidden=false;
+    out.innerHTML=h;clearErr();out.hidden=false;
   }
   f.addEventListener('submit',run); run();
 })();

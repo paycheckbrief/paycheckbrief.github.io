@@ -38,7 +38,8 @@
             <li><a href="https://paycheckbrief.github.io/sv/">Sweden</a></li>
             <li><a href="https://paycheckbrief.github.io/dk/">Denmark</a></li>
             <li><a href="https://paycheckbrief.github.io/no/">Norway</a></li>
-            <li><a href="https://paycheckbrief.github.io/fi/">Finland</a></li><li><a href="https://paycheckbrief.github.io/calculators/">United States</a></li><li><a href="https://paycheckbrief.github.io/canada-paycheck-calculator/">Canada</a></li><li><a href="https://paycheckbrief.github.io/australia-paycheck-calculator/">Australia</a></li><li><a href="https://paycheckbrief.github.io/calculators/">General tools</a></li><li><a href="https://paycheckbrief.github.io/countries/">All countries</a></li></ul></div>
+            <li><a href="https://paycheckbrief.github.io/fi/">Finland</a></li>
+            <li><a href="https://paycheckbrief.github.io/pt/">Portugal</a></li><li><a href="https://paycheckbrief.github.io/calculators/">United States</a></li><li><a href="https://paycheckbrief.github.io/canada-paycheck-calculator/">Canada</a></li><li><a href="https://paycheckbrief.github.io/australia-paycheck-calculator/">Australia</a></li><li><a href="https://paycheckbrief.github.io/calculators/">General tools</a></li><li><a href="https://paycheckbrief.github.io/countries/">All countries</a></li></ul></div>
       <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
       <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
       <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
@@ -93,12 +94,23 @@
   function eur(x){var neg=x<0;var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?'-':'')+p[0]+','+p[1]+' \u20AC';}
   function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
   var f=document.getElementById('calcform'),out=document.getElementById('out');
+  function showErr(){
+    if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
+      if(inp){inp.style.borderColor='#b42318';inp.style.boxShadow='0 0 0 1px #b42318';inp.setAttribute('aria-invalid','true');}}
+    out.innerHTML='<p class="calc-error" role="alert" style="color:#b42318;font-weight:600;margin:8px 0">Geben Sie eine Zahl größer als null ein, um das Ergebnis zu sehen.</p>';
+    out.hidden=false;
+  }
+  function clearErr(){
+    if(document.querySelectorAll){var inps=document.querySelectorAll('#calcform input');
+      for(var i=0;i<inps.length;i++){inps[i].style.borderColor='';inps[i].style.boxShadow='';inps[i].removeAttribute('aria-invalid');}}
+  }
+
   function run(ev){
     if(ev) ev.preventDefault();
     var e=parseFloat(document.getElementById('ertrag').value)||0;
     var p=parseFloat(document.getElementById('ver').value)||1000;
     var k=parseFloat(document.getElementById('kirche').value)||0;
-    if(e<=0){out.hidden=true;return;}
+    if(e<=0){showErr();return;}
     var pflicht=Math.max(0,e-p);
     var abg=pflicht*0.25;
     var soli=abg*0.055;
@@ -116,7 +128,7 @@
     h+=row('Effektiver Satz auf den ganzen Ertrag',(e>0?(ges/e*100).toFixed(2).replace('.',','):'0')+' %');
     h+='</tbody></table></div>';
     h+='<p class="calc-hint">Der effektive Satz liegt unter 26,375 Prozent, weil der Pauschbetrag den ersten Teil des Ertrags steuerfrei stellt. Ohne Kirchensteuer sind es auf den steuerpflichtigen Teil genau 26,375 Prozent.</p>';
-    out.innerHTML=h;out.hidden=false;
+    out.innerHTML=h;clearErr();out.hidden=false;
   }
   f.addEventListener('submit',run);
   f.addEventListener('input',function(){if(!out.hidden)run();});

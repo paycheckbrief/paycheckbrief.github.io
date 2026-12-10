@@ -38,7 +38,8 @@
             <li><a href="https://paycheckbrief.github.io/sv/">Sweden</a></li>
             <li><a href="https://paycheckbrief.github.io/dk/">Denmark</a></li>
             <li><a href="https://paycheckbrief.github.io/no/">Norway</a></li>
-            <li><a href="https://paycheckbrief.github.io/fi/">Finland</a></li><li><a href="https://paycheckbrief.github.io/calculators/">United States</a></li><li><a href="https://paycheckbrief.github.io/canada-paycheck-calculator/">Canada</a></li><li><a href="https://paycheckbrief.github.io/australia-paycheck-calculator/">Australia</a></li><li><a href="https://paycheckbrief.github.io/calculators/">General tools</a></li><li><a href="https://paycheckbrief.github.io/countries/">All countries</a></li></ul></div>
+            <li><a href="https://paycheckbrief.github.io/fi/">Finland</a></li>
+            <li><a href="https://paycheckbrief.github.io/pt/">Portugal</a></li><li><a href="https://paycheckbrief.github.io/calculators/">United States</a></li><li><a href="https://paycheckbrief.github.io/canada-paycheck-calculator/">Canada</a></li><li><a href="https://paycheckbrief.github.io/australia-paycheck-calculator/">Australia</a></li><li><a href="https://paycheckbrief.github.io/calculators/">General tools</a></li><li><a href="https://paycheckbrief.github.io/countries/">All countries</a></li></ul></div>
       <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
       <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
       <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
@@ -100,10 +101,21 @@ var RES='Résultat';
   var BAR=[[10000,0],[20000,1],[30000,2],[40000,3],[50000,4],[75000,5],[100000,6],[150000,7],[200000,8],[250000,9],[380000,12],[500000,13],[620000,14],[750000,15],[870000,16],[1000000,17],[1250000,18],[1500000,19],[1750000,20],[Infinity,22]];
   var BASE={direct:[0,2.5,5],conjoint:[0,0,0],frere:[6,15,15],oncle:[9,15,15],grandoncle:[10,15,15],autre:[15,15,15]};
   var f=document.getElementById('calcform'),out=document.getElementById('out');
+  function showErr(){
+    if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
+      if(inp){inp.style.borderColor='#b42318';inp.style.boxShadow='0 0 0 1px #b42318';inp.setAttribute('aria-invalid','true');}}
+    out.innerHTML='<p class="calc-error" role="alert" style="color:#b42318;font-weight:600;margin:8px 0">Saisissez un nombre supérieur à zéro pour voir le résultat.</p>';
+    out.hidden=false;
+  }
+  function clearErr(){
+    if(document.querySelectorAll){var inps=document.querySelectorAll('#calcform input');
+      for(var i=0;i<inps.length;i++){inps[i].style.borderColor='';inps[i].style.boxShadow='';inps[i].removeAttribute('aria-invalid');}}
+  }
+
   function run(ev){
     if(ev) ev.preventDefault();
     var v=parseFloat(document.getElementById('valeur').value);
-    if(!isFinite(v)||v<=0){out.hidden=true;return;}
+    if(!isFinite(v)||v<=0){showErr();return;}
     var lien=document.getElementById('lien').value, nat=document.getElementById('nature').value;
     var b=BASE[lien][nat==='legal'?0:(nat==='extra'?1:2)];
     var maj=0; for(var i=0;i<BAR.length;i++){ if(v<=BAR[i][0]){maj=BAR[i][1];break;} }
@@ -117,7 +129,7 @@ var RES='Résultat';
     h+='<tr class="total"><th>Droits de succession</th><td>'+eur(droits)+'</td></tr>';
     h+=row('Net reçu',eur(v-droits));
     h+='</tbody></table></div>';
-    out.innerHTML=h;out.hidden=false;
+    out.innerHTML=h;clearErr();out.hidden=false;
   }
   f.addEventListener('submit',run);
   f.addEventListener('input',function(){if(!out.hidden)run();});

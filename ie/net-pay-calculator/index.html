@@ -38,7 +38,8 @@
             <li><a href="https://paycheckbrief.github.io/sv/">Sweden</a></li>
             <li><a href="https://paycheckbrief.github.io/dk/">Denmark</a></li>
             <li><a href="https://paycheckbrief.github.io/no/">Norway</a></li>
-            <li><a href="https://paycheckbrief.github.io/fi/">Finland</a></li><li><a href="https://paycheckbrief.github.io/calculators/">United States</a></li><li><a href="https://paycheckbrief.github.io/canada-paycheck-calculator/">Canada</a></li><li><a href="https://paycheckbrief.github.io/australia-paycheck-calculator/">Australia</a></li><li><a href="https://paycheckbrief.github.io/calculators/">General tools</a></li><li><a href="https://paycheckbrief.github.io/countries/">All countries</a></li></ul></div>
+            <li><a href="https://paycheckbrief.github.io/fi/">Finland</a></li>
+            <li><a href="https://paycheckbrief.github.io/pt/">Portugal</a></li><li><a href="https://paycheckbrief.github.io/calculators/">United States</a></li><li><a href="https://paycheckbrief.github.io/canada-paycheck-calculator/">Canada</a></li><li><a href="https://paycheckbrief.github.io/australia-paycheck-calculator/">Australia</a></li><li><a href="https://paycheckbrief.github.io/calculators/">General tools</a></li><li><a href="https://paycheckbrief.github.io/countries/">All countries</a></li></ul></div>
       <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
       <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
       <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
@@ -96,11 +97,22 @@ var RES='Result';
     return g*0.75*0.042+g*0.25*0.0435;
   }
   var f=document.getElementById('calcform'),out=document.getElementById('out');
+  function showErr(){
+    if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
+      if(inp){inp.style.borderColor='#b42318';inp.style.boxShadow='0 0 0 1px #b42318';inp.setAttribute('aria-invalid','true');}}
+    out.innerHTML='<p class="calc-error" role="alert" style="color:#b42318;font-weight:600;margin:8px 0">Enter a number greater than zero to see your result.</p>';
+    out.hidden=false;
+  }
+  function clearErr(){
+    if(document.querySelectorAll){var inps=document.querySelectorAll('#calcform input');
+      for(var i=0;i<inps.length;i++){inps[i].style.borderColor='';inps[i].style.boxShadow='';inps[i].removeAttribute('aria-invalid');}}
+  }
+
   function run(ev){
     if(ev) ev.preventDefault();
     var g=parseFloat(document.getElementById('gross').value);
     var cr=parseFloat(document.getElementById('credits').value);
-    if(!isFinite(g)||g<=0){out.hidden=true;return;}
+    if(!isFinite(g)||g<=0){showErr();return;}
     if(!isFinite(cr)||cr<0) cr=0;
     var t=Math.max(itax(g)-cr,0), u=usc(g), p=prsi(g), n=g-t-u-p;
     var h='<h2>'+RES+'</h2><div class="tablewrap"><table><tbody>';
@@ -114,7 +126,7 @@ var RES='Result';
     h+=row('Total deductions',eur(t+u+p));
     h+=row('Effective rate',(100*(t+u+p)/g).toFixed(1)+' %');
     h+='</tbody></table></div>';
-    out.innerHTML=h;out.hidden=false;
+    out.innerHTML=h;clearErr();out.hidden=false;
   }
   f.addEventListener('submit',run);
   f.addEventListener('input',function(){if(!out.hidden)run();});

@@ -38,7 +38,8 @@
             <li><a href="https://paycheckbrief.github.io/sv/">Sweden</a></li>
             <li><a href="https://paycheckbrief.github.io/dk/">Denmark</a></li>
             <li><a href="https://paycheckbrief.github.io/no/">Norway</a></li>
-            <li><a href="https://paycheckbrief.github.io/fi/">Finland</a></li><li><a href="https://paycheckbrief.github.io/calculators/">United States</a></li><li><a href="https://paycheckbrief.github.io/canada-paycheck-calculator/">Canada</a></li><li><a href="https://paycheckbrief.github.io/australia-paycheck-calculator/">Australia</a></li><li><a href="https://paycheckbrief.github.io/calculators/">General tools</a></li><li><a href="https://paycheckbrief.github.io/countries/">All countries</a></li></ul></div>
+            <li><a href="https://paycheckbrief.github.io/fi/">Finland</a></li>
+            <li><a href="https://paycheckbrief.github.io/pt/">Portugal</a></li><li><a href="https://paycheckbrief.github.io/calculators/">United States</a></li><li><a href="https://paycheckbrief.github.io/canada-paycheck-calculator/">Canada</a></li><li><a href="https://paycheckbrief.github.io/australia-paycheck-calculator/">Australia</a></li><li><a href="https://paycheckbrief.github.io/calculators/">General tools</a></li><li><a href="https://paycheckbrief.github.io/countries/">All countries</a></li></ul></div>
       <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
       <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
       <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
@@ -109,12 +110,23 @@
   var IN=['in1','in2'], EX=['e1','e2','e3','e4','e5','e6','e7','e8'];
   var LBL={e1:'Housing',e2:'Council tax',e3:'Utilities',e4:'Food',e5:'Transport',e6:'Debt',e7:'Leisure',e8:'Other'};
   var f=document.getElementById('calcform'),out=document.getElementById('out');
+  function showErr(){
+    if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
+      if(inp){inp.style.borderColor='#b42318';inp.style.boxShadow='0 0 0 1px #b42318';inp.setAttribute('aria-invalid','true');}}
+    out.innerHTML='<p class="calc-error" role="alert" style="color:#b42318;font-weight:600;margin:8px 0">Enter a number greater than zero to see your result.</p>';
+    out.hidden=false;
+  }
+  function clearErr(){
+    if(document.querySelectorAll){var inps=document.querySelectorAll('#calcform input');
+      for(var i=0;i<inps.length;i++){inps[i].style.borderColor='';inps[i].style.boxShadow='';inps[i].removeAttribute('aria-invalid');}}
+  }
+
   function g(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)?v:0;}
   function run(ev){
     if(ev) ev.preventDefault();
     var inc=0,exp=0,i;
     for(i=0;i<IN.length;i++) inc+=g(IN[i]);
-    if(inc<=0){out.hidden=true;return;}
+    if(inc<=0){showErr();return;}
     for(i=0;i<EX.length;i++) exp+=g(EX[i]);
     var left=inc-exp;
     var h='<h2>Your month</h2><div class="tablewrap"><table><tbody>';
@@ -125,7 +137,7 @@
     h+=row('Share of income you keep',(left/inc*100).toFixed(1)+' %');
     h+='</tbody></table></div>';
     h+='<p class="calc-hint">'+(left<0?'You are spending more than comes in. The three lines worth checking first are housing, transport and debt, because they are the ones that are hardest to change quickly and the ones that usually carry the biggest number.':'What is left over is what can go to savings, overpayments or a buffer. If it is close to zero, the fix is usually one fixed cost, not twenty small ones.')+'</p>';
-    out.innerHTML=h;out.hidden=false;
+    out.innerHTML=h;clearErr();out.hidden=false;
   }
   f.addEventListener('submit',run);
   f.addEventListener('input',function(){if(!out.hidden)run();});

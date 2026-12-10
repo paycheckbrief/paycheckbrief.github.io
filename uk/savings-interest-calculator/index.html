@@ -38,7 +38,8 @@
             <li><a href="https://paycheckbrief.github.io/sv/">Sweden</a></li>
             <li><a href="https://paycheckbrief.github.io/dk/">Denmark</a></li>
             <li><a href="https://paycheckbrief.github.io/no/">Norway</a></li>
-            <li><a href="https://paycheckbrief.github.io/fi/">Finland</a></li><li><a href="https://paycheckbrief.github.io/calculators/">United States</a></li><li><a href="https://paycheckbrief.github.io/canada-paycheck-calculator/">Canada</a></li><li><a href="https://paycheckbrief.github.io/australia-paycheck-calculator/">Australia</a></li><li><a href="https://paycheckbrief.github.io/calculators/">General tools</a></li><li><a href="https://paycheckbrief.github.io/countries/">All countries</a></li></ul></div>
+            <li><a href="https://paycheckbrief.github.io/fi/">Finland</a></li>
+            <li><a href="https://paycheckbrief.github.io/pt/">Portugal</a></li><li><a href="https://paycheckbrief.github.io/calculators/">United States</a></li><li><a href="https://paycheckbrief.github.io/canada-paycheck-calculator/">Canada</a></li><li><a href="https://paycheckbrief.github.io/australia-paycheck-calculator/">Australia</a></li><li><a href="https://paycheckbrief.github.io/calculators/">General tools</a></li><li><a href="https://paycheckbrief.github.io/countries/">All countries</a></li></ul></div>
       <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
       <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
       <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
@@ -99,13 +100,24 @@
   function eur(x){var neg=x<0;var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");return (neg?'-':'')+'\u00A3'+p[0]+'.'+p[1];}
   function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
   var f=document.getElementById('calcform'),out=document.getElementById('out');
+  function showErr(){
+    if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
+      if(inp){inp.style.borderColor='#b42318';inp.style.boxShadow='0 0 0 1px #b42318';inp.setAttribute('aria-invalid','true');}}
+    out.innerHTML='<p class="calc-error" role="alert" style="color:#b42318;font-weight:600;margin:8px 0">Enter a number greater than zero to see your result.</p>';
+    out.hidden=false;
+  }
+  function clearErr(){
+    if(document.querySelectorAll){var inps=document.querySelectorAll('#calcform input');
+      for(var i=0;i<inps.length;i++){inps[i].style.borderColor='';inps[i].style.boxShadow='';inps[i].removeAttribute('aria-invalid');}}
+  }
+
   function run(ev){
     if(ev) ev.preventDefault();
     var start=parseFloat(document.getElementById('start').value)||0;
     var mon=parseFloat(document.getElementById('monthly').value)||0;
     var rate=parseFloat(document.getElementById('rate').value);
     var yrs=parseFloat(document.getElementById('years').value);
-    if(!isFinite(rate)||rate<0||!isFinite(yrs)||yrs<=0||(start<=0&&mon<=0)){out.hidden=true;return;}
+    if(!isFinite(rate)||rate<0||!isFinite(yrs)||yrs<=0||(start<=0&&mon<=0)){showErr();return;}
     var r=rate/100/12,n=Math.round(yrs*12),bal=start,y1=0;
     for(var i=1;i<=n;i++){var ip=bal*r; if(i<=12) y1+=ip; bal=bal+ip+mon;}
     var paid=start+mon*n,interest=bal-paid;
@@ -125,7 +137,7 @@
     h+=row('First-year interest after tax',eur(Math.max(0,firstYear-tax)));
     h+='</tbody></table></div>';
     h+='<p class="calc-hint">'+(isa?'Interest inside an ISA is not taxed at all, so the allowance stays unused for other savings.':'Interest above the allowance is taxed at your Income Tax rate. The bank does not deduct it: HMRC adjusts your tax code or asks for a payment.')+'</p>';
-    out.innerHTML=h;out.hidden=false;
+    out.innerHTML=h;clearErr();out.hidden=false;
   }
   f.addEventListener('submit',run);
   f.addEventListener('input',function(){if(!out.hidden)run();});

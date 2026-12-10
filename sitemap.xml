@@ -377,4 +377,10 @@
   <url><loc>https://paycheckbrief.github.io/fi/valtion-tulovero-ja-kunnallisvero/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://paycheckbrief.github.io/fi/tyel-maksut/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://paycheckbrief.github.io/fi/netto-brutto/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
+  <url><loc>https://paycheckbrief.github.io/pt/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paycheckbrief.github.io/pt/salario-liquido/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paycheckbrief.github.io/pt/escaloes-irs/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paycheckbrief.github.io/pt/seguranca-social/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paycheckbrief.github.io/pt/liquido-bruto/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
