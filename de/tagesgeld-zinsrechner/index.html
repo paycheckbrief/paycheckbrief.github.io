@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zinsrechner: Sparen, Zinseszins und Abgeltungsteuer | Paycheck Brief</title>
+<meta name="description" content="Ausrechnen, was ein Sparbetrag mit monatlicher Rate und Zinseszins wird, und wie viel Abgeltungsteuer nach dem Sparer-Pauschbetrag bleibt.">
+<link rel="canonical" href="https://paycheckbrief.github.io/de/tagesgeld-zinsrechner">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Paycheck Brief">
+<meta property="og:title" content="Zinsrechner: Sparen, Zinseszins und Abgeltungsteuer | Paycheck Brief">
+<meta property="og:description" content="Ausrechnen, was ein Sparbetrag mit monatlicher Rate und Zinseszins wird, und wie viel Abgeltungsteuer nach dem Sparer-Pauschbetrag bleibt.">
+<meta property="og:url" content="https://paycheckbrief.github.io/de/tagesgeld-zinsrechner">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://paycheckbrief.github.io/assets/icon-180.png">
+<meta property="og:image" content="https://paycheckbrief.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=9c4e21b7">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Zinsrechner: Sparen, Zinseszins und Abgeltungsteuer", "url": "https://paycheckbrief.github.io/de/tagesgeld-zinsrechner", "inLanguage": "de", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
+<script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap bar">
+    <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+    <input type="checkbox" id="navtoggle" class="navtoggle">
+    <label class="navbtn" for="navtoggle">Menu <span aria-hidden="true">&#9776;</span></label>
+    <nav class="nav" aria-label="Sections">
+      <a href="https://paycheckbrief.github.io/calculators/">Calculators</a>
+      <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+      <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+      <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+      <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+      <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+      <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+      <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+      <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      <a href="https://paycheckbrief.github.io/about/">About</a>
+      <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page">
+  <div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/de/">Deutschland</a> <span>/</span> <span aria-current="page">Zinsrechner</span></nav>
+  <h1><svg viewBox="0 0 5 3" aria-hidden="true" focusable="false" style="height:.62em;width:auto;vertical-align:-.04em;margin-right:.35em;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.08)"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/></svg>Zinsrechner: Sparen mit Tagesgeld und Festgeld</h1>
+  <div class="byline">
+      <span>Von <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a></span>
+      <span>Aktualisiert <time datetime="2026-12-10">10. Dezember 2026</time></span>
+      <span>5 Min. Lesezeit</span>
+    </div>
+  <p class="lede">Was aus einem Sparbetrag mit monatlicher Sparrate wird &mdash; und wie viel die Abgeltungsteuer davon wieder wegnimmt.</p>
+  <div class="calc" id="calc">
+  <form id="calcform" autocomplete="off">
+    <div class="calc-grid">
+      <label>Startkapital (&euro;)
+        <input type="number" id="start" inputmode="decimal" min="0" step="1000" value="40000">
+      </label>
+      <label>Monatliche Sparrate (&euro;)
+        <input type="number" id="monthly" inputmode="decimal" min="0" step="50" value="500">
+      </label>
+      <label>Zins pro Jahr (%)
+        <input type="number" id="rate" inputmode="decimal" min="0" step="0.1" value="3">
+      </label>
+      <label>Jahre
+        <input type="number" id="years" inputmode="decimal" min="1" step="1" value="10">
+      </label>
+      <label>Veranlagung
+        <select id="mar">
+          <option value="no" selected>Alleinstehend (1.000 &euro; Freibetrag)</option>
+          <option value="yes">Verheiratet (2.000 &euro; Freibetrag)</option>
+        </select>
+      </label>
+    </div>
+    <button type="submit" class="calc-go">Zinsen berechnen</button>
+  </form>
+  <div id="out" class="calc-out single-col" hidden></div>
+  <p class="calc-hint">Zinsen werden monatlich gutgeschrieben und mitverzinst. Die Steuer wird auf die Zinsen eines Jahres gerechnet; der Sparer-Pauschbetrag gilt pro Person und Jahr.</p>
+</div>
+<script>
+(function(){
+  function eur(x){var neg=x<0;var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?'-':'')+p[0]+','+p[1]+' \u20AC';}
+  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  var f=document.getElementById('calcform'),out=document.getElementById('out');
+  function run(ev){
+    if(ev) ev.preventDefault();
+    var start=parseFloat(document.getElementById('start').value)||0;
+    var mon=parseFloat(document.getElementById('monthly').value)||0;
+    var rate=parseFloat(document.getElementById('rate').value);
+    var yrs=parseFloat(document.getElementById('years').value);
+    if(!isFinite(rate)||rate<0||!isFinite(yrs)||yrs<=0||(start<=0&&mon<=0)){out.hidden=true;return;}
+    var r=rate/100/12,n=Math.round(yrs*12),bal=start,y1=0;
+    for(var i=1;i<=n;i++){var ip=bal*r; if(i<=12) y1+=ip; bal=bal+ip+mon;}
+    var paid=start+mon*n,interest=bal-paid;
+    var pausch=document.getElementById('mar').value==='yes'?2000:1000;
+    var zinsJahr1=y1;
+    var steuerpf=Math.max(0,zinsJahr1-pausch);
+    var steuer=steuerpf*0.26375;
+    var h='<h2>Ergebnis</h2><div class="tablewrap"><table><tbody>';
+    h+=row('Eingezahlt',eur(paid));
+    h+=row('Zinsen insgesamt',eur(interest));
+    h+='<tr class="total"><th>Guthaben nach '+yrs+' Jahren</th><td>'+eur(bal)+'</td></tr>';
+    h+=row('Sparer-Pauschbetrag',eur(pausch));
+    h+=row('Steuer auf die Zinsen des 1. Jahres',eur(steuer));
+    h+=row('Zinsen des 1. Jahres nach Steuer',eur(Math.max(0,zinsJahr1-steuer)));
+    h+='</tbody></table></div>';
+    h+='<p class="calc-hint">Abgeltungsteuer 25 Prozent plus Solidarit&auml;tszuschlag, zusammen 26,375 Prozent. Kirchensteuer kommt hinzu, wenn Sie kirchensteuerpflichtig sind. Mit einem Freistellungsauftrag bei der Bank bleibt der Pauschbetrag automatisch steuerfrei.</p>';
+    out.innerHTML=h;out.hidden=false;
+  }
+  f.addEventListener('submit',run);
+  f.addEventListener('input',function(){if(!out.hidden)run();});
+})();
+</script>
+  <h2>Der Freibetrag entscheidet, nicht der Zins</h2>
+  <p>Bis 1.000 Euro Zinsen im Jahr (2.000 Euro bei Zusammenveranlagung) bleibt alles steuerfrei. Bei 3 Prozent Zins deckt das etwa 33.000 Euro Guthaben ab. Dar&uuml;ber greift die Abgeltungsteuer, und dann zählt der Unterschied zwischen Brutto- und Nettozins: aus 3 Prozent werden rund 2,2 Prozent.</p>
+  <h2>Tagesgeld oder Festgeld</h2>
+  <p>Tagesgeld ist t&auml;glich verf&uuml;gbar und der Zins kann jederzeit sinken. Festgeld zahlt einen festen Zins f&uuml;r eine feste Laufzeit, daf&uuml;r kommt man vorher nicht ohne Kosten an das Geld. Der Rechner nimmt einen gleichbleibenden Zins an, was nur beim Festgeld der Realit&auml;t entspricht.</p>
+  <h2>Was die Rechnung nicht zeigt</h2>
+  <p>Die Inflation. 3 Prozent Zins bei 2 Prozent Inflation sind real 1 Prozent, und darauf f&auml;llt trotzdem Steuer an. Die Einlagensicherung in Deutschland deckt 100.000 Euro pro Bank und Kunde.</p>
+  <p>Weiter: <a href="https://paycheckbrief.github.io/de/nettolohn-rechner/">Nettolohn-Rechner</a>, <a href="https://paycheckbrief.github.io/de/einkommensteuer-rechner/">Einkommensteuer-Rechner</a>.</p>
+  <div class="sources">
+<h2 id="sources">Quellen</h2>
+<ul>
+  <li>Finanzamt Nordrhein-Westfalen, Eink&uuml;nfte aus Kapitalverm&ouml;gen: Abgeltungsteuer 25 Prozent zuz&uuml;glich Solidarit&auml;tszuschlag und gegebenenfalls Kirchensteuer, Sparer-Pauschbetrag 1.000 Euro pro Person (Stand 2026) &mdash; <a href="https://www.finanzamt.nrw.de/steuerinfos/privatpersonen/einkuenfte-aus-kapitalvermoegen/trading-aktien-etfs-und-krypto" rel="nofollow" target="_blank">finanzamt.nrw.de</a></li>
+</ul>
+<p class="calc-hint">Alle Betr&auml;ge auf dieser Seite wurden am 10. Dezember 2026 aus diesen Quellen gelesen.</p>
+</div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+        <p>Money systems that fit how you actually get paid. Practical guides for people paid weekly, every two weeks, or twice a month.</p>
+      </div>
+      <div>
+        <h3>Sections</h3>
+        <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+        <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+        <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+        <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+        <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+        <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+        <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+        <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      </div>
+      <div>
+        <h3>The site</h3>
+        <a href="https://paycheckbrief.github.io/about/">About</a>
+        <a href="https://paycheckbrief.github.io/how-we-make-money/">How we make money</a>
+        <a href="https://paycheckbrief.github.io/editorial-policy/">Editorial policy</a>
+        <a href="https://paycheckbrief.github.io/privacy/">Privacy</a>
+        <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 Paycheck Brief</span>
+      <span>General information, not financial advice.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
