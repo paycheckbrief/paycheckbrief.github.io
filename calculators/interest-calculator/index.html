@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interest Calculator: Simple and Compound Interest | Paycheck Brief</title>
+<meta name="description" content="Find the interest on a sum of money at a given rate, as simple interest or compounded yearly, monthly or daily, with a year-by-year table.">
+<link rel="canonical" href="https://paycheckbrief.github.io/calculators/interest-calculator/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paycheck Brief">
+<meta property="og:title" content="Interest Calculator: Simple and Compound | Paycheck Brief">
+<meta property="og:description" content="Find the interest on a sum of money at a given rate, as simple interest or compounded yearly, monthly or daily, with a year-by-year table.">
+<meta property="og:url" content="https://paycheckbrief.github.io/calculators/interest-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://paycheckbrief.github.io/assets/icon-180.png">
+<meta property="og:image" content="https://paycheckbrief.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=9c4e21b7">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Interest Calculator: Simple and Compound", "url": "https://paycheckbrief.github.io/calculators/interest-calculator/", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
+<script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap bar">
+    <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+    <input type="checkbox" id="navtoggle" class="navtoggle">
+    <label class="navbtn" for="navtoggle">Menu <span aria-hidden="true">&#9776;</span></label>
+    <nav class="nav" aria-label="Sections">
+      <a href="https://paycheckbrief.github.io/calculators/">Calculators</a>
+      <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+      <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+      <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+      <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+      <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+      <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+      <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+      <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      <a href="https://paycheckbrief.github.io/about/">About</a>
+      <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <span aria-current="page">Interest Calculator: Simple and Compound</span></nav>
+<div class="ad-slot" data-ad-slot="below-header" hidden></div>
+        <h1>Interest Calculator: Simple and Compound</h1>
+    <div class="body">
+<p class="lede">Interest can be worked out two ways. Simple interest is charged only on the original amount. Compound interest is charged on the amount plus the interest already added. Enter an amount, a yearly rate and a time, pick how interest is added, and see both results side by side.</p>
+<div class="calc" id="calc-widget">
+  <div class="calc-grid"><div><label for="n-p">Amount</label><input id="n-p" type="number" inputmode="decimal" min="0" step="100" value="10000"></div><div><label for="n-r">Interest rate, % a year</label><input id="n-r" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="5"></div><div><label for="n-y">Time, in years</label><input id="n-y" type="number" inputmode="decimal" min="0.1" max="100" step="0.1" value="10"></div><div><label for="n-c">How interest is added</label><select id="n-c"><option value="12" selected>Compound, monthly</option><option value="1">Compound, yearly</option><option value="4">Compound, quarterly</option><option value="365">Compound, daily</option><option value="simple">Simple interest</option></select></div></div>
+  <div class="calc-actions">
+    <button type="button" id="c-go" class="calc-go">Calculate the interest</button>
+    <span class="calc-hint">Press Calculate to see the result.</span>
+  </div>
+  <p class="calc-warn" id="c-note" hidden></p>
+  <div id="c-out" hidden>
+    <div class="calc-hero"><small id="o-hero-l"></small><span class="calc-big" id="o-main">&mdash;</span></div>
+    <div class="calc-out" id="o-rows" style="margin-top:12px"></div>
+    <div id="o-table"></div>
+  </div>
+  <p class="calc-note">The rate in the box is an example. Use the rate you are offered or charged. For a savings account, the effective yearly rate is the APY. Nothing you type is stored or sent. It is an estimate for planning, not financial advice.</p>
+</div>
+<script>
+(function(){
+  var SPEC={"fields": [{"id": "n-p", "k": "p", "label": "Amount", "min": 0}, {"id": "n-r", "k": "rate", "label": "Interest rate, % a year", "min": 0, "max": 100}, {"id": "n-y", "k": "years", "label": "Time, in years", "min": 0.1, "max": 100}], "selects": [{"id": "n-c", "k": "comp", "label": "How interest is added"}]};
+  function g(id){return document.getElementById(id);}
+  function money(x){var n=Math.round(x*100)/100;return (n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:(Math.abs(n)%1?2:0),maximumFractionDigits:2});}
+  function money0(x){return (x<0?'-$':'$')+Math.abs(Math.round(x)).toLocaleString('en-US');}
+  function pct(x,d){return (Math.round(x*Math.pow(10,d||2))/Math.pow(10,d||2)).toLocaleString('en-US',{maximumFractionDigits:d||2})+'%';}
+  function hide(){g('c-out').hidden=true;}
+  function compute(v,s){ 
+var P=v.p, r=v.rate/100, t=v.years, n=s.comp==='simple'?0:parseFloat(s.comp);
+var simple=P*r*t, end, kind;
+if(s.comp==='simple'){end=P+simple;kind='Simple interest';}
+else{end=P*Math.pow(1+r/n,n*t);kind='Compound interest';}
+var rows=[];var yrs=Math.ceil(t);
+for(var y=1;y<=yrs;y++){var tt=Math.min(y,t);var b=s.comp==='simple'?P*(1+r*tt):P*Math.pow(1+r/n,n*tt);rows.push([String(y),money(b),money(b-P)]);}
+var apy=s.comp==='simple'?r*100:(Math.pow(1+r/n,n)-1)*100;
+return {hero:[kind+': value at the end',money(end)],rows:[
+['Starting amount',money(P)],
+['Interest earned',money(end-P)],
+['Same amount with simple interest',money(P+simple)],
+['Extra earned by compounding',money(end-(P+simple))],
+['Effective yearly rate',pct(apy,3)]],
+table:{title:'Year by year',head:['Year','Balance','Interest so far'],rows:rows}};
+ }
+  g('c-go').addEventListener('click',function(e){
+    e.preventDefault();
+    var bad=[],missing=[],v={},s={},range=[];
+    SPEC.fields.forEach(function(f){var el=g(f.id);el.classList.remove('pb-invalid');var x=parseFloat(el.value);
+      if(isNaN(x)){bad.push(f.id);missing.push(f.label.toLowerCase());}
+      else if((f.min!==undefined&&x<f.min)||(f.max!==undefined&&x>f.max)){bad.push(f.id);range.push(f.label.toLowerCase()+' ('+(f.min!==undefined?f.min:'')+' to '+(f.max!==undefined?f.max:'')+')');}
+      v[f.k]=x;});
+    SPEC.selects.forEach(function(f){s[f.k]=g(f.id).value;});
+    var warn=g('c-note');
+    if(bad.length){
+      bad.forEach(function(i){g(i).classList.add('pb-invalid');});
+      warn.textContent=(missing.length?'Fill in: '+missing.join(', ')+'. ':'')+(range.length?'Check the range for: '+range.join(', ')+'.':'');
+      warn.hidden=false; hide(); return;
+    }
+    var r=compute(v,s);
+    if(r.error){warn.textContent=r.error;warn.hidden=false;hide();return;}
+    warn.hidden=true;
+    g('o-hero-l').textContent=r.hero[0]; g('o-main').textContent=r.hero[1];
+    g('o-rows').innerHTML=r.rows.map(function(x){return '<div class="calc-row"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>';}).join('');
+    var t=g('o-table');
+    if(r.table){t.innerHTML='<h3 style="margin-top:20px">'+r.table.title+'</h3><div class="calc-out single-col"><table class="calc-table statetable"><thead><tr>'+r.table.head.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr></thead><tbody>'+r.table.rows.map(function(row){return '<tr>'+row.map(function(c,i){return '<td data-label="'+r.table.head[i]+'">'+c+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>';}else{t.innerHTML='';}
+    g('c-out').hidden=false;
+  });
+  SPEC.fields.concat(SPEC.selects).forEach(function(f){var e=g(f.id);e.addEventListener('input',hide);e.addEventListener('change',hide);});
+})();
+</script>
+<div class="ad-slot ad-slot-inline" data-ad-slot="mid-article" hidden></div>
+<h2>Simple interest</h2><p>Simple interest is the easiest kind. You take the starting amount, multiply by the yearly rate, and multiply by the number of years. $10,000 at 5% for 10 years earns $10,000 times 0.05 times 10, which is $5,000, so the balance at the end is $15,000. Each year earns the same $500, because the interest never gets added to the base. Simple interest shows up in some short-term loans, some bonds that pay a fixed coupon, and in many textbook problems.</p><h2>Compound interest</h2><p>With compound interest, the interest that is earned is added to the balance, and the next period's interest is calculated on the larger figure. The formula is the starting amount times one plus the rate divided by the number of times interest is added each year, all raised to the number of times per year multiplied by the number of years. The same $10,000 at 5% compounded monthly for 10 years grows to $16,470.09. That is $6,470.09 of interest, which is $1,470.09 more than simple interest gives.</p><p>The longer the time and the higher the rate, the bigger the gap. Over 30 years at 5% compounded monthly, $10,000 reaches $44,677.44, while simple interest reaches $25,000. The calculator shows the extra earned by compounding as its own line so you can see the effect for your own numbers.</p><h2>How often interest is added</h2><p>The number of times a year that interest is added has a smaller effect than the rate and the time. At 5%, $10,000 for one year gives $10,500.00 compounded yearly, $10,509.45 compounded quarterly, $10,511.62 compounded monthly, and $10,512.67 compounded daily. The effective yearly rate, shown in the calculator, is the number that gathers this into a single figure. For savings accounts it is called the annual percentage yield, or APY. For 5% compounded monthly it is 5.116%.</p><h2>Where each type is used</h2><p>Savings accounts, certificates of deposit and money market accounts usually compound, often daily or monthly. Credit cards compound too, which is why unpaid balances grow quickly, and the compound interest works against you. Mortgages and car loans are usually charged interest on the declining balance each month. Some short-term personal loans, and certain bonds and notes, use simple interest. When you compare products, ask how often interest is added and whether the quoted rate is a nominal rate or an APY.</p><h2>A quick rule: doubling time</h2><p>A shortcut called the rule of 72 estimates how long compounding takes to double a sum. Divide 72 by the yearly rate in percent. At 6% the answer is 12 years, and at 9% it is 8 years. It is a rough rule of thumb, not an exact formula, and it works best for rates between about 4% and 12%. The exact figure at 6% compounded yearly is 11.9 years. Use the table under the result for the exact balance in each year. The rule also works backward for debt: a balance growing at 24% on a card doubles in about three years if nothing is paid.</p><p>The same idea explains why starting early matters. Money that compounds for 40 years at 7% grows to about 15 times the starting amount, while money that compounds for 20 years grows to about 3.9 times. The second half of the time adds far more than the first, because the growth in later years is on a bigger base.</p><h2>Interest and tax</h2><p>The IRS treats interest you receive as taxable income. Your bank or credit union reports interest of $10 or more on a Form 1099-INT. This calculator gives the interest before tax. The CD calculator on this site includes a tax rate field that shows the interest after tax.</p><h2>Interest and inflation</h2><p>A rate is a nominal figure. If prices rise by 3% a year and your savings earn 3%, your buying power has not changed. The inflation calculator on this site shows what a sum is worth after a number of years at a rate you choose. Look at the interest earned next to the inflation rate to judge the real return.</p><h2>Insurance on deposits</h2><p>Interest on a deposit account is only useful if the money is safe. The FDIC insures deposits to at least $250,000 per depositor, per ownership category, at each insured bank. Balances above that are not covered by the FDIC at that bank, so large sums may be better spread across institutions or ownership categories.</p><h2>Worked examples</h2><p>$2,500 at 4% for 3 years: simple interest is $300 and the balance is $2,800. Compounded monthly the balance is $2,818.18, a gain of $318.18. $50,000 at 6.5% for 20 years compounded yearly reaches $176,182.25 and simple interest gives $115,000.</p><h2>Common questions</h2><h3>Which is bigger, simple or compound interest?</h3><p>Compound, for any rate above zero and any time above one period. The longer the time, the larger the difference.</p><h3>What is the effective yearly rate?</h3><p>It is the rate that would give the same result if interest were added once a year. It lets you compare accounts that add interest at different intervals.</p><h3>Is the rate in the box current?</h3><p>No. It is an example only.</p><h3>Is my information saved?</h3><p>No. Everything is worked out in your browser.</p><h2>Sources</h2><ul><li><a href="https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator" target="_blank" rel="noopener noreferrer">Investor.gov, Compound Interest Calculator (U.S. Securities and Exchange Commission)</a></li><li><a href="https://www.irs.gov/taxtopics/tc403" target="_blank" rel="noopener noreferrer">IRS, Topic no. 403, Interest received</a></li><li><a href="https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance" target="_blank" rel="noopener noreferrer">FDIC, Understanding Deposit Insurance</a></li></ul></div>
+  </div>
+</section>
+<section class="related"><div class="wrap"><h2>Related calculators</h2><div class="list"><a href="https://paycheckbrief.github.io/calculators/compound-interest-calculator/"><h3>Compound Interest Calculator</h3><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/cd-calculator/"><h3>CD Calculator</h3><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/savings-goal-calculator/"><h3>Savings Goal Calculator</h3><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/inflation-calculator/"><h3>Inflation Calculator</h3><div class="meta">Calculator</div></a></div></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+        <p>Money systems that fit how you actually get paid. Practical guides for people paid weekly, every two weeks, or twice a month.</p>
+      </div>
+      <div>
+        <h3>Sections</h3>
+        <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+        <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+        <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+        <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+        <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+        <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+        <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+        <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      </div>
+      <div>
+        <h3>The site</h3>
+        <a href="https://paycheckbrief.github.io/about/">About</a>
+        <a href="https://paycheckbrief.github.io/how-we-make-money/">How we make money</a>
+        <a href="https://paycheckbrief.github.io/editorial-policy/">Editorial policy</a>
+        <a href="https://paycheckbrief.github.io/privacy/">Privacy</a>
+        <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 Paycheck Brief</span>
+      <span>General information, not financial advice.</span>
+    </div>
+  </div>
+</footer>
+
+<style>.pb-invalid{border-color:#b3261e !important;box-shadow:0 0 0 3px rgba(179,38,30,.16) !important;outline:none !important}</style>
+<script>
+(function(){
+  function clearEl(el){ el.classList.remove('pb-invalid'); el.removeAttribute('aria-invalid'); }
+  function labelOf(el){
+    var l=el.id?document.querySelector('label[for="'+el.id+'"]'):null;
+    return ((l&&l.textContent)||el.getAttribute('aria-label')||'').toLowerCase();
+  }
+  document.addEventListener('input',function(e){ var el=e.target; if(el&&el.classList&&el.classList.contains('pb-invalid')&&String(el.value).trim()!=='') clearEl(el); },true);
+  document.addEventListener('change',function(e){ var el=e.target; if(el&&el.classList&&el.classList.contains('pb-invalid')&&String(el.value).trim()!=='') clearEl(el); },true);
+  window.addEventListener('click',function(e){
+    var t=e.target; if(!t||!t.closest) return;
+    var b=t.closest('#c-go,#calc-go'); if(!b) return;
+    var box=b.closest('.calc, .calcin, form')||document;
+    var nums=Array.prototype.slice.call(box.querySelectorAll('input[type=number]'));
+    function visible(el){ return !!(el.offsetWidth||el.offsetHeight||el.getClientRects().length); }
+    var payRe=/(rate|pay|wage|salary|amount|amt|balance|target|goal|gross|price|income)/i;
+    var pay=null;
+    for(var i=0;i<nums.length;i++){ if(payRe.test(nums[i].id+' '+labelOf(nums[i]))){ pay=nums[i]; break; } }
+    if(!pay) pay=nums[0]||null;
+    var bad=[];
+    if(pay && visible(pay)){ var pv=parseFloat(pay.value); if(!(pv>0)) bad.push(pay); }
+    if(bad.length){
+      e.preventDefault(); e.stopImmediatePropagation();
+      bad.forEach(function(el){ el.classList.add('pb-invalid'); el.setAttribute('aria-invalid','true'); });
+      var o=document.getElementById('c-out'); if(o){o.hidden=true; Array.prototype.forEach.call(o.querySelectorAll('.calc-row b'),function(x){x.textContent='\u2014';}); var _hb=o.querySelector('.calc-big'); if(_hb) _hb.textContent='\u2014';}
+      var n=document.getElementById('c-note');
+      if(!n){n=document.createElement('p');n.id='c-note';n.className='calc-warn';(b.closest('.calc')||document.body).appendChild(n);}
+      n.hidden=false; n.textContent='Fill the highlighted field'+(bad.length>1?'s':'')+', then press the button to see the result.';
+      if(bad[0].focus) bad[0].focus();
+    }
+  },true);
+})();
+</script>
+<script>/*hideHintAfterRun*/
+(function(){window.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var b=t.closest('#c-go,#calc-go');if(!b)return;
+setTimeout(function(){var o=document.getElementById('c-out')||document.getElementById('calc-out');if(o&&!o.hidden){var p=b.parentNode;if(p){Array.prototype.forEach.call(p.querySelectorAll('.calc-hint'),function(h){h.style.display='none';});}}},60);},true);})();
+</script>
+</body>
+</html>

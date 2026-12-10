@@ -159,22 +159,7 @@ table:{title:'The next years, if the account grows at the rate you entered',head
     </div>
   </div>
 </footer>
-<script>
-(function(){
-  var b=document.getElementById('c-go'); if(!b) return;
-  b.addEventListener('click',function(e){
-    var empty=false;
-    document.querySelectorAll('.calc input[type=number]').forEach(function(el){ if(String(el.value).trim()==='') empty=true; });
-    if(empty){
-      e.preventDefault(); e.stopImmediatePropagation();
-      var o=document.getElementById('c-out'); if(o){o.hidden=true; Array.prototype.forEach.call(o.querySelectorAll('.calc-row b'),function(x){x.textContent='\u2014';}); var _hb=o.querySelector('.calc-big'); if(_hb) _hb.textContent='\u2014';}
-      var n=document.getElementById('c-note');
-      if(!n){ n=document.createElement('p'); n.id='c-note'; n.className='calc-warn'; b.parentNode.parentNode.appendChild(n); }
-      n.hidden=false; n.textContent='Enter your numbers above, then press the button to see the result.';
-    }
-  },true);
-})();
-</script>
+
 <style>.pb-invalid{border-color:#b3261e !important;box-shadow:0 0 0 3px rgba(179,38,30,.16) !important;outline:none !important}</style>
 <script>
 (function(){
