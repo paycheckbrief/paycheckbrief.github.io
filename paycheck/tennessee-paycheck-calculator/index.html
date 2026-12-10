@@ -104,7 +104,7 @@
         <option value="weekly">per week</option>
         <option value="biweekly" selected>every two weeks</option>
         <option value="semimonthly">twice a month</option>
-        <option value="monthly">per month</option>
+        <option value="monthly">per month</option><option value="annual">per year</option>
       </select>
     </div>
     <div id="calc-hours-wrap" style="display:none">
@@ -267,6 +267,7 @@
     else if(freq==='weekly'){gross=amt*52;periods=52;}
     else if(freq==='biweekly'){gross=amt*26;periods=26;}
     else if(freq==='semimonthly'){gross=amt*24;periods=24;}
+    else if(freq==='annual'){gross=amt;periods=1;}
     else {gross=amt*12;periods=12;}
     var premEl=document.getElementById('calc-premium');
     var premPer=premEl?(parseFloat(premEl.value)||0):0;
