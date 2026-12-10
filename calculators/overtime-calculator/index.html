@@ -173,7 +173,7 @@
       if (sd.t === 'none') { stateTax = 0; }
       else if (sd.t === 'or') {
         var po = (sd.po && (sd.po[st] || sd.po.single)) || [[50000, 8750]];
-        var cap = 0;
+        var cap = 8750;
         for (var pi = 0; pi < po.length; pi++) { if (gross >= po[pi][0]) { cap = po[pi][1]; break; } }
         var ob = Math.max(0, gross - Math.min(cap, fed) - (sd.std ? sd.std[st] : 0));
         stateTax = tax(ob, Array.isArray(sd.b) ? sd.b : (sd.b[st] || sd.b.single || []));
@@ -186,7 +186,7 @@
       }
       else if (sd.t === 'flat') { var b1 = gross; if (sd.std || sd.stdc) { b1 = Math.max(0, gross - stdv(sd, st, gross)); } b1 = Math.max(0, b1 - exAmt); stateTax = b1 * sd.r; }
       else if (sd.t === 'brk') { var br = Array.isArray(sd.b) ? sd.b : (sd.b[st] || sd.b.single || []); var b2 = gross; if (sd.std || sd.stdc) { b2 = Math.max(0, gross - stdv(sd, st, gross)); } b2 = Math.max(0, b2 - exAmt); stateTax = tax(b2, br); }
-      if (stateTax !== null && sd.c && sd.t !== 'or') { var cr = (sd.c[st] || 0) + kids * (sd.dc || 0); stateTax = Math.max(0, stateTax - cr); }
+      if (stateTax !== null && sd.c) { var cr = (sd.c[st] || 0) + kids * (sd.dc || 0); stateTax = Math.max(0, stateTax - cr); }
     }
     var net = gross - fed - ss - medTotal - (stateTax === null ? 0 : stateTax);
     return { gross: gross, fed: fed, ss: ss, medTotal: medTotal, stateTax: stateTax, net: net,
