@@ -62,16 +62,16 @@
   <div class="calc-grid">
     <div>
       <label for="r-age">Your age now</label>
-      <input id="r-age" type="number" inputmode="numeric" min="16" max="80" step="1" value="35" placeholder="35">
+      <input id="r-age" type="number" inputmode="numeric" min="16" max="80" step="1">
     </div>
     <div>
       <label for="r-retire">Age you retire</label>
-      <input id="r-retire" type="number" inputmode="numeric" min="40" max="90" step="1" value="65" placeholder="65">
+      <input id="r-retire" type="number" inputmode="numeric" min="40" max="90" step="1">
     </div>
     <div>
       <label for="r-end">Age the money has to last to</label>
-      <input id="r-end" type="number" inputmode="numeric" min="60" max="110" step="1" value="90" placeholder="90">
-      <span class="calc-hint">Plan long. Running out at 85 is the risk this models.</span>
+      <input id="r-end" type="number" inputmode="numeric" min="60" max="110" step="1">
+      <span class="calc-hint">Plan long. Running out of money early is the risk this models.</span>
     </div>
     <div>
       <label for="r-savings">Saved so far</label>
@@ -79,20 +79,20 @@
     </div>
     <div>
       <label for="r-monthly">You add, per month</label>
-      <input id="r-monthly" type="number" inputmode="decimal" min="0" step="50" value="500" placeholder="500">
+      <input id="r-monthly" type="number" inputmode="decimal" min="0" step="50">
     </div>
     <div>
       <label for="r-return">Return before retirement, % a year</label>
-      <input id="r-return" type="number" inputmode="decimal" min="0" max="20" step="0.5" value="7" placeholder="7">
+      <input id="r-return" type="number" inputmode="decimal" min="0" max="20" step="0.5">
     </div>
     <div>
       <label for="r-post">Return after retirement, % a year</label>
-      <input id="r-post" type="number" inputmode="decimal" min="0" max="20" step="0.5" value="4" placeholder="4">
+      <input id="r-post" type="number" inputmode="decimal" min="0" max="20" step="0.5">
       <span class="calc-hint">Usually lower, because the mix is safer.</span>
     </div>
     <div>
       <label for="r-inflation">Inflation, % a year</label>
-      <input id="r-inflation" type="number" inputmode="decimal" min="0" max="15" step="0.5" value="3" placeholder="3">
+      <input id="r-inflation" type="number" inputmode="decimal" min="0" max="15" step="0.5">
       <span class="calc-hint">Used to show the income in today’s money.</span>
     </div>
   </div>
@@ -122,19 +122,23 @@
     var age=parseFloat($('r-age').value), ret=parseFloat($('r-retire').value), end=parseFloat($('r-end').value);
     var sav=parseFloat($('r-savings').value), mo=parseFloat($('r-monthly').value);
     var r1=parseFloat($('r-return').value), r2=parseFloat($('r-post').value), inf=parseFloat($('r-inflation').value);
-    var bad=[];
-    if(!(age>=16&&age<=80)) bad.push('r-age');
-    if(!(ret>age&&ret<=90)) bad.push('r-retire');
-    if(!(end>ret&&end<=110)) bad.push('r-end');
-    if(!(sav>=0)) bad.push('r-savings');
-    if(!(mo>=0)) bad.push('r-monthly');
-    if(!(r1>=0&&r1<=20)) bad.push('r-return');
-    if(!(r2>=0&&r2<=20)) bad.push('r-post');
-    if(!(inf>=0&&inf<=15)) bad.push('r-inflation');
+    var bad=[], missing=[], names={'r-age':'your age now','r-retire':'the age you retire','r-end':'the age the money has to last to','r-savings':'saved so far','r-monthly':'what you add per month','r-return':'return before retirement','r-post':'return after retirement','r-inflation':'inflation'};
+    var vals={'r-age':age,'r-retire':ret,'r-end':end,'r-savings':sav,'r-monthly':mo,'r-return':r1,'r-post':r2,'r-inflation':inf};
+    Object.keys(vals).forEach(function(k){ if(isNaN(vals[k])){bad.push(k);missing.push(names[k]);} });
     var warn=$('r-warn');
+    if(!bad.length){
+      if(!(age>=16&&age<=80)) bad.push('r-age');
+      if(!(ret>age&&ret<=90)) bad.push('r-retire');
+      if(!(end>ret&&end<=110)) bad.push('r-end');
+      if(!(sav>=0)) bad.push('r-savings');
+      if(!(mo>=0)) bad.push('r-monthly');
+      if(!(r1>=0&&r1<=20)) bad.push('r-return');
+      if(!(r2>=0&&r2<=20)) bad.push('r-post');
+      if(!(inf>=0&&inf<=15)) bad.push('r-inflation');
+    }
     if(bad.length){
       bad.forEach(function(i){$(i).classList.add('pb-invalid');});
-      warn.textContent='Check the highlighted boxes: the retirement age has to be above your age now, and the plan has to run past retirement.';
+      warn.textContent=missing.length?('Fill in: '+missing.join(', ')+'.'):'Check the highlighted boxes: the retirement age has to be above your age now, and the plan has to run past retirement.';
       warn.hidden=false; $('calc-out').hidden=true; return;
     }
     warn.hidden=true;
