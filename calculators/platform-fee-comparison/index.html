@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platform Fee Comparison: PayPal, Stripe, Etsy and Square | Paycheck Brief</title>
+<meta name="description" content="Put one sale amount against PayPal, Stripe, Etsy and Square, see the fee, what you keep and the effective rate on each, and the monthly gap at your volume.">
+<link rel="canonical" href="https://paycheckbrief.github.io/calculators/platform-fee-comparison/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paycheck Brief">
+<meta property="og:title" content="Platform Fee Comparison: PayPal, Stripe, Etsy and Square | Paycheck Brief">
+<meta property="og:description" content="Put one sale amount against PayPal, Stripe, Etsy and Square, see the fee, what you keep and the effective rate on each, and the monthly gap at your volume.">
+<meta property="og:url" content="https://paycheckbrief.github.io/calculators/platform-fee-comparison/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://paycheckbrief.github.io/assets/icon-180.png">
+<meta property="og:image" content="https://paycheckbrief.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=9c4e21b7">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "What You Keep on the Same Sale: PayPal, Stripe, Etsy and Square", "url": "https://paycheckbrief.github.io/calculators/platform-fee-comparison/", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
+<script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap bar">
+    <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+    <input type="checkbox" id="navtoggle" class="navtoggle">
+    <label class="navbtn" for="navtoggle">Menu <span aria-hidden="true">&#9776;</span></label>
+    <nav class="nav" aria-label="Sections">
+      <a href="https://paycheckbrief.github.io/calculators/">Calculators</a>
+      <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+      <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+      <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+      <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+      <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+      <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+      <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+      <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      <a href="https://paycheckbrief.github.io/about/">About</a>
+      <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/calculators/">Calculators</a> <span>/</span> <a href="https://paycheckbrief.github.io/calculators/fees/">Fees &amp; platform costs</a> <span>/</span> <span aria-current="page">Platform Fee Comparison</span></nav>
+    <h1>What You Keep on the Same Sale: PayPal, Stripe, Etsy and Square</h1>
+    <div class="body">
+<p class="lede">The same $50 sale does not cost the same on PayPal, Stripe, Etsy and Square. Two of them are payment processors and two are marketplaces, so the fee difference is not a like-for-like saving: Etsy charges more because it brings the buyer. This calculator puts one sale amount against all four published fee structures, shows what you keep on each, and the monthly gap at your volume.</p>
+<div class="calc" id="compare-calc">
+  <div class="calc-grid">
+    <div>
+      <label for="cp-amount">Sale amount the buyer pays</label>
+      <input id="cp-amount" type="number" inputmode="decimal" min="0" step="0.01" value="" placeholder="50.00">
+    </div>
+    <div>
+      <label for="cp-count">Sales like this per month</label>
+      <input id="cp-count" type="number" inputmode="numeric" min="0" step="1" value="" placeholder="100">
+    </div>
+    <div>
+      <label for="cp-square">Square plan</label>
+      <select id="cp-square">
+        <option value="free">Square Free (online 3.3% + $0.30)</option>
+        <option value="plus">Square Plus (online 2.9% + $0.30)</option>
+      </select>
+    </div>
+  </div>
+  <div class="calc-actions">
+    <button type="button" id="c-go" class="calc-go">Compare the four</button>
+    <span class="calc-hint">Press Calculate to see the result.</span>
+  </div>
+  <div id="c-out" hidden>
+    <div class="calc-hero"><small>Most left after fees</small><span class="calc-big" id="cp-hero">&mdash;</span></div>
+    <div class="tablewrap" style="margin-top:14px">
+      <table>
+        <thead><tr><th>Platform</th><th>Fees</th><th>You keep</th><th>Rate</th></tr></thead>
+        <tbody id="cp-body"></tbody>
+      </table>
+    </div>
+    <div class="calc-out" style="margin-top:12px">
+      <div class="calc-row"><span>Difference between best and worst, per sale</span><b id="cp-gap">&mdash;</b></div>
+      <div class="calc-row"><span>Difference over a year at your volume</span><b id="cp-gapyr">&mdash;</b></div>
+      <div class="calc-row"><span>Fees per month on the cheapest rail</span><b id="cp-bestmo">&mdash;</b></div>
+      <div class="calc-row"><span>Fees per month on the dearest rail</span><b id="cp-worstmo">&mdash;</b></div>
+    </div>
+  </div>
+  <p class="calc-warn" id="c-note" hidden></p>
+  <p class="calc-note">Every rate is a published US rate read on December 10, 2026, and each is linked in Sources below. Etsy is modelled with no Offsite Ads and no shipping charge, so it is the cheapest possible Etsy sale.</p>
+</div>
+<h2>How this is calculated</h2>
+<p>Each platform's own published rate is applied to the same sale amount. Stripe and Square charge a percentage plus a fixed fee. PayPal Checkout charges a higher percentage plus a larger fixed fee. Etsy charges a 6.5% transaction fee plus payment processing at 3% + $0.25 plus a 20 cent listing fee, which is the cheapest possible Etsy order: no shipping charge, no Offsite Ads, and a listing renewal paid on the sale.</p>
+<p>Methodology: the comparison is deliberately narrow. It uses one sale, one price, the standard published rate for each platform, and no add-ons. It does not model international cards, currency conversion, disputes, subscriptions, Etsy's regulatory operating fee, or Square's in-person rate, because none of those apply to the same sale in the same way. The point is to show the shape of each fee structure on the same number, not to declare a winner: Etsy's higher fee is the price of its buyers, and the processor rates apply to buyers you found yourself.</p>
+
+<h2>Why the cheapest rail is not automatically the best decision</h2>
+<p>On a $50 sale, Stripe keeps $48.25, Square on its free plan keeps $48.05, PayPal Checkout keeps $47.76, and Etsy keeps $44.80 once the transaction, processing and listing fees are all counted. The spread between Stripe and Etsy is $3.45, which is about 7% of the sale. If Etsy brings the buyer and Stripe requires you to spend $8 on ads to find one, Etsy is cheaper in practice despite charging more. If you already have the buyer, paying a marketplace fee is money you did not need to spend.</p>
+<p>That is the honest way to read this table: it prices the rail, not the acquisition. Use it to see what each channel costs you on the same ticket, then add the cost of getting the buyer to the cheaper rail.</p>
+
+<h3>Small tickets change the ranking</h3>
+<p>At $5, the fixed fees dominate. Stripe takes 45 cents (8.9%), Square's free plan takes 47 cents (9.3%), PayPal Checkout takes 66 cents (13.3%), and Etsy takes 93 cents (18.5%) once the listing and processing fees are counted. The order of the four stays the same, but the gap between the cheapest and the most expensive grows from 6.9% of the sale at $50 to 9.6% at $5, which is why very small items are hard to sell profitably on any rail with a fixed fee.</p>
+
+<h3>Square's two online rates</h3>
+<p>Square publishes 3.3% + $0.30 for online payments on its free plan and 2.9% + $0.30 on its paid plan, with in-person rates of 2.6% + 15 cents and 2.5% + 15 cents respectively. If most of your volume is in person, Square's structure is cheaper than a card processor's per-transaction rate, and the calculator's online comparison understates it. Switch the plan selector to see the online difference between the two Square tiers.</p>
+
+<h3>Where the monthly number comes from</h3>
+<p>Fees per month multiply the per-sale fee by the sales you enter, which assumes every sale is the same size on the same platform. Real volume mixes ticket sizes, and the fixed fee makes the average effective rate worse than the rate on your best-selling price. If your mix is wide, run this calculator at your median order value rather than your average.</p>
+
+<h3>What to do with the difference</h3>
+<p>If the gap between two rails is $2,000 a year at your volume, that is the budget you can spend on acquisition before the cheaper rail stops being cheaper. That is the number worth acting on: not the headline percentage, but the annual difference divided by the number of extra sales you would need to find yourself.</p>
+
+<h2>Sources</h2>
+<p>Stripe, <a href="https://stripe.com/pricing">Pricing &amp; fees</a>: 2.9% + $0.30 domestic cards. Read December 10, 2026.</p>
+<p>PayPal, <a href="https://www.paypal.com/us/webapps/mpp/merchant-fees">Merchant fees</a>: 3.49% + $0.49 for PayPal Checkout, $0.49 US dollar fixed fee. Read December 10, 2026.</p>
+<p>Etsy, <a href="https://www.etsy.com/legal/fees/">Fees &amp; Payments Policy</a> and <a href="https://www.etsy.com/legal/etsy-payments/">Etsy Payments Policy</a>: 6.5% transaction fee, $0.20 listing, 3% + $0.25 US processing. Read December 10, 2026.</p>
+<p>Square, <a href="https://squareup.com/us/en/pricing">Pricing</a>: 3.3% + $0.30 online on the free plan, 2.9% + $0.30 online on the paid plan. Read December 10, 2026.</p>
+
+<p class="calc-note">By Mohamed Ahmed &middot; Updated December 10, 2026. Every rate in this comparison is published by the platform it belongs to and linked above.</p>
+<script>
+(function(){
+  function v(id){return document.getElementById(id);}
+  function money(n){var s=Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');return (n<0?'-$':'$')+s;}
+  function set(id,t){var e=v(id); if(e) e.textContent=t;}
+  function run(){
+    var amt=parseFloat(v('cp-amount').value), count=parseFloat(v('cp-count').value);
+    var sq=v('cp-square').value, out=v('c-out'), note=v('c-note');
+    if(isNaN(amt)||amt<=0||isNaN(count)||count<0){
+      if(out) out.hidden=true;
+      if(note){note.hidden=false; note.textContent='Enter the sale amount and how many sales you make a month, then press the button.';}
+      return;
+    }
+    if(note) note.hidden=true;
+    var rows=[
+      ['Stripe (card)', amt*0.029+0.30],
+      ['PayPal Checkout', amt*0.0349+0.49],
+      ['Etsy (no Offsite Ads)', 0.065*amt+0.03*amt+0.25+0.20],
+      [sq==='plus'?'Square Plus (online)':'Square Free (online)', sq==='plus'?amt*0.029+0.30:amt*0.033+0.30]
+    ];
+    var body=v('cp-body'); body.innerHTML='';
+    var best=null, worst=null;
+    rows.forEach(function(r){
+      var fee=r[1], net=amt-fee;
+      if(best===null||net>best[1]) best=[r[0],net];
+      if(worst===null||net<worst[1]) worst=[r[0],net];
+      var tr=document.createElement('tr');
+      tr.innerHTML='<td>'+r[0]+'</td><td>'+money(fee)+'</td><td>'+money(net)+'</td><td>'+((fee/amt)*100).toFixed(2)+'%</td>';
+      body.appendChild(tr);
+    });
+    set('cp-hero',best[0]+' \u00b7 '+money(best[1]));
+    var gap=best[1]-worst[1];
+    set('cp-gap',money(gap));
+    set('cp-gapyr',money(gap*count*12));
+    var bestFee=amt-best[1], worstFee=amt-worst[1];
+    set('cp-bestmo',money(bestFee*count));
+    set('cp-worstmo',money(worstFee*count));
+    if(out){out.hidden=false; if(out.scrollIntoView) out.scrollIntoView({block:'nearest'});}
+    var h=document.querySelector('.calc-hint'); if(h) h.style.display='none';
+  }
+  var b=v('c-go'); if(b) b.addEventListener('click',function(e){e.preventDefault(); run();});
+})();
+</script>    </div>
+  </div>
+</section>
+<section class="related"><div class="wrap"><h2>The calculators behind this comparison</h2><div class="list"><a href="https://paycheckbrief.github.io/calculators/paypal-fee-calculator/"><h3>PayPal Fee Calculator: 3.49% + $0.49</h3><p>The full PayPal breakdown, including the international surcharge and the reverse price.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/stripe-fee-calculator/"><h3>Stripe Fee Calculator: 2.9% + 30&cent; and What You Net</h3><p>Cards, ACH with its $5 cap, and Affirm, with monthly volume costs.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/etsy-fee-calculator/"><h3>Etsy Fee Calculator: 6.5%, Processing and Offsite Ads</h3><p>Etsy's four fees stacked on one sale, with profit after cost of goods.</p><div class="meta">Calculator</div></a></div></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+        <p>Money systems that fit how you actually get paid. Practical guides for people paid weekly, every two weeks, or twice a month.</p>
+      </div>
+      <div>
+        <h3>Sections</h3>
+        <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+        <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+        <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+        <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+        <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+        <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+        <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+        <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      </div>
+      <div>
+        <h3>The site</h3>
+        <a href="https://paycheckbrief.github.io/about/">About</a>
+        <a href="https://paycheckbrief.github.io/how-we-make-money/">How we make money</a>
+        <a href="https://paycheckbrief.github.io/editorial-policy/">Editorial policy</a>
+        <a href="https://paycheckbrief.github.io/privacy/">Privacy</a>
+        <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 Paycheck Brief</span>
+      <span>General information, not financial advice.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
