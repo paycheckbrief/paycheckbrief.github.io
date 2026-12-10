@@ -116,13 +116,49 @@
   f.addEventListener('input',function(){if(!out.hidden)run();});
 })();
 </script>
-  <h2>Zwei Teile, zwei Logiken</h2>
-  <p>Der Hubraumanteil ist linear: mehr Kubikzentimeter, mehr Steuer, ohne Obergrenze. Der CO2-Anteil beginnt erst bei 95 Gramm je Kilometer und steigt dann in Stufen &mdash; ein Auto mit 120 g zahlt also nur f&uuml;r 25 Gramm, ein Auto mit 200 g f&uuml;r 105 Gramm zu einem h&ouml;heren Satz. Deshalb ist ein kleiner Turbo mit niedrigem Verbrauch oft deutlich g&uuml;nstiger als ein gro&szlig;er Saugmotor mit &auml;hnlicher Leistung.</p>
-  <p>Diesel zahlt beim Hubraum fast das F&uuml;nffache, hat daf&uuml;r in der Regel niedrigere CO2-Werte. Ob sich das rechnet, h&auml;ngt an Fahrleistung und Hubraum: bei 1.600 cm&sup3; sind es 120 Euro Unterschied im Jahr allein beim Hubraum.</p>
-  <h2>Was hier nicht gerechnet wird</h2>
-  <p>Reine Elektrofahrzeuge, Fahrzeuge mit Erstzulassung vor 2021 (andere CO2-Freigrenzen und Hubraums&auml;tze), Wohnmobile, Motorr&auml;der und die Umschreibung auf einen anderen Halter. Wer ein Auto zulassen will, bekommt den verbindlichen Bescheid vom Zoll, der die Kfz-Steuer seit 2014 verwaltet.</p>
-  <p>Weiter: <a href="https://paycheckbrief.github.io/de/firmenwagenrechner/">Firmenwagenrechner</a>, <a href="https://paycheckbrief.github.io/de/nettolohn-rechner/">Nettolohn-Rechner</a>.</p>
-  <div class="sources">
+  <h2>Was der Kfz-Steuer-Rechner ausrechnet</h2>
+  <p>Er rechnet die jährliche Kraftfahrzeugsteuer eines Pkw, der ab dem 1. Januar 2021 erstmals zugelassen wurde, aus zwei Teilen: einem Hubraumanteil und einem CO2-Anteil. Ausgegeben werden beide Teile, die Jahressteuer, der Monatsbetrag und der Anteil, den der CO2-Teil an der Steuer hat.</p>
+  <p>Der Hubraumanteil ist linear: je angefangene 100 Kubikzentimeter 2 Euro bei Fremdzündung, 9,50 Euro bei Selbstzündung (Diesel). Der CO2-Anteil beginnt erst über 95 Gramm pro Kilometer und steigt dann in Stufen: die ersten 20 Gramm darüber mit 2 Euro je Gramm, die nächsten mit 2,20 Euro, danach weiter gestaffelt bis 4 Euro. Der Gesamtbetrag wird auf volle Euro abgerundet.</p>
+  <p><strong>Was der Rechner nicht ausrechnet:</strong> die Steuer für Fahrzeuge, die vor dem 1. Januar 2021 zugelassen wurden (dort gilt der alte, reine Hubraumtarif), Wohnmobile und Motorräder, eine Steuerbefreiung oder Ermäßigung nach § 3 KraftStG, die Aufteilung auf Halterwechsel im Jahr, Saisonkennzeichen und die Steuer für reine Elektrofahrzeuge, die bis zum Ablauf der Befreiung null beträgt.</p>
+
+  <h2>Woher die Zahlen kommen</h2>
+  <p>Die Sätze stehen in § 9 Abs. 1 Nr. 2 des Kraftfahrzeugsteuergesetzes: 2 Euro je 100 Kubikzentimeter bei Fremdzündung, 9,50 Euro bei Selbstzündung, dazu der CO2-Anteil in Stufen ab 95 Gramm pro Kilometer. Gelesen am 10. Dezember 2026 auf gesetze-im-internet.de, Link unter Quellen.</p>
+  <p>Die 95 Gramm sind der Freibetrag: Bis dahin fällt kein CO2-Anteil an, darüber wird jedes Gramm besteuert. Wer ein Auto mit 120 Gramm fährt, zahlt also für 25 Gramm. Das erklärt, warum zwei Fahrzeuge mit gleichem Hubraum unterschiedlich teuer sein können.</p>
+  <p>Die Erstzulassung entscheidet, welcher Tarif gilt. Fahrzeuge mit Erstzulassung bis 31. Dezember 2020 werden weiter nach Hubraum allein besteuert, Fahrzeuge ab 2021 nach Hubraum plus CO2. Der Rechner bildet den neueren Tarif ab.</p>
+
+  <h2>Ein Beispiel Schritt für Schritt</h2>
+  <p>Angenommen werden 1'600 Kubikzentimeter Hubraum, Fremdzündung und 120 Gramm CO2 pro Kilometer.</p>
+  <p><strong>Schritt 1, Hubraum:</strong> 1'600 Kubikzentimeter sind 16 angefangene 100er, also 16 × 2 Euro = 32 Euro.</p>
+  <p><strong>Schritt 2, CO2 über dem Freibetrag:</strong> 120 − 95 = 25 Gramm.</p>
+  <p><strong>Schritt 3, CO2-Anteil:</strong> die ersten 20 Gramm mit 2 Euro = 40 Euro, die restlichen 5 Gramm mit 2,20 Euro = 11 Euro, zusammen 51 Euro.</p>
+  <p><strong>Schritt 4, Jahressteuer:</strong> 32 + 51 = 83 Euro.</p>
+  <p><strong>Schritt 5, Monatsbetrag:</strong> 83 ÷ 12 = 6,92 Euro.</p>
+  <p><strong>Schritt 6, CO2-Anteil an der Steuer:</strong> 51 ÷ 83 = 61 Prozent.</p>
+  <p>Die letzte Zahl ist die interessanteste: Bei diesem Fahrzeug kommt fast zwei Drittel der Steuer aus dem CO2-Teil, nicht aus dem Hubraum. Wer ein sparsameres Auto mit 100 Gramm fährt, zahlt nur für 5 Gramm CO2, also 10 Euro, und kommt auf 42 Euro im Jahr.</p>
+
+  <h2>Fünf Fehler, die immer wieder passieren</h2>
+  <p><strong>Erstens:</strong> den alten Tarif anwenden. Für Fahrzeuge ab 2021 gilt Hubraum plus CO2.</p>
+  <p><strong>Zweitens:</strong> den CO2-Anteil ab dem ersten Gramm rechnen. Die ersten 95 Gramm sind frei.</p>
+  <p><strong>Drittens:</strong> einen einheitlichen Satz je Gramm annehmen. Der Satz steigt in Stufen.</p>
+  <p><strong>Viertens:</strong> den Diesel-Satz von 9,50 Euro bei einem Benziner ansetzen. Er gilt nur bei Selbstzündung.</p>
+  <p><strong>Fünftens:</strong> die Abrundung auf volle Euro vergessen, die der Gesetzgeber vorschreibt.</p>
+
+  <h2>Häufige Fragen</h2>
+  <h3>Warum zahlt ein Diesel mehr?</h3>
+  <p>Weil der Hubraumanteil bei Selbstzündung 9,50 Euro je 100 Kubikzentimeter beträgt statt 2 Euro.</p>
+  <h3>Gilt der Rechner für ältere Autos?</h3>
+  <p>Nein. Fahrzeuge mit Erstzulassung bis Ende 2020 werden nach dem alten Tarif besteuert, der nur den Hubraum kennt.</p>
+  <h3>Zahlen Elektroautos Kfz-Steuer?</h3>
+  <p>Für reine Elektrofahrzeuge gilt eine Befreiung mit Frist; danach wird nach Gewicht besteuert. Der Rechner bildet diesen Fall nicht ab.</p>
+  <h3>Wird die Steuer jährlich abgebucht?</h3>
+  <p>Ja, sie wird für ein Jahr im Voraus festgesetzt und abgebucht. Der Monatsbetrag hier ist nur eine Rechenhilfe.</p>
+  <h3>Was passiert bei einem Halterwechsel?</h3>
+  <p>Die Steuer wird für die Zeit der Zulassung anteilig erhoben. Der Rechner zeigt den Jahresbetrag.</p>
+  <h3>Wo finde ich meinen CO2-Wert?</h3>
+  <p>In der Zulassungsbescheinigung Teil I, Feld V.7, oder in den Fahrzeugdaten des Herstellers.</p>
+
+  <h2>Weiterrechnen</h2>
+  <p>Was ein Firmenwagen an geldwertem Vorteil kostet, zeigt der <a href="https://paycheckbrief.github.io/de/firmenwagenrechner/">Firmenwagenrechner</a>. Was vom Lohn nach Steuern bleibt: <a href="https://paycheckbrief.github.io/de/">Nettolohn-Rechner</a>. Die Einkommensteuer: <a href="https://paycheckbrief.github.io/de/einkommensteuer-rechner/">Einkommensteuer-Rechner</a>. Alle deutschen Rechner: <a href="https://paycheckbrief.github.io/calculators/#de">Deutschland</a>.</p>
 <h2 id="sources">Quellen</h2>
 <ul>
   <li>&sect; 9 Abs. 1 Nr. 2 KraftStG, Steuersatz: ab Erstzulassung 1. Januar 2021 je 100 Kubikzentimeter 2 Euro (Fremdz&uuml;ndung) oder 9,50 Euro (Selbstz&uuml;ndung), dazu je Gramm CO2 &uuml;ber 95 g/km gestaffelt 2,00 bis 4,00 Euro &mdash; <a href="https://www.gesetze-im-internet.de/kraftstg/%5F%5F9.html" rel="nofollow" target="_blank">gesetze-im-internet.de</a></li>

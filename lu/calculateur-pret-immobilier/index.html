@@ -112,17 +112,52 @@
   f.addEventListener('input',function(){if(!out.hidden)run();});
 })();
 </script>
-  <h2>Ce que le calcul montre</h2>
-  <p>La mensualit&eacute; est ce que la banque pr&eacute;l&egrave;ve. Les int&eacute;r&ecirc;ts sont le prix du cr&eacute;dit: sur 400.000 euros &agrave; 3,5 pour cent sur 25 ans, ils repr&eacute;sentent plus de la moiti&eacute; de ce qui est rembours&eacute;. La dur&eacute;e et le taux sont les deux leviers, et la dur&eacute;e est celui qui se n&eacute;gocie le plus facilement.</p>
-  <h2>Ce qui n&rsquo;est pas dans le calcul</h2>
-  <p>Les droits d&rsquo;enregistrement, les frais de notaire, l&rsquo;assurance solde restant d&ucirc; et les frais de dossier. Ce sont des co&ucirc;ts r&eacute;els de l&rsquo;achat, mais ils d&eacute;pendent du dossier et du bien, et cette page ne les estime pas.</p>
-  <h2>Questions fr&eacute;quentes</h2>
-  <p><strong>Taux fixe ou variable?</strong> Le taux fixe donne une mensualit&eacute; connue pour toute la dur&eacute;e; le variable suit le march&eacute; et peut monter. Le calculateur suppose un taux fixe.</p>
-  <p><strong>Peut-on rembourser par anticipation?</strong> Cela d&eacute;pend du contrat: certains pr&ecirc;ts pr&eacute;voient une indemnit&eacute; de remploi, d&rsquo;autres non. &Agrave; v&eacute;rifier avant de signer.</p>
-  <p>Voir aussi: <a href="https://paycheckbrief.github.io/lu/calculateur-salaire-net/">calculateur de salaire net</a> et <a href="https://paycheckbrief.github.io/lu/60000-euros-brut-net/">60.000 euros brut net</a>.</p>
-  <div class="sources">
+  <h2>Ce que le calculateur calcule</h2>
+  <p>Il calcule la mensualité d’un crédit immobilier à taux fixe, les intérêts payés sur toute la durée et la part que ces intérêts représentent dans le coût total. Il rapporte aussi le capital emprunté au prix du bien pour donner la quotepart d’apport.</p>
+  <p>La mensualité suit la formule de l’annuité : mensualité = capital × i ÷ (1 − (1 + i)<sup>−n</sup>), avec i = taux annuel ÷ 12 et n = durée en mois. Le capital emprunté est le prix du bien moins l’apport. Chaque mensualité contient une part d’intérêts qui diminue et une part de capital qui augmente, alors que le montant versé reste identique.</p>
+  <p><strong>Ce qui n’est pas dans le calcul :</strong> les frais d’acte notarié et de transcription, les droits d’enregistrement, les frais de dossier et de garantie, l’assurance solde restant dû, les intéréts intercalaires pendant la construction, la taxe foncière annuelle et l’évolution du taux après la période fixe. Il ne calcule pas non plus le taux annuel effectif global, qui intègre ces frais et permet de comparer deux offres.</p>
+
+  <h2>D’où viennent les chiffres</h2>
+  <p>Ce calculateur n’utilise aucun taux légal. Le taux, la durée et l’apport sont vos données ; le taux est une condition de marché qui dépend de la banque, de la durée et du profil. Le calcul lui-même est arithmétique : la formule de l’annuité avec intérêts composés mensuels, vérifiée le 10 décembre 2026 contre les valeurs utilisées sur cette page.</p>
+  <p>La quotepart d’apport de 20 pour cent n’est pas une règle légale mais une pratique des banques luxembourgeoises : la plupart demandent un apport personnel d’au moins 20 pour cent du prix, et les frais d’acte s’ajoutent, généralement payés sur fonds propres. Un apport plus faible est parfois possible avec une garantie ou une assurance, mais il coûte plus cher.</p>
+  <p>Pour comparer deux offres, demandez toujours le taux annuel effectif global : il inclut les frais et donne une base commune, alors que le taux nominal seul avantage l’offre qui cache ses frais ailleurs.</p>
+
+  <h2>Un exemple étape par étape</h2>
+  <p>Prenons un bien à 480 000 euros, un apport de 80 000 euros, un taux de 3,5 pour cent et 25 ans.</p>
+  <p><strong>Étape 1, capital emprunté :</strong> 480 000 − 80 000 = 400 000 euros.</p>
+  <p><strong>Étape 2, taux mensuel :</strong> 3,5 pour cent par an, soit 0,29167 pour cent par mois (facteur 0,0029167).</p>
+  <p><strong>Étape 3, mensualité :</strong> 400 000 × 0,0029167 ÷ (1 − 1,0029167<sup>−300</sup>) = 2 002,49 euros.</p>
+  <p><strong>Étape 4, intérêts totaux :</strong> 2 002,49 × 300 = 600 748,28 euros de coût total, dont 200 748,28 euros d’intérêts.</p>
+  <p><strong>Étape 5, part des intérêts :</strong> 200 748,28 ÷ 600 748,28 = 33,4 pour cent.</p>
+  <p><strong>Étape 6, quotepart d’apport :</strong> 80 000 ÷ 480 000 = 16,7 pour cent, donc sous les 20 pour cent habituels.</p>
+  <p>La dernière étape est celle qui compte pour le dossier : avec 16,7 pour cent, il manque de l’apport pour atteindre la pratique courante. Chaque 10 000 euros d’apport supplémentaire réduit le capital emprunté, donc les intérêts de toute la durée, et la mensualité d’environ 50 euros sur 25 ans à 3,5 pour cent.</p>
+
+  <h2>Cinq erreurs fréquentes</h2>
+  <p><strong>Un :</strong> comparer les offres sur le taux nominal. Seul le taux annuel effectif global inclut les frais.</p>
+  <p><strong>Deux :</strong> oublier les frais d’acte et d’enregistrement, qui doivent sortir des fonds propres et non du crédit.</p>
+  <p><strong>Trois :</strong> calculer la mensualité sans l’assurance solde restant dû, souvent exigée et payée en plus.</p>
+  <p><strong>Quatre :</strong> ignorer ce qui se passe après la période à taux fixe : le capital restant est refinancé au taux du marché.</p>
+  <p><strong>Cinq :</strong> choisir une durée plus longue uniquement pour baisser la mensualité, sans regarder le coût total.</p>
+
+  <h2>Questions fréquentes</h2>
+  <h3>Quel apport faut-il au Luxembourg ?</h3>
+  <p>En pratique, les banques demandent environ 20 pour cent du prix, hors frais d’acte. Un apport plus faible est parfois accepté avec une garantie, à des conditions moins favorables.</p>
+  <h3>La mensualité comprend-elle l’assurance ?</h3>
+  <p>Non. L’assurance solde restant dû est facturée séparément, souvent par période de plusieurs années.</p>
+  <h3>Pourquoi les intérêts représentent-ils un tiers du coût total ?</h3>
+  <p>Parce que sur 25 ans, chaque mensualité paie des intérêts sur le capital encore dû. Plus la durée est longue, plus cette part augmente.</p>
+  <h3>Que se passe-t-il après la période fixe ?</h3>
+  <p>Le capital restant est refinancé au taux du marché. Si les taux montent, la mensualité augmente à durée égale.</p>
+  <h3>Peut-on rembourser par anticipation ?</h3>
+  <p>Cela dépend du contrat : un remboursement anticipé peut entraîner une indemnité. La clause figure dans l’offre de crédit.</p>
+  <h3>Le calcul vaut-il aussi pour un investissement locatif ?</h3>
+  <p>Pour la mensualité et les intérêts, oui. Pour la fiscalité et les loyers, non : ils ne sont pas dans ce calcul.</p>
+
+  <h2>Pour aller plus loin</h2>
+  <p>Ce qu’il reste du salaire après cotisations et impôt détermine la mensualité possible : <a href="https://paycheckbrief.github.io/lu/calculateur-salaire-net/">calculateur de salaire net</a>. L’impôt sur le revenu : <a href="https://paycheckbrief.github.io/lu/calculateur-impot-revenu/">calculateur d’impôt</a>. Pour l’épargne qui accompagne le crédit : <a href="https://paycheckbrief.github.io/lu/calculateur-interets-epargne/">calculateur d’intérêts d’épargne</a>. Tous les calculateurs : <a href="https://paycheckbrief.github.io/calculators/#lu">Luxembourg</a>.</p>
 <h2 id="sources">Sources</h2>
 <ul>
+  <li>Le calcul est arithm&eacute;tique : formule de l&rsquo;annuit&eacute; avec int&eacute;r&ecirc;ts compos&eacute;s mensuels. Aucun taux l&eacute;gal n&rsquo;est utilis&eacute; ; le taux, la dur&eacute;e et l&rsquo;apport sont des donn&eacute;es saisies. Les frais d&rsquo;acte, de dossier, d&rsquo;assurance et l&rsquo;indemnit&eacute; de remboursement anticip&eacute; ne sont pas inclus.</li>
 </ul>
 <p class="calc-hint">Tous les montants de cette page ont &eacute;t&eacute; lus dans ces sources le 10 d&eacute;cembre 2026.</p>
 </div>

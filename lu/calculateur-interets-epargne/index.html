@@ -110,13 +110,48 @@
   f.addEventListener('input',function(){if(!out.hidden)run();});
 })();
 </script>
-  <h2>La retenue de 20 pour cent</h2>
-  <p>Le Luxembourg applique une retenue &agrave; la source lib&eacute;ratoire de 20 pour cent sur certains int&eacute;r&ecirc;ts de l&rsquo;&eacute;pargne mobili&egrave;re pay&eacute;s par un agent payeur &eacute;tabli au Grand-Duch&eacute; &agrave; des personnes physiques r&eacute;sidentes. Lib&eacute;ratoire veut dire que le contribuable n&rsquo;a plus rien &agrave; payer sur ces int&eacute;r&ecirc;ts: la retenue solde l&rsquo;imp&ocirc;t.</p>
-  <p>Concr&egrave;tement, un taux de 2,5 pour cent brut donne 2 pour cent net. C&rsquo;est le chiffre &agrave; comparer entre deux offres, parce que l&rsquo;affichage commercial est toujours brut.</p>
-  <h2>Ce que le calcul ne fait pas</h2>
-  <p>Il ne tient pas compte de l&rsquo;inflation, ni des int&eacute;r&ecirc;ts d&rsquo;un compte &eacute;tranger, qui suivent d&rsquo;autres r&egrave;gles. Il suppose un taux constant, ce qui n&rsquo;est vrai que pour un d&eacute;p&ocirc;t &agrave; terme fixe.</p>
-  <p>Voir aussi: <a href="https://paycheckbrief.github.io/lu/calculateur-salaire-net/">salaire net</a>, <a href="https://paycheckbrief.github.io/lu/calculateur-impot-revenu/">imp&ocirc;t sur le revenu</a>.</p>
-  <div class="sources">
+  <h2>Ce que le calculateur calcule</h2>
+  <p>Il calcule ce que devient une épargne composée d’un capital de départ et d’un versement mensuel, sur un nombre d’années donné, avec intérêts composés. Il affiche le total versé, les intérêts bruts, le capital avant retenue, la retenue libératoire de 20 pour cent et le capital net.</p>
+  <p>La retenue s’applique aux intérêts, pas au capital versé. C’est la différence essentielle avec l’impôt sur le revenu : la banque prélève 20 pour cent sur les intérêts au moment où ils sont payés, et cette retenue est libératoire, c’est-à-dire que ces intérêts ne sont plus imposés ensuite.</p>
+  <p><strong>Ce que le calcul ne fait pas :</strong> il ne tient pas compte d’une baisse du taux en cours de route, alors que les taux d’épargne sont variables ; il n’inclut ni frais de tenue de compte ni prime, ni l’inflation, qui réduit le pouvoir d’achat du capital final. Il ne traite pas non plus les produits d’assurance-vie ou les plans d’épargne-pension, qui suivent d’autres règles fiscales.</p>
+
+  <h2>D’où viennent les chiffres</h2>
+  <p>Le taux est votre donnée : il n’existe pas de taux légal pour l’épargne, chaque banque fixe le sien et peut le modifier. Le calculateur suppose donc un taux constant, ce qui est l’hypothèse la plus favorable.</p>
+  <p>Les 20 pour cent viennent de la retenue à la source libératoire sur certains intérèts de l’épargne mobilière, prévue par la loi RELIBI et documentée par l’Administration des contributions directes. Elle s’applique aux intérêts payés par un agent payeur établi au Luxembourg à des personnes physiques résidentes. Les valeurs de cette page ont été lues le 10 décembre 2026, le lien figure sous Sources.</p>
+  <p>Le caractère libératoire est ce qui rend la retenue intéressante à comprendre : elle clôt le sujet fiscal pour ces intérêts, au lieu de les faire réapparaître dans la déclaration.</p>
+
+  <h2>Un exemple étape par étape</h2>
+  <p>Prenons 15 000 euros de départ, 300 euros par mois, un taux de 2,5 pour cent et 10 ans.</p>
+  <p><strong>Étape 1, versements :</strong> 15 000 + 300 × 120 = 51 000 euros.</p>
+  <p><strong>Étape 2, intérêts bruts :</strong> les intérêts composés sur le capital et les versements donnent 9 106,96 euros, soit un capital de 60 106,96 euros.</p>
+  <p><strong>Étape 3, retenue :</strong> 20 pour cent de 9 106,96 = 1 821,39 euros.</p>
+  <p><strong>Étape 4, intérêts nets :</strong> 9 106,96 − 1 821,39 = 7 285,56 euros.</p>
+  <p><strong>Étape 5, capital net :</strong> 51 000 + 7 285,56 = 58 285,56 euros.</p>
+  <p>Ce que l’exemple montre : sur 51 000 euros versés, l’épargne produit environ 7 300 euros nets en dix ans. Le capital de départ et les versements représentent 88 pour cent du résultat ; les intérêts ne sont qu’un complément.</p>
+
+  <h2>Cinq erreurs fréquentes</h2>
+  <p><strong>Un :</strong> croire que le taux d’épargne est garanti dix ans. Il est variable et peut baisser.</p>
+  <p><strong>Deux :</strong> appliquer les 20 pour cent au capital au lieu des intérêts. Seuls les intérêts sont retenus.</p>
+  <p><strong>Trois :</strong> oublier que la retenue est libératoire : il n’y a pas de seconde imposition à prévoir.</p>
+  <p><strong>Quatre :</strong> ignorer l’inflation, qui peut rendre le rendement réel négatif malgré un solde qui augmente.</p>
+  <p><strong>Cinq :</strong> regarder le capital final sans regarder le total versé : la majeure partie vient de l’épargne, pas du rendement.</p>
+
+  <h2>Questions fréquentes</h2>
+  <h3>La retenue de 20 pour cent est-elle définitive ?</h3>
+  <p>Oui, elle est libératoire : les intérêts retenus ne sont plus imposés ensuite.</p>
+  <h3>S’applique-t-elle à tous les intérêts ?</h3>
+  <p>Elle s’applique aux intérêts de l’épargne mobilière payés par un agent payeur établi au Luxembourg à des personnes physiques résidentes. Les produits d’assurance et certains placements suivent d’autres règles.</p>
+  <h3>Et si ma banque est étrangère ?</h3>
+  <p>La retenue luxembourgeoise ne s’applique pas de la même manière. Renseignez-vous auprès de l’établissement : le traitement fiscal dépend du pays du payeur.</p>
+  <h3>Le calculateur inclut-il les frais de compte ?</h3>
+  <p>Non. Des frais de tenue de compte ou des frais de versement réduisent le résultat et ne sont pas pris en compte.</p>
+  <h3>Que se passe-t-il si je retire avant la fin ?</h3>
+  <p>Le calcul suppose que l’épargne reste placée jusqu’au bout. Un retrait anticipé réduit les intérêts composés.</p>
+  <h3>Peut-on utiliser ce calcul pour un plan d’épargne-pension ?</h3>
+  <p>Non. L’épargne-pension et l’assurance-vie ont leurs propres règles fiscales et ne relèvent pas de la retenue libératoire décrite ici.</p>
+
+  <h2>Pour aller plus loin</h2>
+  <p>Combien il reste du salaire pour épargner : <a href="https://paycheckbrief.github.io/lu/calculateur-salaire-net/">calculateur de salaire net</a>. L’impôt sur le revenu : <a href="https://paycheckbrief.github.io/lu/calculateur-impot-revenu/">calculateur d’impôt</a>. Le crédit immobilier qui absorbe l’épargne : <a href="https://paycheckbrief.github.io/lu/calculateur-pret-immobilier/">calculateur de prêt immobilier</a>. Tous les calculateurs : <a href="https://paycheckbrief.github.io/calculators/#lu">Luxembourg</a>.</p>
 <h2 id="sources">Sources</h2>
 <ul>
   <li>Administration des contributions directes, retenue &agrave; la source lib&eacute;ratoire de 20 pour cent sur certains int&eacute;r&eacute;s de l&rsquo;&eacute;pargne mobili&egrave;re pay&eacute;s par un agent payeur &eacute;tabli au Luxembourg &agrave; des personnes physiques r&eacute;sidentes (loi RELIBI) &mdash; <a href="https://impotsdirects.public.lu/fr/legislation/fiscalite_epargne.html" rel="nofollow" target="_blank">impotsdirects.public.lu</a></li>
