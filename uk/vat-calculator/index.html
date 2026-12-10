@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=1d94c3ab">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=20261210b">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "UK VAT Calculator", "url": "https://paycheckbrief.github.io/uk/vat-calculator/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -133,7 +133,53 @@
   <p>A business must register for VAT once its turnover passes the registration threshold, and can register voluntarily below it. Registered businesses charge VAT on their sales and reclaim VAT on their purchases. Consumers pay it and cannot reclaim it, which is why VAT is described as a tax on final consumption even though businesses collect it.</p>
   <p>If you are working out what a quoted price actually costs you, the gross figure is the one that leaves your account. If you are pricing work as a business, the net figure is the one you keep and the VAT is money you hold for HMRC.</p>
   <div class="sources">
-<h2 id="sources">Sources</h2>
+<h2>What this calculator works out</h2>
+  <p>You enter an amount before VAT and pick a rate. The calculator adds VAT and shows three figures: the net amount, the VAT itself, and the gross amount the customer pays. That is the layout of a VAT invoice in the UK: net, VAT, total.</p>
+  <p>There are three rates in the UK. The standard rate is 20 per cent. The reduced rate is 5 per cent, and it applies to a narrow list of things such as domestic fuel and power, children's car seats, and certain energy-saving materials. The zero rate is 0 per cent, and it is not the same as being exempt: zero-rated sales still count as taxable sales and still go on your VAT return.</p>
+  <p><strong>What it does not do:</strong> it does not go from gross to net, it does not decide which rate applies to your goods or services, it does not handle partial exemption, flat rate scheme percentages, the reverse charge for construction, or VAT on imports. It also does not tell you whether you need to register at all. The gross to net sum is written out below.</p>
+
+  <h2>Where the rates come from</h2>
+  <p>The three rates come from GOV.UK's VAT rates page, which lists 20 per cent standard, 5 per cent reduced and 0 per cent zero. The page was read on 10 December 2026 and is linked under Sources. The registration threshold and the flat rate scheme are separate rules and are not part of this calculator.</p>
+  <p>If a rate ever changes, the GOV.UK page is the source that decides, not the number on an old invoice.</p>
+
+  <h2>A worked example, step by step</h2>
+  <p>Take a service priced at 1,000 pounds before VAT, at the standard rate.</p>
+  <p><strong>Step 1, the VAT:</strong> 1,000 &times; 20 per cent = 200 pounds.</p>
+  <p><strong>Step 2, the gross:</strong> 1,000 + 200 = 1,200 pounds.</p>
+  <p><strong>Step 3, the reduced rate for comparison:</strong> 1,000 &times; 5 per cent = 50 pounds, so 1,050 pounds gross. The gap between the two rates on this amount is 150 pounds.</p>
+  <p><strong>A second example at 5 per cent:</strong> 1,000 pounds becomes 1,050 pounds, and the VAT line reads 50 pounds. At 20 per cent the same 1,000 pounds becomes 1,200 pounds.</p>
+  <p>What the example shows: the rate changes the total the customer pays, not the net price you set. If you want to keep the customer's total the same, you have to work backwards.</p>
+
+  <h2>Going the other way: gross to net</h2>
+  <p>This is where most mistakes happen, so here is the arithmetic. From a gross figure of 1,200 pounds at 20 per cent, the net is not 1,200 minus 20 per cent. You divide by 1.2: 1,200 &divide; 1.2 = 1,000 pounds. The VAT is the difference, 200 pounds.</p>
+  <p>At 5 per cent you divide by 1.05. A gross of 1,050 pounds gives 1,050 &divide; 1.05 = 1,000 pounds net, with 50 pounds of VAT.</p>
+  <p>Why it matters: 20 per cent of 1,200 is 240 pounds, which is too much. VAT is charged on the net amount, never on the gross.</p>
+
+  <h2>Five common mistakes</h2>
+  <p><strong>One:</strong> taking 20 per cent off a gross figure. Divide by 1.2 instead.</p>
+  <p><strong>Two:</strong> treating zero-rated as exempt. Zero-rated sales are taxable at 0 per cent and belong on the return. Exempt sales do not.</p>
+  <p><strong>Three:</strong> assuming the reduced rate applies because something feels essential. The list is specific, and the item decides, not the price.</p>
+  <p><strong>Four:</strong> quoting a price to a customer without saying whether VAT is included. Two prices that look the same can differ by 20 per cent.</p>
+  <p><strong>Five:</strong> forgetting that VAT registered businesses charge VAT on top and reclaim VAT on purchases. Charging it is not the same as keeping it.</p>
+
+  <h2>Questions</h2>
+  <h3>Is the UK VAT rate still 20 per cent?</h3>
+  <p>The standard rate on GOV.UK's rates page is 20 per cent, read on 10 December 2026. That page is the check, not this sentence.</p>
+  <h3>When do I have to register for VAT?</h3>
+  <p>Registration depends on your turnover against the current threshold, which is a separate rule from the rates. This calculator does not check it.</p>
+  <h3>What is the difference between reduced and zero rated?</h3>
+  <p>Both are lower than standard, but zero-rated sales are taxable at 0 per cent while reduced-rate sales are taxed at 5 per cent. The difference matters for what goes on the return and for what you can reclaim.</p>
+  <h3>Does Scotland charge a different VAT rate?</h3>
+  <p>No. VAT is the same across the UK. Income tax rates differ in Scotland, but VAT does not.</p>
+  <h3>Can I use this for a VAT invoice?</h3>
+  <p>For the arithmetic, yes. An invoice also needs the VAT number, the date, the description of what was supplied and the rate charged. This calculator only does the numbers.</p>
+  <h3>Why is my accountant's figure a few pence different?</h3>
+  <p>Because invoices are usually calculated line by line and rounded, while this calculator works on one amount in one step.</p>
+
+  <h2>Keep going</h2>
+  <p>Take-home pay after income tax and National Insurance: <a href="https://paycheckbrief.github.io/uk/">UK take-home pay</a>. The income tax bands behind it: <a href="https://paycheckbrief.github.io/uk/income-tax-calculator/">income tax calculator</a>. National Insurance rates: <a href="https://paycheckbrief.github.io/uk/national-insurance-2026-27/">National Insurance 2026-27</a>. How the four nations differ: <a href="https://paycheckbrief.github.io/uk/nations/">England, Scotland, Wales and Northern Ireland</a>. All calculators: <a href="https://paycheckbrief.github.io/calculators/#uk">United Kingdom</a>.</p>
+
+  <h2 id="sources">Sources</h2>
 <ul>
   <li>GOV.UK, VAT rates (standard 20 %, reduced 5 %, zero 0 %) &mdash; <a href="https://www.gov.uk/vat-rates" rel="nofollow" target="_blank">gov.uk</a></li>
 </ul>
