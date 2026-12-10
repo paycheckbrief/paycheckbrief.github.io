@@ -192,5 +192,22 @@
     </div>
   </div>
 </footer>
+
+<script>
+(function(){
+  var f=document.getElementById('calcform'); if(!f) return;
+  var err=document.createElement('p'); err.className='calc-err'; err.hidden=true; var btn=f.querySelector('.calc-go'); if(btn){f.insertBefore(err,btn);}else{f.appendChild(err);}
+  function inp(){return f.querySelector('input[type=number]');}
+  f.addEventListener('submit',function(ev){
+    var i=inp(); if(!i) return;
+    var v=(i.value||'').trim();
+    if(v===''||isNaN(parseFloat(v))||parseFloat(v)<=0){
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      i.classList.add('pb-invalid'); err.textContent='Veuillez saisir un montant.'; err.hidden=false; i.focus();
+    }
+  },true);
+  f.addEventListener('input',function(){var i=inp(); if(i) i.classList.remove('pb-invalid'); err.hidden=true;});
+})();
+</script>
 </body>
 </html>

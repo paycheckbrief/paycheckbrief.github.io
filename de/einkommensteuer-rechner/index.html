@@ -93,8 +93,8 @@
     var h='<h2>Ergebnis</h2><div class="tablewrap"><table><tbody>';
     h+=row('Zu versteuerndes Einkommen',eur(z));
     h+='<tr class="total"><th>Einkommensteuer</th><td>'+eur(st)+'</td></tr>';
-    h+=row('Durchschnittssteuersatz',avg.toFixed(2)+' %');
-    h+=row('Grenzsteuersatz',marg.toFixed(2)+' %');
+    h+=row('Durchschnittssteuersatz',avg.toFixed(2).replace('.',',')+' %');
+    h+=row('Grenzsteuersatz',marg.toFixed(2).replace('.',',')+' %');
     h+='</tbody></table></div>';
     h+='<p class="calc-hint">Solidarit&auml;tszuschlag und Kirchensteuer sind nicht enthalten. Der Soli f&auml;llt bei diesen Steuerbetr&auml;gen nicht an, die Kirchensteuer betr&auml;gt 8 oder 9 Prozent der Steuer.</p>';
     out.innerHTML=h;out.hidden=false;
@@ -208,5 +208,22 @@
     </div>
   </div>
 </footer>
+
+<script>
+(function(){
+  var f=document.getElementById('calcform'); if(!f) return;
+  var err=document.createElement('p'); err.className='calc-err'; err.hidden=true; var btn=f.querySelector('.calc-go'); if(btn){f.insertBefore(err,btn);}else{f.appendChild(err);}
+  function inp(){return f.querySelector('input[type=number]');}
+  f.addEventListener('submit',function(ev){
+    var i=inp(); if(!i) return;
+    var v=(i.value||'').trim();
+    if(v===''||isNaN(parseFloat(v))||parseFloat(v)<=0){
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      i.classList.add('pb-invalid'); err.textContent='Bitte geben Sie einen Betrag ein.'; err.hidden=false; i.focus();
+    }
+  },true);
+  f.addEventListener('input',function(){var i=inp(); if(i) i.classList.remove('pb-invalid'); err.hidden=true;});
+})();
+</script>
 </body>
 </html>

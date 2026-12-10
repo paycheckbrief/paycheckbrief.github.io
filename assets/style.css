@@ -430,3 +430,4 @@ h3.calc-sec{margin:1.9rem 0 .6rem;font-size:1.15rem}
 .cc-tag{float:right;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);background:var(--green-soft);border-radius:4px;padding:.12rem .38rem;margin-left:.4rem}
 .calc-card[hidden],.calcgroup[hidden],h4.catsub[hidden],h3.calc-sec[hidden]{display:none!important}
 .is-filtering .count{display:none}
+.pb-invalid{border-color:#b3261e!important;box-shadow:0 0 0 3px rgba(179,38,30,.16)}.calc-err{color:#b3261e;font-size:.92rem;margin:.5rem 0 0;font-weight:500}

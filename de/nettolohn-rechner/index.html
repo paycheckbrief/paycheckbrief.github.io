@@ -94,6 +94,7 @@
     <button type="submit" class="calc-go">Netto berechnen</button>
   </form>
   <div id="out" class="calc-out single-col" hidden></div>
+  <p class="calc-hint">Hinweis: Der Arbeitnehmer-Pauschbetrag von 1.230 Euro und der Sonderausgaben-Pauschbetrag von 36 Euro sind hier nicht abgezogen. Werden beide ber&uuml;cksichtigt, sinkt das zu versteuernde Einkommen um 1.266 Euro und das Netto steigt entsprechend, je nach Steuersatz um etwa 200 bis 500 Euro im Jahr.</p>
   <p class="calc-hint">Sch&auml;tzung nach dem Tarif &sect; 32a EStG 2026 und den Beitragss&auml;tzen 2026. Der Arbeitgeber rechnet den Lohnsteuerabzug mit Vorsorgepauschale und Arbeitnehmer-Pauschbetrag; deshalb kann Ihr tats&auml;chlicher Abzug etwas niedriger sein. Der amtliche <a href="https://www.bmf-steuerrechner.de/" rel="nofollow" target="_blank">Lohnsteuerrechner des BMF</a> ist die Referenz.</p>
 </div>
 <script>
@@ -204,5 +205,22 @@
     </div>
   </div>
 </footer>
+
+<script>
+(function(){
+  var f=document.getElementById('calcform'); if(!f) return;
+  var err=document.createElement('p'); err.className='calc-err'; err.hidden=true; var btn=f.querySelector('.calc-go'); if(btn){f.insertBefore(err,btn);}else{f.appendChild(err);}
+  function inp(){return f.querySelector('input[type=number]');}
+  f.addEventListener('submit',function(ev){
+    var i=inp(); if(!i) return;
+    var v=(i.value||'').trim();
+    if(v===''||isNaN(parseFloat(v))||parseFloat(v)<=0){
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      i.classList.add('pb-invalid'); err.textContent='Bitte geben Sie einen Betrag ein.'; err.hidden=false; i.focus();
+    }
+  },true);
+  f.addEventListener('input',function(){var i=inp(); if(i) i.classList.remove('pb-invalid'); err.hidden=true;});
+})();
+</script>
 </body>
 </html>

@@ -108,7 +108,8 @@
     h+=row('Steuerbares Einkommen (vereinfacht)',eur(zve));
     h+=row('Direkte Bundessteuer (Alleinstehende)',eur(tax));
     h+='<tr class="total"><th>Netto pro Jahr</th><td>'+eur(netto)+'</td></tr>';
-    h+='<tr class="total"><th>Netto pro Monat (13 Zahlungen)</th><td>'+eur(netto/13)+'</td></tr>';
+    h+='<tr class="total"><th>Netto pro Monat (12 Zahlungen)</th><td>'+eur(netto/12)+'</td></tr>';
+    h+=row('Netto pro Monat (13 Zahlungen, 1/13 pro Monat)',eur(netto/13));
     h+='</tbody></table></div><p class="calc-hint">Kantons- und Gemeindesteuern fehlen hier. Sie h&auml;ngen vom Wohnort ab und liegen in der Schweiz oft &uuml;ber der Bundessteuer. Berufskosten, Versicherungspr&auml;mien und S&auml;ule 3a sind ebenfalls nicht abgezogen &mdash; sie senken das steuerbare Einkommen, das Netto ist hier also tendenziell etwas zu tief.</p>';
     out.innerHTML=h; out.hidden=false;
   }
@@ -169,5 +170,22 @@
     </div>
   </div>
 </footer>
+
+<script>
+(function(){
+  var f=document.getElementById('calcform'); if(!f) return;
+  var err=document.createElement('p'); err.className='calc-err'; err.hidden=true; var btn=f.querySelector('.calc-go'); if(btn){f.insertBefore(err,btn);}else{f.appendChild(err);}
+  function inp(){return f.querySelector('input[type=number]');}
+  f.addEventListener('submit',function(ev){
+    var i=inp(); if(!i) return;
+    var v=(i.value||'').trim();
+    if(v===''||isNaN(parseFloat(v))||parseFloat(v)<=0){
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      i.classList.add('pb-invalid'); err.textContent='Bitte geben Sie einen Betrag ein.'; err.hidden=false; i.focus();
+    }
+  },true);
+  f.addEventListener('input',function(){var i=inp(); if(i) i.classList.remove('pb-invalid'); err.hidden=true;});
+})();
+</script>
 </body>
 </html>
