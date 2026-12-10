@@ -642,7 +642,7 @@
     var out=document.getElementById('calc-out'); if(!out||out.hidden) return;
     var scope=(btn&&btn.parentNode)?btn.parentNode:document;
     Array.prototype.forEach.call(scope.querySelectorAll('.calc-hint'),function(h){
-      if(/^Press (Calculate|the button)/i.test(h.textContent.trim())) h.style.display='none';
+      if(/^Press (Calculate|the button|Build|Compare|Convert)/i.test(h.textContent.trim())) h.style.display='none';
     });
   }
   document.addEventListener('click',function(e){
