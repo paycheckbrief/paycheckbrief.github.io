@@ -161,7 +161,7 @@
     var v=(i.value||'').trim();
     if(v===''||isNaN(parseFloat(v))||parseFloat(v)<=0){
       ev.preventDefault(); ev.stopImmediatePropagation();
-      i.classList.add('pb-invalid'); err.textContent='Voer een bedrag in.'; err.hidden=false; i.focus();
+      i.classList.add('pb-invalid'); err.textContent='Introduza um valor.'; err.hidden=false; var _o=document.getElementById('out')||document.getElementById('calc-out')||document.getElementById('c-out'); if(_o){_o.hidden=true;} i.focus();
     }
   },true);
   f.addEventListener('input',function(){var i=inp(); if(i) i.classList.remove('pb-invalid'); err.hidden=true;});
