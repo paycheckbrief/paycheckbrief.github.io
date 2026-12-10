@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ohio City Income Tax Calculator: Municipal Tax on Top of State Tax | Paycheck Brief</title>
+<meta name="description" content="Ohio cities charge their own income tax, from under 1% to 3%. Pick your city and see what it takes from a paycheck on top of Ohio and federal tax.">
+<link rel="canonical" href="https://paycheckbrief.github.io/local-tax/ohio-city-income-tax-calculator/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paycheck Brief">
+<meta property="og:title" content="Hourly to Salary Calculator: Your Yearly Pay | Paycheck Brief">
+<meta property="og:description" content="Ohio cities charge their own income tax, from under 1% to 3%. Pick your city and see what it takes from a paycheck on top of Ohio and federal tax.">
+<meta property="og:url" content="https://paycheckbrief.github.io/local-tax/ohio-city-income-tax-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://paycheckbrief.github.io/assets/icon-180.png">
+<meta property="og:image" content="https://paycheckbrief.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=9c4e21b7">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Hourly to Salary Calculator: Your Yearly Pay", "url": "https://paycheckbrief.github.io/local-tax/ohio-city-income-tax-calculator/", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
+<script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap bar">
+    <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+    <input type="checkbox" id="navtoggle" class="navtoggle">
+    <label class="navbtn" for="navtoggle">Menu <span aria-hidden="true">&#9776;</span></label>
+    <nav class="nav" aria-label="Sections">
+      <a href="https://paycheckbrief.github.io/calculators/">Calculators</a>
+      <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+      <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+      <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+      <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+      <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+      <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+      <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+      <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      <a href="https://paycheckbrief.github.io/about/">About</a>
+      <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page">
+  <div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/local-tax/">Local tax calculators</a> <span>/</span> <span aria-current="page">Ohio City Income Tax Calculator: Municipal Tax on Top of State Tax</span></nav>
+    <h1>Ohio City Income Tax Calculator</h1>
+    <div class="body">
+<p class="lede">Ohio has no single local income tax rate: each city and village sets its own, and 677 of them had one in force on January 1, 2026. Pick your city and this calculator applies its rate on top of Ohio income tax, federal tax and FICA.</p>
+<div class="calc" id="ohcity-calc">
+  <div class="calc-grid">
+    <div>
+      <label for="c-amount">Pay</label>
+      <input id="c-amount" type="number" inputmode="decimal" step="0.01" min="0">
+      <span class="calc-hint">Gross pay, before tax and deductions</span>
+    </div>
+    <div>
+      <label for="c-freq">How often you are paid that amount</label>
+      <select id="c-freq"><option value="annual">A year</option><option value="monthly">A month</option><option value="semimonthly">Twice a month</option><option value="biweekly">Every two weeks</option><option value="weekly">Every week</option><option value="hourly">An hour</option></select>
+    </div>
+    <div>
+      <label for="c-hours">Hours a week, if you are paid hourly</label>
+      <input id="c-hours" type="number" inputmode="decimal" step="0.5" min="0">
+      <span class="calc-hint">Only used for an hourly rate</span>
+    </div>
+    <div>
+      <label for="c-status">Filing status</label>
+      <select id="c-status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="mfs">Married filing separately</option><option value="hoh">Head of household</option></select>
+    </div>
+    <div>
+      <label for="c-kids">Children under 17</label>
+      <input id="c-kids" type="number" inputmode="decimal" step="1" min="0">
+      <span class="calc-hint">Used for the federal child tax credit</span>
+    </div>
+    <div>
+      <label for="c-city">City</label>
+      <select id="c-city"><option value="none">Pick a city from the list</option><option value="Columbus">Columbus (2.50%)</option><option value="Cleveland">Cleveland (2.50%)</option><option value="Cincinnati">Cincinnati (1.80%)</option><option value="Toledo">Toledo (2.50%)</option><option value="Akron">Akron (2.50%)</option><option value="Dayton">Dayton (2.50%)</option><option value="Parma">Parma (2.50%)</option><option value="Canton">Canton (2.50%)</option><option value="Youngstown">Youngstown (2.75%)</option><option value="Lorain">Lorain (2.50%)</option><option value="Hamilton">Hamilton (2.00%)</option><option value="Springfield">Springfield (2.40%)</option><option value="Kettering">Kettering (2.25%)</option><option value="Elyria">Elyria (2.25%)</option><option value="Lakewood">Lakewood (1.50%)</option><option value="Cuyahoga Falls">Cuyahoga Falls (2.00%)</option><option value="Middletown">Middletown (2.00%)</option><option value="Newark">Newark (1.75%)</option><option value="Mansfield">Mansfield (2.25%)</option><option value="Mentor">Mentor (2.00%)</option><option value="Dublin">Dublin (2.00%)</option><option value="Westerville">Westerville (2.00%)</option><option value="Gahanna">Gahanna (2.50%)</option><option value="Hilliard">Hilliard (2.50%)</option><option value="Strongsville">Strongsville (2.00%)</option><option value="Euclid">Euclid (2.85%)</option><option value="Cleveland Heights">Cleveland Heights (2.25%)</option><option value="other">Another Ohio city, I will enter the rate</option></select>
+    </div>
+    <div>
+      <label for="c-rate">City rate, if your city is not in the list</label>
+      <input id="c-rate" type="number" inputmode="decimal" step="0.01" min="0">
+      <span class="calc-hint">The percentage your city publishes, for example 2.25</span>
+    </div>
+  </div>
+  <div class="calc-actions">
+    <button type="button" id="c-go" class="calc-go">Work out my take-home</button>
+    <span class="calc-hint">Press the button to see the result.</span>
+  </div>
+  <div id="c-out" hidden>
+    <div class="calc-hero"><small>Take-home a year</small><span class="calc-big" id="o-hero">&mdash;</span></div>
+    <div class="calc-out" style="margin-top:12px">
+      <div class="calc-row total"><span>Gross pay a year</span><b id="o-gross">&mdash;</b></div>      <div class="calc-row"><span>Federal income tax</span><b id="o-fed">&mdash;</b></div>      <div class="calc-row"><span>Social Security</span><b id="o-ss">&mdash;</b></div>      <div class="calc-row"><span>Medicare</span><b id="o-med">&mdash;</b></div>      <div class="calc-row"><span>Ohio income tax</span><b id="o-oh">&mdash;</b></div>      <div class="calc-row"><span>City income tax</span><b id="o-city">&mdash;</b></div>      <div class="calc-row total"><span>Take-home a year</span><b id="o-net">&mdash;</b></div>      <div class="calc-row"><span>Take-home a month</span><b id="o-check">&mdash;</b></div>
+    </div>
+  </div>
+  <p class="calc-warn" id="c-note" hidden></p>
+  <p class="calc-note">Works from gross pay. Retirement contributions, pre-tax benefits and the resident credit between two cities are not included.</p>
+</div>
+<h2>How this is calculated</h2>
+<p>Gross pay for the year is the amount you enter times how often you are paid, or rate times hours times 52 for hourly pay. Ohio income tax for 2026 is 0% on taxable nonbusiness income up to $26,050, then $332 plus 2.75% of the amount above $26,050, which is the bracket the Department of Taxation published for the 2026 IT 1040. The city tax is the city's rate multiplied by gross wages.</p>
+<p>Federal income tax uses the 2026 brackets and standard deduction with the $2,200 child tax credit per child under 17. Social Security is 6.2% up to the $184,500 wage base and Medicare 1.45%, plus 0.9% above $200,000 single or $250,000 joint.</p>
+<p>Ohio's city tax is charged on gross wages, before federal or state tax, and it is separate from the school district income tax that some districts levy on top. If your district has one, use the school district calculator after this one.</p>
+<h2>Every city sets its own rate</h2>
+<p>Ohio is the busiest local income tax state in the country by number of taxing jurisdictions: 677 cities and villages appear in the state's municipal rate table, and 667 of them had a rate above zero on January 1, 2026. The most common rate is 1% (266 jurisdictions), then 1.5% and 2% (122 each), then 2.5% (41). The highest rate in the table is 3%.</p>
+<div class="tablewrap"><table class="statetable"><thead><tr><th>City</th><th>2026 rate</th></tr></thead><tbody><tr><td data-label="City">Columbus</td><td data-label="2026 rate">2.50%</td></tr><tr><td data-label="City">Cleveland</td><td data-label="2026 rate">2.50%</td></tr><tr><td data-label="City">Cincinnati</td><td data-label="2026 rate">1.80%</td></tr><tr><td data-label="City">Toledo</td><td data-label="2026 rate">2.50%</td></tr><tr><td data-label="City">Akron</td><td data-label="2026 rate">2.50%</td></tr><tr><td data-label="City">Dayton</td><td data-label="2026 rate">2.50%</td></tr><tr><td data-label="City">Parma</td><td data-label="2026 rate">2.50%</td></tr><tr><td data-label="City">Canton</td><td data-label="2026 rate">2.50%</td></tr><tr><td data-label="City">Youngstown</td><td data-label="2026 rate">2.75%</td></tr><tr><td data-label="City">Lorain</td><td data-label="2026 rate">2.50%</td></tr><tr><td data-label="City">Hamilton</td><td data-label="2026 rate">2.00%</td></tr><tr><td data-label="City">Springfield</td><td data-label="2026 rate">2.40%</td></tr><tr><td data-label="City">Kettering</td><td data-label="2026 rate">2.25%</td></tr><tr><td data-label="City">Elyria</td><td data-label="2026 rate">2.25%</td></tr><tr><td data-label="City">Lakewood</td><td data-label="2026 rate">1.50%</td></tr><tr><td data-label="City">Cuyahoga Falls</td><td data-label="2026 rate">2.00%</td></tr><tr><td data-label="City">Middletown</td><td data-label="2026 rate">2.00%</td></tr><tr><td data-label="City">Newark</td><td data-label="2026 rate">1.75%</td></tr><tr><td data-label="City">Mansfield</td><td data-label="2026 rate">2.25%</td></tr><tr><td data-label="City">Mentor</td><td data-label="2026 rate">2.00%</td></tr><tr><td data-label="City">Dublin</td><td data-label="2026 rate">2.00%</td></tr><tr><td data-label="City">Westerville</td><td data-label="2026 rate">2.00%</td></tr><tr><td data-label="City">Gahanna</td><td data-label="2026 rate">2.50%</td></tr><tr><td data-label="City">Hilliard</td><td data-label="2026 rate">2.50%</td></tr><tr><td data-label="City">Strongsville</td><td data-label="2026 rate">2.00%</td></tr><tr><td data-label="City">Euclid</td><td data-label="2026 rate">2.85%</td></tr><tr><td data-label="City">Cleveland Heights</td><td data-label="2026 rate">2.25%</td></tr></tbody></table></div>
+<p>Two cities on the same salary can differ by a full percent. On $60,000 that is $600 a year, and it shows up as $23 a biweekly check.</p>
+<h2>Worked example</h2>
+<p>$60,000 a year, single, no children, living and working in Columbus. Federal income tax is $5,020, Social Security and Medicare come to $4,590, Ohio takes $1,266 and the city takes $1,500.</p>
+<div class="tablewrap"><table class="statetable"><thead><tr><th>Line</th><th>Amount</th></tr></thead><tbody><tr><td data-label="Line">Gross pay a year</td><td data-label="Amount">$60,000</td></tr><tr><td data-label="Line">Federal income tax</td><td data-label="Amount">-$5,020</td></tr><tr><td data-label="Line">Social Security (6.2%)</td><td data-label="Amount">-$3,720</td></tr><tr><td data-label="Line">Medicare (1.45%)</td><td data-label="Amount">-$870</td></tr><tr><td data-label="Line">Ohio income tax (0% to $26,050, then 2.75%)</td><td data-label="Amount">-$1,266</td></tr><tr><td data-label="Line">Columbus city income tax at 2.5%</td><td data-label="Amount">-$1,500</td></tr><tr><td data-label="Line">Take-home a year</td><td data-label="Amount">$47,624</td></tr><tr><td data-label="Line">Take-home every two weeks, 26 checks</td><td data-label="Amount">$1,831.71</td></tr></tbody></table></div>
+<p>That leaves $47,624, or $1,832 every two weeks. In Cincinnati, at 1.8%, the city line would be $1,080 and the paycheck $1,848.</p>
+<h2>Living in one city and working in another</h2>
+<p>Most Ohio cities tax residents on all their income and non-residents on wages earned inside the city. If you live in one city and work in another, both can reach your wages, but the city where you live must give you a credit for the tax you paid where you worked. The credit is set by each city's ordinance and is usually between 50% and 100% of the work-city tax, sometimes capped at the resident city's own rate.</p>
+<p>The practical effect: a Columbus resident working in Dublin pays Dublin first, then Columbus takes the difference. This calculator shows one city at a time, so for a two-city year run it twice and subtract the credit your resident city allows. The rate table above gives you both numbers.</p>
+<h2>What this leaves out</h2>
+<p>This starts from gross pay, so retirement contributions and pre-tax benefits lower every line. It does not model the resident credit described above, net profits tax on self-employment income, the occasional city credit for taxes paid to another state, or Ohio's joint filing credit and other credits on the IT 1040.</p>
+<p>It also leaves out the school district income tax. That is a separate Ohio tax, filed on the same IT 1040 but at a district rate, and roughly a third of the state's districts levy one.</p>
+<h2>Sources</h2>
+<p>Ohio income tax brackets for 2026: Ohio Department of Taxation, What's New for tax year 2026 (IT 1040 brackets), and Ohio Revised Code 5747.02. City rates: Ohio Department of Taxation, The Finder municipal income tax rate table (OHMuniRateTable.csv), rates in force on January 1, 2026. Federal brackets and standard deduction: IRS Revenue Procedure 2025-32. Social Security wage base: Social Security Administration 2026 fact sheet.</p>
+<p class="calc-note">By Mohamed Ahmed &middot; Updated December 10, 2026. Rates on this page come from the official schedules listed under Sources; every figure the calculator uses is one of them.</p>
+    </div>
+<section class="related"><div class="wrap"><h2>Other local tax calculators</h2><div class="list"><a href="https://paycheckbrief.github.io/local-tax/ohio-school-district-income-tax-calculator/"><h3>Ohio school district income tax calculator</h3><div class="meta">Local tax</div></a><a href="https://paycheckbrief.github.io/local-tax/detroit-city-income-tax-calculator/"><h3>Detroit city income tax calculator</h3><div class="meta">Local tax</div></a><a href="https://paycheckbrief.github.io/local-tax/pennsylvania-local-earned-income-tax-calculator/"><h3>Pennsylvania local earned income tax calculator</h3><div class="meta">Local tax</div></a><a href="https://paycheckbrief.github.io/paycheck/ohio-paycheck-calculator/"><h3>Ohio paycheck calculator</h3><div class="meta">State guide</div></a><a href="https://paycheckbrief.github.io/calculators/reverse-tax-calculator/"><h3>Reverse tax calculator</h3><div class="meta">Calculator</div></a></div></div></section>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+        <p>Money systems that fit how you actually get paid. Practical guides for people paid weekly, every two weeks, or twice a month.</p>
+      </div>
+      <div>
+        <h3>Sections</h3>
+        <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+        <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+        <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+        <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+        <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+        <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+        <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+        <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      </div>
+      <div>
+        <h3>The site</h3>
+        <a href="https://paycheckbrief.github.io/about/">About</a>
+        <a href="https://paycheckbrief.github.io/how-we-make-money/">How we make money</a>
+        <a href="https://paycheckbrief.github.io/editorial-policy/">Editorial policy</a>
+        <a href="https://paycheckbrief.github.io/privacy/">Privacy</a>
+        <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 Paycheck Brief</span>
+      <span>General information, not financial advice.</span>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  function v(id){return document.getElementById(id);}
+  function num(id,d){var e=v(id); if(!e) return d; var x=parseFloat(e.value); return isNaN(x)?d:x;}
+  function money(n){return (n<0?'-$':'$')+Math.round(Math.abs(n)).toLocaleString('en-US');}
+  function pct(n,d){return (n*100).toFixed(d===undefined?1:d)+'%';}
+  function hide(){var o=v('c-out'); if(o) o.hidden=true; var n=v('c-note'); if(n) n.hidden=true;}
+  var netCalc=(window.PB&&window.PB.netCalc)?window.PB.netCalc:null;
+  function opts(){return {status:(v('t-status')?v('t-status').value:'single'),kids:(v('t-kids')?parseInt(v('t-kids').value,10)||0:0),state:(v('t-state')?v('t-state').value:''),year:(v('t-year')?v('t-year').value:'2026')};}
+  function stateNote(r){var n=v('c-note'); if(!n) return; if(r && r.stateTax===null){n.hidden=false; n.textContent='State income tax for this state is not in the estimate yet, so the after-tax numbers here are federal-only.';} else {n.hidden=true;}}
+  function set(id,val){var e=v(id); if(e) e.textContent=val;}
+function run(){
+    var r=num('rate',0), h=num('hrs',40), w=num('wks',52), f=num('freq',26)||26;
+    var hrs=r>0?Math.max(0,h)*Math.max(0,w):0, year=r*hrs;
+    set('o-hero',money(year)+' a year');
+    set('o-year',money(year)); set('o-month',money(year/12)); set('o-check',money(year/f));
+    set('o-week',money(year/52)); set('o-day',money(r*8)); set('o-hours',Math.round(hrs).toLocaleString('en-US'));
+  }
+  var _btn=document.getElementById('c-go');
+  if(_btn) _btn.addEventListener('click',function(e){e.preventDefault(); run(); var o=document.getElementById('c-out'); if(o){o.hidden=false; if(o.scrollIntoView) o.scrollIntoView({block:'nearest'});} var _hh=document.querySelector('.calc-hint'); if(_hh) _hh.style.display='none'; });
+  var _box=document.getElementById('hourly-to-salary-calculator-calc');
+  if(_box){ _box.addEventListener('input',function(){ run(); }); _box.addEventListener('change',function(){ run(); }); }
+  try{ run(); var _o=document.getElementById('c-out'); if(_o) _o.hidden=false; var _h0=document.querySelector('.calc-hint'); if(_h0) _h0.style.display='none'; }catch(e){}
+
+})();
+</script>
+</body>
+</html>
+<script>
+(function(){
+var FED={"single": [[0, 0.1, 0], [12400, 0.12, 1240], [50400, 0.22, 5800], [105700, 0.24, 17966], [201775, 0.32, 41024], [256225, 0.35, 58448], [640600, 0.37, 192979.25]], "mfj": [[0, 0.1, 0], [24800, 0.12, 2480], [100800, 0.22, 11600], [211400, 0.24, 35932], [403550, 0.32, 82048], [512450, 0.35, 116896], [768700, 0.37, 206583.5]], "mfs": [[0, 0.1, 0], [12400, 0.12, 1240], [50400, 0.22, 5800], [105700, 0.24, 17966], [201775, 0.32, 41024], [256225, 0.35, 58448], [384350, 0.37, 103291.75]], "hoh": [[0, 0.1, 0], [17700, 0.12, 1770], [67450, 0.22, 7740], [105700, 0.24, 16155], [201750, 0.32, 39207], [256200, 0.35, 56631], [640600, 0.37, 191171]]};var STD={"single": 16100, "mfj": 32200, "mfs": 16100, "hoh": 24150};var CTC=2200;var SSB=184500;var SSR=0.062,MR=0.0145,AMR=0.009;var AM={"single": 200000, "mfj": 250000, "mfs": 125000, "hoh": 200000};
+function ftax(ti,br){var o=0;for(var i=0;i<br.length;i++){if(ti>br[i][0]){o=br[i][2]+(ti-br[i][0])*br[i][1];}}return Math.max(0,o);}
+function money(n){return (n<0?'-$':'$')+Math.round(Math.abs(n)).toLocaleString('en-US');}
+function pctf(n,d){return (n*100).toFixed(d===undefined?2:d)+'%';}
+
+var OH_TH=26050, OH_BASE=332, OH_RATE=0.0275;
+var CITY={"Columbus":0.025,"Cleveland":0.025,"Cincinnati":0.018,"Toledo":0.025,"Akron":0.025,"Dayton":0.025,"Parma":0.025,"Canton":0.025,"Youngstown":0.0275,"Lorain":0.025,"Hamilton":0.02,"Springfield":0.024,"Kettering":0.0225,"Elyria":0.0225,"Lakewood":0.015,"Cuyahoga Falls":0.02,"Middletown":0.02,"Newark":0.0175,"Mansfield":0.0225,"Mentor":0.02,"Dublin":0.02,"Westerville":0.02,"Gahanna":0.025,"Hilliard":0.025,"Strongsville":0.02,"Euclid":0.0285,"Cleveland Heights":0.0225};
+
+var FREQ={annual:1,monthly:12,semimonthly:24,biweekly:26,weekly:52};
+function n(id){var e=document.getElementById(id);if(!e)return null;var v=parseFloat(e.value);return isNaN(v)?null:v;}
+function val(id){var e=document.getElementById(id);return e?e.value:'';}
+function grossPack(){
+  var amt=n('c-amount'), f=val('c-freq');
+  if(amt===null||amt<=0) return null;
+  if(f==='hourly'){var h=n('c-hours'); if(h===null||h<=0) return null; return {gross:amt*h*52,periods:52,per:'week'};}
+  var p=FREQ[f]||1; return {gross:amt*p,periods:p,per:null};
+}
+function set(id,v){var e=document.getElementById(id); if(e) e.textContent=v;}
+function reset(){var o=document.getElementById('c-out'); if(o) o.hidden=true; var m=document.getElementById('c-note'); if(m) m.hidden=true;}
+
+function cityRate(){
+  var v=val('c-city');
+  if(v==='other'){ var r=n('c-rate'); return (r===null?null:r/100); }
+  if(v && CITY[v]!==undefined) return CITY[v];
+  return null;
+}
+function run(){
+  var g=grossPack(); var gross=g.gross, per=g.periods;
+  var st=val('c-status')||'single'; var kids=n('c-kids')||0;
+  var rate=cityRate();
+  var ti=Math.max(0,gross-STD[st]);
+  var fed=Math.max(0,ftax(ti,FED[st])-Math.min(kids*CTC,ftax(ti,FED[st])));
+  var ss=Math.min(gross,SSB)*SSR; var med=gross*MR+Math.max(0,gross-AM[st])*AMR;
+  var oh=gross<=OH_TH?0:OH_BASE+(gross-OH_TH)*OH_RATE;
+  var city=rate===null?0:gross*rate;
+  var net=gross-fed-ss-med-oh-city;
+  set('o-gross',money(gross)); set('o-fed','-'+money(fed)); set('o-ss','-'+money(ss));
+  set('o-med','-'+money(med)); set('o-oh','-'+money(oh));
+  set('o-city',rate===null?'pick a city':' -'.trim()+money(city));
+  set('o-net',money(net)); set('o-check',money(net/12)); set('o-hero',money(net)+' a year');
+  var note=document.getElementById('c-note');
+  if(note){ if(rate===null){note.hidden=false; note.textContent='Pick your city from the list, or enter its rate, to see the city line.';} else {note.hidden=false; note.textContent='City rate applied: '+(rate*100).toFixed(2)+'% of gross wages. If you live in a different city than you work in, your resident city gives a credit for this tax, set by its own ordinance.';} }
+}
+
+  var go=document.getElementById('c-go');
+  if(go){go.addEventListener('click',function(e){e.preventDefault();
+    if(!grossPack()){var m=document.getElementById('c-note'); if(m){m.hidden=false;m.textContent='Enter your pay first, then press the button.';} return;}
+    run();
+    var o=document.getElementById('c-out'); if(o){o.hidden=false; if(o.scrollIntoView) o.scrollIntoView({block:'nearest'});}
+  });}
+  ["c-amount", "c-freq", "c-hours", "c-status", "c-kids", "c-city", "c-rate"].forEach(function(id){var el=document.getElementById(id); if(el){el.addEventListener('input',reset); el.addEventListener('change',reset);}});
+  reset();
+
+})();
+</script>
+</body>
+</html>
