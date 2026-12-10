@@ -629,3 +629,9 @@ input[type=checkbox],input[type=radio],progress{accent-color:var(--green)}
 .body,.article .body{font-family:var(--sans);font-size:18px;line-height:1.72;letter-spacing:-.005em}
 .body h2,.body h3{font-family:var(--sans)!important}
 .section h2,.card h3,.list h3,.related h2,.body h2{font-family:var(--sans)}
+
+/* result tables read as data, not as labels */
+.calc-table th{text-transform:none;letter-spacing:0;font-weight:600;color:var(--ink-2);background:transparent;width:62%}
+.calc-table td{text-align:right;white-space:nowrap}
+.calc-out-h{font-family:var(--sans);font-size:17px;margin:0 0 10px}
+.calc-note{font-size:14px;color:var(--ink-2);margin:12px 0 0}
