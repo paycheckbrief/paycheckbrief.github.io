@@ -117,6 +117,17 @@
   f.addEventListener('input',function(){if(!out.hidden)run();});
 })();
 </script>
+    <h2>Was der Rechner ausrechnet</h2>
+  <p>Ein Annuitätendarlehen: feste Monatsrate über die ganze Laufzeit, wobei sich Zins und Tilgung mit jeder Rate verschieben. Der Rechner zeigt die Rate, den Zinsanteil im ersten Jahr, die anfängliche Tilgung, die Restschuld am Ende der Zinsbindung und die Zinsen über die ganze Laufzeit.</p>
+  <p>Formel: Rate = Kredit × i ÷ (1 − (1 + i)<sup>−n</sup>), mit i = Nominalzins ÷ 12 und n = Laufzeit in Monaten. Die Restschuld nach der Zinsbindung ist die Summe der noch nicht getilgten Raten.</p>
+
+  <h2>Woher die Zahlen kommen</h2>
+  <p>Dieser Rechner verwendet keine gesetzlichen Sätze. Nominalzins, Laufzeit und Zinsbindung sind Ihre Eingaben. Der effektive Jahreszins Ihrer Bank kann davon abweichen, weil Bearbeitungskosten und die unterjährige Verrechnung hineinrechnen. Nicht enthalten sind Restschuldversicherung, Bereitstellungszinsen, Sondertilgungen und eine Zinsänderung nach der Zinsbindung.</p>
+
+  <h2>Ein Beispiel mit Zahlen</h2>
+  <p>300'000 Euro zu 3,8 Prozent über 30 Jahre mit 10 Jahren Zinsbindung: Rate 1'397.87 Euro pro Monat, Zinsanteil im ersten Jahr 11'305.40 Euro, anfängliche Tilgung 1,82 Prozent. Nach 10 Jahren bleiben 234'741.71 Euro Restschuld; über die ganze Laufzeit sind es 203'233.94 Euro Zinsen und 503'233.94 Euro Gesamtzahlung.</p>
+  <p>Zwei Dinge fallen daran auf. Die anfängliche Tilgung ist mit 1,82 Prozent niedrig, weil der Zins bei 3,8 Prozent liegt: In der ersten Rate steckt mehr Zins als Kapital. Und nach 10 Jahren ist erst gut ein Fünftel der Schuld weg, der Rest wird zu den dann gültigen Konditionen weiterfinanziert. Rund 40 Prozent der Gesamtzahlung sind Zinsen.</p>
+
   <h2>Warum die Restschuld die wichtigste Zahl ist</h2>
   <p>Nach zehn Jahren Zinsbindung ist ein Annuit&auml;tendarlehen typischerweise erst zu einem Teil getilgt. Genau dieser Rest wird zur Anschlussfinanzierung, und ihr Zins ist offen. Wer die Restschuld kennt, kann planen: Sondertilgung vereinbaren, die Zinsbindung verl&auml;ngern oder die anf&auml;ngliche Tilgung von Anfang an h&ouml;her setzen.</p>
   <p>Eine h&ouml;here anf&auml;ngliche Tilgung ist der billigste Hebel: bei 300.000 Euro und 3,8 Prozent kostet jeder Prozentpunkt mehr Tilgung rund 250 Euro Rate im Monat und spart daf&uuml;r Zinsen &uuml;ber die ganze Laufzeit.</p>
@@ -125,8 +136,16 @@
   <p><strong>Rate oder Laufzeit?</strong> Bei gleicher Rate gilt: k&uuml;rzere Laufzeit hei&szlig;t h&ouml;here Rate und weniger Zinsen. Der Rechner zeigt beides, damit die Entscheidung nicht auf einem Gef&uuml;hl beruht.</p>
   <p>Weiter: <a href="https://paycheckbrief.github.io/de/nettolohn-rechner/">Nettolohn-Rechner</a> und <a href="https://paycheckbrief.github.io/de/45000-euro-brutto-netto/">45.000 Euro brutto netto</a>.</p>
   <div class="sources">
+<h2>Häufige Fragen</h2>
+  <h3>Warum sinkt der Zinsanteil mit jeder Rate?</h3>
+  <p>Weil die Rate fest bleibt und der Zins immer nur auf der Restschuld berechnet wird. Sinkt die Restschuld, sinkt der Zinsanteil, und der frei werdende Teil der Rate tilgt mehr.</p>
+  <h3>Was passiert nach der Zinsbindung?</h3>
+  <p>Die Restschuld wird zu den dann gültigen Zinsen weiterfinanziert. Steigt der Zins, steigt die Rate bei gleicher Restlaufzeit; eine höhere Tilgung oder eine Sondertilgung federt das ab.</p>
+  <h3>Was ist die anfängliche Tilgung?</h3>
+  <p>Der Teil der ersten Jahresrate, der die Schuld wirklich senkt, in Prozent des Kredits. Sie zeigt, wie schnell die Schuld fällt, und wird deshalb in der Beratung zuerst genannt.</p>
 <h2 id="sources">Quellen</h2>
 <ul>
+  <li>Keine gesetzlichen S&auml;tze: Zinssatz, Laufzeit und Zinsbindung sind Eingaben. Gerechnet wird mit der Annuit&auml;tenformel, Restschuld nach jeder Rate. Bearbeitungskosten, Restschuldversicherung, Bereitstellungszinsen und Sondertilgungen sind nicht enthalten.</li>
 </ul>
 <p class="calc-hint">Alle Betr&auml;ge auf dieser Seite wurden am 10. Dezember 2026 aus diesen Quellen gelesen.</p>
 </div>

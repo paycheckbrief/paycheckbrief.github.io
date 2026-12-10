@@ -109,6 +109,15 @@ var RES='Ergebnis';
   f.addEventListener('input',function(){if(!out.hidden)run();});
 })();
 </script>
+    <h2>Was der Rechner ausrechnet</h2>
+  <p>Netto zu Brutto und Brutto zu Netto für die drei Schweizer Sätze. Netto mal 1,081 ergibt beim Normalsatz das Brutto; Brutto geteilt durch 1,081 ergibt das Netto. Der Unterschied ist wichtig: Beim Herausrechnen werden nicht 8,1 Prozent abgezogen, sondern es wird durch 1,081 geteilt.</p>
+
+  <h2>Woher die Zahlen kommen</h2>
+  <p>Normalsatz 8,1 Prozent, reduzierter Satz 2,6 Prozent und Sondersatz 3,8 Prozent für Beherbergungsleistungen sind die Sätze der Eidgenössischen Steuerverwaltung für 2026. Der Rechner verwendet keine anderen Werte.</p>
+
+  <h2>Ein Beispiel mit Zahlen</h2>
+  <p>1'000 Franken netto ergeben beim Normalsatz 81 Franken Mehrwertsteuer und 1'081 Franken brutto. Umgekehrt enthalten 1'000 Franken brutto 925.07 Franken netto und 74.93 Franken Steuer. Der Steueranteil am Bruttopreis ist damit 7,49 Prozent, nicht 8,1 Prozent.</p>
+
   <h2>Die drei S&auml;tze</h2>
   <div class="tablewrap"><table>
   <thead><tr><th>Satz</th><th>Wof&uuml;r</th></tr></thead>
@@ -129,7 +138,18 @@ var RES='Ergebnis';
   </tbody></table></div>
   <h2>Wer sie zahlt</h2>
   <p>Die Mehrwertsteuer wird vom Konsumenten getragen und vom Unternehmen abgeliefert. Unternehmen mit Vorsteuerabzug belastet sie nicht; sie ist ein durchlaufender Posten. Wer unter der Registrierungsschwelle bleibt, weist keine Mehrwertsteuer aus und kann auch keine Vorsteuer abziehen &mdash; dann wird sie f&uuml;r ihn zum Kostenfaktor.</p>
-  {ch_sources([S_MWST_CH])}
+  <h2>Häufige Fragen</h2>
+  <h3>Warum sind es beim Herausrechnen 7,49 statt 8,1 Prozent?</h3>
+  <p>Weil sich der Satz auf den Nettobetrag bezieht. Im Bruttopreis ist die Steuer schon enthalten, die Bezugsgrösse ist also grösser: 8,1 ÷ 108,1 = 7,49 Prozent.</p>
+  <h3>Wofür gilt der Sondersatz von 3,8 Prozent?</h3>
+  <p>Für Beherbergungsleistungen. Die Restauration fällt nicht darunter, sie läuft zum Normalsatz.</p>
+  <h3>Sind die Preise im Laden brutto?</h3>
+  <p>Ja. Gegenüber Konsumenten wird der Preis mit Mehrwertsteuer ausgewiesen; der ausgewiesene Preis ist der Endpreis.</p>
+<h2 id="sources">Quellen</h2>
+<ul>
+  <li>Eidgen&ouml;ssische Steuerverwaltung ESTV, Mehrwertsteuers&auml;tze: Normalsatz 8,1 Prozent, reduzierter Satz 2,6 Prozent, Sondersatz 3,8 Prozent f&uuml;r Beherbergungsleistungen &mdash; <a href="https://www.estv.admin.ch/estv/de/home/mehrwertsteuer/mwst-steuersaetze.html" rel="nofollow" target="_blank">estv.admin.ch</a></li>
+</ul>
+<p class="calc-hint">Alle S&auml;tze auf dieser Seite wurden am 10. Dezember 2026 aus dieser Quelle gelesen.</p>
   </div>
 </section>
 </main>
