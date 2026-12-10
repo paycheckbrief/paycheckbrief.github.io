@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound Interest Calculator | Paycheck Brief</title>
+<meta name="description" content="See what a starting amount and a monthly contribution grow to, with the interest earned, the effective yearly rate and a year-by-year table. No sign-up.">
+<link rel="canonical" href="https://paycheckbrief.github.io/calculators/compound-interest-calculator/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paycheck Brief">
+<meta property="og:title" content="Compound Interest Calculator | Paycheck Brief">
+<meta property="og:description" content="See what a starting amount and a monthly contribution grow to, with the interest earned, the effective yearly rate and a year-by-year table. No sign-up.">
+<meta property="og:url" content="https://paycheckbrief.github.io/calculators/compound-interest-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://paycheckbrief.github.io/assets/icon-180.png">
+<meta property="og:image" content="https://paycheckbrief.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=9c4e21b7">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Compound Interest Calculator", "url": "https://paycheckbrief.github.io/calculators/compound-interest-calculator/", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
+<script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap bar">
+    <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+    <input type="checkbox" id="navtoggle" class="navtoggle">
+    <label class="navbtn" for="navtoggle">Menu <span aria-hidden="true">&#9776;</span></label>
+    <nav class="nav" aria-label="Sections">
+      <a href="https://paycheckbrief.github.io/calculators/">Calculators</a>
+      <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+      <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+      <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+      <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+      <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+      <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+      <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+      <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      <a href="https://paycheckbrief.github.io/about/">About</a>
+      <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <span aria-current="page">Compound Interest Calculator</span></nav>
+<div class="ad-slot" data-ad-slot="below-header" hidden></div>
+    <h1>Compound Interest Calculator</h1>
+    <div class="body">
+<p class="lede">Compound interest is interest on the interest you already earned. Put in a starting amount, a monthly contribution, a rate and a number of years and this calculator shows the balance, the money you paid in, and the interest. Contributions are added once a month and the rate compounds monthly.</p>
+<div class="calc" id="ci-calc">
+  <div class="calc-grid">
+    <div>
+      <label for="c-p">Starting amount</label>
+      <input id="c-p" type="number" inputmode="decimal" min="0" step="1" value="5000">
+      <span class="calc-hint">What you put in on day one</span>
+    </div>
+    <div>
+      <label for="c-c">Monthly contribution</label>
+      <input id="c-c" type="number" inputmode="decimal" min="0" step="1" value="200">
+      <span class="calc-hint">Added every month; use 0 if you only invest once</span>
+    </div>
+    <div>
+      <label for="c-r">Annual rate (%)</label>
+      <input id="c-r" type="number" inputmode="decimal" min="0" step="0.01" value="7">
+      <span class="calc-hint">Your assumption, not a promise. See below.</span>
+    </div>
+    <div>
+      <label for="c-y">Years</label>
+      <input id="c-y" type="number" inputmode="decimal" min="0" max="60" step="1" value="20">
+    </div>
+    <div>
+      <label for="c-when">Contribution timing</label>
+      <select id="c-when">
+        <option value="end" selected>End of each month</option>
+        <option value="start">Start of each month</option>
+      </select>
+    </div>
+  </div>
+  <div class="calc-actions">
+    <button type="button" id="c-go" class="calc-go">Calculate the balance</button>
+    <span class="calc-hint">Press Calculate to see the result.</span>
+  </div>
+  <div id="c-out" hidden>
+    <div class="calc-hero"><small>Balance at the end</small><span class="calc-big" id="o-main">&mdash;</span></div>
+    <div class="calc-out" style="margin-top:12px">
+      <div class="calc-row"><span>Money you paid in</span><b id="o-in">&mdash;</b></div>
+      <div class="calc-row"><span>Interest earned</span><b id="o-int">&mdash;</b></div>
+      <div class="calc-row"><span>Interest as a share of the balance</span><b id="o-share">&mdash;</b></div>
+      <div class="calc-row"><span>Effective yearly rate at this compounding</span><b id="o-eff">&mdash;</b></div>
+    </div>
+    <h3 style="margin-top:20px">Year by year</h3>
+    <div class="calc-out single-col">
+      <table class="calc-table">
+        <thead><tr><th>Year</th><th>Paid in</th><th>Balance</th><th>Interest</th></tr></thead>
+        <tbody id="o-rows"></tbody>
+      </table>
+    </div>
+  </div>
+  <p class="calc-note">The arithmetic is exact for the numbers you enter; it is not a forecast. It ignores tax on the interest, account fees, and inflation. Nothing is sent anywhere and nothing is saved.</p>
+</div>
+<script>
+(function(){
+
+  function v(id){return document.getElementById(id);}
+  function num(id,d){var x=parseFloat(v(id).value);return isNaN(x)?d:x;}
+  function money(x){return '$'+Math.round(x).toLocaleString('en-US');}
+  function balance(P,C,rate,years,due){
+    var i=rate/100/12, n=Math.round(years*12);
+    if(i===0) return P + C*n;
+    var f=Math.pow(1+i,n);
+    return P*f + C*(f-1)/i*(due?(1+i):1);
+  }
+  function hide(){var o=v('c-out'); if(o) o.hidden=true;}
+  function run(){
+    var P=Math.max(0,num('c-p',0)), C=Math.max(0,num('c-c',0)), rate=num('c-r',0),
+        years=Math.max(0,Math.min(60,num('c-y',0))), due=(v('c-when').value==='start');
+    var n=Math.round(years*12), contributed=P+C*n, bal=balance(P,C,rate,years,due);
+    var interest=bal-contributed;
+    var i=rate/100/12, eff=(Math.pow(1+i,12)-1)*100;
+    v('o-main').textContent=money(bal);
+    v('o-in').textContent=money(contributed);
+    v('o-int').textContent=money(interest);
+    v('o-share').textContent=(bal>0?Math.round(interest/bal*100):0)+'%';
+    v('o-eff').textContent=(rate>0?eff.toFixed(2)+'%':'0.00%');
+    var rows='', b=P, run_in=P;
+    for(var y=1;y<=Math.round(years);y++){
+      for(var m=0;m<12;m++){
+        b = due ? (b+C)*(1+i) : b*(1+i)+C;
+      }
+      run_in = P + C*12*y;
+      rows += '<tr><td>'+y+'</td><td>'+money(run_in)+'</td><td>'+money(b)+'</td><td>'+money(b-run_in)+'</td></tr>';
+    }
+    v('o-rows').innerHTML = rows || '<tr><td colspan="4">Enter at least one year.</td></tr>';
+    v('c-out').hidden=false;
+    if(v('c-out').scrollIntoView) v('c-out').scrollIntoView({block:'nearest'});
+  }
+  ['c-p','c-c','c-r','c-y','c-when'].forEach(function(id){
+    var e=v(id); if(e){e.addEventListener('input',hide); e.addEventListener('change',hide);}
+  });
+  v('c-go').addEventListener('click',function(e){e.preventDefault(); run();});
+  hide();
+
+})();
+</script>
+<div class="ad-slot ad-slot-inline" data-ad-slot="mid-article" hidden></div>
+<h2 id="how">How the balance is worked out</h2>
+<ol>
+<li><strong>Monthly rate.</strong> The yearly rate divided by 12. At 7% a year the monthly rate is 0.5833%.</li>
+<li><strong>Each month.</strong> The balance is multiplied by (1 + the monthly rate), then the contribution is added. If you pick the start of the month, the contribution goes in before the interest is added, so it earns that month too.</li>
+<li><strong>Repeat.</strong> Years times 12 months. A 20-year plan runs 240 months.</li>
+<li><strong>The split.</strong> Interest is the final balance minus everything you paid in, which is the starting amount plus the contributions.</li>
+</ol>
+<div class="example">
+<p><strong>Example (illustrative, not your account).</strong> $5,000 to start, $200 a month, 7% a year, 20 years, contributions at the end of each month. You pay in $53,000. The balance is $124,379, so $71,379 of it is interest, 57% of the total.</p>
+<p>The same plan started five years later, with 15 years instead of 20, ends at $77,637. Those five missing years cost $46,742, even though they would have held only $12,000 of contributions.</p>
+</div>
+<h2>What changes the answer</h2>
+<ul>
+<li><strong>Time.</strong> It is the strongest input. In the example above, the last five years add more than the first five, because the interest is being earned on a bigger balance by then.</li>
+<li><strong>The rate.</strong> Two points on the rate is a large difference over 20 years. A savings account and a stock portfolio do not pay the same rate, and neither is fixed.</li>
+<li><strong>The contribution.</strong> A monthly contribution does most of the work in the early years, when the balance is small.</li>
+<li><strong>Timing.</strong> A contribution at the start of the month earns one extra month of interest every month. Over 20 years that is not a rounding error.</li>
+<li><strong>Compounding frequency.</strong> Monthly is the common case for savings and for this kind of plan. Daily compounding at the same nominal rate gives a slightly higher effective rate; the difference is small next to the rate itself.</li>
+<li><strong>Tax.</strong> Interest is taxable income in the year it is paid unless it sits in a tax-advantaged account, and the calculator does not take tax off.</li>
+<li><strong>Fees and inflation.</strong> A fund fee comes off the return every year; inflation reduces what the final balance buys. Neither is in the number above.</li>
+</ul>
+<h2>The rate is your assumption, not a forecast</h2>
+<p>Nothing here predicts a market. If you enter 7%, the page multiplies by 7%; it does not claim any investment returns 7%. Use the rate the account itself quotes where there is one, such as a savings APY, and treat any long-run market figure as an assumption you chose and can change.</p>
+<h2>Is the money insured?</h2>
+<p>Deposits at a bank insured by the FDIC are covered up to $250,000 per depositor, per insured bank, for each ownership category, according to the FDIC. Investments are not deposits and are not FDIC-insured, even when they are bought at a bank.</p>
+<h2>Common questions</h2><h3>What is compound interest in one sentence?</h3><p>It is interest that is added to the balance, so the next period's interest is calculated on the interest already paid.</p><h3>Should I use monthly or yearly compounding?</h3><p>Use the frequency your account actually uses. Monthly is the default here because most savings and automatic investing plans work monthly. The difference between monthly and yearly at the same nominal rate is small.</p><h3>What rate should I put in?</h3><p>The rate you can actually get or expect for that money. For a savings account, the APY the bank publishes. For an investment, an assumption you are willing to defend, and one you should test at a lower rate as well.</p><h3>Does this include taxes on the interest?</h3><p>No. Interest is taxable income unless it is in a tax-advantaged account, so the real balance after tax is lower than the number shown.</p><h3>Why is the first year so small?</h3><p>Because the balance is small. Interest on a few thousand dollars is a few hundred a year. The growth is slow until the balance is large enough for the interest to rival the contributions.</p><h3>Does contributing at the start of the month matter?</h3><p>Yes, by one month of interest on each contribution. Over decades that compounds, which is why the option is there.</p>
+<h2>Sources</h2><ul><li><a href="https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator" target="_blank" rel="noopener noreferrer">Investor.gov, Compound Interest Calculator (U.S. Securities and Exchange Commission)</a></li><li><a href="https://www.fdic.gov/resources/deposit-insurance" target="_blank" rel="noopener noreferrer">FDIC, Deposit Insurance (the $250,000 limit and what it covers)</a></li><li><a href="https://www.irs.gov/taxtopics/tc403" target="_blank" rel="noopener noreferrer">IRS, Topic no. 403, Interest received (interest is taxable income)</a></li></ul>
+<p class="reviewed-tag">Reviewed December 2026. The worked example above was computed with the same formula the page runs. Rates you enter are assumptions; the page makes no forecast.</p>
+<section class="related"><div class="wrap"><h2>Related guides</h2><div class="list"><a href="https://paycheckbrief.github.io/paycheck/hsa-triple-tax-advantage/"><h3>Best HSA providers: fees, minimums and what to compare</h3><div class="meta">Guide</div></a><a href="https://paycheckbrief.github.io/paycheck/401k-before-tax-what-it-changes-on-your-paycheck/"><h3>What a 401(k) takes out before tax</h3><div class="meta">Guide</div></a><a href="https://paycheckbrief.github.io/budgeting-systems/sinking-fund-categories-list/"><h3>Sinking fund categories with amounts</h3><div class="meta">Guide</div></a></div></div></section><section class="related"><div class="wrap"><h2>Other calculators</h2><div class="list"><a href="https://paycheckbrief.github.io/calculators/salary-to-hourly-calculator/"><h3>Salary to Hourly Calculator: 2,080 Hours</h3><p>Convert salary to hourly and hourly to salary in one calculator, with the 2,080-hour year explained and the take-home after federal, FICA and state tax.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/raise-calculator/"><h3>Raise Calculator</h3><p>See how much of a raise you keep after tax. Enter your pay and a percent or dollar raise for new gross pay, extra take-home and the share you keep.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/overtime-calculator/"><h3>Overtime Calculator: 1.5x and 2026 Tax</h3><p>Overtime pay at 1.5 times your regular rate, the take-home after tax, and the 2026 deduction for qualified overtime explained with the IRS rules.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/bonus-tax-calculator/"><h3>Bonus Tax Calculator</h3><p>See what a bonus really costs in tax: 22% flat federal withholding, FICA, an estimated state cut, the real marginal tax, and the refund or bill at filing.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/severance-pay-calculator/"><h3>Severance Pay Calculator and Tax</h3><p>How severance is calculated, what 22% flat withholding leaves, the real tax, and the difference between severance, final wages and unused leave.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/reverse-tax-calculator/"><h3>Reverse Tax Calculator</h3><p>Work back from the take-home pay you want to the gross salary that produces it, using the real 2026 and 2027 brackets, FICA and state tax.</p><div class="meta">Calculator</div></a></div></div></section></div>
+  </div>
+</section>
+<div class="ad-slot" data-ad-slot="end-of-article" hidden></div>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+        <p>Money systems that fit how you actually get paid. Practical guides for people paid weekly, every two weeks, or twice a month.</p>
+      </div>
+      <div>
+        <h3>Sections</h3>
+        <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+        <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+        <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+        <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+        <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+        <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+        <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+        <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      </div>
+      <div>
+        <h3>The site</h3>
+        <a href="https://paycheckbrief.github.io/about/">About</a>
+        <a href="https://paycheckbrief.github.io/how-we-make-money/">How we make money</a>
+        <a href="https://paycheckbrief.github.io/editorial-policy/">Editorial policy</a>
+        <a href="https://paycheckbrief.github.io/privacy/">Privacy</a>
+        <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 Paycheck Brief</span>
+      <span>General information, not financial advice.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
