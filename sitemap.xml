@@ -353,4 +353,10 @@
   <url><loc>https://paycheckbrief.github.io/pl/pit-calculator/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://paycheckbrief.github.io/pl/skladki-zus/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://paycheckbrief.github.io/pl/netto-brutto/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
+  <url><loc>https://paycheckbrief.github.io/sv/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paycheckbrief.github.io/sv/lon-efter-skatt/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paycheckbrief.github.io/sv/skattesatser/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paycheckbrief.github.io/sv/arbetsgivaravgift/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paycheckbrief.github.io/sv/netto-brutto/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
