@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PayPal Fee Calculator: 3.49% + $0.49 and What You Net | Paycheck Brief</title>
+<meta name="description" content="See the PayPal fee on any payment, what actually lands in your account, and the price to charge so a set amount arrives, using PayPal's published US merchant rates.">
+<link rel="canonical" href="https://paycheckbrief.github.io/calculators/paypal-fee-calculator/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paycheck Brief">
+<meta property="og:title" content="PayPal Fee Calculator: 3.49% + $0.49 and What You Net | Paycheck Brief">
+<meta property="og:description" content="See the PayPal fee on any payment, what actually lands in your account, and the price to charge so a set amount arrives, using PayPal's published US merchant rates.">
+<meta property="og:url" content="https://paycheckbrief.github.io/calculators/paypal-fee-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://paycheckbrief.github.io/assets/icon-180.png">
+<meta property="og:image" content="https://paycheckbrief.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=9c4e21b7">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "PayPal Fee Calculator: What the 3.49% and the 49 Cents Leave You", "url": "https://paycheckbrief.github.io/calculators/paypal-fee-calculator/", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
+<script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap bar">
+    <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+    <input type="checkbox" id="navtoggle" class="navtoggle">
+    <label class="navbtn" for="navtoggle">Menu <span aria-hidden="true">&#9776;</span></label>
+    <nav class="nav" aria-label="Sections">
+      <a href="https://paycheckbrief.github.io/calculators/">Calculators</a>
+      <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+      <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+      <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+      <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+      <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+      <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+      <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+      <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      <a href="https://paycheckbrief.github.io/about/">About</a>
+      <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/calculators/">Calculators</a> <span>/</span> <a href="https://paycheckbrief.github.io/calculators/fees/">Fees &amp; platform costs</a> <span>/</span> <span aria-current="page">PayPal Fee Calculator</span></nav>
+    <h1>PayPal Fee Calculator: What the 3.49% and the 49 Cents Leave You</h1>
+    <div class="body">
+<p class="lede">PayPal's US merchant rate is 3.49% plus a 49-cent fixed fee on most checkouts, and 2.99% plus 49 cents on card payments. On a small ticket the fixed fee is most of what you pay, so the published percentage tells you almost nothing about your real cost. This calculator shows the fee, what actually lands in your account, and the price to charge when you need a specific amount to arrive.</p>
+<div class="calc" id="paypal-calc">
+  <div class="calc-grid">
+    <div>
+      <label for="pp-amount">Amount</label>
+      <input id="pp-amount" type="number" inputmode="decimal" min="0" step="0.01" value="" placeholder="100.00">
+    </div>
+    <div>
+      <label for="pp-type">Transaction type</label>
+      <select id="pp-type">
+        <option value="checkout">PayPal Checkout (3.49% + $0.49)</option>
+        <option value="guest">Guest Checkout (3.49% + $0.49)</option>
+        <option value="venmo">Pay with Venmo (3.49% + $0.49)</option>
+        <option value="qr">QR code (2.29% + $0.49)</option>
+        <option value="card">Card payment (2.99% + $0.49)</option>
+        <option value="gs">Goods &amp; services, no fixed fee (2.99%)</option>
+      </select>
+    </div>
+    <div>
+      <label for="pp-intl">Buyer outside the US</label>
+      <select id="pp-intl">
+        <option value="no">No, domestic</option>
+        <option value="yes">Yes, add 1.50%</option>
+      </select>
+    </div>
+    <div>
+      <label for="pp-mode">What the number is</label>
+      <select id="pp-mode">
+        <option value="net">The amount I received</option>
+        <option value="gross">The amount I want to receive</option>
+      </select>
+    </div>
+  </div>
+  <div class="calc-actions">
+    <button type="button" id="c-go" class="calc-go">Calculate the fee</button>
+    <span class="calc-hint">Press Calculate to see the result.</span>
+  </div>
+  <div id="c-out" hidden>
+    <div class="calc-hero"><small id="pp-hero-label">You keep</small><span class="calc-big" id="pp-hero">&mdash;</span></div>
+    <div class="calc-out" style="margin-top:12px">
+      <div class="calc-row"><span>Percentage fee</span><b id="pp-pct">&mdash;</b></div>
+      <div class="calc-row"><span>Fixed fee</span><b id="pp-fixed">&mdash;</b></div>
+      <div class="calc-row"><span>International fee</span><b id="pp-intlfee">&mdash;</b></div>
+      <div class="calc-row total"><span>Total PayPal fee</span><b id="pp-total">&mdash;</b></div>
+      <div class="calc-row"><span>Effective rate on the payment</span><b id="pp-eff">&mdash;</b></div>
+      <div class="calc-row"><span id="pp-side-label">Amount to charge</span><b id="pp-side">&mdash;</b></div>
+    </div>
+  </div>
+  <p class="calc-warn" id="c-note" hidden></p>
+  <p class="calc-note">Rates are PayPal's published US merchant rates for commercial transactions, read on December 10, 2026. Your account's rate can differ if you have a negotiated or non-profit rate.</p>
+</div>
+<h2>How this is calculated</h2>
+<p>The fee is the percentage rate applied to the payment, plus the fixed fee for the currency you receive, plus 1.50% of the payment when the buyer is outside the United States. The percentage applies to the whole amount, the fixed fee does not move with the size of the sale, and the international surcharge stacks on top of the domestic rate rather than replacing it.</p>
+<p>To work out what to charge so that a set amount arrives, the fee cannot simply be added on top. Adding 3.49% + 49 cents to a $100 target gives $103.98, but PayPal then takes 3.49% of that larger figure, so $3.68, leaving $99.81. The right answer divides instead: (target + fixed fee) &divide; (1 &minus; percentage &minus; international percentage). That is the number the second mode of this calculator returns.</p>
+<p>Methodology: every rate here is one of the published commercial transaction rates on PayPal's fee page, including the 1.50% international surcharge and the $0.49 US dollar fixed fee. Nothing is estimated, and no average is applied. The calculator does not model chargebacks, currency conversion, refunds or Micropayments, which carry their own published rates.</p>
+
+<h2>Why the published percentage is not your rate</h2>
+<p>The 3.49% headline is the price of a large payment. On a $10 sale, the same rate takes $0.35 plus $0.49, which is $0.84, or 8.4% of the sale. The fixed fee is the reason small sellers feel PayPal more than large ones, and it is the number to look at first if your average order is under about $25.</p>
+<p>The break-even point between two rates is worth knowing. Card payments at 2.99% + $0.49 and Checkout at 3.49% + $0.49 differ only in the percentage, so the fixed fee cancels out and cards are cheaper at every size. But compare Checkout at 3.49% + $0.49 with goods and services at 2.99% with no fixed fee, and the answer depends on the amount: below about $98 the flat 2.99% is cheaper, above it the fixed-fee structure wins. That is the kind of comparison the published rate table does not do for you.</p>
+
+<h3>The four rates that matter for a US seller</h3>
+<p>PayPal Checkout, Guest Checkout and Pay with Venmo share one rate: 3.49% plus the fixed fee, which is $0.49 for US dollars. Standard credit and debit card payments through PayPal are 2.99% plus the fixed fee. QR code transactions are 2.29% plus the fixed fee, the cheapest of the card-funded options and the one that applies when a buyer scans a code in person. Sending or receiving money for goods and services is 2.99% with no fixed fee, which is the structure used for invoices and person-to-person payments rather than a checkout button.</p>
+
+<h3>International buyers</h3>
+<p>An additional 1.50% applies to international commercial transactions, on top of the domestic rate for the payment type. That takes a Checkout payment from 3.49% to 4.99%, and it is charged on the transaction amount, so it behaves like any other percentage. If you sell across borders, the international surcharge is usually larger than the difference between payment types, which is why the currency of your customer matters more than which PayPal button they press.</p>
+
+<h3>Charging the fee to the customer</h3>
+<p>Passing the fee on is legal in most US states but not all, and several states restrict surcharging card payments specifically. The safer route is to price the fee into your listed price, which is what the reverse calculation here produces: a price that nets your target after PayPal's cut. If you do add a line item called a card fee, check your state's rules first, because the disclosure requirements differ and a mislabelled surcharge can cost more than the fee.</p>
+
+<h3>What this calculator leaves out</h3>
+<p>Chargebacks carry a separate dispute fee, currency conversion carries its own percentage when the payment is in another currency, and a refund does not return the whole original fee. Those are separate published rates and they belong in a different sum. For pricing decisions, the fee on a successful sale is the number you need, and it is the one shown here.</p>
+
+<h2>Sources</h2>
+<p>PayPal, <a href="https://www.paypal.com/us/webapps/mpp/merchant-fees">Fees for merchant and business accounts</a>: commercial transaction rates, the 1.50% international surcharge, and the fixed fee table by currency ($0.49 for US dollars). Read December 10, 2026.</p>
+
+<p class="calc-note">By Mohamed Ahmed &middot; Updated December 10, 2026. Every rate this calculator uses is published on PayPal's own fee page and linked above.</p>
+<script>
+(function(){
+  function v(id){return document.getElementById(id);}
+  function money(n){var s=Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');return (n<0?'-$':'$')+s;}
+  function set(id,t){var e=v(id); if(e) e.textContent=t;}
+  var RATES={checkout:{r:0.0349,f:0.49},guest:{r:0.0349,f:0.49},venmo:{r:0.0349,f:0.49},qr:{r:0.0229,f:0.49},card:{r:0.0299,f:0.49},gs:{r:0.0299,f:0}};
+  function run(){
+    var raw=parseFloat(v('pp-amount').value);
+    var t=v('pp-type').value, intl=(v('pp-intl').value==='yes')?0.015:0, mode=v('pp-mode').value;
+    var R=RATES[t]||RATES.checkout, note=v('c-note'), out=v('c-out');
+    if(isNaN(raw)||raw<=0){ if(out) out.hidden=true; if(note){note.hidden=false; note.textContent='Enter an amount above, then press the button to see the result.';} return; }
+    if(note) note.hidden=true;
+    var gross,fee,pctFee,fixedFee,intlFee;
+    if(mode==='gross'){
+      gross=(raw+R.f)/(1-R.r-intl);
+      pctFee=gross*R.r; intlFee=gross*intl; fixedFee=R.f; fee=pctFee+intlFee+fixedFee;
+      set('pp-hero-label','You must charge'); set('pp-hero',money(gross));
+      set('pp-side-label','Amount that reaches you'); set('pp-side',money(gross-fee));
+      set('pp-eff',((fee/gross)*100).toFixed(2)+'%');
+    } else {
+      gross=raw;
+      pctFee=gross*R.r; intlFee=gross*intl; fixedFee=R.f; fee=pctFee+intlFee+fixedFee;
+      if(fee>=gross){ if(out) out.hidden=true; if(note){note.hidden=false; note.textContent='The fee is larger than this payment. Enter a larger amount.';} return; }
+      set('pp-hero-label','You keep'); set('pp-hero',money(gross-fee));
+      set('pp-side-label','Amount to charge to keep this'); set('pp-side',money((gross+R.f)/(1-R.r-intl)));
+      set('pp-eff',((fee/gross)*100).toFixed(2)+'%');
+    }
+    set('pp-pct',money(pctFee)); set('pp-fixed',money(fixedFee));
+    set('pp-intlfee',intl>0?money(intlFee):'Not charged'); set('pp-total',money(fee));
+    if(out){out.hidden=false; if(out.scrollIntoView) out.scrollIntoView({block:'nearest'});}
+    var h=document.querySelector('.calc-hint'); if(h) h.style.display='none';
+  }
+  var b=v('c-go'); if(b) b.addEventListener('click',function(e){e.preventDefault(); run();});
+})();
+</script>    </div>
+  </div>
+</section>
+<section class="related"><div class="wrap"><h2>More fee calculators</h2><div class="list"><a href="https://paycheckbrief.github.io/calculators/stripe-fee-calculator/"><h3>Stripe Fee Calculator: 2.9% + 30&cent; and What You Net</h3><p>The card rate, ACH at 0.8% with its $5 cap, and the price to charge so a set amount arrives.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/etsy-fee-calculator/"><h3>Etsy Fee Calculator: 6.5%, Processing and Offsite Ads</h3><p>Every Etsy fee on one sale, stacked, with the profit left after your cost of goods.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/platform-fee-comparison/"><h3>What You Keep on the Same Sale: PayPal, Stripe, Etsy, Square</h3><p>One sale amount across four platforms, in fees and effective rate.</p><div class="meta">Calculator</div></a></div></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+        <p>Money systems that fit how you actually get paid. Practical guides for people paid weekly, every two weeks, or twice a month.</p>
+      </div>
+      <div>
+        <h3>Sections</h3>
+        <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+        <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+        <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+        <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+        <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+        <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+        <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+        <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      </div>
+      <div>
+        <h3>The site</h3>
+        <a href="https://paycheckbrief.github.io/about/">About</a>
+        <a href="https://paycheckbrief.github.io/how-we-make-money/">How we make money</a>
+        <a href="https://paycheckbrief.github.io/editorial-policy/">Editorial policy</a>
+        <a href="https://paycheckbrief.github.io/privacy/">Privacy</a>
+        <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 Paycheck Brief</span>
+      <span>General information, not financial advice.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stripe Fee Calculator: 2.9% + 30 Cents and What You Net | Paycheck Brief</title>
+<meta name="description" content="Work out the Stripe fee on a card, ACH or Affirm payment, what lands in your account, the effective rate, and the price that nets a set amount.">
+<link rel="canonical" href="https://paycheckbrief.github.io/calculators/stripe-fee-calculator/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paycheck Brief">
+<meta property="og:title" content="Stripe Fee Calculator: 2.9% + 30 Cents and What You Net | Paycheck Brief">
+<meta property="og:description" content="Work out the Stripe fee on a card, ACH or Affirm payment, what lands in your account, the effective rate, and the price that nets a set amount.">
+<meta property="og:url" content="https://paycheckbrief.github.io/calculators/stripe-fee-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://paycheckbrief.github.io/assets/icon-180.png">
+<meta property="og:image" content="https://paycheckbrief.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=9c4e21b7">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Stripe Fee Calculator: 2.9% + 30&cent; and What You Actually Keep", "url": "https://paycheckbrief.github.io/calculators/stripe-fee-calculator/", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
+<script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap bar">
+    <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+    <input type="checkbox" id="navtoggle" class="navtoggle">
+    <label class="navbtn" for="navtoggle">Menu <span aria-hidden="true">&#9776;</span></label>
+    <nav class="nav" aria-label="Sections">
+      <a href="https://paycheckbrief.github.io/calculators/">Calculators</a>
+      <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+      <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+      <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+      <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+      <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+      <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+      <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+      <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      <a href="https://paycheckbrief.github.io/about/">About</a>
+      <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/calculators/">Calculators</a> <span>/</span> <a href="https://paycheckbrief.github.io/calculators/fees/">Fees &amp; platform costs</a> <span>/</span> <span aria-current="page">Stripe Fee Calculator</span></nav>
+    <h1>Stripe Fee Calculator: 2.9% + 30&cent; and What You Actually Keep</h1>
+    <div class="body">
+<p class="lede">Stripe charges 2.9% plus 30 cents on a domestic card payment, 0.8% on an ACH Direct Debit with a $5 cap, and 6% plus 30 cents on Affirm. The percentage is the part everyone quotes; the fixed 30 cents is the part that decides whether a $12 sale is worth taking. This calculator shows the fee, the net, the effective rate, and the price that nets a set amount after Stripe's cut.</p>
+<div class="calc" id="stripe-calc">
+  <div class="calc-grid">
+    <div>
+      <label for="st-amount">Charge amount</label>
+      <input id="st-amount" type="number" inputmode="decimal" min="0" step="0.01" value="" placeholder="100.00">
+    </div>
+    <div>
+      <label for="st-method">Payment method</label>
+      <select id="st-method">
+        <option value="card">Domestic card (2.9% + $0.30)</option>
+        <option value="ach">ACH Direct Debit (0.8%, capped at $5)</option>
+        <option value="affirm">Affirm (6% + $0.30)</option>
+      </select>
+    </div>
+    <div>
+      <label for="st-count">Payments like this per month</label>
+      <input id="st-count" type="number" inputmode="numeric" min="0" step="1" value="" placeholder="200">
+    </div>
+  </div>
+  <div class="calc-actions">
+    <button type="button" id="c-go" class="calc-go">Calculate the fee</button>
+    <span class="calc-hint">Press Calculate to see the result.</span>
+  </div>
+  <div id="c-out" hidden>
+    <div class="calc-hero"><small>You receive</small><span class="calc-big" id="st-hero">&mdash;</span></div>
+    <div class="calc-out" style="margin-top:12px">
+      <div class="calc-row"><span>Stripe fee</span><b id="st-fee">&mdash;</b></div>
+      <div class="calc-row"><span>Effective rate</span><b id="st-eff">&mdash;</b></div>
+      <div class="calc-row total"><span>Net per payment</span><b id="st-net">&mdash;</b></div>
+      <div class="calc-row"><span>Charge this to net the amount</span><b id="st-pass">&mdash;</b></div>
+      <div class="calc-row"><span>Fees per month at your volume</span><b id="st-mo">&mdash;</b></div>
+      <div class="calc-row"><span>Fees per year at your volume</span><b id="st-yr">&mdash;</b></div>
+    </div>
+  </div>
+  <p class="calc-warn" id="c-note" hidden></p>
+  <p class="calc-note">Rates are Stripe's published US pricing, read on December 10, 2026. International cards, currency conversion, disputes and Stripe Tax carry their own published rates and are not included here.</p>
+</div>
+<h2>How this is calculated</h2>
+<p>For cards and for Affirm the fee is a percentage of the charge plus a fixed amount, so the effective rate is always above the headline rate and falls as the charge grows. For ACH the fee is 0.8% of the charge with a ceiling of $5.00, which makes ACH the cheapest option per dollar on anything above $625 and a flat $5 on anything larger.</p>
+<p>To charge so that a set amount arrives, the fixed fee has to be recovered before the percentage is applied: (target + fixed fee) &divide; (1 &minus; percentage). Adding the fee to the target instead undercharges every time, because Stripe takes its percentage of the larger number too. The calculator shows that figure as "charge this to net the amount".</p>
+<p>Methodology: the three rates modelled here are the ones Stripe publishes for US accounts on its pricing page, 2.9% + $0.30 for domestic cards, 0.8% for ACH Direct Debit with the published $5.00 cap, and 6% + $0.30 for Affirm. Monthly and annual figures multiply the per-payment fee by the volume you enter, which assumes every payment is the same size and the same method. Nothing is averaged or estimated.</p>
+
+<h2>The 30 cents is the real rate on small sales</h2>
+<p>At $10, a card payment costs $0.59, which is 5.9% of the sale, not 2.9%. At $100 it costs $3.20, or 3.2%. At $1,000 it costs $29.30, or 2.93%. The percentage converges on 2.9% as the ticket grows, and the gap between the headline and the truth is entirely the fixed fee divided by the amount. Any business selling items under about $20 should plan around the effective rate, not the advertised one.</p>
+<p>The same arithmetic explains why some sellers set a minimum order value. A $4 coffee sold online at 2.9% + 30 cents pays 10.4% in fees. The fixed fee does not care about your margin, so the smaller the sale, the more the fee eats.</p>
+
+<h3>ACH is cheaper but not the same product</h3>
+<p>An ACH Direct Debit costs 0.8% up to a $5 cap, so a $2,000 invoice pays $5 instead of $58.30 on a card. That is a large difference, and it is why bank debits are popular for subscriptions and invoices. What you give up is speed and certainty: a card authorisation is confirmed in seconds and settles in a couple of days, while an ACH payment can take several business days and can fail for insufficient funds after you have delivered. The fee comparison here is exact; the risk comparison is a business decision.</p>
+
+<h3>Passing the fee on without losing money</h3>
+<p>Surcharging card payments is restricted in several US states and by the card networks' rules, so the safe version of passing the fee on is to build it into your price. The pass-on figure here is the price that nets your original amount: on a $100 target at 2.9% + 30 cents it is $103.30, not $103.20. The extra 10 cents is the percentage of the fee itself, and it is the difference between breaking even and quietly losing money on every order.</p>
+
+<h3>What the monthly figure is for</h3>
+<p>Per-transaction fees look small and monthly totals do not. At 200 payments of $100 a month, Stripe takes $640 a month, or $7,680 a year, on $240,000 of revenue. Putting the annual number next to your gross margin is the fastest way to see whether your pricing covers the rail you are using, and whether moving part of your volume to ACH is worth the slower settlement.</p>
+
+<h3>What is not in this model</h3>
+<p>International cards, currency conversion, disputes, Radar for Fraud Teams, Billing and Tax all carry their own published rates, and Stripe's pricing page lists them separately. A refund does not return the original processing fee, so a return costs you that fee in effect. If your business depends on any of those, add them on top of the figure here rather than assuming this is the whole bill.</p>
+
+<h2>Sources</h2>
+<p>Stripe, <a href="https://stripe.com/pricing">Pricing &amp; fees</a>: 2.9% + $0.30 per successful domestic card transaction, 0.8% for ACH Direct Debit with a $5.00 cap, 6% + $0.30 for Affirm. Read December 10, 2026.</p>
+
+<p class="calc-note">By Mohamed Ahmed &middot; Updated December 10, 2026. Every rate this calculator uses is published on Stripe's own pricing page and linked above.</p>
+<script>
+(function(){
+  function v(id){return document.getElementById(id);}
+  function money(n){var s=Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');return (n<0?'-$':'$')+s;}
+  function set(id,t){var e=v(id); if(e) e.textContent=t;}
+  function run(){
+    var amt=parseFloat(v('st-amount').value), count=parseFloat(v('st-count').value);
+    var m=v('st-method').value, out=v('c-out'), note=v('c-note');
+    if(isNaN(amt)||amt<=0||isNaN(count)||count<0){
+      if(out) out.hidden=true;
+      if(note){note.hidden=false; note.textContent='Enter the charge amount and how many payments you take a month, then press the button.';}
+      return;
+    }
+    if(note) note.hidden=true;
+    var fee,pass;
+    if(m==='ach'){ fee=Math.min(amt*0.008,5); pass=null; }
+    else if(m==='affirm'){ fee=amt*0.06+0.30; pass=(amt+0.30)/(1-0.06); }
+    else { fee=amt*0.029+0.30; pass=(amt+0.30)/(1-0.029); }
+    if(fee>=amt){ if(out) out.hidden=true; if(note){note.hidden=false; note.textContent='The fee is larger than this charge. Enter a larger amount.';} return; }
+    set('st-hero',money(amt-fee)); set('st-fee',money(fee));
+    set('st-eff',((fee/amt)*100).toFixed(2)+'%'); set('st-net',money(amt-fee));
+    set('st-pass',pass===null?'Not applicable for this method':money(pass));
+    set('st-mo',money(fee*count)); set('st-yr',money(fee*count*12));
+    if(out){out.hidden=false; if(out.scrollIntoView) out.scrollIntoView({block:'nearest'});}
+    var h=document.querySelector('.calc-hint'); if(h) h.style.display='none';
+  }
+  var b=v('c-go'); if(b) b.addEventListener('click',function(e){e.preventDefault(); run();});
+})();
+</script>    </div>
+  </div>
+</section>
+<section class="related"><div class="wrap"><h2>More fee calculators</h2><div class="list"><a href="https://paycheckbrief.github.io/calculators/paypal-fee-calculator/"><h3>PayPal Fee Calculator: 3.49% + $0.49</h3><p>What PayPal takes from a payment, what you keep, and the price to charge for a set amount.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/etsy-fee-calculator/"><h3>Etsy Fee Calculator: 6.5%, Processing and Offsite Ads</h3><p>Every Etsy fee on one sale, stacked, with the profit left after your cost of goods.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/platform-fee-comparison/"><h3>What You Keep on the Same Sale: PayPal, Stripe, Etsy, Square</h3><p>One sale amount across four platforms, in fees and effective rate.</p><div class="meta">Calculator</div></a></div></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+        <p>Money systems that fit how you actually get paid. Practical guides for people paid weekly, every two weeks, or twice a month.</p>
+      </div>
+      <div>
+        <h3>Sections</h3>
+        <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+        <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+        <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+        <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+        <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+        <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+        <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+        <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      </div>
+      <div>
+        <h3>The site</h3>
+        <a href="https://paycheckbrief.github.io/about/">About</a>
+        <a href="https://paycheckbrief.github.io/how-we-make-money/">How we make money</a>
+        <a href="https://paycheckbrief.github.io/editorial-policy/">Editorial policy</a>
+        <a href="https://paycheckbrief.github.io/privacy/">Privacy</a>
+        <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 Paycheck Brief</span>
+      <span>General information, not financial advice.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
