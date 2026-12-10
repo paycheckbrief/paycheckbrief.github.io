@@ -77,7 +77,7 @@
 (function(){
   function eur(x){var neg=x<0;var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?'-':'')+p[0]+','+p[1]+' \u20AC';}
   var BR=[[0,0],[13230,8],[15435,9],[17640,10],[19845,11],[22050,12],[24255,14],[26550,16],[28845,18],[31140,20],[33435,22],[35730,24],[38025,26],[40320,28],[42615,30],[44910,32],[47205,34],[49500,36],[51795,38],[54090,39],[117450,40],[176160,41],[234870,42]];
-  function tarif(x){x=Math.max(0,x);var t=0;for(var i=1;i<BR.length;i++){var a=BR[i-1][0],b=BR[i][0],r=BR[i-1][1];if(x>b){t+=(b-a)*r/100;}else{t+=(x-a)*r/100;return t;}}return t;}
+  function tarif(x){x=Math.max(0,x);var t=0;for(var i=1;i<BR.length;i++){var a=BR[i-1][0],b=BR[i][0],r=BR[i-1][1];if(x>b){t+=(b-a)*r/100;}else{return t+(x-a)*r/100;}}return t+(x-BR[BR.length-1][0])*BR[BR.length-1][1]/100;}
   function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
   var f=document.getElementById('calcform'),out=document.getElementById('out');
   function run(ev){
