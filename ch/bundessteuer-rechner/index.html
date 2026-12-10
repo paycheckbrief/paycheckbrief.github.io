@@ -96,22 +96,51 @@
   f.addEventListener('input',function(){if(!out.hidden)run();});
 })();
 </script>
-  <h2>Was der Rechner zeigt</h2>
-  <p>Die direkte Bundessteuer nach dem Tarif, den die Eidgen&ouml;ssische Steuerverwaltung im Formular 58c f&uuml;r 2026 ver&ouml;ffentlicht, dazu den Durchschnitts- und den Grenzsatz. Der Bund erhebt diese Steuer auf das steuerbare Einkommen, also nach Abzug der Sozialversicherungsbeitr&auml;ge, der Berufskosten und der Sonderausgaben.</p>
-  <div class="tablewrap"><table>
-  <thead><tr><th>Steuerbares Einkommen</th><th>Bundessteuer</th><th>Durchschnitt</th></tr></thead>
-  <tbody>
-  <tr><td>CHF 20.000</td><td>CHF 36,96</td><td>0,18 %</td></tr>
-  <tr><td>CHF 40.000</td><td>CHF 198,44</td><td>0,50 %</td></tr>
-  <tr><td>CHF 60.000</td><td>CHF 671,40</td><td>1,12 %</td></tr>
-  <tr><td>CHF 80.000</td><td>CHF 1.378,22</td><td>1,72 %</td></tr>
-  <tr><td>CHF 100.000</td><td>CHF 2.684,35</td><td>2,68 %</td></tr>
-  <tr><td>CHF 150.000</td><td>CHF 7.075,55</td><td>4,72 %</td></tr>
-  </tbody></table></div>
-  <h2>Warum das nicht die Steuerrechnung ist</h2>
-  <p>Die direkte Bundessteuer ist in der Schweiz der kleinste der drei Posten. Kanton und Gemeinde erheben eigene Einkommensteuern, und ihr Anteil schwankt so stark, dass derselbe Lohn in zwei Gemeinden mehrere tausend Franken Unterschied pro Jahr bedeutet. Eine Zahl, die nur den Bund zeigt, ist deshalb ein Baustein und keine Antwort.</p>
-  <p>F&uuml;r den Gesamtbetrag inklusive Kanton und Gemeinde: <a href="https://swisstaxcalculator.estv.admin.ch/" rel="nofollow" target="_blank">Swiss Tax Calculator der ESTV</a>. Der Tarif selbst ist im <a href="https://paycheckbrief.github.io/ch/bundessteuer-tarif-2026/">Tarif-Artikel</a> Zeile f&uuml;r Zeile erkl&auml;rt.</p>
-  <div class="sources">
+  <h2>Was der Bundessteuer-Rechner ausrechnet</h2>
+  <p>Er rechnet die direkte Bundessteuer auf einem steuerbaren Einkommen, nach dem Tarif für Alleinstehende im Steuerjahr 2026. Ausgegeben werden die Steuer in Franken, der Durchschnittssteuersatz und der Grenzsatz.</p>
+  <p>Die drei Zahlen bedeuten etwas anderes. Die Steuer ist der Betrag, der an den Bund geht. Der Durchschnittssteuersatz ist Steuer geteilt durch Einkommen: 671.40 Franken auf 60'000 Franken sind 1,12 Prozent. Der Grenzsatz sagt, wie viel der nächste Franken kostet: 2,97 Prozent. Wer eine Lohnerhöhung plant, rechnet mit dem Grenzsatz, nicht mit dem Durchschnitt.</p>
+  <p><strong>Was der Rechner nicht ausrechnet:</strong> die Kantons- und Gemeindesteuer, die Kirchensteuer, die Vermögenssteuer, die Quellensteuer für Ausländer und die Abzüge, die zum steuerbaren Einkommen führen. Er nimmt das steuerbare Einkommen als Eingabe, nicht den Bruttolohn. Wer den Bruttolohn eingibt, rechnet mit einer zu hohen Steuer, weil Berufskosten, Versicherungsprämien, Säule-3a-Einzahlungen und Schuldzinsen noch abgehen.</p>
+
+  <h2>Woher die Zahlen kommen</h2>
+  <p>Der Tarif stammt aus der Tabelle der Eidgenössischen Steuerverwaltung zu den Steuertarifen der direkten Bundessteuer für natürliche Personen, Steuerjahr 2026 (Formular 58c, Tabelle der Alleinstehenden). Die Werte auf dieser Seite wurden am 10. Dezember 2026 aus dieser Quelle gelesen; der Link steht unter Quellen.</p>
+  <p>Rechtsgrundlage ist Art. 36 des Bundesgesetzes über die direkte Bundessteuer. Der Tarif ist progressiv: Der Grenzsatz steigt mit dem Einkommen bis auf 11,5 Prozent. Deshalb wächst die Steuer überproportional, und deshalb ist der Durchschnittssatz immer tiefer als der Grenzsatz.</p>
+  <p>Die direkte Bundessteuer ist nur ein Teil der Steuerrechnung. Kanton und Gemeinde erheben eigene Steuern mit eigenem Tarif und Steuerfuss, und in den meisten Kantonen machen sie den grösseren Teil der Belastung aus. Wer seine Gesamtbelastung wissen will, braucht den kantonalen Steuerfuss dazu.</p>
+
+  <h2>Ein Beispiel Schritt für Schritt</h2>
+  <p>Angenommen werden 60'000 Franken steuerbares Einkommen einer alleinstehenden Person.</p>
+  <p><strong>Schritt 1, Tarifstufe suchen:</strong> 60'000 Franken liegen in der ESTV-Tabelle 2026 in der Stufe, die für Alleinstehende gilt.</p>
+  <p><strong>Schritt 2, Steuer ablesen:</strong> Der Tarif ergibt 671.40 Franken direkte Bundessteuer.</p>
+  <p><strong>Schritt 3, Durchschnittssteuersatz:</strong> 671.40 ÷ 60'000 = 1,12 Prozent.</p>
+  <p><strong>Schritt 4, Grenzsatz:</strong> Der nächste Franken wird mit 2,97 Prozent belastet. Bei 1'000 Franken mehr Einkommen steigt die Bundessteuer also um rund 30 Franken.</p>
+  <p>Die Lehre aus dem Beispiel: Die Bundessteuer ist bei mittleren Einkommen klein. 671 Franken auf 60'000 Franken sind weniger als ein Monatslohn. Wer die Steuerlast in der Schweiz einschätzt, darf die Kantons- und Gemeindesteuer nicht vergessen, denn sie ist der grössere Posten.</p>
+
+  <h2>Fünf Fehler, die immer wieder passieren</h2>
+  <p><strong>Erstens:</strong> den Bruttolohn als steuerbares Einkommen eingeben. Zwischen Bruttolohn und steuerbarem Einkommen liegen Abzüge von oft mehreren tausend Franken.</p>
+  <p><strong>Zweitens:</strong> die Bundessteuer für die ganze Steuerlast halten. Kanton und Gemeinde kommen dazu, meist mit dem grösseren Anteil.</p>
+  <p><strong>Drittens:</strong> den Durchschnittssteuersatz für die Planung einer Lohnerhöhung nehmen. Dafür ist der Grenzsatz die richtige Zahl.</p>
+  <p><strong>Viertens:</strong> die Kirchensteuer vergessen, die je nach Konfession und Kanton dazukommt.</p>
+  <p><strong>Fünftens:</strong> den Verheiratetentarif verwenden, obwohl der Rechner den Tarif für Alleinstehende zeigt. Verheiratete werden gemeinsam veranlagt und zahlen nach einem anderen Tarif.</p>
+
+  <h2>Was das für die Lohnplanung heisst</h2>
+  <p>Bei einer Lohnerhöhung zählt der Grenzsatz, nicht der Durchschnitt. Wer 60'000 Franken verdient und 2'000 Franken mehr bekommt, zahlt darauf 2,97 Prozent Bundessteuer, also rund 59 Franken. Der Durchschnittssatz von 1,12 Prozent würde 22 Franken erwarten lassen und die Erhöhung besser aussehen lassen, als sie ist.</p>
+  <p>Umgekehrt gilt: Abzüge wirken zum Grenzsatz. Eine Einzahlung in die Säule 3a senkt das steuerbare Einkommen und spart damit Bundessteuer zum Grenzsatz, zusätzlich zu der Ersparnis bei Kanton und Gemeinde, die meist höher ist. Wer nur die Bundessteuer betrachtet, unterschätzt den Nutzen eines Abzugs deutlich.</p>
+
+  <h2>Häufige Fragen</h2>
+  <h3>Ist das die ganze Einkommenssteuer?</h3>
+  <p>Nein, nur der Bundesanteil. Kanton und Gemeinde erheben eigene Steuern, zusammen meist mehr als der Bund.</p>
+  <h3>Warum ist der Durchschnittssatz tiefer als der Grenzsatz?</h3>
+  <p>Weil der Tarif progressiv ist. Der Durchschnitt rechnet über das ganze Einkommen, der Grenzsatz nur auf dem letzten Franken.</p>
+  <h3>Was ist das steuerbare Einkommen?</h3>
+  <p>Das Einkommen nach allen Abzügen: Berufskosten, Versicherungen, Säule 3a, Schuldzinsen, Sozialabzüge. Es steht in der Steuererklärung, nicht auf der Lohnabrechnung.</p>
+  <h3>Gilt der Tarif für Verheiratete?</h3>
+  <p>Nein. Der Rechner verwendet die Tabelle der Alleinstehenden. Verheiratete werden gemeinsam veranlagt und zahlen nach einem eigenen Tarif.</p>
+  <h3>Zahlt man auf der Bundessteuer Kirchensteuer?</h3>
+  <p>Nein, die Kirchensteuer ist kantonal. Auf der direkten Bundessteuer gibt es keinen Zuschlag dafür.</p>
+  <h3>Warum weicht mein Bescheid vom Ergebnis ab?</h3>
+  <p>Weil im Bescheid kantonale Steuern, Kirchensteuer und eventuell Nachsteuern enthalten sind. Vergleichen Sie nur die Zeile „direkte Bundessteuer“ mit dem Ergebnis.</p>
+
+  <h2>Weiterrechnen</h2>
+  <p>Was vom Lohn nach Sozialabgaben und Steuern bleibt, zeigt der <a href="https://paycheckbrief.github.io/ch/nettolohn-rechner/">Nettolohn-Rechner Schweiz</a>. Wie stark der Wohnkanton die Rechnung verändert, steht in der <a href="https://paycheckbrief.github.io/ch/kantone/">Kantonsübersicht</a>. Für die Säule 3a als Abzug: <a href="https://paycheckbrief.github.io/ch/saeule-3a-rechner/">Säule-3a-Rechner</a>, für die Hypothekarzinsen als Abzug: <a href="https://paycheckbrief.github.io/ch/hypothekarrechner/">Hypothekarrechner</a>. Alle Schweizer Rechner: <a href="https://paycheckbrief.github.io/calculators/#ch">Schweiz</a>.</p>
 <h2 id="sources">Quellen</h2>
 <ul>
   <li>Eidgen&ouml;ssische Steuerverwaltung ESTV, Formular 58c: Steuertarife direkte Bundessteuer nat&uuml;rliche Personen 2026 (Tabelle der Alleinstehenden, Steuerjahr 2026) &mdash; <a href="https://www.estv.admin.ch/dam/de/sd-web/gnde9CmEsalK/dbst-tairfe-58c-2026-dfi.pdf" rel="nofollow" target="_blank">estv.admin.ch (PDF)</a></li>

@@ -102,13 +102,51 @@
   f.addEventListener('input',function(){if(!out.hidden)run();});
 })();
 </script>
-  <h2>Wie die AHV-Rente entsteht</h2>
-  <p>Die AHV kennt kein Kapital, sondern eine Formel aus zwei Teilen: dem durchschnittlichen Jahreseinkommen aus allen Beitragsjahren und der Anzahl Beitragsjahre. Aus dem Einkommen ergibt sich die Vollrente der Skala 44, aus den Jahren der Anteil. Wer 44 Jahre Beitr&auml;ge geleistet hat, bekommt die volle Rente seiner Einkommensstufe; wer 30 Jahre hat, 30/44 davon.</p>
-  <p>Die Spanne ist eng: zwischen 1.260 und 2.520 Franken im Monat, je nach Einkommen. Anders als in der deutschen Rentenversicherung w&auml;chst die AHV-Rente also nicht proportional zum Verdienst, sondern deutlich langsamer &mdash; deshalb lohnt sich die zweite S&auml;ule.</p>
-  <h2>Was der Rechner nicht kann</h2>
-  <p>Erziehungskredit, Betreuungsgutschriften, Beitragsl&uuml;cken und der Vorbezug oder Aufschub der Rente sind nicht eingerechnet. Wer vor dem Referenzalter in Rente geht, muss mit einer K&uuml;rzung rechnen; wer aufschiebt, bekommt einen Zuschlag. Die individuelle Berechnung macht die Ausgleichskasse.</p>
-  <p>Weiter: <a href="https://paycheckbrief.github.io/ch/nettolohn-rechner/">Nettolohn-Rechner</a>, <a href="https://paycheckbrief.github.io/ch/sozialversicherungen-2026/">Sozialversicherungen 2026</a>.</p>
-  <div class="sources">
+  <h2>Was der AHV-Renten-Rechner ausrechnet</h2>
+  <p>Er schätzt die ordentliche AHV-Altersrente aus zwei Angaben: dem massgebenden durchschnittlichen Jahreseinkommen und der Zahl der Beitragsjahre. Ausgegeben werden die Vollrente bei 44 Beitragsjahren, die angerechneten Beitragsjahre, die Monatsrente und der Jahresbetrag mit der 13. Altersrente.</p>
+  <p>Das Zusammenwirken der beiden Grössen ist der Kern: Das Einkommen bestimmt über die Skala 44, welcher Prozentsatz der Maximalrente erreicht wird, die Beitragsjahre bestimmen, welcher Teil davon tatsächlich ausbezahlt wird. Wer 44 Jahre beiträgt, erhält die volle Rente seiner Einkommensstufe; wer weniger Jahre hat, erhält einen entsprechenden Anteil, wer mehr hat, kann die Lücken nicht über die Skala hinaus ausgleichen.</p>
+  <p><strong>Was der Rechner nicht ausrechnet:</strong> Erziehungs- und Betreuungsgutschriften, die das massgebende Einkommen erhöhen; Beitragslücken und die Möglichkeit, sie nachzuzahlen; eine Teilrente bei vorzeitigem Bezug; die Hinterlassenen- und Invalidenrente; die Steuern auf der Rente, die je nach Kanton und Einkommen anfallen; und die Ergänzungsleistungen, die erst bei tiefen Renten ins Spiel kommen. Er rechnet auch keine Säule 2 und keine Säule 3a ein.</p>
+
+  <h2>Woher die Zahlen kommen</h2>
+  <p>Die Rentenskala und die Eckwerte stammen aus dem Merkblatt 3.01 «Altersrenten und Hilflosenentschädigungen der AHV», Stand 1. Januar 2026, das bei AHV/IV publiziert ist. Danach liegt die ordentliche Altersrente zwischen 1'260 und 2'520 Franken im Monat, abhängig vom durchschnittlichen Jahreseinkommen und den Beitragsjahren. Die Tabelle Skala 44 ordnet jedem Einkommen den Rentenbetrag zu, der bei 44 Beitragsjahren erreicht wird.</p>
+  <p>Neu seit 2026 ist die 13. Altersrente: Im Dezember wird ein zusätzlicher Monatsbetrag ausbezahlt, deshalb rechnet der Rechner mit 13 statt 12 Monatsbeträgen pro Jahr. Die Werte auf dieser Seite wurden am 10. Dezember 2026 aus diesem Merkblatt gelesen, der Link steht unter Quellen.</p>
+  <p>Die Rente ist ein Bruttobetrag. Krankenkassenprämien, Kantons- und Gemeindesteuern gehen davon noch ab; die AHV selber zieht nichts ab.</p>
+
+  <h2>Ein Beispiel Schritt für Schritt</h2>
+  <p>Angenommen werden 70'000 Franken massgebendes Jahreseinkommen und 44 Beitragsjahre.</p>
+  <p><strong>Schritt 1, Einkommensstufe:</strong> 70'000 Franken liegen in der Skala 44 in der Stufe, die 2'238 Franken Monatsrente ergibt.</p>
+  <p><strong>Schritt 2, Beitragsjahre:</strong> 44 von 44 Jahren, also der volle Satz dieser Stufe. Kein Abzug.</p>
+  <p><strong>Schritt 3, Monatsrente:</strong> 2'238 Franken.</p>
+  <p><strong>Schritt 4, Jahresrente:</strong> 2'238 × 13 = 29'094 Franken, weil im Dezember die 13. Rente dazukommt.</p>
+  <p>Zum Vergleich: Bei 45'000 Franken Einkommen liegt die Monatsrente tiefer, bei 90'000 Franken höher, aber niemand kommt über 2'520 Franken pro Monat, weil das die Maximalrente der Skala 44 ist. Und wer nur 30 statt 44 Jahre beiträgt, bekommt von seiner Stufe nur rund zwei Drittel.</p>
+
+  <h2>Fünf Fehler, die immer wieder passieren</h2>
+  <p><strong>Erstens:</strong> das Bruttojahreseinkommen eines einzelnen Jahres einsetzen. Massgebend ist der Durchschnitt über das ganze Erwerbsleben.</p>
+  <p><strong>Zweitens:</strong> annehmen, 44 Jahre würden automatisch die Maximalrente geben. Die 44 Jahre geben die volle Rente Ihrer Einkommensstufe, nicht die Maximalrente.</p>
+  <p><strong>Drittens:</strong> Erziehungs- und Betreuungsgutschriften vergessen. Sie zählen als Beitragsjahre und erhöhen das massgebende Einkommen.</p>
+  <p><strong>Viertens:</strong> die Rente als Nettoeinkommen behandeln. Steuern und Krankenkasse gehen noch ab.</p>
+  <p><strong>Fünftens:</strong> die AHV-Rente als Altersvorsorge insgesamt sehen. Sie ist eine Säule von dreien; Pensionskasse und private Ersparnis kommen dazu.</p>
+
+  <h2>Wie die drei Säulen zusammenwirken</h2>
+  <p>Die AHV ist die erste Säule und deckt den Grundbedarf, nicht den letzten Lohn. Wer 70'000 Franken verdient hat und mit 2'238 Franken Rente rechnet, sieht die Lücke sofort: Das sind rund 38 Prozent des früheren Einkommens. Die zweite Säule, die Pensionskasse, schliesst den grössten Teil dieser Lücke, die dritte Säule den Rest.</p>
+  <p>Für die Planung heisst das: Die AHV-Rente ist die einzige Säule, die nicht von der Börse und nicht vom Arbeitgeber abhängt, aber sie ist auch die kleinste. Wer die AHV-Rente als sein Alterseinkommen behandelt, plant mit einem Drittel der Wahrheit.</p>
+
+  <h2>Häufige Fragen</h2>
+  <h3>Was ist das massgebende Jahreseinkommen?</h3>
+  <p>Der Durchschnitt der AHV-pflichtigen Erwerbseinkommen über die Beitragsjahre, mit Erziehungs- und Betreuungsgutschriften. Es ist nicht der letzte Lohn.</p>
+  <h3>Was bedeutet Skala 44?</h3>
+  <p>Die Tabelle, die jedem durchschnittlichen Jahreseinkommen die Rente zuordnet, die bei 44 Beitragsjahren erreicht wird. Sie reicht von 1'260 bis 2'520 Franken im Monat.</p>
+  <h3>Was ist die 13. Altersrente?</h3>
+  <p>Ein zusätzlicher Monatsbetrag, der seit 2026 jeweils im Dezember ausbezahlt wird. Deshalb hat ein Rentenjahr 13 statt 12 Zahlungen.</p>
+  <h3>Was passiert, wenn ich Beitragslücken habe?</h3>
+  <p>Die Rente sinkt anteilig. Lücken lassen sich in bestimmten Fristen nachzahlen; ob das möglich ist, klärt die Ausgleichskasse.</p>
+  <h3>Kann ich früher in Rente gehen?</h3>
+  <p>Ja, mit einer Kürzung pro Vorbezugsjahr. Der Rechner bildet den ordentlichen Bezug ab, keine Varianten des Vorbezugs.</p>
+  <h3>Wird die Rente versteuert?</h3>
+  <p>Ja, als Einkommen. Wie viel, hängt vom Wohnkanton und den übrigen Einkünften ab.</p>
+
+  <h2>Weiterrechnen</h2>
+  <p>Was neben der AHV-Rente aus der Pensionskasse und der Säule 3a dazukommt, zeigt der <a href="https://paycheckbrief.github.io/ch/saeule-3a-rechner/">Säule-3a-Rechner</a>. Was vom Lohn vor der Pension übrig bleibt: <a href="https://paycheckbrief.github.io/ch/nettolohn-rechner/">Nettolohn-Rechner</a>. Wie stark der Wohnkanton die Steuer auf der Rente verändert: <a href="https://paycheckbrief.github.io/ch/kantone/">Kantonsübersicht</a>, und die Steuer auf dem Einkommen: <a href="https://paycheckbrief.github.io/ch/bundessteuer-rechner/">Bundessteuer-Rechner</a>. Alle Schweizer Rechner: <a href="https://paycheckbrief.github.io/calculators/#ch">Schweiz</a>.</p>
 <h2 id="sources">Quellen</h2>
 <ul>
   <li>AHV/IV, Merkblatt 3.01 &laquo;Altersrenten und Hilflosenentsch&auml;digungen der AHV&raquo;, Stand 1. Januar 2026: Altersrente zwischen 1.260 und 2.520 Franken im Monat, Tabelle Skala 44, 13. Altersrente ab 2026 &mdash; <a href="https://www.ahv-iv.ch/Portals/0/Documents/Merkblaetter/Gruppe_3/3.01_d.pdf" rel="nofollow" target="_blank">ahv-iv.ch (PDF)</a></li>
