@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK take-home pay calculator 2026/27 | Paycheck Brief</title>
+<meta name="description" content="Work out a UK salary after PAYE income tax, National Insurance, student loan and pension, using HMRC 2026/27 rates. No result until you press Calculate.">
+<link rel="canonical" href="https://paycheckbrief.github.io/uk/take-home-pay-calculator">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Paycheck Brief">
+<meta property="og:title" content="UK take-home pay calculator 2026/27 | Paycheck Brief">
+<meta property="og:description" content="Work out a UK salary after PAYE income tax, National Insurance, student loan and pension, using HMRC 2026/27 rates. No result until you press Calculate.">
+<meta property="og:url" content="https://paycheckbrief.github.io/uk/take-home-pay-calculator">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://paycheckbrief.github.io/assets/icon-180.png">
+<meta property="og:image" content="https://paycheckbrief.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=9c4e21b7">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "UK take-home pay calculator 2026/27", "url": "https://paycheckbrief.github.io/uk/take-home-pay-calculator", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
+<script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap bar">
+    <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+    <input type="checkbox" id="navtoggle" class="navtoggle">
+    <label class="navbtn" for="navtoggle">Menu <span aria-hidden="true">&#9776;</span></label>
+    <nav class="nav" aria-label="Sections">
+      <a href="https://paycheckbrief.github.io/calculators/">Calculators</a>
+      <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+      <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+      <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+      <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+      <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+      <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+      <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+      <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      <a href="https://paycheckbrief.github.io/about/">About</a>
+      <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page">
+  <div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/uk/">UK</a> <span>/</span> <span aria-current="page">Take-home pay calculator</span></nav>
+<div class="ad-slot" data-ad-slot="below-header" hidden></div>
+    <h1>UK take-home pay calculator, 2026/27</h1>
+    <div class="body">
+<p class="lede">Enter a salary to see what is left after PAYE income tax and Class 1 National Insurance, and, if they apply to you, a salary-sacrifice pension and a student loan. The rates are HMRC's published 2026/27 figures, and the calculator shows no result until you press the button.</p>
+
+<div class="calc" id="uk-calc">
+  <div class="calc-grid">
+    <div>
+      <label for="uk-salary">Salary, a year</label>
+      <input id="uk-salary" type="number" inputmode="decimal" min="0" step="100" value="35000">
+      <span class="calc-hint">Gross pay before tax, in pounds.</span>
+    </div>
+    <div>
+      <label for="uk-freq">Show the take-home figure as</label>
+      <select id="uk-freq">
+        <option value="year" selected>a year</option>
+        <option value="month">a month</option>
+        <option value="week">a week</option>
+      </select>
+    </div>
+    <div>
+      <label for="uk-pension">Pension, salary sacrifice, % of salary</label>
+      <input id="uk-pension" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="0">
+      <span class="calc-hint">Leave 0 if you pay no pension. Salary sacrifice lowers income tax and National Insurance both.</span>
+    </div>
+    <div>
+      <label for="uk-plan">Student loan</label>
+      <select id="uk-plan">
+        <option value="none" selected>No student loan</option>
+        <option value="1">Plan 1</option>
+        <option value="2">Plan 2</option>
+        <option value="4">Plan 4</option>
+        <option value="5">Plan 5</option>
+        <option value="pg">Postgraduate loan</option>
+      </select>
+    </div>
+  </div>
+  <div class="calc-actions">
+    <button type="button" id="uk-go" class="calc-go">Calculate take-home pay</button>
+    <span class="calc-hint">Press Calculate to see the figure.</span>
+  </div>
+  <div class="calc-out" id="uk-out" hidden>
+    <div class="calc-row"><span>Gross salary, a year</span><b id="o-gross">&mdash;</b></div>
+    <div class="calc-row" id="row-pension" hidden><span>Pension, salary sacrifice</span><b id="o-pension">&mdash;</b></div>
+    <div class="calc-row"><span>Income tax</span><b id="o-tax">&mdash;</b></div>
+    <div class="calc-row"><span>National Insurance, Class 1 category A</span><b id="o-ni">&mdash;</b></div>
+    <div class="calc-row" id="row-sl" hidden><span>Student loan</span><b id="o-sl">&mdash;</b></div>
+    <div class="calc-row"><span>Take-home, a year</span><b id="o-net">&mdash;</b></div>
+    <div class="calc-row"><span>Take-home, <span id="o-per">a year</span></span><b id="o-big">&mdash;</b></div>
+    <p class="calc-note">England, Wales and Northern Ireland, 2026/27 tax year. Scotland has different bands and is not modelled here. This is an estimate for planning, not tax advice.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var PA=12570, BASIC_TOP=50270, HIGHER_TOP=125140, PT=12570, UEL=50270;
+  var SL={'1':26900,'2':29385,'4':33795,'5':25000,'pg':21000};
+  function tax(g){
+    var a=Math.max(0,PA-Math.max(0,(g-100000)/2));
+    var t=Math.max(0,g-a), out=0;
+    out+=Math.min(t,37700)*0.20;
+    out+=Math.min(Math.max(0,t-37700),87440)*0.40;
+    out+=Math.max(0,t-125140)*0.45;
+    return out;
+  }
+  function ni(g){return Math.max(0,Math.min(g,UEL)-PT)*0.08+Math.max(0,g-UEL)*0.02;}
+  function sl(g,p){if(p==='none')return 0;return Math.max(0,g-SL[p])*(p==='pg'?0.06:0.09);}
+  function f(x){return '£'+x.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  var out=document.getElementById('uk-out');
+  function hide(){if(out)out.hidden=true;}
+  function run(){
+    var g=parseFloat(document.getElementById('uk-salary').value)||0;
+    var pen=parseFloat(document.getElementById('uk-pension').value)||0;
+    var plan=document.getElementById('uk-plan').value;
+    var freq=document.getElementById('uk-freq').value;
+    var pensionAmt=g*Math.min(100,Math.max(0,pen))/100;
+    var taxable=Math.max(0,g-pensionAmt);
+    var t=tax(taxable), n=ni(taxable), s=sl(taxable,plan);
+    var net=taxable-t-n-s;
+    document.getElementById('o-gross').textContent=f(g);
+    document.getElementById('row-pension').hidden=!(pensionAmt>0);
+    document.getElementById('o-pension').textContent='− '+f(pensionAmt);
+    document.getElementById('o-tax').textContent='− '+f(t);
+    document.getElementById('o-ni').textContent='− '+f(n);
+    document.getElementById('row-sl').hidden=!(s>0);
+    document.getElementById('o-sl').textContent='− '+f(s);
+    document.getElementById('o-net').textContent=f(net);
+    var per={year:['a year',1],month:['a month',12],week:['a week',52]}[freq];
+    document.getElementById('o-per').textContent=per[0];
+    document.getElementById('o-big').textContent=f(net/per[1]);
+  }
+  var go=document.getElementById('uk-go');
+  if(go){go.addEventListener('click',function(e){e.preventDefault();run();out.hidden=false;if(out.scrollIntoView)out.scrollIntoView({block:'nearest'});});}
+  ['uk-salary','uk-pension','uk-freq','uk-plan'].forEach(function(id){
+    var el=document.getElementById(id); if(el){el.addEventListener('input',hide);el.addEventListener('change',hide);}
+  });
+  var q=new URLSearchParams(window.location.search);
+  ['salary:uk-salary','pension:uk-pension','plan:uk-plan','freq:uk-freq'].forEach(function(pair){
+    var k=pair.split(':')[0], id=pair.split(':')[1], v=q.get(k);
+    if(v!==null){var el=document.getElementById(id); if(el) el.value=v;}
+  });
+  hide();
+})();
+</script>
+
+<h2 id="how">How the number is worked out</h2>
+<ol>
+<li><strong>Income tax.</strong> The &pound;12,570 personal allowance comes off the salary first. Above &pound;100,000 the allowance shrinks by &pound;1 for every &pound;2 earned, and it is gone at &pound;125,140. What is left is taxed in slices: 20% up to &pound;37,700 of taxable pay, 40% up to &pound;125,140, then 45%.</li>
+<li><strong>National Insurance.</strong> Nothing on the first &pound;12,570, 8% from there to &pound;50,270, and 2% on everything above &pound;50,270. Unlike income tax, National Insurance is assessed on each pay period, so a bonus month can cost more than the same money spread across the year. The calculator uses the annual equivalent, which is what a steady salary works out to.</li>
+<li><strong>Pension.</strong> A salary-sacrifice contribution comes out of gross pay before either tax or National Insurance is worked out, so it lowers both. Other arrangements do not behave the same way; the <a href="https://paycheckbrief.github.io/uk/student-loan-and-pension-deductions/">pension and student loan page</a> sets out the difference.</li>
+<li><strong>Student loan.</strong> 9% of income above the threshold for Plans 1, 2, 4 and 5, and 6% above the postgraduate threshold. The size of the balance does not change the monthly figure, only the income does.</li>
+</ol>
+
+<h2 id="example">One salary, line by line</h2>
+<p>Take &pound;35,000 a year with no pension and no student loan. The calculator returns &pound;28,719.60 a year, which is &pound;2,393.30 a month.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Line</th><th>Amount</th><th>Where it comes from</th></tr></thead>
+<tbody>
+<tr><td>Gross salary, a year</td><td>&pound;35,000.00</td><td>The salary you entered</td></tr>
+<tr><td>Personal allowance</td><td>&pound;12,570.00</td><td>The standard allowance, not tapered at this salary</td></tr>
+<tr><td>Taxable pay</td><td>&pound;22,430.00</td><td>&pound;35,000 minus the allowance</td></tr>
+<tr><td>Income tax at 20%</td><td>&minus;&nbsp;&pound;4,486.00</td><td>20% of &pound;22,430, all of it inside the basic band</td></tr>
+<tr><td>National Insurance at 8%</td><td>&minus;&nbsp;&pound;1,794.40</td><td>8% of &pound;22,430, the part between &pound;12,570 and &pound;50,270</td></tr>
+<tr><td>Take-home, a year</td><td><strong>&pound;28,719.60</strong></td><td>Gross minus tax and National Insurance</td></tr>
+<tr><td>Take-home, a month</td><td><strong>&pound;2,393.30</strong></td><td>&pound;28,719.60 divided by 12</td></tr>
+</tbody></table></div>
+
+<h2 id="missing">What the calculator leaves out</h2>
+<p>Scottish income tax, which has five bands rather than three on the same personal allowance. Tax codes other than the standard one, which is what makes a real payslip differ from a clean calculation. Benefits in kind and company cars, which are taxed through your code. Pension arrangements other than salary sacrifice. And the employer's 15% National Insurance, a real cost of employing you that never appears as a deduction on your payslip.</p>
+<div class="sources">
+<h2 id="sources">Sources</h2>
+<ul>
+  <li>HM Revenue &amp; Customs, Income Tax rates and Personal Allowances, 2026 to 2027 &mdash; <a href="https://www.gov.uk/income-tax-rates" rel="nofollow" target="_blank">gov.uk</a></li>
+  <li>HMRC, Rates and thresholds for employers 2026 to 2027 (Class 1 National Insurance thresholds and rates) &mdash; <a href="https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027" rel="nofollow" target="_blank">gov.uk</a></li>
+  <li>HMRC, National Insurance rates and categories: contribution rates, 6 April 2026 to 5 April 2027 &mdash; <a href="https://www.gov.uk/national-insurance-rates-letters" rel="nofollow" target="_blank">gov.uk</a></li>
+  <li>Student Loans Company / gov.uk, Repaying your student loan: how much you repay, 2026 to 2027 thresholds &mdash; <a href="https://www.gov.uk/repaying-your-student-loan/what-you-pay" rel="nofollow" target="_blank">gov.uk</a></li>
+  <li>gov.uk, Income Tax rates and bands if you live in Scotland &mdash; <a href="https://www.gov.uk/scottish-income-tax" rel="nofollow" target="_blank">gov.uk</a></li>
+</ul>
+<p class="calc-hint">All figures on this page were read from these pages on 10 December 2026. If HMRC changes a rate, the change lands here first.</p>
+</div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+        <p>Money systems that fit how you actually get paid. Practical guides for people paid weekly, every two weeks, or twice a month.</p>
+      </div>
+      <div>
+        <h3>Sections</h3>
+        <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+        <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+        <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+        <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+        <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+        <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+        <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+        <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      </div>
+      <div>
+        <h3>The site</h3>
+        <a href="https://paycheckbrief.github.io/about/">About</a>
+        <a href="https://paycheckbrief.github.io/how-we-make-money/">How we make money</a>
+        <a href="https://paycheckbrief.github.io/editorial-policy/">Editorial policy</a>
+        <a href="https://paycheckbrief.github.io/privacy/">Privacy</a>
+        <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 Paycheck Brief</span>
+      <span>General information, not financial advice.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
