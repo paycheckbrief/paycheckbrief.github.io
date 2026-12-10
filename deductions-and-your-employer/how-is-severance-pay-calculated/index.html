@@ -21,18 +21,20 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=20261211h">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=20261211r">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How Is Severance Pay Calculated? Weeks per Year", "description": "No federal law requires severance. See the weeks-per-year formula, a worked example with 2026 tax, and what to ask for in writing if the number looks wrong.", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "author": {"@type": "Organization", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}, "publisher": {"@type": "Organization", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://paycheckbrief.github.io/deductions-and-your-employer/how-is-severance-pay-calculated/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://paycheckbrief.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Deductions & Your Employer", "item": "https://paycheckbrief.github.io/deductions-and-your-employer/"}, {"@type": "ListItem", "position": 3, "name": "How Is Severance Pay Calculated? Weeks per Year", "item": "https://paycheckbrief.github.io/deductions-and-your-employer/how-is-severance-pay-calculated/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is severance required by law?", "acceptedAnswer": {"@type": "Answer", "text": "No federal law requires it. The Department of Labor states the FLSA has no severance requirement and that severance is a matter of agreement between employer and employee. A written policy, a contract clause or a separation agreement can create the obligation."}}, {"@type": "Question", "name": "Do partial years count toward severance?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not, unless the policy says otherwise. Most formulas count completed years of service, so a termination shortly before a work anniversary can cost a full year of credit."}}, {"@type": "Question", "name": "Is severance taxed as a bonus?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for withholding. Both are supplemental wages, so the default federal rate is a flat 22%, with 37% above $1 million in a year, and Social Security and Medicare are withheld as well."}}, {"@type": "Question", "name": "Can severance affect unemployment benefits?", "acceptedAnswer": {"@type": "Answer", "text": "Often yes, and the rule is set by your state. Many states reduce or delay benefits for weeks covered by severance. File anyway and report the severance accurately."}}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>(function(){try{var t=localStorage.getItem("pb-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="wrap bar">
     <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+    <button class="themebtn" id="themebtn" type="button" aria-pressed="false" aria-label="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1111.2 3a6.6 6.6 0 009.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     <input type="checkbox" id="navtoggle" class="navtoggle">
     <label class="navbtn" for="navtoggle">Menu <span aria-hidden="true">&#9776;</span></label>
     <nav class="nav" aria-label="Sections">
@@ -205,5 +207,25 @@
     </div>
   </div>
 </footer>
+<script>(function(){
+  function paint(t){
+    document.documentElement.setAttribute('data-theme',t);
+    var b=document.getElementById('themebtn');
+    if(b){b.setAttribute('aria-pressed',t==='dark'?'true':'false');
+      b.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');
+      b.setAttribute('title',t==='dark'?'Light mode':'Dark mode');}
+  }
+  function init(){
+    var b=document.getElementById('themebtn');
+    if(!b) return;
+    paint(document.documentElement.getAttribute('data-theme')||'light');
+    b.addEventListener('click',function(){
+      var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+      try{localStorage.setItem('pb-theme',next);}catch(e){}
+      paint(next);
+    });
+  }
+  if(document.readyState!=='loading') init(); else document.addEventListener('DOMContentLoaded',init);
+})();</script>
 </body>
 </html>
