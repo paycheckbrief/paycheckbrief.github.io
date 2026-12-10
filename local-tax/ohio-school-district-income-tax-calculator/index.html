@@ -202,6 +202,26 @@
 (function(){window.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var b=t.closest('#c-go,#calc-go');if(!b)return;
 setTimeout(function(){var o=document.getElementById('c-out')||document.getElementById('calc-out');if(o&&!o.hidden){var p=b.parentNode;if(p){Array.prototype.forEach.call(p.querySelectorAll('.calc-hint'),function(h){h.style.display='none';});}}},60);},true);})();
 </script>
+<script>
+(function(){
+  function syncH(){
+    var f=document.getElementById('c-freq')||document.getElementById('calc-freq');
+    var h=document.getElementById('c-hours')||document.getElementById('calc-hours');
+    if(!f||!h) return;
+    var on=(f.value==='hourly');
+    var wrap=h.closest('div')||h;
+    wrap.style.display=on?'':'none';
+    var lb=document.querySelector('label[for="'+h.id+'"]'); if(lb) lb.style.display=on?'':'none';
+    var hn=wrap.querySelector('.calc-hint'); if(hn) hn.style.display=on?'':'none';
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    var f=document.getElementById('c-freq')||document.getElementById('calc-freq');
+    if(f){ f.addEventListener('change',syncH); }
+    syncH();
+  });
+  window.addEventListener('load',syncH);
+})();
+</script>
 </body>
 </html>
 <script>
@@ -303,6 +323,26 @@ function run(){
 <script>/*hideHintAfterRun*/
 (function(){window.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var b=t.closest('#c-go,#calc-go');if(!b)return;
 setTimeout(function(){var o=document.getElementById('c-out')||document.getElementById('calc-out');if(o&&!o.hidden){var p=b.parentNode;if(p){Array.prototype.forEach.call(p.querySelectorAll('.calc-hint'),function(h){h.style.display='none';});}}},60);},true);})();
+</script>
+<script>
+(function(){
+  function syncH(){
+    var f=document.getElementById('c-freq')||document.getElementById('calc-freq');
+    var h=document.getElementById('c-hours')||document.getElementById('calc-hours');
+    if(!f||!h) return;
+    var on=(f.value==='hourly');
+    var wrap=h.closest('div')||h;
+    wrap.style.display=on?'':'none';
+    var lb=document.querySelector('label[for="'+h.id+'"]'); if(lb) lb.style.display=on?'':'none';
+    var hn=wrap.querySelector('.calc-hint'); if(hn) hn.style.display=on?'':'none';
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    var f=document.getElementById('c-freq')||document.getElementById('calc-freq');
+    if(f){ f.addEventListener('change',syncH); }
+    syncH();
+  });
+  window.addEventListener('load',syncH);
+})();
 </script>
 </body>
 </html>
