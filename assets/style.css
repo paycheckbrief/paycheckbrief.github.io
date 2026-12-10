@@ -386,6 +386,8 @@ html,body{max-width:100%;overflow-x:clip}
 .calclist li{margin:0}
 .calclist a{text-decoration:none;border-bottom:1px solid rgba(0,0,0,.12);padding-bottom:1px}
 .calclist a:hover{border-bottom-color:currentColor}
+h4.catsub{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin:1.6rem 0 .5rem;font-weight:600}
+h3#general{margin-top:2.6rem;padding-top:1.4rem;border-top:1px solid var(--line)}
 /* nav dropdown */
 .navdrop{position:relative;display:inline-block}
 .navsub{display:none;position:absolute;left:0;top:100%;z-index:50;min-width:250px;margin:.2rem 0 0;padding:.4rem 0;list-style:none;background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
