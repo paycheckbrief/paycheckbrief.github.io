@@ -347,4 +347,10 @@
 <url><loc>https://paycheckbrief.github.io/it/irpef-calculator/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://paycheckbrief.github.io/it/contributi-inps/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://paycheckbrief.github.io/it/netto-lordo/</loc><lastmod>2026-12-10</lastmod></url>
+
+  <url><loc>https://paycheckbrief.github.io/pl/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paycheckbrief.github.io/pl/brutto-netto/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paycheckbrief.github.io/pl/pit-calculator/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paycheckbrief.github.io/pl/skladki-zus/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paycheckbrief.github.io/pl/netto-brutto/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
