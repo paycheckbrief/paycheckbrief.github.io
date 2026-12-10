@@ -252,21 +252,16 @@
     var t=e.target; if(!t||!t.closest) return;
     var b=t.closest('#c-go,#calc-go'); if(!b) return;
     var box=b.closest('.calc, .calcin, form')||document;
-    var nums=Array.prototype.slice.call(box.querySelectorAll('input[type=number]'));
-    var times=Array.prototype.slice.call(box.querySelectorAll('input[type=time]'));
-    var freqEl=box.querySelector('#c-freq, #calc-freq, select[id*=freq]');
-    var freq=freqEl?freqEl.value:'';
+    var fields=Array.prototype.slice.call(box.querySelectorAll('input[type=number], input[type=time]'));
     var bad=[];
-    function pushIfEmpty(el){ if(el && String(el.value).trim()==='' && bad.indexOf(el)<0) bad.push(el); }
+    function visible(el){ return !!(el.offsetWidth||el.offsetHeight||el.getClientRects().length); }
+    fields.forEach(function(el){ if(!visible(el)) return; if(String(el.value).trim()==='') bad.push(el); });
+    var nums=fields.filter(function(el){return el.type==='number';});
     var payRe=/(rate|pay|wage|salary|amount|amt|balance|target|goal|gross|price|income)/i;
     var pay=null;
     for(var i=0;i<nums.length;i++){ if(payRe.test(nums[i].id+' '+labelOf(nums[i]))){ pay=nums[i]; break; } }
     if(!pay) pay=nums[0]||null;
-    if(pay){ var pv=parseFloat(pay.value); if(!(pv>0) && bad.indexOf(pay)<0) bad.push(pay); }
-    nums.concat(times).forEach(function(el){
-      if(el.hasAttribute('required')||el.getAttribute('aria-required')==='true') pushIfEmpty(el);
-    });
-    if(freq==='hourly'){ var hEl=box.querySelector('#c-hours, #calc-hours, input[id*=hours]'); pushIfEmpty(hEl); }
+    if(pay && visible(pay)){ var pv=parseFloat(pay.value); if(!(pv>0) && bad.indexOf(pay)<0) bad.push(pay); }
     if(bad.length){
       e.preventDefault(); e.stopImmediatePropagation();
       bad.forEach(function(el){ el.classList.add('pb-invalid'); el.setAttribute('aria-invalid','true'); });
