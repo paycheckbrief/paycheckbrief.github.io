@@ -61,23 +61,23 @@
   <div class="calc" id="calc">
   <form id="calcform" autocomplete="off">
     <div class="calc-grid">
-      <label>Bruttolistenpreis (&euro;, inkl. USt und Sonderausstattung)
+      <label>Bruttolistenpreis (&euro;)
         <input type="number" id="blp" inputmode="decimal" min="0" step="1000" value="45000">
       </label>
-      <label>Entfernung zur Arbeit (km, einfache Strecke)
+      <label>Entfernung (km, einfach)
         <input type="number" id="km" inputmode="decimal" min="0" step="1" value="20">
       </label>
       <label>Grenzsteuersatz (%)
         <input type="number" id="steuer" inputmode="decimal" min="0" step="1" value="35">
       </label>
-      <label>Sozialversicherungsanteil (%)
+      <label>SV-Anteil (%)
         <input type="number" id="sv" inputmode="decimal" min="0" step="1" value="20">
       </label>
       <label>Antrieb
         <select id="antrieb">
-          <option value="1" selected>Verbrenner oder Hybrid (1 %)</option>
-          <option value="0.25">Reines Elektrofahrzeug bis 100.000 &euro; (0,25 %)</option>
-          <option value="0.5">Reines Elektrofahrzeug &uuml;ber 100.000 &euro; (0,5 %)</option>
+          <option value="1" selected>Verbrenner (1 %)</option>
+          <option value="0.25">E-Auto bis 100.000 &euro; (0,25 %)</option>
+          <option value="0.5">E-Auto &uuml;ber 100.000 &euro; (0,5 %)</option>
         </select>
       </label>
     </div>
