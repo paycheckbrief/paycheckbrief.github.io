@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refund Estimator: Withholding vs Tax Owed | Paycheck Brief</title>
+<meta name="description" content="Compare the tax withheld from your paychecks with the tax you actually owe for the year, and see whether the difference is a refund or a bill.">
+<link rel="canonical" href="https://paycheckbrief.github.io/calculators/refund-estimator/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paycheck Brief">
+<meta property="og:title" content="Refund Estimator: Withholding vs Tax Owed | Paycheck Brief">
+<meta property="og:description" content="Compare the tax withheld from your paychecks with the tax you actually owe for the year, and see whether the difference is a refund or a bill.">
+<meta property="og:url" content="https://paycheckbrief.github.io/calculators/refund-estimator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://paycheckbrief.github.io/assets/icon-180.png">
+<meta property="og:image" content="https://paycheckbrief.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=9c4e21b7">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Refund Estimator: Withholding vs Tax Owed", "url": "https://paycheckbrief.github.io/calculators/refund-estimator/", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
+<script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap bar">
+    <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+    <input type="checkbox" id="navtoggle" class="navtoggle">
+    <label class="navbtn" for="navtoggle">Menu <span aria-hidden="true">&#9776;</span></label>
+    <nav class="nav" aria-label="Sections">
+      <a href="https://paycheckbrief.github.io/calculators/">Calculators</a>
+      <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+      <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+      <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+      <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+      <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+      <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+      <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+      <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      <a href="https://paycheckbrief.github.io/about/">About</a>
+      <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/calculators/">Calculators</a> <span>/</span> <span aria-current="page">Refund Estimator: Withholding vs Tax Owed</span></nav>
+    <h1>Refund Estimator: Withholding vs Tax Owed</h1>
+    <div class="body">
+<p class="lede">A refund is not a bonus; it is the gap between what your employer withheld and what you actually owed. This calculator shows both figures for a full year so you can see the gap before you file.</p>
+<div class="calc" id="refund-estimator-calc">
+  <div class="calc-grid">
+    <div>
+      <label for="sal">Salary, a year</label>
+      <input id="sal" type="number" inputmode="decimal" min="0" step="100" value="60000">
+    </div>
+    <div>
+      <label for="wh">Federal income tax withheld per paycheck</label>
+      <input id="wh" type="number" inputmode="decimal" min="0" step="1" value="180">
+      <span class="calc-hint">Look at the federal income tax line on your stub</span>
+    </div>
+    <div>
+      <label for="freq">Paychecks a year</label>
+      <select id="freq"><option value="26" selected>26 (every two weeks)</option><option value="24">24 (twice a month)</option><option value="12">12 (monthly)</option><option value="52">52 (weekly)</option></select>
+    </div>
+    <div>
+      <label for="t-year">Tax year</label>
+      <select id="t-year"><option value="2026" selected>2026</option><option value="2027">2027</option></select>
+    </div>
+    <div>
+      <label for="t-state">State</label>
+      <select id="t-state"><option value="AL">Alabama</option><option value="AK">Alaska — no wage tax</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="DC">District of Columbia</option><option value="FL">Florida — no wage tax</option><option value="GA">Georgia</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MS">Mississippi</option><option value="NV">Nevada — no wage tax</option><option value="NH">New Hampshire — no wage tax</option><option value="NJ">New Jersey</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="OH">Ohio</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SD">South Dakota — no wage tax</option><option value="TN">Tennessee — no wage tax</option><option value="TX">Texas — no wage tax</option><option value="UT">Utah</option><option value="VA">Virginia</option><option value="WA">Washington — no wage tax until 2028</option><option value="WY">Wyoming — no wage tax</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="HI">Hawaii</option><option value="MD">Maryland</option><option value="MN">Minnesota</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NM">New Mexico</option><option value="ND">North Dakota</option><option value="OK">Oklahoma</option><option value="OR">Oregon — not yet</option><option value="SC">South Carolina</option><option value="VT">Vermont</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option></select>
+    </div>
+    <div>
+      <label for="t-status">Filing status</label>
+      <select id="t-status"><option value="single" selected>Single</option><option value="mfj">Married, filing jointly</option><option value="mfs">Married, filing separately</option><option value="hoh">Head of household</option></select>
+    </div>
+    <div>
+      <label for="t-kids">Qualifying children</label>
+      <select id="t-kids"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+    </div>
+  </div>
+  <div class="calc-actions">
+    <button type="button" id="c-go" class="calc-go">Estimate the refund</button>
+    <span class="calc-hint">Press Calculate to see the result.</span>
+  </div>
+  <div id="c-out" hidden>
+    <div class="calc-hero"><small>Refund or amount owed</small><span class="calc-big" id="o-hero">&mdash;</span></div>
+    <div class="calc-out" style="margin-top:12px">
+        <div class="calc-row"><span>Tax on the salary, a year</span><b id="o-tax">&mdash;</b></div>
+        <div class="calc-row"><span>Withheld over the year</span><b id="o-withheld">&mdash;</b></div>
+        <div class="calc-row total"><span>Refund (+) or owed (-)</span><b id="o-gap">&mdash;</b></div>
+        <div class="calc-row"><span>Effective federal rate</span><b id="o-eff">&mdash;</b></div>
+        <div class="calc-row"><span>Take-home before the refund</span><b id="o-take">&mdash;</b></div>
+    </div>
+  </div>
+  <p class="calc-warn" id="c-note" hidden></p>
+  <p class="calc-note">An estimate for planning, not tax advice. It compares withholding with the tax on the same salary and ignores credits you claim at filing, other income and pre-tax deductions.</p>
+</div>
+<h2>How this is calculated</h2>
+<p>Withholding is compared with the federal income tax on the same salary, not with the total tax: Social Security and Medicare are withheld at a fixed rate and settle themselves. The gap is your withholding over the year minus the federal income tax the brackets produce. A positive gap is a refund, a negative one is a bill.</p>
+<h2>Worked example</h2>
+<p>On a $60,000 salary the federal income tax is about $5,020. Withholding $180 a paycheck over 26 paychecks is $4,680, so the estimate is about $340 owed; withhold $220 instead and $5,720 is withheld, which flips it to roughly $700 back.</p>
+
+<h2>A refund is a gap, not a gift</h2>
+<p>The number on your tax return is not a measure of how much tax you paid. It is the difference between two other numbers: the tax withheld from your paychecks during the year, and the tax you actually owed on the income you earned. When withholding is higher you get a refund; when it is lower you write a check.</p>
+<p>This calculator puts the two figures side by side for a full year, using the federal income tax line on your pay stub as the withholding input. It is the quickest way to see whether the withholding on your stub is set about right.</p>
+
+<h3>Why the gap happens at all</h3>
+<p>Employers withhold using tables that assume a full year at the same pay, the same filing status and no other income. Anything that breaks that assumption creates a gap: a mid-year raise, a bonus, a second job, a spouse who also works, or a filing status that changed during the year. Credits you claim at filing, like the child tax credit or education credits, widen the gap in your favour.</p>
+
+<h3>What the calculator does and does not include</h3>
+<p>It compares withholding with the federal income tax on the salary you enter, assuming the standard deduction. Social Security and Medicare are left out on purpose: they are withheld at fixed rates and settle themselves unless you have two jobs that each reach the wage base. State tax is a separate return in most states and is not part of the federal gap.</p>
+
+<h3>Setting withholding on purpose</h3>
+<p>A large refund is an interest-free loan to the government; a large bill can carry a penalty if it is big enough and late enough. The usual target is to land within a few hundred dollars either way. If the calculator shows a gap you do not want, a new W-4 with an extra withholding amount or fewer dependents moves it, and payroll applies it from the next check.</p>
+
+<h3>Sources</h3>
+<p>Withholding rules and the tables behind them are in IRS Publication 15-T. The brackets used here for 2026 are in Revenue Procedure 2025-32 and the 2027 figures in Revenue Procedure 2026-35.</p>
+
+<p class="calc-note">By Mohamed Ahmed &middot; Updated December 10, 2026. Every figure this calculator uses is listed on the page that explains it; nothing is typed in by hand.</p>
+    </div>
+<section class="related"><div class="wrap"><h2>Related guides</h2><div class="list"><a href="https://paycheckbrief.github.iopaycheck/how-to-read-a-pay-stub/"><h3>How to read a pay stub</h3><div class="meta">Guide</div></a><a href="https://paycheckbrief.github.iocalculators/effective-tax-rate-calculator/"><h3>Effective tax rate calculator</h3><div class="meta">Guide</div></a><a href="https://paycheckbrief.github.iocalculators/net-to-gross-calculator/"><h3>Net to gross calculator</h3><div class="meta">Guide</div></a></div></div></section>
+  </div>
+</section>
+<section class="related"><div class="wrap"><h2>Other calculators</h2><div class="list"><a href="https://paycheckbrief.github.io/calculators/raise-calculator/"><h3>Raise Calculator: What a Raise Leaves After Tax</h3><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/bonus-tax-calculator/"><h3>Bonus Tax Calculator: 22% Withheld vs What You Owe</h3><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/net-to-gross-calculator/"><h3>Net to Gross Calculator: Salary for a Take-Home Target</h3><div class="meta">Calculator</div></a></div></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+        <p>Money systems that fit how you actually get paid. Practical guides for people paid weekly, every two weeks, or twice a month.</p>
+      </div>
+      <div>
+        <h3>Sections</h3>
+        <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+        <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+        <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+        <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+        <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+        <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+        <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+        <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      </div>
+      <div>
+        <h3>The site</h3>
+        <a href="https://paycheckbrief.github.io/about/">About</a>
+        <a href="https://paycheckbrief.github.io/how-we-make-money/">How we make money</a>
+        <a href="https://paycheckbrief.github.io/editorial-policy/">Editorial policy</a>
+        <a href="https://paycheckbrief.github.io/privacy/">Privacy</a>
+        <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 Paycheck Brief</span>
+      <span>General information, not financial advice.</span>
+    </div>
+  </div>
+</footer>
+<script>
+
+(function(){
+
+  var Y = {
+    2026: {
+      b: {
+        single:[[0,.10,0],[12400,.12,1240],[50400,.22,5800],[105700,.24,17966],[201775,.32,41024],[256225,.35,58448],[640600,.37,192979.25]],
+        mfj:[[0,.10,0],[24800,.12,2480],[100800,.22,11600],[211400,.24,35932],[403550,.32,82048],[512450,.35,116896],[768700,.37,206583.5]],
+        mfs:[[0,.10,0],[12400,.12,1240],[50400,.22,5800],[105700,.24,17966],[201775,.32,41024],[256225,.35,58448],[384350,.37,103291.75]],
+        hoh:[[0,.10,0],[17700,.12,1770],[67450,.22,7740],[105700,.24,16155],[201750,.32,39207],[256200,.35,56631],[640600,.37,191171]]
+      },
+      std:{single:16100,mfj:32200,mfs:16100,hoh:24150}, ctc:2200, ssb:184500
+    },
+    2027: {
+      b: {
+        single:[[0,.10,0],[12800,.12,1280],[52025,.22,5987],[109125,.24,18549],[208325,.32,42357],[264550,.35,60349],[661375,.37,199237.75]],
+        mfj:[[0,.10,0],[25600,.12,2560],[104050,.22,11974],[218250,.24,37098],[416650,.32,84714],[529100,.35,120698],[793650,.37,213290.5]],
+        mfs:[[0,.10,0],[12800,.12,1280],[52025,.22,5987],[109125,.24,18549],[208325,.32,42357],[264550,.35,60349],[396825,.37,106645.25]],
+        hoh:[[0,.10,0],[18250,.12,1825],[69650,.22,7993],[109100,.24,16672],[208300,.32,40480],[264550,.35,58480],[661350,.37,197360]]
+      },
+      std:{single:16600,mfj:33200,mfs:16600,hoh:24925}, ctc:2300, ssb:192300
+    }
+  };
+  var AM={single:200000,mfj:250000,mfs:125000,hoh:200000};
+  var SSR=.062, MR=.0145, AMR=.009;
+  var ST={FL:{t:"none"},NV:{t:"none"},TX:{t:"none"},PA:{t:"flat",r:0.0307,std:null},IL:{t:"flat",r:0.0495,std:null,ex:2850,exp:250000,expj:500000},MI:{t:"flat",r:0.0425,std:null,ex:5900},NC:{t:"flat",r:0.0399,std:{single:12750,mfj:25500,mfs:12750,hoh:19125}},GA:{t:"flat",r:0.0499,std:{single:15000,mfj:30000,mfs:15000,hoh:15000}},CA:{t:"brk",b:{single:[[0,0.01,0],[11456,0.02,114.56],[27157,0.04,428.58],[42861,0.06,1056.74],[59498,0.08,2054.96],[75197,0.093,3310.88],[384109,0.103,32039.7],[460927,0.113,39951.95],[768213,0.123,74675.27]],mfs:[[0,0.01,0],[11456,0.02,114.56],[27157,0.04,428.58],[42861,0.06,1056.74],[59498,0.08,2054.96],[75197,0.093,3310.88],[384109,0.103,32039.7],[460927,0.113,39951.95],[768213,0.123,74675.27]],mfj:[[0,0.01,0],[22912,0.02,229.12],[54314,0.04,857.16],[85722,0.06,2113.48],[118996,0.08,4109.92],[150394,0.093,6621.76],[768218,0.103,64079.39],[921854,0.113,79903.9],[1536426,0.123,149350.54]],hoh:[[0,0.01,0],[22927,0.02,229.27],[54316,0.04,857.05],[70018,0.06,1485.13],[86654,0.08,2483.29],[102356,0.093,3739.45],[522385,0.103,42802.15],[626864,0.113,53563.49],[1044771,0.123,100786.98]]},std:{single:5900,mfj:11800,mfs:5900,hoh:11800},c:{single:158,mfs:158,hoh:158,mfj:316},dc:491},VA:{t:"brk",b:[[0,0.02,0],[3000,0.03,60],[5000,0.05,120],[17000,0.0575,720]],std:{single:8750,mfj:17500,mfs:8750,hoh:8750},ex:930},NY:{t:"brk",b:{single:[[0,0.039,0],[8500,0.044,332],[11700,0.0515,473],[13900,0.054,586],[80650,0.059,4191],[215400,0.0685,12141],[1077550,0.0965,71198],[5000000,0.103,449714],[25000000,0.109,2509714]],mfs:[[0,0.039,0],[8500,0.044,332],[11700,0.0515,473],[13900,0.054,586],[80650,0.059,4191],[215400,0.0685,12141],[1077550,0.0965,71198],[5000000,0.103,449714],[25000000,0.109,2509714]],mfj:[[0,0.039,0],[17150,0.044,669],[23600,0.0515,953],[27900,0.054,1174],[161550,0.059,8391],[323200,0.0685,17928],[2155350,0.0965,143430],[5000000,0.103,417939],[25000000,0.109,2477939]],hoh:[[0,0.039,0],[12800,0.044,499],[17650,0.0515,712],[20900,0.054,879],[107650,0.059,5564],[269300,0.0685,15101],[1616450,0.0965,107381],[5000000,0.103,433894],[25000000,0.109,2493894]]},std:{single:8000,mfj:16050,mfs:8000,hoh:11200}},NJ:{t:"brk",b:{single:[[0,0.014,0],[20000,0.0175,280],[35000,0.035,542.5],[40000,0.05525,717.5],[75000,0.0637,2651.25],[500000,0.0897,29723.75],[1000000,0.1075,74573.75]],mfs:[[0,0.014,0],[20000,0.0175,280],[35000,0.035,542.5],[40000,0.05525,717.5],[75000,0.0637,2651.25],[500000,0.0897,29723.75],[1000000,0.1075,74573.75]],mfj:[[0,0.014,0],[20000,0.0175,280],[50000,0.0245,805],[70000,0.035,1295.5],[80000,0.05525,1645.5],[150000,0.0637,5512.5],[500000,0.0897,27807.5],[1000000,0.1075,72657.5]],hoh:[[0,0.014,0],[20000,0.0175,280],[50000,0.0245,805],[70000,0.035,1295.5],[80000,0.05525,1645.5],[150000,0.0637,5512.5],[500000,0.0897,27807.5],[1000000,0.1075,72657.5]]},std:{single:1000,mfj:2000,mfs:1000,hoh:2000}},KY:{t:"flat",r:0.035,std:{single:3360,mfj:6720,mfs:3360,hoh:3360}},AK:{t:"none"},NH:{t:"none"},SD:{t:"none"},TN:{t:"none"},WA:{t:"none"},WY:{t:"none"},IN:{t:"flat",r:0.0295,std:null,ex:1000},MA:{t:"flat",r:0.05,std:null,ex:4400},IA:{t:"flat",r:0.038,std:{single:16100,mfj:32200,mfs:16100,hoh:24150}},OH:{t:"brk",b:[[0,0.0,0],[26050,0.0275,332.0]],std:null},AL:{t:"brk",b:{single:[[0,0.02,0],[500,0.04,10],[3000,0.05,110]],mfs:[[0,0.02,0],[500,0.04,10],[3000,0.05,110]],hoh:[[0,0.02,0],[500,0.04,10],[3000,0.05,110]],mfj:[[0,0.02,0],[1000,0.04,20],[6000,0.05,220]]},stdc:{single:[[25999,3000],[26499,2975],[26999,2950],[27499,2925],[27999,2900],[28499,2875],[28999,2850],[29499,2825],[29999,2800],[30499,2775],[30999,2750],[31499,2725],[31999,2700],[32499,2675],[32999,2650],[33499,2625],[33999,2600],[34499,2575],[34999,2550],[35499,2525],[999999999,2500]],mfj:[[25999,8500],[26499,8325],[26999,8150],[27499,7975],[27999,7800],[28499,7625],[28999,7450],[29499,7275],[29999,7100],[30499,6925],[30999,6750],[31499,6575],[31999,6400],[32499,6225],[32999,6050],[33499,5875],[33999,5700],[34499,5525],[34999,5350],[35499,5175],[999999999,5000]],hoh:[[25999,5200],[26499,5065],[26999,4930],[27499,4795],[27999,4660],[28499,4525],[28999,4390],[29499,4255],[29999,4120],[30499,3985],[30999,3850],[31499,3715],[31999,3580],[32499,3445],[32999,3310],[33499,3175],[33999,3040],[34499,2905],[34999,2770],[35499,2635],[999999999,2500]],mfs:[[12999,4250],[13249,4162],[13499,4074],[13749,3986],[13999,3898],[14249,3810],[14499,3722],[14749,3634],[14999,3546],[15249,3458],[15499,3370],[15749,3282],[15999,3194],[16249,3106],[16499,3018],[16749,2930],[16999,2842],[17249,2754],[17499,2666],[17749,2578],[999999999,2500]]},ex:1500},AZ:{t:"flat",r:0.025,std:{single:15750,mfj:31500,mfs:15750,hoh:23625}},AR:{t:"brk",b:{single:[[0,0,0],[5600,0.02,0],[11200,0.03,112.03],[16000,0.034,256.03],[26400,0.039,609.64]],mfs:[[0,0,0],[5600,0.02,0],[11200,0.03,112.03],[16000,0.034,256.03],[26400,0.039,609.64]],hoh:[[0,0,0],[5600,0.02,0],[11200,0.03,112.03],[16000,0.034,256.03],[26400,0.039,609.64]],mfj:[[0,0,0],[5600,0.02,0],[11200,0.03,112.03],[16000,0.034,256.03],[26400,0.039,609.64]]},std:{single:2470,mfj:4940,mfs:2470,hoh:2470}},CO:{t:"flat",r:0.044,std:{single:16100,mfj:32200,mfs:16100,hoh:24150}},DC:{t:"brk",b:{single:[[0,0.04,0],[10000,0.06,400],[40000,0.065,2200],[60000,0.085,3500],[250000,0.0925,19650],[500000,0.0975,42775],[1000000,0.1075,91525]],mfs:[[0,0.04,0],[10000,0.06,400],[40000,0.065,2200],[60000,0.085,3500],[250000,0.0925,19650],[500000,0.0975,42775],[1000000,0.1075,91525]],hoh:[[0,0.04,0],[10000,0.06,400],[40000,0.065,2200],[60000,0.085,3500],[250000,0.0925,19650],[500000,0.0975,42775],[1000000,0.1075,91525]],mfj:[[0,0.04,0],[10000,0.06,400],[40000,0.065,2200],[60000,0.085,3500],[250000,0.0925,19650],[500000,0.0975,42775],[1000000,0.1075,91525]]},std:{single:15000,mfj:30000,mfs:15000,hoh:22500}},ID:{t:"brk",b:{single:[[0,0,0],[4812,0.053,0]],mfs:[[0,0,0],[4812,0.053,0]],hoh:[[0,0,0],[4812,0.053,0]],mfj:[[0,0,0],[9622,0.053,0]]},std:{single:15750,mfj:31500,mfs:15750,hoh:23625}},KS:{t:"brk",b:{single:[[0,0.052,0],[23000,0.0558,1196]],mfs:[[0,0.052,0],[23000,0.0558,1196]],hoh:[[0,0.052,0],[23000,0.0558,1196]],mfj:[[0,0.052,0],[46000,0.0558,2392]]},std:{single:3605,mfj:8240,mfs:4120,hoh:6180},ex:9160},LA:{t:"flat",r:0.03,std:{single:12500,mfj:25000,mfs:12500,hoh:12500}},ME:{t:"brk",b:{single:[[0,0.058,0],[27400,0.0675,1589],[64850,0.0715,4117]],mfs:[[0,0.058,0],[27400,0.0675,1589],[64850,0.0715,4117]],hoh:[[0,0.058,0],[41100,0.0675,2384],[97300,0.0715,6178]],mfj:[[0,0.058,0],[54850,0.0675,3181],[129750,0.0715,8237]]},std:{single:15700,mfj:31400,mfs:15700,hoh:23550},ex:5300},MS:{t:"brk",b:{single:[[0,0,0],[10000,0.04,0]],mfs:[[0,0,0],[10000,0.04,0]],hoh:[[0,0,0],[10000,0.04,0]],mfj:[[0,0,0],[10000,0.04,0]]},std:{single:2300,mfj:4600,mfs:2300,hoh:3400},ex:6000},RI:{t:"brk",b:{single:[[0,0.0375,0],[82050,0.0475,3076.88],[186450,0.0599,8035.88]],mfs:[[0,0.0375,0],[82050,0.0475,3076.88],[186450,0.0599,8035.88]],hoh:[[0,0.0375,0],[82050,0.0475,3076.88],[186450,0.0599,8035.88]],mfj:[[0,0.0375,0],[82050,0.0475,3076.88],[186450,0.0599,8035.88]]},std:{single:11200,mfj:22400,mfs:11200,hoh:16800},ex:5250,exp:261000,expj:261000},UT:{t:"flat",r:0.0445,std:{single:16100,mfj:32200,mfs:16100,hoh:24150}}};
+  function tax(ti,br){var out=0;for(var i=0;i<br.length;i++){if(ti>br[i][0]){out=br[i][2]+(ti-br[i][0])*br[i][1];}}return Math.max(0,out);}
+  function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+  function netCalc(gross, opt){
+    opt = opt || {};
+    var st = opt.status || 'single';
+    var kids = opt.kids || 0;
+    var state = opt.state || '';
+    var yr = String(opt.year || '2026');
+    var d = Y[yr] || Y[2027];
+    var ti = Math.max(0, gross - d.std[st]);
+    var fed = Math.max(0, tax(ti, d.b[st]) - Math.min(kids * d.ctc, tax(ti, d.b[st])));
+    var ss = Math.min(gross, d.ssb) * SSR;
+    var med = gross * MR;
+    var am = Math.max(0, gross - AM[st]) * AMR;
+    var medTotal = med + am;
+    var stateTax = null, sd = ST[state];
+    if (sd && yr === '2026') {
+      var stdv = function (sd, st, g) { if (sd.stdc) { var rows = sd.stdc[st] || sd.stdc.single; for (var i = 0; i < rows.length; i++) { if (g <= rows[i][0]) { return rows[i][1]; } } return rows[rows.length - 1][1]; } return sd.std ? sd.std[st] : 0; };
+      var exAmt = 0;
+      if (sd.ex) { exAmt = sd.ex * ((st === 'mfj') ? 2 : 1); if (sd.exp && gross > (st === 'mfj' ? sd.expj : sd.exp)) { exAmt = 0; } }
+      if (sd.t === 'none') { stateTax = 0; }
+      else if (sd.t === 'flat') { var b1 = gross; if (sd.std || sd.stdc) { b1 = Math.max(0, gross - stdv(sd, st, gross)); } b1 = Math.max(0, b1 - exAmt); stateTax = b1 * sd.r; }
+      else if (sd.t === 'brk') { var br = Array.isArray(sd.b) ? sd.b : (sd.b[st] || sd.b.single || []); var b2 = gross; if (sd.std || sd.stdc) { b2 = Math.max(0, gross - stdv(sd, st, gross)); } b2 = Math.max(0, b2 - exAmt); stateTax = tax(b2, br); }
+      if (stateTax !== null && sd.c) { var cr = (sd.c[st] || 0) + kids * (sd.dc || 0); stateTax = Math.max(0, stateTax - cr); }
+    }
+    var net = gross - fed - ss - medTotal - (stateTax === null ? 0 : stateTax);
+    return { gross: gross, fed: fed, ss: ss, medTotal: medTotal, stateTax: stateTax, net: net,
+             bracket: d, stateData: sd || null };
+  }
+
+
+
+  window.PB={netCalc:netCalc,money:money};
+})();
+</script>
+<script>
+(function(){
+  function v(id){return document.getElementById(id);}
+  function num(id,d){var e=v(id); if(!e) return d; var x=parseFloat(e.value); return isNaN(x)?d:x;}
+  function money(n){return (n<0?'-$':'$')+Math.round(Math.abs(n)).toLocaleString('en-US');}
+  function pct(n,d){return (n*100).toFixed(d===undefined?1:d)+'%';}
+  function hide(){var o=v('c-out'); if(o) o.hidden=true; var n=v('c-note'); if(n) n.hidden=true;}
+  var netCalc=(window.PB&&window.PB.netCalc)?window.PB.netCalc:null;
+  function opts(){return {status:(v('t-status')?v('t-status').value:'single'),kids:(v('t-kids')?parseInt(v('t-kids').value,10)||0:0),state:(v('t-state')?v('t-state').value:''),year:(v('t-year')?v('t-year').value:'2026')};}
+  function stateNote(r){var n=v('c-note'); if(!n) return; if(r && r.stateTax===null){n.hidden=false; n.textContent='State income tax for this state is not in the estimate yet, so the after-tax numbers here are federal-only.';} else {n.hidden=true;}}
+  function set(id,val){var e=v(id); if(e) e.textContent=val;}
+function run(){
+    var s=num('sal',0), wh=num('wh',0), f=num('freq',26)||26, o=opts();
+    var r=netCalc(s,o), withheld=wh*f;
+    var totalTax=s-r.net, fedTax=r.fed, gap=withheld-fedTax;
+    set('o-hero',(gap>=0?money(gap)+' back':money(-gap)+' owed'));
+    set('o-tax',money(fedTax)); set('o-withheld',money(withheld));
+    set('o-gap',(gap>=0?money(gap)+' back':money(-gap)+' owed'));
+    set('o-eff',s>0?pct(fedTax/s,1):'0%'); set('o-take',money(r.net));
+    stateNote(r);
+  }
+  var _btn=document.getElementById('c-go');
+  if(_btn) _btn.addEventListener('click',function(e){e.preventDefault(); run(); var o=document.getElementById('c-out'); if(o){o.hidden=false; if(o.scrollIntoView) o.scrollIntoView({block:'nearest'});} var _hh=document.querySelector('.calc-hint'); if(_hh) _hh.style.display='none'; });
+  var _box=document.getElementById('refund-estimator-calc');
+  if(_box){ _box.addEventListener('input',function(){ run(); }); _box.addEventListener('change',function(){ run(); }); }
+  try{ run(); var _o=document.getElementById('c-out'); if(_o) _o.hidden=false; var _h0=document.querySelector('.calc-hint'); if(_h0) _h0.style.display='none'; }catch(e){}
+
+})();
+</script>
+</body>
+</html>

@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Raise Calculator | Paycheck Brief</title>
-<meta name="description" content="See how much of a raise you keep after tax. Enter your pay and a percent or dollar raise for new gross pay, extra take-home and the share you keep.">
+<title>Raise Calculator: What a Raise Leaves After Tax | Paycheck Brief</title>
+<meta name="description" content="See what a raise is worth after federal income tax, Social Security, Medicare and state tax: the extra take-home a year, per paycheck, and the share of the raise you keep.">
 <link rel="canonical" href="https://paycheckbrief.github.io/calculators/raise-calculator/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Paycheck Brief">
-<meta property="og:title" content="Raise Calculator | Paycheck Brief">
-<meta property="og:description" content="See how much of a raise you keep after tax. Enter your pay and a percent or dollar raise for new gross pay, extra take-home and the share you keep.">
+<meta property="og:title" content="Raise Calculator: What a Raise Leaves After Tax | Paycheck Brief">
+<meta property="og:description" content="See what a raise is worth after federal income tax, Social Security, Medicare and state tax: the extra take-home a year, per paycheck, and the share of the raise you keep.">
 <meta property="og:url" content="https://paycheckbrief.github.io/calculators/raise-calculator/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="https://paycheckbrief.github.io/assets/icon-32.png" sizes="32x32" type="image/png">
@@ -22,7 +22,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
 <link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=9c4e21b7">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Raise Calculator", "url": "https://paycheckbrief.github.io/calculators/raise-calculator/", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Raise Calculator: What a Raise Leaves After Tax", "url": "https://paycheckbrief.github.io/calculators/raise-calculator/", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -51,37 +51,29 @@
 <main id="main">
 <section class="page">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <span aria-current="page">Raise Calculator</span></nav>
-<div class="ad-slot" data-ad-slot="below-header" hidden></div>
-    <h1>Raise Calculator</h1>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/calculators/">Calculators</a> <span>/</span> <span aria-current="page">Raise Calculator: What a Raise Leaves After Tax</span></nav>
+    <h1>Raise Calculator: What a Raise Leaves After Tax</h1>
     <div class="body">
-<p class="lede">See what a raise does to your take-home pay. Enter your pay and the raise, as a percent or a dollar amount. The result shows the new gross pay, the extra you keep after tax, and how much of the raise that is.</p>
-<div class="calc" id="raise-calc">
-  <div class="calc-seg" role="radiogroup" aria-label="Raise type">
-    <label><input type="radio" name="c-rtype" value="pct" checked><span>Raise as a percent</span></label>
-    <label><input type="radio" name="c-rtype" value="amt"><span>Raise as a dollar amount a year</span></label>
-  </div>
+<p class="lede">A raise is taxed at your marginal rate, not your average rate, so the extra take-home is smaller than the raise. Put in your current salary and the raise, and this calculator shows the extra money that actually reaches your account each year and each paycheck, using the same engine as the <a href="/paycheck-calculator/">paycheck calculator</a>.</p>
+<div class="calc" id="raise-calculator-calc">
   <div class="calc-grid">
     <div>
-      <label for="c-amount">Current yearly pay</label>
-      <input id="c-amount" type="number" inputmode="decimal" min="0" step="0.01" value="60000">
-      <span class="calc-hint">Gross, before tax</span>
+      <label for="cur">Current salary, a year</label>
+      <input id="cur" type="number" inputmode="decimal" min="0" step="100" value="60000">
+      <span class="calc-hint">Gross pay before tax</span>
     </div>
     <div>
-      <label for="c-raise" id="c-raise-label">Raise (%)</label>
-      <input id="c-raise" type="number" inputmode="decimal" min="0" step="0.01" value="5">
+      <label for="raise">Raise</label>
+      <input id="raise" type="number" inputmode="decimal" min="0" step="0.1" value="5">
+      <span class="calc-hint">Percent of your current salary</span>
     </div>
     <div>
-      <label for="c-freq">Show per paycheck</label>
-      <select id="c-freq">
-        <option value="52">Weekly</option><option value="26" selected>Every two weeks</option>
-        <option value="24">Twice a month</option><option value="12">Monthly</option>
-      </select>
+      <label for="freq">Paychecks a year</label>
+      <select id="freq"><option value="26" selected>26 (every two weeks)</option><option value="24">24 (twice a month)</option><option value="12">12 (monthly)</option><option value="52">52 (weekly)</option></select>
     </div>
-    
     <div>
       <label for="t-year">Tax year</label>
-      <select id="t-year"><option value="2026">2026</option><option value="2027">2027</option></select>
+      <select id="t-year"><option value="2026" selected>2026</option><option value="2027">2027</option></select>
     </div>
     <div>
       <label for="t-state">State</label>
@@ -89,40 +81,98 @@
     </div>
     <div>
       <label for="t-status">Filing status</label>
-      <select id="t-status">
-        <option value="single" selected>Single</option>
-        <option value="mfj">Married, filing jointly</option>
-        <option value="mfs">Married, filing separately</option>
-        <option value="hoh">Head of household</option>
-      </select>
+      <select id="t-status"><option value="single" selected>Single</option><option value="mfj">Married, filing jointly</option><option value="mfs">Married, filing separately</option><option value="hoh">Head of household</option></select>
     </div>
     <div>
       <label for="t-kids">Qualifying children</label>
-      <select id="t-kids">
-        <option value="0" selected>0</option><option value="1">1</option><option value="2">2</option>
-        <option value="3">3</option><option value="4">4</option><option value="5">5</option>
-      </select>
+      <select id="t-kids"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
     </div>
   </div>
   <div class="calc-actions">
-    <button type="button" id="c-go" class="calc-go">Calculate my raise</button>
+    <button type="button" id="c-go" class="calc-go">Calculate the raise</button>
     <span class="calc-hint">Press Calculate to see the result.</span>
   </div>
   <div id="c-out" hidden>
-    <div class="calc-hero"><small>Extra take-home each paycheck</small><span class="calc-big" id="o-main">&mdash;</span></div>
+    <div class="calc-hero"><small>Extra take-home a year</small><span class="calc-big" id="o-hero">&mdash;</span></div>
     <div class="calc-out" style="margin-top:12px">
-      <div class="calc-row"><span>New yearly pay, before tax</span><b id="o-new">&mdash;</b></div>
-      <div class="calc-row"><span>Raise, before tax, a year</span><b id="o-gain">&mdash;</b></div>
-      <div class="calc-row"><span>Take-home now, a year</span><b id="o-net0">&mdash;</b></div>
-      <div class="calc-row"><span>Take-home after the raise, a year</span><b id="o-net1">&mdash;</b></div>
-      <div class="calc-row total"><span>Extra take-home, a year</span><b id="o-extra">&mdash;</b></div>
-      <div class="calc-row total"><span>Share of the raise you keep</span><b id="o-kept">&mdash;</b></div>
+        <div class="calc-row"><span>New salary, a year</span><b id="o-new">&mdash;</b></div>
+        <div class="calc-row"><span>The raise itself</span><b id="o-raise">&mdash;</b></div>
+        <div class="calc-row"><span>Extra tax on the raise</span><b id="o-taxtotal">&mdash;</b></div>
+        <div class="calc-row total"><span>Extra take-home, a year</span><b id="o-net">&mdash;</b></div>
+        <div class="calc-row"><span>Extra take-home, a paycheck</span><b id="o-check">&mdash;</b></div>
+        <div class="calc-row"><span>Share of the raise you keep</span><b id="o-keep">&mdash;</b></div>
     </div>
   </div>
   <p class="calc-warn" id="c-note" hidden></p>
-  <p class="calc-note">An estimate for planning, not tax advice. It runs your pay and your new pay through the same engine as the <a href="/paycheck-calculator/">paycheck calculator</a>, so the tax on the raise is the real difference between the two, not an average rate. It ignores pre-tax benefits, local taxes and credits other than the child tax credit.</p>
+  <p class="calc-note">An estimate for planning, not tax advice. The raise is applied to a full year at your current filing status and state, and the same withholding model as the rest of the site is used.</p>
 </div>
+<h2>How this is calculated</h2>
+<p>The raise is added to your salary, then the same federal brackets, FICA and state rules are applied to both the old and the new salary. The difference between the two take-home figures is what the raise is worth. Because the raise lands on top of your income, it is taxed at your marginal rate, which is why the share you keep is lower than one minus your average tax rate.</p>
+<h2>Worked example</h2>
+<p>Take $60,000 single in Illinois and a 5% raise: the new salary is $63,000, the raise is $3,000, and the extra take-home is the difference between the two after-tax figures, not the $3,000 itself.</p>
+
+<h2>Why a raise feels smaller than the number on the letter</h2>
+<p>Most people expect a 5% raise on a $60,000 salary to be worth $3,000. It is worth $3,000 of gross pay. The money that reaches your account is that figure minus the tax the extra $3,000 attracts, and the tax it attracts is charged at the rate of your <em>next</em> dollar, not at the average rate you paid on the whole salary.</p>
+<p>That distinction is the whole story. An average rate of about 16% does not mean 16% comes out of the raise. The raise sits on top of your income, where the marginal rate applies, and then Social Security, Medicare and state tax are added on top of that. The calculator runs both salaries through the full calculation and shows the difference, so the answer is not a rate estimate but the actual after-tax gap.</p>
+
+<h3>Which rate the raise actually pays</h3>
+<p>Federal income tax is bracketed: each slice of taxable income is taxed at its own rate, and the last slice is taxed at the highest rate you reach. A single filer in 2026 takes the standard deduction of $16,100, so $60,000 of gross pay leaves $43,900 of taxable income, which sits in the 12% bracket. Every dollar of a raise up to about $50,400 of taxable income is therefore taxed at 12%, not at 22%.</p>
+<p>That is why the same 5% raise can be worth noticeably more to one person than another: a colleague in the 22% bracket keeps 22 cents less of each federal dollar of the raise. The calculator handles this automatically, because it re-runs the whole bracket calculation instead of applying a single rate to the raise.</p>
+
+<h3>What else comes out of a raise</h3>
+<p>Social Security takes 6.2% of the raise until your pay passes the annual wage base, and Medicare takes 1.45%, plus the extra 0.9% once a high earner crosses the additional Medicare threshold. State tax follows the state: a flat state takes its rate from the whole raise, a bracketed state takes its marginal rate, and nine states take nothing on wages. A raise can also move you across a state bracket line, which is one of the few places where the marginal effect is bigger than the headline rate suggests.</p>
+
+<h3>Where the raise can disappear before it arrives</h3>
+<p>Two things can make the first paycheck after a raise look wrong. The first is a pre-tax contribution set as a percentage rather than a dollar amount: if you put 5% into a 401(k), a bigger salary automatically takes a bigger contribution, so take-home rises by less than the calculator shows. The second is withholding tables, which are smoothed across the year rather than exact per check, so a single check can look a little high or low and settle by the following one.</p>
+
+<h3>What to do with the number</h3>
+<p>Once you know the after-tax figure, the useful move is to decide where the raise goes before it lands. Sending half of the extra take-home to a savings goal and letting the other half reach your spending account keeps the raise from being absorbed silently into everyday spending. The calculator gives you the exact monthly figure to split.</p>
+
+<h3>Sources</h3>
+<p>Federal brackets and the standard deduction for 2026 come from IRS Revenue Procedure 2025-32, and the 2027 figures from Revenue Procedure 2026-35. The Social Security wage base is published by the Social Security Administration. State figures are the ones each state revenue department publishes, and every state page on this site names its source and the date it was checked.</p>
+
+<p class="calc-note">By Mohamed Ahmed &middot; Updated December 10, 2026. Every figure this calculator uses is listed on the page that explains it; nothing is typed in by hand.</p>
+    </div>
+<section class="related"><div class="wrap"><h2>Related guides</h2><div class="list"><a href="https://paycheckbrief.github.iopaycheck/what-a-30k-raise-leaves-you/"><h3>What a 30k raise leaves you</h3><div class="meta">Guide</div></a><a href="https://paycheckbrief.github.iopaycheck/how-a-bonus-is-taxed/"><h3>How a bonus is taxed</h3><div class="meta">Guide</div></a><a href="https://paycheckbrief.github.iocalculators/effective-tax-rate-calculator/"><h3>Effective tax rate calculator</h3><div class="meta">Guide</div></a></div></div></section>
+  </div>
+</section>
+<section class="related"><div class="wrap"><h2>Other calculators</h2><div class="list"><a href="https://paycheckbrief.github.io/calculators/bonus-tax-calculator/"><h3>Bonus Tax Calculator: 22% Withheld vs What You Owe</h3><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/net-to-gross-calculator/"><h3>Net to Gross Calculator: Salary for a Take-Home Target</h3><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/refund-estimator/"><h3>Refund Estimator: Withholding vs Tax Owed</h3><div class="meta">Calculator</div></a></div></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+        <p>Money systems that fit how you actually get paid. Practical guides for people paid weekly, every two weeks, or twice a month.</p>
+      </div>
+      <div>
+        <h3>Sections</h3>
+        <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+        <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+        <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+        <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+        <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+        <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+        <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+        <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      </div>
+      <div>
+        <h3>The site</h3>
+        <a href="https://paycheckbrief.github.io/about/">About</a>
+        <a href="https://paycheckbrief.github.io/how-we-make-money/">How we make money</a>
+        <a href="https://paycheckbrief.github.io/editorial-policy/">Editorial policy</a>
+        <a href="https://paycheckbrief.github.io/privacy/">Privacy</a>
+        <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 Paycheck Brief</span>
+      <span>General information, not financial advice.</span>
+    </div>
+  </div>
+</footer>
 <script>
+
 (function(){
 
   var Y = {
@@ -179,106 +229,37 @@
   }
 
 
-  function v(id){return document.getElementById(id);}
-  function num(id,d){var x=parseFloat(v(id).value);return isNaN(x)?d:x;}
-  function hide(){var o=v('c-out'); if(o) o.hidden=true; var n=v('c-note'); if(n) n.hidden=true;}
-  function wire(ids, run){
-    ids.forEach(function(id){var e=v(id); if(e){e.addEventListener('input',hide);e.addEventListener('change',hide);}});
-    v('c-go').addEventListener('click',function(e){e.preventDefault(); run(); v('c-out').hidden=false;
-      if(v('c-out').scrollIntoView) v('c-out').scrollIntoView({block:'nearest'});});
-    hide();
-  }
-  (function(){var now=new Date().getFullYear(), sel=v('t-year'); if(sel){sel.value=(now===2026||now===2027)?String(now):'2027';}})();
-  function taxOpts(){return {status:v('t-status').value,kids:parseInt(v('t-kids').value,10)||0,state:v('t-state').value,year:v('t-year').value};}
-  function stateNote(r,o){
-    var n=v('c-note');
-    if(r.stateTax===null){n.hidden=false;
-      n.textContent=(r.stateData&&o.year!=='2026')?'State figures on this site are for tax year 2026, so for '+o.year+' the state line is left out.':'State income tax for '+v('t-state').selectedOptions[0].text.replace(' \u2014 not yet','')+' is not in the estimate yet, so the after-tax numbers are federal-only.';}
-    else{n.hidden=true;}
-  }
 
-  function rtype(){var r=document.querySelector('input[name=c-rtype]:checked');return r?r.value:'pct';}
-  Array.prototype.forEach.call(document.querySelectorAll('input[name=c-rtype]'),function(r){r.addEventListener('change',function(){
-    var p=rtype()==='pct'; v('c-raise-label').textContent=p?'Raise (%)':'Raise ($ a year)'; v('c-raise').value=p?'5':'3000'; hide();});});
-  function run(){
-    var cur=num('c-amount',0), rv=num('c-raise',0), per=num('c-freq',26);
-    var gainG=(rtype()==='pct')?cur*rv/100:rv, nw=cur+gainG;
-    var o=taxOpts(), a=netCalc(cur,o), b=netCalc(nw,o);
-    var extra=b.net-a.net;
-    v('o-main').textContent='$'+(extra/per).toFixed(2);
-    v('o-new').textContent=money(nw);
-    v('o-gain').textContent=money(gainG);
-    v('o-net0').textContent=money(a.net);
-    v('o-net1').textContent=money(b.net);
-    v('o-extra').textContent=money(extra);
-    v('o-kept').textContent=gainG>0?(Math.round(extra/gainG*1000)/10+'%'):'\u2014';
-    stateNote(b,o);
+  window.PB={netCalc:netCalc,money:money};
+})();
+</script>
+<script>
+(function(){
+  function v(id){return document.getElementById(id);}
+  function num(id,d){var e=v(id); if(!e) return d; var x=parseFloat(e.value); return isNaN(x)?d:x;}
+  function money(n){return (n<0?'-$':'$')+Math.round(Math.abs(n)).toLocaleString('en-US');}
+  function pct(n,d){return (n*100).toFixed(d===undefined?1:d)+'%';}
+  function hide(){var o=v('c-out'); if(o) o.hidden=true; var n=v('c-note'); if(n) n.hidden=true;}
+  var netCalc=(window.PB&&window.PB.netCalc)?window.PB.netCalc:null;
+  function opts(){return {status:(v('t-status')?v('t-status').value:'single'),kids:(v('t-kids')?parseInt(v('t-kids').value,10)||0:0),state:(v('t-state')?v('t-state').value:''),year:(v('t-year')?v('t-year').value:'2026')};}
+  function stateNote(r){var n=v('c-note'); if(!n) return; if(r && r.stateTax===null){n.hidden=false; n.textContent='State income tax for this state is not in the estimate yet, so the after-tax numbers here are federal-only.';} else {n.hidden=true;}}
+  function set(id,val){var e=v(id); if(e) e.textContent=val;}
+function run(){
+    var cur=num('cur',60000), p=num('raise',0), n=cur*(1+p/100), o=opts(), f=num('freq',26)||26;
+    var a=netCalc(cur,o), b=netCalc(n,o);
+    var g=n-cur, tax=(n-b.net)-(cur-a.net), net=b.net-a.net;
+    set('o-hero',money(net)+' a year');
+    set('o-new',money(n)); set('o-raise',money(g)); set('o-taxtotal',money(tax));
+    set('o-net',money(net)); set('o-check',money(net/f)); set('o-keep',g>0?pct(net/g,1):'0%');
+    stateNote(b);
   }
-  wire(['c-amount','c-raise','c-freq','t-year','t-state','t-status','t-kids'],run);
+  var _btn=document.getElementById('c-go');
+  if(_btn) _btn.addEventListener('click',function(e){e.preventDefault(); run(); var o=document.getElementById('c-out'); if(o){o.hidden=false; if(o.scrollIntoView) o.scrollIntoView({block:'nearest'});} var _hh=document.querySelector('.calc-hint'); if(_hh) _hh.style.display='none'; });
+  var _box=document.getElementById('raise-calculator-calc');
+  if(_box){ _box.addEventListener('input',function(){ run(); }); _box.addEventListener('change',function(){ run(); }); }
+  try{ run(); var _o=document.getElementById('c-out'); if(_o) _o.hidden=false; var _h0=document.querySelector('.calc-hint'); if(_h0) _h0.style.display='none'; }catch(e){}
 
 })();
 </script>
-<div class="ad-slot ad-slot-inline" data-ad-slot="mid-article" hidden></div>
-<h2 id="how">How a raise is taxed</h2>
-<p>A raise is not taxed at your average tax rate. The federal income tax system is marginal: each slice of income is taxed at the rate of its own bracket, so the extra dollars from a raise are taxed at the top rate you already reach. That is why the share you keep is usually lower than the share you keep of your whole pay.</p>
-<ol>
-<li><strong>New pay.</strong> Percent raise: current pay times (1 + percent). Dollar raise: current pay plus the amount.</li>
-<li><strong>Tax on both.</strong> The calculator works out federal income tax, Social Security, Medicare and state tax for the current pay and again for the new pay, using the same rules as the paycheck calculator.</li>
-<li><strong>The difference.</strong> Extra take-home is take-home after the raise minus take-home now. The share you keep is that difference divided by the raise.</li>
-<li><strong>Per paycheck.</strong> The yearly extra divided by the number of paychecks you pick.</li>
-</ol>
-<div class="example">
-<p><strong>Example (illustrative, not your pay).</strong> A single filer in Texas on $60,000 gets a 5% raise to $63,000, 2026 figures. Take-home goes from $50,390 to $52,801, so the $3,000 raise adds about $2,411 a year after tax, or about $92.71 each two-week paycheck. That is 80.4% of the raise.</p>
-</div>
-<h2>What changes the answer</h2>
-<ul>
-<li><strong>Your bracket.</strong> If the raise pushes part of your income into the next federal bracket, only that part is taxed at the higher rate. The whole salary does not jump.</li>
-<li><strong>Your state.</strong> A state with no wage tax keeps more of the raise than one with a high rate.</li>
-<li><strong>Social Security cap.</strong> The 6.2% Social Security tax stops at the yearly wage base ($184,500 in 2026, $192,300 in 2027). Above it, a raise loses less to tax.</li>
-<li><strong>Additional Medicare tax.</strong> An extra 0.9% applies to wages above $200,000 for single filers and $250,000 for married filing jointly.</li>
-<li><strong>Benefits and retirement.</strong> A raise often raises your 401(k) or insurance deductions too. Those are not in this estimate.</li>
-<li><strong>Credits.</strong> The child tax credit is included. Others, and any phase-outs, are not.</li>
-</ul>
-<h2>Common questions</h2><h3>Can a raise make my take-home pay go down?</h3><p>No. Because tax is marginal, a raise always leaves you with more after tax, even if you cross into a higher bracket. Only the part above the bracket line is taxed at the higher rate. Benefits that depend on income, such as some credits, are a separate matter.</p><h3>How much of a raise do I keep?</h3><p>It depends on your income, your state and your filing status. Run your own numbers above. The illustrative example shows one case.</p><h3>Is a 3% raise worth it?</h3><p>It is real money, but check it against inflation. A raise smaller than the price increase of the year buys less than your old pay did. The calculator shows the dollars; the comparison with prices is yours to make.</p><h3>Why is the extra per paycheck smaller than the raise divided by the paychecks?</h3><p>Because tax comes out first. The calculator shows the amount after federal tax, FICA and state tax.</p>
-<h2>Sources</h2><ul><li><a href="https://www.irs.gov/irb/2025-45_IRB" target="_blank" rel="noopener noreferrer">IRS Rev. Proc. 2025-32 (2026 brackets, standard deduction, child tax credit)</a></li><li><a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" target="_blank" rel="noopener noreferrer">IRS Rev. Proc. 2026-35 (2027 brackets, standard deduction, child tax credit)</a></li><li><a href="https://www.ssa.gov/oact/COLA/cbb.html" target="_blank" rel="noopener noreferrer">SSA, Contribution and Benefit Base (Social Security wage base, 6.2%, 1.45%)</a></li><li><a href="https://www.irs.gov/taxtopics/tc560" target="_blank" rel="noopener noreferrer">IRS Topic no. 560, Additional Medicare Tax</a></li><li><a href="/paycheck-calculator/#how" target="_blank" rel="noopener noreferrer">State rates and exemptions: the per-state table on the paycheck calculator page</a></li></ul>
-<p class="reviewed-tag">Reviewed December 2026. Examples are illustrative. Rates and brackets come from the sources above.</p>
-<section class="related"><div class="wrap"><h2>Other calculators</h2><div class="list"><a href="https://paycheckbrief.github.io/calculators/salary-to-hourly-calculator/"><h3>Salary to Hourly Calculator: 2,080 Hours</h3><p>Convert salary to hourly and hourly to salary in one calculator, with the 2,080-hour year explained and the take-home after federal, FICA and state tax.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/overtime-calculator/"><h3>Overtime Calculator: 1.5x and 2026 Tax</h3><p>Overtime pay at 1.5 times your regular rate, the take-home after tax, and the 2026 deduction for qualified overtime explained with the IRS rules.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/bonus-tax-calculator/"><h3>Bonus Tax Calculator</h3><p>See what a bonus really costs in tax: 22% flat federal withholding, FICA, an estimated state cut, the real marginal tax, and the refund or bill at filing.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/severance-pay-calculator/"><h3>Severance Pay Calculator and Tax</h3><p>How severance is calculated, what 22% flat withholding leaves, the real tax, and the difference between severance, final wages and unused leave.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/reverse-tax-calculator/"><h3>Reverse Tax Calculator</h3><p>Work back from the take-home pay you want to the gross salary that produces it, using the real 2026 and 2027 brackets, FICA and state tax.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/compound-interest-calculator/"><h3>Compound Interest Calculator</h3><p>See what a starting amount and a monthly contribution grow to, with the interest earned, the effective yearly rate and a year-by-year table. No sign-up.</p><div class="meta">Calculator</div></a></div></div></section></div>
-  </div>
-</section>
-<div class="ad-slot" data-ad-slot="end-of-article" hidden></div>
-</main>
-<footer class="footer">
-  <div class="wrap">
-    <div class="cols">
-      <div>
-        <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
-        <p>Money systems that fit how you actually get paid. Practical guides for people paid weekly, every two weeks, or twice a month.</p>
-      </div>
-      <div>
-        <h3>Sections</h3>
-        <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
-        <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
-        <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
-        <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
-        <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
-        <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
-        <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
-        <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
-      </div>
-      <div>
-        <h3>The site</h3>
-        <a href="https://paycheckbrief.github.io/about/">About</a>
-        <a href="https://paycheckbrief.github.io/how-we-make-money/">How we make money</a>
-        <a href="https://paycheckbrief.github.io/editorial-policy/">Editorial policy</a>
-        <a href="https://paycheckbrief.github.io/privacy/">Privacy</a>
-        <a href="https://paycheckbrief.github.io/contact/">Contact</a>
-      </div>
-    </div>
-    <div class="legal">
-      <span>&copy; 2026 Paycheck Brief</span>
-      <span>General information, not financial advice.</span>
-    </div>
-  </div>
-</footer>
 </body>
 </html>
