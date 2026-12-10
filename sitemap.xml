@@ -359,4 +359,10 @@
   <url><loc>https://paycheckbrief.github.io/sv/skattesatser/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://paycheckbrief.github.io/sv/arbetsgivaravgift/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://paycheckbrief.github.io/sv/netto-brutto/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
+  <url><loc>https://paycheckbrief.github.io/dk/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paycheckbrief.github.io/dk/loen-efter-skat/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paycheckbrief.github.io/dk/skattesatser/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paycheckbrief.github.io/dk/am-bidrag/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://paycheckbrief.github.io/dk/netto-brutto/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
