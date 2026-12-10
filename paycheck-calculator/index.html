@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=20261211b">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=20261211c">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Paycheck calculator", "url": "https://paycheckbrief.github.io/paycheck-calculator/", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Paycheck calculator", "url": "https://paycheckbrief.github.io/paycheck-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "description": "Estimates take-home pay from salary or hourly pay using 2026 and 2027 federal figures, FICA and state tax for 35 states.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
@@ -315,16 +315,16 @@
 <h2>One salary, line by line</h2>
 <p>Take $60,000 a year, single, no children, no pre-tax deductions, paid every two weeks. In a state with no wage tax, which is nine of the states on this page, the calculator returns these seven figures:</p>
 
-<div class="tablewrap"><table>
+<div class="tablewrap"><table data-stack>
 <thead><tr><th>Line</th><th>Amount</th><th>Where it comes from</th></tr></thead>
 <tbody>
-<tr><td>Gross pay, a year</td><td>$60,000</td><td>The salary you entered</td></tr>
-<tr><td>Federal income tax</td><td>&minus;$5,020</td><td>Brackets on $43,900, after the $16,100 standard deduction</td></tr>
-<tr><td>Social Security</td><td>&minus;$3,720</td><td>6.2% of gross, capped at $184,500 of wages</td></tr>
-<tr><td>Medicare</td><td>&minus;$870</td><td>1.45% of gross, no cap</td></tr>
-<tr><td>State income tax</td><td>$0</td><td>The state has no wage tax</td></tr>
-<tr><td>Take-home, a year</td><td><strong>$50,390</strong></td><td>Gross minus the four deductions</td></tr>
-<tr><td>Take-home, each paycheck</td><td><strong>$1,938.08</strong></td><td>$50,390 divided by 26</td></tr>
+<tr><td data-label="Line">Gross pay, a year</td><td data-label="Amount">$60,000</td><td data-label="Where it comes from">The salary you entered</td></tr>
+<tr><td data-label="Line">Federal income tax</td><td data-label="Amount">&minus;$5,020</td><td data-label="Where it comes from">Brackets on $43,900, after the $16,100 standard deduction</td></tr>
+<tr><td data-label="Line">Social Security</td><td data-label="Amount">&minus;$3,720</td><td data-label="Where it comes from">6.2% of gross, capped at $184,500 of wages</td></tr>
+<tr><td data-label="Line">Medicare</td><td data-label="Amount">&minus;$870</td><td data-label="Where it comes from">1.45% of gross, no cap</td></tr>
+<tr><td data-label="Line">State income tax</td><td data-label="Amount">$0</td><td data-label="Where it comes from">The state has no wage tax</td></tr>
+<tr><td data-label="Line">Take-home, a year</td><td data-label="Amount"><strong>$50,390</strong></td><td data-label="Where it comes from">Gross minus the four deductions</td></tr>
+<tr><td data-label="Line">Take-home, each paycheck</td><td data-label="Amount"><strong>$1,938.08</strong></td><td data-label="Where it comes from">$50,390 divided by 26</td></tr>
 </tbody></table></div>
 
 <p>Only two of those lines need arithmetic, and the federal one is the one people get wrong. The 2026 standard deduction for a single filer is $16,100, so $43,900 is taxable, and the schedule takes it in slices rather than all at one rate:</p>

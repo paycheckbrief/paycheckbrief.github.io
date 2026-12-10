@@ -463,3 +463,11 @@ h3.calc-sec{margin:1.9rem 0 .6rem;font-size:1.15rem}
   .tablewrap table[data-stack] td:first-child{display:block;text-align:left;font-weight:700;color:inherit;margin-bottom:6px}
   .tablewrap table[data-stack] td:first-child::before{display:none}
 }
+
+/* Fallback for any wide table that was not given data-labels (new pages, tables
+   built by script): it shrinks to the card and wraps instead of overflowing. */
+@media (max-width:560px){
+  .tablewrap table{min-width:0;width:100%}
+  .tablewrap th,.tablewrap td{word-break:break-word;overflow-wrap:anywhere}
+  .tablewrap th{font-size:11px;letter-spacing:.03em}
+}
