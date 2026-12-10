@@ -67,6 +67,7 @@
   function eur(x){var neg=x<0;var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?'-':'')+p[0]+','+p[1]+' \u20AC';}
   var BR=[[0,0],[13230,8],[15435,9],[17640,10],[19845,11],[22050,12],[24255,14],[26550,16],[28845,18],[31140,20],[33435,22],[35730,24],[38025,26],[40320,28],[42615,30],[44910,32],[47205,34],[49500,36],[51795,38],[54090,39],[117450,40],[176160,41],[234870,42]];
   function tarif(x){x=Math.max(0,x);var t=0;for(var i=1;i<BR.length;i++){var a=BR[i-1][0],b=BR[i][0],r=BR[i-1][1];if(x>b){t+=(b-a)*r/100;}else{return t+(x-a)*r/100;}}return t+(x-BR[BR.length-1][0])*BR[BR.length-1][1]/100;}
+  function soli(imp,base,cl){var th=(cl==='2')?300000:150000;return imp*((base>th)?0.09:0.07);}
   function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
   var f=document.getElementById('calcform'),out=document.getElementById('out');
   function run(ev){
@@ -77,7 +78,8 @@
     var exo=Math.min(A*0.5, EXOMAX);
     var base=A-exo;
     var cot=A*c, cotded=base*c, imp=base-cotded;
-    var tax=tarif(imp), tax0=tarif(A*(1-c));
+    var taxBase=tarif(imp), tax=taxBase+soli(taxBase,imp,'1');
+    var tax0Base=tarif(A*(1-c)), tax0=tax0Base+soli(tax0Base,A*(1-c),'1');
     var net=A-cot-tax;
     var h='<h2>R\u00e9sultat</h2><div class="tablewrap"><table><tbody>';
     h+=row('Brut annuel',eur(A));
@@ -86,6 +88,7 @@
     h+=row('Cotisations sociales (12,95 %)',eur(cot));
     h+=row('Cotisations d\u00e9ductibles',eur(cotded));
     h+=row('Revenu imposable',eur(imp));
+    h+=row('Imp\u00f4t de solidarit\u00e9',eur(tax-taxBase));
     h+='<tr class="total"><th>Imp\u00f4t avec le r\u00e9gime</th><td>'+eur(tax)+'</td></tr>';
     h+=row('Imp\u00f4t sans le r\u00e9gime',eur(tax0));
     h+=row('\u00c9conomie d\u2019imp\u00f4t par an',eur(tax0-tax));
@@ -118,15 +121,14 @@
 
   <h2>Un exemple étape par étape</h2>
   <p>Prenons un salarié impatrié avec 120 000 euros de brut annuel, célibataire, sans enfant.</p>
-  <p><strong>Étape 1, exonération :</strong> 50 % de 120 000 euros font 60 000 euros. La base de 120 000 euros reste sous le plafond de 400 000 euros, donc l'exonération entière s'applique.</p>
+  <p><strong>Étape 1, exonération :</strong> 50 % de 120 000 euros font 60 000 euros. La base reste sous le plafond de 400 000 euros, donc l'exonération entière s'applique.</p>
   <p><strong>Étape 2, cotisations sociales :</strong> elles sont dues sur le brut entier, soit 120 000 × 12,95 % = 15 540 euros.</p>
   <p><strong>Étape 3, cotisations déductibles :</strong> seules celles qui portent sur la part imposable comptent, soit 60 000 × 12,95 % = 7 770 euros.</p>
   <p><strong>Étape 4, revenu imposable :</strong> 60 000 − 7 770 = 52 230 euros.</p>
-  <p><strong>Étape 5, impôt avec le régime :</strong> le barème donne 8 152,80 euros sur 52 230 euros.</p>
-  <p><strong>Étape 6, comparaison :</strong> sans le régime, le même salarié serait imposé sur 104 460 euros et paierait 28 503,90 euros. L'économie est de 20 351,10 euros par an.</p>
-  <p><strong>Étape 7, net :</strong> 120 000 − 15 540 − 8 152,80 = 96 307,20 euros par an, soit 8 025,60 euros par mois.</p>
+  <p><strong>Étape 5, impôt avec le régime :</strong> le barème donne 8 152,80 euros sur 52 230 euros, plus 570,70 euros de solidarité, soit 8 723,50 euros.</p>
+  <p><strong>Étape 6, comparaison :</strong> sans le régime, le même salarié serait imposé sur 104 460 euros et paierait 30 499,17 euros. L'économie est de 21 775,68 euros par an.</p>
+  <p><strong>Étape 7, net :</strong> 120 000 − 15 540 − 8 723,50 = 95 736,50 euros par an, soit 7 978,04 euros par mois.</p>
   <p>Ce que l'exemple montre : l'économie ne représente pas la moitié de l'impôt. Elle est plus faible, parce que la déduction des cotisations diminue en même temps que la base imposable.</p>
-
   <h2>Cinq erreurs fréquentes</h2>
   <p><strong>Un :</strong> croire que le plafond de 400 000 euros est le montant exonéré. C'est la rémunération qui est plafonnée à 400 000 euros, donc l'exonération à 200 000 euros.</p>
   <p><strong>Deux :</strong> oublier que les cotisations sur la part exonérée ne sont pas déductibles. Les prendre en déduction gonfle l'économie d'impôt d'un montant qui n'existe pas.</p>

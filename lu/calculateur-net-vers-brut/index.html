@@ -67,9 +67,10 @@
   function eur(x){var neg=x<0;var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?'-':'')+p[0]+','+p[1]+' \u20AC';}
   var BR=[[0,0],[13230,8],[15435,9],[17640,10],[19845,11],[22050,12],[24255,14],[26550,16],[28845,18],[31140,20],[33435,22],[35730,24],[38025,26],[40320,28],[42615,30],[44910,32],[47205,34],[49500,36],[51795,38],[54090,39],[117450,40],[176160,41],[234870,42]];
   function tarif(x){x=Math.max(0,x);var t=0;for(var i=1;i<BR.length;i++){var a=BR[i-1][0],b=BR[i][0],r=BR[i-1][1];if(x>b){t+=(b-a)*r/100;}else{return t+(x-a)*r/100;}}return t+(x-BR[BR.length-1][0])*BR[BR.length-1][1]/100;}
+  function soli(imp,base,cl){var th=(cl==='2')?300000:150000;return imp*((base>th)?0.09:0.07);}
   function marginal(x){var r=0;for(var i=1;i<BR.length;i++){if(x>=BR[i][0])r=BR[i][1];else break;}return r;}
   var C=0.1295;
-  function netOf(g){return g-g*C-tarif(g*(1-C));}
+  function netOf(g){var b=g*(1-C);var t=tarif(b);return g-g*C-(t+soli(t,b,'1'));}
   function grossFor(net){var lo=0,hi=2000000;for(var i=0;i<200;i++){var mid=(lo+hi)/2;if(netOf(mid)<net){lo=mid;}else{hi=mid;}}return (lo+hi)/2;}
   function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
   var f=document.getElementById('calcform'),out=document.getElementById('out');
@@ -78,7 +79,7 @@
     var netM=parseFloat(document.getElementById('a').value)||0;
     if(netM<=0){out.hidden=true;return;}
     var netA=netM*12, g=grossFor(netA);
-    var cot=g*C, tax=tarif(g*(1-C)), net=netOf(g);
+    var cot=g*C, taxBase=tarif(g*(1-C)), tax=taxBase+soli(taxBase,g*(1-C),'1'), net=netOf(g);
     var eff=(cot+tax)/g*100;
     var h='<h2>R\u00e9sultat</h2><div class="tablewrap"><table><tbody>';
     h+=row('Net mensuel souhait\u00e9',eur(netM));
@@ -87,11 +88,12 @@
     h+=row('Brut mensuel',eur(g/12));
     h+=row('Cotisations sociales (12,95 %)',eur(cot));
     h+=row('Revenu imposable',eur(g*(1-C)));
-    h+=row('Imp\u00f4t sur le revenu',eur(tax));
+    h+=row('Imp\u00f4t sur le revenu (tarif)',eur(taxBase));
+    h+=row('Imp\u00f4t de solidarit\u00e9 (fonds pour l&rsquo;emploi)',eur(tax-taxBase));
     h+=row('Taux effectif de pr\u00e9l\u00e8vement',eff.toFixed(2).replace('.',',')+' %');
     h+=row('Taux marginal \u00e0 ce niveau',marginal(g*(1-C))+' %');
     h+='</tbody></table></div>';
-    h+='<p class="calc-hint">Hypoth\u00e8se : c\u00e9libataire en classe 1, douze mois \u00e9gaux, sans cr\u00e9dits d\u2019imp\u00f4t ni d\u00e9penses sp\u00e9ciales. La contribution au fonds pour l\u2019emploi n\u2019est pas comprise.</p>';
+    h+='<p class="calc-hint">Hypoth\u00e8se : c\u00e9libataire en classe 1, douze mois \u00e9gaux, sans cr\u00e9dits d\u2019imp\u00f4t ni d\u00e9penses sp\u00e9ciales. La contribution au fonds pour l\u2019emploi (7 % de l\u2019imp\u00f4t) est comprise.</p>';
     out.innerHTML=h;out.hidden=false;
   }
   f.addEventListener('submit',run);
@@ -111,13 +113,12 @@
 
   <h2>Un exemple étape par étape</h2>
   <p>Prenons quelqu'un qui veut 3 500 euros net par mois, soit 42 000 euros net par an.</p>
-  <p><strong>Étape 1, le brut nécessaire :</strong> le calculateur trouve 56 274,35 euros de brut annuel, soit 4 689,53 euros par mois.</p>
-  <p><strong>Étape 2, les cotisations :</strong> 56 274,35 × 12,95 % = 7 287,53 euros.</p>
-  <p><strong>Étape 3, le revenu imposable :</strong> 56 274,35 − 7 287,53 = 48 986,82 euros.</p>
-  <p><strong>Étape 4, l'impôt :</strong> le barème donne 6 986,82 euros sur ce revenu imposable.</p>
-  <p><strong>Étape 5, le net :</strong> 56 274,35 − 7 287,53 − 6 986,82 = 42 000,00 euros, soit 3 500,00 euros par mois, exactement le net demandé.</p>
-  <p>Ce que l'exemple montre : pour 3 500 euros net par mois, il faut 4 689,53 euros brut par mois. L'écart entre les deux, environ 1 190 euros par mois, part en cotisations et en impôt.</p>
-
+  <p><strong>Étape 1, le brut nécessaire :</strong> le calculateur trouve 57 167,68 euros de brut annuel, soit 4 763,97 euros par mois.</p>
+  <p><strong>Étape 2, les cotisations :</strong> 57 167,68 × 12,95 % = 7 403,21 euros.</p>
+  <p><strong>Étape 3, le revenu imposable :</strong> 57 167,68 − 7 403,21 = 49 764,47 euros.</p>
+  <p><strong>Étape 4, l'impôt :</strong> le barème donne 7 256,51 euros sur ce revenu imposable, plus 507,96 euros de solidarité, soit 7 764,46 euros.</p>
+  <p><strong>Étape 5, le net :</strong> 57 167,68 − 7 403,21 − 7 764,46 = 42 000,00 euros, soit 3 500,00 euros par mois, exactement le net demandé.</p>
+  <p>Ce que l'exemple montre : pour 3 500 euros net par mois, il faut 4 763,97 euros brut par mois. L'écart entre les deux part en cotisations et en impôt.</p>
   <h2>Pourquoi le taux monte avec le salaire</h2>
   <p>Les cotisations sont proportionnelles : 12,95 % du brut, quel que soit le salaire. L'impôt, lui, est progressif. À 40 000 euros de brut, le revenu imposable est de 34 820 euros et la tranche en cours est à 22 %. À 100 000 euros de brut, il est de 87 050 euros et la tranche en cours est à 39 %. C'est pourquoi le brut nécessaire pour un net donné augmente plus vite que le net lui-même.</p>
   <p>Le calculateur affiche le taux effectif, qui est le rapport entre tout ce qui est prélevé et le brut. C'est le chiffre utile pour comparer deux offres, parce qu'il intègre cotisations et impôt dans un seul pourcentage.</p>

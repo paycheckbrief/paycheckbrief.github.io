@@ -81,6 +81,7 @@
   function eur(x){var neg=x<0;var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?'-':'')+p[0]+','+p[1]+' \u20AC';}
   var BR=[[0,0],[13230,8],[15435,9],[17640,10],[19845,11],[22050,12],[24255,14],[26550,16],[28845,18],[31140,20],[33435,22],[35730,24],[38025,26],[40320,28],[42615,30],[44910,32],[47205,34],[49500,36],[51795,38],[54090,39],[117450,40],[176160,41],[234870,42]];
   function tarif(x){x=Math.max(0,x);var t=0;for(var i=1;i<BR.length;i++){var a=BR[i-1][0],b=BR[i][0],r=BR[i-1][1];if(x>b){t+=(b-a)*r/100;}else{return t+(x-a)*r/100;}}return t+(x-BR[BR.length-1][0])*BR[BR.length-1][1]/100;}
+  function soli(imp,base,cl){var th=(cl==='2')?300000:150000;return imp*((base>th)?0.09:0.07);}
   function taux(x){x=Math.max(0,x);var r=0;for(var i=1;i<BR.length;i++){if(x>=BR[i-1][0])r=BR[i-1][1];else break;}return r;}
   function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
   var f=document.getElementById('calcform'),out=document.getElementById('out');
@@ -89,11 +90,15 @@
     var z=parseFloat(document.getElementById('zve').value);
     if(!isFinite(z)||z<=0){out.hidden=true;return;}
     var cl=document.getElementById('classe').value;
-    var imp = cl==='2' ? tarif(z/2)*2 : tarif(z);
+    var impBase = cl==='2' ? tarif(z/2)*2 : tarif(z);
+    var sol = soli(impBase, z, cl);
+    var imp = impBase+sol;
     var tm = cl==='2' ? taux(z/2) : taux(z);
     var h='<h2>R&eacute;sultat</h2><div class="tablewrap"><table><tbody>';
     h+=row('Revenu imposable',eur(z));
-    h+='<tr class="total"><th>Imp&ocirc;t sur le revenu</th><td>'+eur(imp)+'</td></tr>';
+    h+=row('Imp&ocirc;t sur le revenu (tarif)',eur(impBase));
+    h+=row('Imp&ocirc;t de solidarit&eacute; (fonds pour l&rsquo;emploi)',eur(sol));
+    h+='<tr class="total"><th>Imp&ocirc;t total</th><td>'+eur(imp)+'</td></tr>';
     h+=row('Taux moyen',(imp/z*100).toFixed(2).replace('.',',')+' %');
     h+=row('Taux marginal',tm.toFixed(0)+' %');
     h+='</tbody></table></div>';
@@ -117,11 +122,11 @@
   <h2>Un exemple étape par étape</h2>
   <p>Prenons 50 000 euros de revenu imposable.</p>
   <p><strong>Étape 1, tranche :</strong> 50 000 euros se situent dans les tranches intermédiaires du barème, dont la dernière atteinte est taxée à 36 pour cent.</p>
-  <p><strong>Étape 2, impôt :</strong> l’application tranche par tranche donne 7 341,30 euros.</p>
-  <p><strong>Étape 3, taux moyen :</strong> 7 341,30 ÷ 50 000 = 14,68 pour cent.</p>
-  <p><strong>Étape 4, taux marginal :</strong> 36 pour cent, parce que la tranche suivante commence là.</p>
-  <p>La différence entre 14,68 et 36 pour cent surprend souvent. Elle est normale dans un barème progressif : le taux marginal ne s’applique qu’à la dernière tranche, pas à tout le revenu. Concrètement, 1 000 euros de revenu imposable en plus coûtent environ 360 euros d’impôt supplémentaire, pas 147 euros.</p>
-
+  <p><strong>Étape 2, impôt du barème :</strong> l'application tranche par tranche donne 7 341,30 euros.</p>
+  <p><strong>Étape 3, impôt de solidarité :</strong> 7 % de 7 341,30 euros, soit 513,89 euros. L'impôt total est de 7 855,19 euros.</p>
+  <p><strong>Étape 4, taux moyen :</strong> 7 855,19 ÷ 50 000 = 15,71 pour cent.</p>
+  <p><strong>Étape 5, taux marginal :</strong> 36 pour cent, parce que la tranche suivante commence là.</p>
+  <p>La différence entre 15,71 et 36 pour cent surprend souvent. Elle est normale dans un barème progressif : le taux marginal ne s'applique qu'à la dernière tranche, pas à tout le revenu. Concrètement, 1 000 euros de revenu imposable en plus coûtent environ 360 euros d'impôt supplémentaire, pas 157 euros.</p>
   <h2>Cinq erreurs fréquentes</h2>
   <p><strong>Un :</strong> croire que le taux marginal s’applique à tout le revenu. Il ne s’applique qu’à la tranche concernée.</p>
   <p><strong>Deux :</strong> saisir le brut au lieu du revenu imposable. Les cotisations sociales se déduisent avant.</p>
