@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit Card Payoff Calculator: Months and Interest | Paycheck Brief</title>
+<meta name="description" content="See how long a balance takes to clear at a fixed monthly payment, and how much of what you pay is interest rather than the balance.">
+<link rel="canonical" href="https://paycheckbrief.github.io/calculators/credit-card-payoff-calculator/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paycheck Brief">
+<meta property="og:title" content="Credit Card Payoff Calculator: Months and Interest | Paycheck Brief">
+<meta property="og:description" content="See how long a balance takes to clear at a fixed monthly payment, and how much of what you pay is interest rather than the balance.">
+<meta property="og:url" content="https://paycheckbrief.github.io/calculators/credit-card-payoff-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://paycheckbrief.github.io/assets/icon-180.png">
+<meta property="og:image" content="https://paycheckbrief.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=9c4e21b7">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Credit Card Payoff Calculator: Months and Interest", "url": "https://paycheckbrief.github.io/calculators/credit-card-payoff-calculator/", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
+<script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap bar">
+    <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+    <input type="checkbox" id="navtoggle" class="navtoggle">
+    <label class="navbtn" for="navtoggle">Menu <span aria-hidden="true">&#9776;</span></label>
+    <nav class="nav" aria-label="Sections">
+      <a href="https://paycheckbrief.github.io/calculators/">Calculators</a>
+      <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+      <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+      <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+      <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+      <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+      <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+      <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+      <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      <a href="https://paycheckbrief.github.io/about/">About</a>
+      <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/calculators/">Calculators</a> <span>/</span> <span aria-current="page">Credit Card Payoff Calculator: Months and Interest</span></nav>
+    <h1>Credit Card Payoff Calculator: Months and Interest</h1>
+    <div class="body">
+<p class="lede">A credit card balance only shrinks when the payment beats the interest it earns that month. This calculator runs the balance month by month at your APR and shows how many payments it takes and how much interest you hand over on the way.</p>
+<div class="calc" id="credit-card-payoff-calculator-calc">
+  <div class="calc-grid">
+    <div>
+      <label for="bal">Balance</label>
+      <input id="bal" type="number" inputmode="decimal" min="0" step="50" value="5000">
+    </div>
+    <div>
+      <label for="apr">APR</label>
+      <input id="apr" type="number" inputmode="decimal" min="0" step="0.1" value="24">
+      <span class="calc-hint">The rate on the statement, as a percent</span>
+    </div>
+    <div>
+      <label for="pay">Monthly payment</label>
+      <input id="pay" type="number" inputmode="decimal" min="0" step="10" value="250">
+    </div>
+  </div>
+  <div class="calc-actions">
+    <button type="button" id="c-go" class="calc-go">See the payoff schedule</button>
+    <span class="calc-hint">Press Calculate to see the result.</span>
+  </div>
+  <div id="c-out" hidden>
+    <div class="calc-hero"><small>Months to clear the balance</small><span class="calc-big" id="o-hero">&mdash;</span></div>
+    <div class="calc-out" style="margin-top:12px">
+        <div class="calc-row total"><span>Months to pay off</span><b id="o-months">&mdash;</b></div>
+        <div class="calc-row"><span>That is, in years</span><b id="o-years">&mdash;</b></div>
+        <div class="calc-row"><span>Interest paid in total</span><b id="o-interest">&mdash;</b></div>
+        <div class="calc-row"><span>Total paid</span><b id="o-total">&mdash;</b></div>
+        <div class="calc-row"><span>Interest in the first month</span><b id="o-first">&mdash;</b></div>
+        <div class="calc-row"><span>Last payment</span><b id="o-last">&mdash;</b></div>
+    </div>
+  </div>
+  <p class="calc-warn" id="c-note" hidden></p>
+  <p class="calc-note">An estimate. It assumes the APR stays fixed, no new charges are added, and the payment is made every month on time.</p>
+</div>
+<h2>How this is calculated</h2>
+<p>Each month the balance is charged interest at one twelfth of the APR, then the payment is taken off. The loop repeats until the balance reaches zero. Because interest is charged on what is left, a larger payment shortens the schedule by more than proportionally: it cuts both the months and the balance those months are charged on.</p>
+<h2>Worked example</h2>
+<p>A $5,000 balance at 24% APR with a $250 payment clears in 26 months and costs about $1,449 in interest. Raise the payment to $500 and the same balance clears in 12 months for about $635 of interest.</p>
+
+<h2>How a balance actually goes away</h2>
+<p>A credit card balance is charged interest every month on whatever is left after the last payment. That single fact decides how long a payoff takes: as long as the payment is smaller than the interest, the balance grows; as soon as it is larger, the balance falls, and it falls faster each month because the interest charge shrinks with it.</p>
+<p>This calculator runs that month by month at a fixed APR and tells you how many payments it takes, how much interest you pay along the way, and what the last payment is.</p>
+
+<h3>The APR is not the monthly rate</h3>
+<p>The rate printed on the statement is annual. The monthly charge is one twelfth of it, which is why a 24% APR is 2% a month on the balance. On $5,000 that is $100 of interest in the first month, so a $100 payment would leave the balance exactly where it started. Anything at or below the first month's interest never pays the card off, and the calculator says so instead of printing a schedule that runs forever.</p>
+
+<h3>Why a bigger payment saves more than it looks like it should</h3>
+<p>Doubling a payment from $250 to $500 on a $5,000 balance at 24% cuts the schedule from 26 months to 12 and the interest from about $1,449 to about $635. The saving is larger than the extra money because every month you carry less balance, you are also charged less interest, and the two effects compound.</p>
+
+<h3>What moves the answer most</h3>
+<p>For a given balance, the payment size matters more than the APR. The rate is worth negotiating, and a 0% balance transfer changes the arithmetic completely for its promotional period, but the payment is the lever you control every month without asking anyone. The calculator makes that visible: change the payment field and watch the months move; change the APR and watch them move less.</p>
+
+<h3>What this calculator leaves out</h3>
+<p>It assumes no new charges, a fixed rate, and a payment made on time every month. Real statements add interest on purchases made after the statement closes, and a missed payment can raise the rate. Minimum payments are also not fixed: card issuers usually set them as a percentage of the balance with a floor, so a minimum-payment schedule slows down as the balance falls. Enter your real payment to see your real schedule.</p>
+
+<h3>Sources</h3>
+<p>The monthly interest method follows the standard daily-balance and average-daily-balance disclosure rules for credit cards in Regulation Z, published by the Consumer Financial Protection Bureau. Your own statement's terms, including the APR and how it is applied, control the real numbers.</p>
+
+<p class="calc-note">By Mohamed Ahmed &middot; Updated December 10, 2026. Every figure this calculator uses is listed on the page that explains it; nothing is typed in by hand.</p>
+    </div>
+<section class="related"><div class="wrap"><h2>Related guides</h2><div class="list"><a href="https://paycheckbrief.github.iocalculators/refund-estimator/"><h3>Refund estimator</h3><div class="meta">Guide</div></a><a href="https://paycheckbrief.github.iopaycheck/what-each-state-takes-from-a-60k-salary/"><h3>What each state takes from a 60k salary</h3><div class="meta">Guide</div></a><a href="https://paycheckbrief.github.iocalculators/effective-tax-rate-calculator/"><h3>Effective tax rate calculator</h3><div class="meta">Guide</div></a></div></div></section>
+  </div>
+</section>
+<section class="related"><div class="wrap"><h2>Other calculators</h2><div class="list"><a href="https://paycheckbrief.github.io/calculators/raise-calculator/"><h3>Raise Calculator: What a Raise Leaves After Tax</h3><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/bonus-tax-calculator/"><h3>Bonus Tax Calculator: 22% Withheld vs What You Owe</h3><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/net-to-gross-calculator/"><h3>Net to Gross Calculator: Salary for a Take-Home Target</h3><div class="meta">Calculator</div></a></div></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+        <p>Money systems that fit how you actually get paid. Practical guides for people paid weekly, every two weeks, or twice a month.</p>
+      </div>
+      <div>
+        <h3>Sections</h3>
+        <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+        <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+        <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+        <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+        <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+        <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+        <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+        <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      </div>
+      <div>
+        <h3>The site</h3>
+        <a href="https://paycheckbrief.github.io/about/">About</a>
+        <a href="https://paycheckbrief.github.io/how-we-make-money/">How we make money</a>
+        <a href="https://paycheckbrief.github.io/editorial-policy/">Editorial policy</a>
+        <a href="https://paycheckbrief.github.io/privacy/">Privacy</a>
+        <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 Paycheck Brief</span>
+      <span>General information, not financial advice.</span>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  function v(id){return document.getElementById(id);}
+  function num(id,d){var e=v(id); if(!e) return d; var x=parseFloat(e.value); return isNaN(x)?d:x;}
+  function money(n){return (n<0?'-$':'$')+Math.round(Math.abs(n)).toLocaleString('en-US');}
+  function pct(n,d){return (n*100).toFixed(d===undefined?1:d)+'%';}
+  function hide(){var o=v('c-out'); if(o) o.hidden=true; var n=v('c-note'); if(n) n.hidden=true;}
+  var netCalc=(window.PB&&window.PB.netCalc)?window.PB.netCalc:null;
+  function opts(){return {status:(v('t-status')?v('t-status').value:'single'),kids:(v('t-kids')?parseInt(v('t-kids').value,10)||0:0),state:(v('t-state')?v('t-state').value:''),year:(v('t-year')?v('t-year').value:'2026')};}
+  function stateNote(r){var n=v('c-note'); if(!n) return; if(r && r.stateTax===null){n.hidden=false; n.textContent='State income tax for this state is not in the estimate yet, so the after-tax numbers here are federal-only.';} else {n.hidden=true;}}
+  function set(id,val){var e=v(id); if(e) e.textContent=val;}
+function run(){
+    var b=Math.max(0,num('bal',0)), apr=Math.max(0,num('apr',0))/100, p=Math.max(0,num('pay',0));
+    var m=apr/12, first=b*m;
+    if(b<=0){ set('o-hero','Nothing owed'); set('o-months','0'); set('o-years','0'); set('o-interest',money(0)); set('o-total',money(0)); set('o-first',money(0)); set('o-last',money(0)); return; }
+    if(p<=first){ set('o-hero','Payment never clears it'); set('o-months','Never'); set('o-years','&mdash;'); set('o-interest','&mdash;'); set('o-total','&mdash;'); set('o-first',money(first)); set('o-last','&mdash;'); return; }
+    var bal=b, months=0, interest=0, paid=0, last=0;
+    while(bal>0.005 && months<1200){ var i=bal*m; interest+=i; var pay=Math.min(p,bal+i); bal=bal+i-pay; paid+=pay; last=pay; months++; }
+    set('o-hero',months+' months');
+    set('o-months',months+' months'); set('o-years',(months/12).toFixed(1)+' years');
+    set('o-interest',money(interest)); set('o-total',money(paid)); set('o-first',money(first)); set('o-last',money(last));
+  }
+  var _btn=document.getElementById('c-go');
+  if(_btn) _btn.addEventListener('click',function(e){e.preventDefault(); run(); var o=document.getElementById('c-out'); if(o){o.hidden=false; if(o.scrollIntoView) o.scrollIntoView({block:'nearest'});} var _hh=document.querySelector('.calc-hint'); if(_hh) _hh.style.display='none'; });
+  var _box=document.getElementById('credit-card-payoff-calculator-calc');
+  if(_box){ _box.addEventListener('input',function(){ run(); }); _box.addEventListener('change',function(){ run(); }); }
+  try{ run(); var _o=document.getElementById('c-out'); if(_o) _o.hidden=false; var _h0=document.querySelector('.calc-hint'); if(_h0) _h0.style.display='none'; }catch(e){}
+
+})();
+</script>
+</body>
+</html>
