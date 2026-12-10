@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amortization Schedule Calculator 2026: Every Payment, Split | Paycheck Brief</title>
+<meta name="description" content="Build a full amortization schedule for any fixed-rate loan: the monthly payment, the interest and principal in each payment, the balance after every month and what an extra payment saves.">
+<link rel="canonical" href="https://paycheckbrief.github.io/amortization-schedule-calculator/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paycheck Brief">
+<meta property="og:title" content="Amortization Schedule Calculator 2026: Every Payment, Split | Paycheck Brief">
+<meta property="og:description" content="Build a full amortization schedule for any fixed-rate loan: the monthly payment, the interest and principal in each payment, the balance after every month and what an extra payment saves.">
+<meta property="og:url" content="https://paycheckbrief.github.io/amortization-schedule-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://paycheckbrief.github.io/assets/icon-180.png">
+<meta property="og:image" content="https://paycheckbrief.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=9c4e21b7">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Amortization schedule calculator", "url": "https://paycheckbrief.github.io/amortization-schedule-calculator/", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Paycheck calculator", "url": "https://paycheckbrief.github.io/paycheck-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "description": "Estimates take-home pay from salary or hourly pay using 2026 and 2027 federal figures, FICA and state tax for 35 states.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
+<script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap bar">
+    <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+    <input type="checkbox" id="navtoggle" class="navtoggle">
+    <label class="navbtn" for="navtoggle">Menu <span aria-hidden="true">&#9776;</span></label>
+    <nav class="nav" aria-label="Sections">
+      <a href="https://paycheckbrief.github.io/calculators/">Calculators</a>
+      <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+      <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+      <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+      <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+      <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+      <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+      <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+      <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      <a href="https://paycheckbrief.github.io/about/">About</a>
+      <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/calculators/">Calculators</a> <span>/</span> <span aria-current="page">Amortization schedule calculator</span></nav>
+    <div class="ad-slot" data-ad-slot="below-header" hidden></div>
+    <h1>Amortization schedule calculator</h1>
+    <div class="body">
+      <p class="lede">Enter a fixed-rate loan and get the whole schedule: the monthly payment, how much of each payment is interest and how much is principal, the balance after every month, and what an extra payment each month would change.</p>
+
+<div class="calc" id="am-widget">
+  <div class="calc-grid">
+    <div>
+      <label for="a-amt">Loan amount</label>
+      <input id="a-amt" type="number" inputmode="decimal" min="0" step="500" value="25000" placeholder="25000">
+    </div>
+    <div>
+      <label for="a-apr">Interest rate, APR %</label>
+      <input id="a-apr" type="number" inputmode="decimal" min="0" max="40" step="0.01" value="7.54" placeholder="7.54">
+    </div>
+    <div>
+      <label for="a-term">Term in months</label>
+      <input id="a-term" type="number" inputmode="numeric" min="1" max="480" step="1" value="60" placeholder="60">
+    </div>
+    <div>
+      <label for="a-extra">Extra principal each month</label>
+      <input id="a-extra" type="number" inputmode="decimal" min="0" step="25" value="0" placeholder="0">
+      <span class="calc-hint">Optional. Leave at 0 for the plain schedule.</span>
+    </div>
+    <div>
+      <label for="a-start">First payment month</label>
+      <input id="a-start" type="month" value="2027-01">
+    </div>
+  </div>
+  <div class="calc-actions">
+    <button type="button" id="calc-go" class="calc-go">Build the schedule</button>
+    <span class="calc-hint">Press Build to see the payment and every row.</span>
+  </div>
+  <p class="calc-warn" id="a-warn" hidden></p>
+  <div class="calc-out" id="calc-out" hidden>
+    <div class="calc-row total"><span>Monthly payment</span><b id="o-pmt">&mdash;</b></div>
+    <div class="calc-row"><span>Interest over the whole loan</span><b id="o-int">&mdash;</b></div>
+    <div class="calc-row"><span>Total of all payments</span><b id="o-total">&mdash;</b></div>
+    <div class="calc-row"><span>Paid off</span><b id="o-end">&mdash;</b></div>
+    <div class="calc-row"><span>Months of payments</span><b id="o-months">&mdash;</b></div>
+    <div class="calc-row"><span>Interest in the first 12 months</span><b id="o-y1">&mdash;</b></div>
+    <div class="calc-row"><span>Share of the first payment that is interest</span><b id="o-share">&mdash;</b></div>
+    <div class="calc-row"><span>Interest saved by the extra payment</span><b id="o-saved">&mdash;</b></div>
+    <table class="statetable" id="o-table">
+      <caption>Amortization schedule</caption>
+      <thead><tr><th>#</th><th>Month</th><th>Payment</th><th>Interest</th><th>Principal</th><th>Balance</th></tr></thead>
+      <tbody id="o-tbody"></tbody>
+    </table>
+  </div>
+  <p class="calc-note">A fixed-rate loan with equal payments and no fees. Interest is one twelfth of the APR on the balance each month. Late payments, variable rates and any fees are not modelled.</p>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var money=function(n){return '$'+Math.round(n).toLocaleString('en-US');};
+  var MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function pmtFor(P,apr,n){ if(P<=0){return 0;} var r=apr/1200; if(r===0){return P/n;} return P*r/(1-Math.pow(1+r,-n)); }
+  function build(P,apr,n,extra,start){
+    var r=apr/1200, base=pmtFor(P,apr,n), b=P, rows=[], int=0, y1=0, i=0;
+    var y=start.getFullYear(), mo=start.getMonth();
+    while(b>0.005 && i<600){
+      var it=b*r, pay=base+extra, pr=pay-it;
+      if(pr>b){ pr=b; pay=it+pr; }
+      b-=pr; int+=it; i++;
+      if(i<=12){ y1+=it; }
+      rows.push({n:i,y:y,mo:mo,pay:pay,int:it,pr:pr,bal:b});
+      mo++; if(mo>11){mo=0;y++;}
+    }
+    return {base:base,rows:rows,int:int,y1:y1,end:rows[rows.length-1]};
+  }
+  $('calc-go').addEventListener('click',function(){
+    ['a-amt','a-apr','a-term','a-extra'].forEach(function(i){$(i).classList.remove('pb-invalid');});
+    var P=parseFloat($('a-amt').value), apr=parseFloat($('a-apr').value),
+        n=parseInt($('a-term').value,10), extra=parseFloat($('a-extra').value);
+    if(isNaN(extra)){extra=0;}
+    var bad=[];
+    if(!(P>0)) bad.push('a-amt');
+    if(!(apr>=0&&apr<=40)) bad.push('a-apr');
+    if(!(n>=1&&n<=480)) bad.push('a-term');
+    if(!(extra>=0)) bad.push('a-extra');
+    var warn=$('a-warn');
+    if(bad.length){bad.forEach(function(i){$(i).classList.add('pb-invalid');});warn.textContent='Check the highlighted boxes: the amount and the term have to be more than zero, and the rate and extra payment cannot be negative.';warn.hidden=false;$('calc-out').hidden=true;return;}
+    var sv=$('a-start').value, parts=(sv||'2027-01').split('-');
+    var start=new Date(parseInt(parts[0],10),parseInt(parts[1],10)-1,1);
+    warn.hidden=true;
+    var plain=build(P,apr,n,0,start), res=build(P,apr,n,extra,start);
+    $('o-pmt').textContent=money(res.base)+(extra>0?' plus '+money(extra)+' extra':'');
+    $('o-int').textContent=money(res.int);
+    $('o-total').textContent=money(res.int+P);
+    var e=res.end;
+    $('o-end').textContent=MO[e.mo]+' '+e.y;
+    $('o-months').textContent=res.rows.length+' payments';
+    $('o-y1').textContent=money(res.y1);
+    $('o-share').textContent=Math.round(res.rows[0].int/res.rows[0].pay*100)+'%';
+    $('o-saved').textContent=extra>0?(money(plain.int-res.int)+' and '+(plain.rows.length-res.rows.length)+' payments'):'nothing: no extra payment entered';
+    var out='',show=res.rows;
+    for(var i=0;i<show.length;i++){
+      var x=show[i];
+      out+='<tr><td data-label="#">'+x.n+'</td><td data-label="Month">'+MO[x.mo]+' '+x.y+'</td><td data-label="Payment">'+money(x.pay)+'</td><td data-label="Interest">'+money(x.int)+'</td><td data-label="Principal">'+money(x.pr)+'</td><td data-label="Balance">'+money(x.bal)+'</td></tr>';
+    }
+    $('o-tbody').innerHTML=out;
+    $('calc-out').hidden=false;
+  });
+})();
+</script>
+
+<h2 id="what">What an amortization schedule is</h2>
+<p>A fixed-rate loan is repaid in equal payments, and every payment is split in two: the interest that has built up on the balance since the last payment, and the rest, which reduces the balance. The schedule is that split, month by month, until the balance reaches zero.</p>
+<p>Investor.gov defines compound interest as interest paid on principal and on accumulated interest. A loan works the same way in reverse. The interest each month is charged on whatever balance is left, so the interest is largest at the start, when the balance is at its peak, and shrinks as the balance falls. The payment stays the same, so the principal part grows every month.</p>
+<p>That single mechanic explains almost everything people find surprising about loans: why the balance barely moves in the first year, why paying extra early is worth more than paying extra late, and why a longer term costs so much more even at the same rate.</p>
+
+<h2 id="worked">A worked schedule</h2>
+<p>Take a $25,000 loan at 7.54% APR over 60 months. The payment is $501.42 a month. In the first month the interest is $157.08 and $344.34 goes to the balance, leaving $24,655.66. By the twelfth payment the interest is down to $132.52 and $368.90 goes to the balance, which is $20,722. In the last payment the interest is $3.13.</p>
+<p>Add it up and the loan costs $5,085.44 of interest on top of the $25,000, and $1,739.17 of that, about a third, is paid in the first twelve months. The same loan over 24 months costs $1,125.44 a month and $2,010.67 of interest; over 120 months it costs $297.28 a month and $10,673.19 of interest. Same money, same rate, three very different prices.</p>
+
+<h2 id="formula">The formula behind the payment</h2>
+<p>The payment comes from the standard amortisation formula: P multiplied by r, divided by one minus (1 + r) to the power of minus n, where P is the amount borrowed, r is the monthly rate (the APR divided by 12 and then by 100) and n is the number of payments. With a 7.54% APR, r is 0.00628333.</p>
+<p>Two details cause most of the errors in home-made spreadsheets. The rate has to be divided by 1200, not by 12, because the APR is a percentage: dividing by 12 leaves a rate a hundred times too big, and the schedule never pays off. And the last payment has to be trimmed to the exact remaining balance, otherwise rounding leaves a few cents or dollars on the loan after the final payment. This calculator does both.</p>
+
+<h2 id="extra">What an extra payment does</h2>
+<p>An extra payment goes straight to principal, so it removes interest from every month that follows. On the $25,000 loan, $50 a month extra clears it in 54 payments instead of 60 and cuts the interest from $5,085 to $4,518, a saving of $568. Adding $100 clears it in 49 payments for $4,066 of interest, a saving of $1,020. Adding $200 clears it in 41 payments for $3,392, a saving of $1,693.</p>
+<p>The saving is not linear, and that is the useful part. Doubling the extra payment does not double the saving in months, because the interest saving per dollar falls as the balance falls. The biggest return comes from the first extra dollars, paid as early as possible.</p>
+<p>One condition: check the contract for a prepayment penalty, and check that the lender applies extra money to principal rather than treating it as an early instalment. On many car loans and personal loans the extra is applied to principal automatically; on some it is not unless you say so.</p>
+
+<h2 id="read">How to read the table</h2>
+<p>The balance column is the number to watch, not the interest column. If the balance after twelve months is close to what you borrowed, the loan is mostly paying for the money rather than the thing, which is normal for a long term at a high rate and a warning sign for a short one. If the balance falls faster than the item loses value, you are building equity; if it falls more slowly, you are not.</p>
+<p>The interest column is what a refinance or an extra payment is competing against. A refinance to a lower APR replaces the whole remaining schedule, so the saving is the difference between the two schedules over the months left, not the difference in the monthly payment.</p>
+
+<h2 id="types">Where this schedule applies</h2>
+<p>Car loans, personal loans, student loans on a fixed plan and most business loans all amortise this way. Mortgages do too, but they carry escrow, points and adjustable-rate variants that this calculator does not model. Credit cards do not: a card has no fixed term, so its balance is repaid by a payment you choose, which is a different calculation.</p>
+
+<h2 id="years">The same loan, year by year</h2>
+<p>The monthly rows are hard to read as a whole, so group them into years. On the $25,000 loan the interest is $1,739 in year one, $1,405 in year two, $1,045 in year three, $657 in year four and $239 in year five. Each year costs less than the one before, and the drop gets steeper as the balance falls.</p>
+<p>That pattern is why a five-year loan feels cheap in its last year and expensive in its first. If the car or the appliance is worth less than the balance for the first two years, most of what you are paying in that window is the cost of the money rather than the cost of the thing.</p>
+
+<h2 id="hand">Building the schedule by hand</h2>
+<p>The arithmetic is short enough to check. Work out the payment with the formula above. Multiply the balance by the monthly rate to get the interest for the month. Subtract the interest from the payment to get the principal. Subtract the principal from the balance. Repeat with the new balance.</p>
+<p>Two checks confirm the answer. The balance after the final payment should be zero, or within a few cents of it. And the total of the interest column plus the amount borrowed should equal the total of the payment column. If either check fails, the rate is wrong or a row has been rounded before it was used in the next row, which compounds the error.</p>
+
+<h2 id="payoff">The balance is not the payoff figure</h2>
+<p>The balance in the table is the balance after a scheduled payment on a scheduled day. A payoff quote from the lender is usually a different, slightly larger number, because interest is generally calculated daily and keeps accruing between the quote and the day the money arrives. If you are paying a loan off early, ask the lender for a written payoff quote with a date on it rather than sending the balance from the schedule. On a $25,000 loan at 7.54% the interest is about $5 a day, so a ten-day gap between quote and payment is about $50.</p>
+
+<h2 id="fixedvar">Fixed and variable</h2>
+<p>Everything here assumes a fixed rate, which is what most car loans and personal loans carry and what the CFPB describes as financing where the rate does not change over the life of the loan. A variable-rate loan ties the rate to an index such as the prime rate, so the payment and the schedule can change without warning. The CFPB's warning about variable rates is about time: the longer the term, the more chances the index has to move against you, which is the same reason a long fixed term already costs more.</p>
+
+<h2 id="questions">Questions</h2>
+<h3>Why is most of my early payment interest?</h3>
+<p>Because interest is charged on the balance, and the balance is largest at the start. On the example loan, 31% of the first payment is interest and 0.6% of the last one is.</p>
+<h3>Does a longer term ever make sense?</h3>
+<p>Only when the lower payment is the difference between paying and defaulting. Otherwise the extra interest buys nothing.</p>
+<h3>What if the rate is 0%?</h3>
+<p>The payment is the amount divided by the number of months and the interest column is zero. The calculator handles it.</p>
+<h3>Can I see the schedule for a loan I already have?</h3>
+<p>Yes, if you know the current balance rather than the original amount: enter the balance as the loan amount and the remaining months as the term. The schedule then runs from today.</p>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Investor.gov, U.S. Securities and Exchange Commission, <a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/compound-interest">Compound interest</a>: interest paid on principal and on accumulated interest, the mechanic the schedule applies in reverse.</li>
+<li>Consumer Financial Protection Bureau, <a href="https://www.consumerfinance.gov/consumer-tools/auto-loans/answers/key-terms/">Auto loans key terms</a>: fixed-rate financing, loan term, APR against interest rate.</li>
+<li>Federal Reserve Board, <a href="https://www.federalreserve.gov/releases/g19/current/default.htm">G.19 Consumer Credit</a>, released 7 December 2026: the 7.54% average APR on a 60-month new car loan used in the examples.</li>
+</ul>
+<p class="byline">Reviewed 10 December 2026. The payment, the split and every row of the schedule are arithmetic from the numbers entered, using monthly compounding at one twelfth of the APR. This is general information, not financial advice.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+        <p>Money systems that fit how you actually get paid. Practical guides for people paid weekly, every two weeks, or twice a month.</p>
+      </div>
+      <div>
+        <h3>Sections</h3>
+        <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+        <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+        <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+        <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+        <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+        <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+        <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+        <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      </div>
+      <div>
+        <h3>The site</h3>
+        <a href="https://paycheckbrief.github.io/about/">About</a>
+        <a href="https://paycheckbrief.github.io/how-we-make-money/">How we make money</a>
+        <a href="https://paycheckbrief.github.io/editorial-policy/">Editorial policy</a>
+        <a href="https://paycheckbrief.github.io/privacy/">Privacy</a>
+        <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 Paycheck Brief</span>
+      <span>General information, not financial advice.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
