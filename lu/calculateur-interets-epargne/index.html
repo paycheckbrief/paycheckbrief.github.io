@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculateur d&rsquo;int&eacute;r&ecirc;ts d&rsquo;&eacute;pargne: int&eacute;r&ecirc;ts compos&eacute;s et retenue de 20 % | Paycheck Brief</title>
-<meta name="description" content="Calculer la croissance d&rsquo;une &eacute;pargne avec versements mensuels et int&eacute;r&ecirc;ts compos&eacute;s, et la retenue lib&eacute;ratoire de 20 pour cent.">
+<title>Calculateur d’intérêts d’épargne | Paycheck Brief</title>
+<meta name="description" content="Calculer la croissance d’une épargne avec versements mensuels et intérêts composés, et la retenue libératoire de 20 pour cent.">
 <link rel="canonical" href="https://paycheckbrief.github.io/lu/calculateur-interets-epargne/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="article">
@@ -86,13 +86,13 @@
   var f=document.getElementById('calcform'),out=document.getElementById('out');
   function showErr(){
     if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
-      if(inp){inp.style.borderColor='#b42318';inp.style.boxShadow='0 0 0 1px #b42318';inp.setAttribute('aria-invalid','true');}}
+      if(inp){inp.classList.add('pb-invalid');inp.setAttribute('aria-invalid','true');}}
     out.innerHTML='<p class="calc-error" role="alert" style="color:#b42318;font-weight:600;margin:8px 0">Saisissez un nombre supérieur à zéro pour voir le résultat.</p>';
     out.hidden=false;
   }
   function clearErr(){
     if(document.querySelectorAll){var inps=document.querySelectorAll('#calcform input');
-      for(var i=0;i<inps.length;i++){inps[i].style.borderColor='';inps[i].style.boxShadow='';inps[i].removeAttribute('aria-invalid');}}
+      for(var i=0;i<inps.length;i++){inps[i].classList.remove('pb-invalid');inps[i].removeAttribute('aria-invalid');}}
   }
 
   function run(ev){

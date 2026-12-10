@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zelfstandigen calculator Belgi&euml; 2026: bijdragen en belasting | Paycheck Brief</title>
+<title>Zelfstandigen calculator België 2026: bijdragen en belasting</title>
 <meta name="description" content="Bereken wat een zelfstandige in Belgie 2026 netto overhoudt: sociale bijdragen van 20,50 procent met minimuminkomen en de personenbelasting.">
 <link rel="canonical" href="https://paycheckbrief.github.io/be/zelfstandigen-calculator/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -84,13 +84,13 @@ var RES='Je resultaat';
   var f=document.getElementById('calcform'),out=document.getElementById('out');
   function showErr(){
     if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
-      if(inp){inp.style.borderColor='#b42318';inp.style.boxShadow='0 0 0 1px #b42318';inp.setAttribute('aria-invalid','true');}}
+      if(inp){inp.classList.add('pb-invalid');inp.setAttribute('aria-invalid','true');}}
     out.innerHTML='<p class="calc-error" role="alert" style="color:#b42318;font-weight:600;margin:8px 0">Vul een getal groter dan nul in om het resultaat te zien.</p>';
     out.hidden=false;
   }
   function clearErr(){
     if(document.querySelectorAll){var inps=document.querySelectorAll('#calcform input');
-      for(var i=0;i<inps.length;i++){inps[i].style.borderColor='';inps[i].style.boxShadow='';inps[i].removeAttribute('aria-invalid');}}
+      for(var i=0;i<inps.length;i++){inps[i].classList.remove('pb-invalid');inps[i].removeAttribute('aria-invalid');}}
   }
 
   function run(ev){

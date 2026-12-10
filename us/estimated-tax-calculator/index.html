@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Estimated Tax Calculator 2026: Quarterly Payments and Safe Harbor | Paycheck Brief</title>
-<meta name="description" content="Work out your 2026 quarterly estimated tax from the 90% and 100%/110% safe harbors in IRS Publication 505, with the four due dates and the amount per instalment.">
+<title>Estimated Tax Calculator 2026 | Paycheck Brief</title>
+<meta name="description" content="Work out your 2026 quarterly estimated tax from the 90% and 100%/110% safe harbors in IRS Publication 505.">
 <link rel="canonical" href="https://paycheckbrief.github.io/us/estimated-tax-calculator/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
@@ -95,7 +95,7 @@
   var out=document.getElementById('out');
   function showErr(){
     var i=document.getElementById('cur');
-    i.style.borderColor='#b42318'; i.style.boxShadow='0 0 0 1px #b42318'; i.setAttribute('aria-invalid','true');
+    i.classList.add('pb-invalid'); i.setAttribute('aria-invalid','true');
     out.innerHTML='<p class="calc-error" role="alert" style="color:#b42318;font-weight:600;margin:8px 0">Enter the tax you expect to owe to see the result.</p>';
     out.hidden=false;
   }

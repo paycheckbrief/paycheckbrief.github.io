@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Illinois Income Tax Calculator 2026: the 4.95% Flat Rate | Paycheck Brief</title>
+<title>Illinois Income Tax Calculator 2026: the 4.95% Flat Rate</title>
 <meta name="description" content="Illinois charges one flat 4.95% rate on individual income. Work out the state tax on your wages, the effective rate and what is left.">
 <link rel="canonical" href="https://paycheckbrief.github.io/us/states/illinois/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -79,7 +79,7 @@
   var out=document.getElementById('out');
   function showErr(){
     var i=document.getElementById('gross');
-    i.style.borderColor='#b42318'; i.style.boxShadow='0 0 0 1px #b42318'; i.setAttribute('aria-invalid','true');
+    i.classList.add('pb-invalid'); i.setAttribute('aria-invalid','true');
     out.innerHTML='<p class="calc-error" role="alert" style="color:#b42318;font-weight:600;margin:8px 0">Enter wages above zero to see the result.</p>';
     out.hidden=false;
   }

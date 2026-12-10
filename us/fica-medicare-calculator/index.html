@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FICA Calculator 2026: Social Security and Medicare on Your Wages | Paycheck Brief</title>
+<title>FICA Calculator 2026: Social Security and Medicare on Your</title>
 <meta name="description" content="Work out Social Security at 6.2% up to the $184,500 wage base, Medicare at 1.45% with no cap, and the 0.9% Additional Medicare Tax above $200,000.">
 <link rel="canonical" href="https://paycheckbrief.github.io/us/fica-medicare-calculator/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -85,7 +85,7 @@
   var out=document.getElementById('out');
   function showErr(){
     var i=document.getElementById('gross');
-    i.style.borderColor='#b42318'; i.style.boxShadow='0 0 0 1px #b42318'; i.setAttribute('aria-invalid','true');
+    i.classList.add('pb-invalid'); i.setAttribute('aria-invalid','true');
     out.innerHTML='<p class="calc-error" role="alert" style="color:#b42318;font-weight:600;margin:8px 0">Enter wages above zero to see the result.</p>';
     out.hidden=false;
   }
