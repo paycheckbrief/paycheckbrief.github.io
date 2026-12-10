@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Present Value Calculator: What a Future Sum Is Worth Today | Paycheck Brief</title>
+<meta name="description" content="Find what a sum of money you will receive later is worth today at a given rate, with the discount and the effect of a higher or lower rate.">
+<link rel="canonical" href="https://paycheckbrief.github.io/calculators/present-value-calculator/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paycheck Brief">
+<meta property="og:title" content="Present Value Calculator | Paycheck Brief">
+<meta property="og:description" content="Find what a sum of money you will receive later is worth today at a given rate, with the discount and the effect of a higher or lower rate.">
+<meta property="og:url" content="https://paycheckbrief.github.io/calculators/present-value-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://paycheckbrief.github.io/assets/icon-180.png">
+<meta property="og:image" content="https://paycheckbrief.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=2f7b41d8">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Present Value Calculator", "url": "https://paycheckbrief.github.io/calculators/present-value-calculator/", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
+<script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap bar">
+    <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+    <input type="checkbox" id="navtoggle" class="navtoggle">
+    <label class="navbtn" for="navtoggle">Menu <span aria-hidden="true">&#9776;</span></label>
+    <nav class="nav" aria-label="Sections">
+      <div class="navdrop"><a href="https://paycheckbrief.github.io/calculators/" aria-haspopup="true">Calculators</a><ul class="navsub"><li><a href="https://paycheckbrief.github.io/calculators/#us-pay">US pay &amp; income tax</a></li><li><a href="https://paycheckbrief.github.io/calculators/#states">All 50 states</a></li><li><a href="https://paycheckbrief.github.io/calculators/#time">Hours, overtime &amp; time cards</a></li><li><a href="https://paycheckbrief.github.io/calculators/#loans">Loans &amp; debt</a></li><li><a href="https://paycheckbrief.github.io/calculators/#savings">Savings, investing &amp; retirement</a></li><li><a href="https://paycheckbrief.github.io/calculators/#europe">Europe: UK, Germany, Switzerland, Luxembourg</a></li><li><a href="https://paycheckbrief.github.io/calculators/#canada-australia">Canada &amp; Australia</a></li><li><a href="https://paycheckbrief.github.io/calculators/#fees">Fees &amp; sales tax</a></li></ul></div>
+      <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+      <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+      <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+      <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+      <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+      <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+      <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+      <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      <a href="https://paycheckbrief.github.io/about/">About</a>
+      <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <span aria-current="page">Present Value Calculator</span></nav>
+<div class="ad-slot" data-ad-slot="below-header" hidden></div>
+        <h1>Present Value Calculator</h1>
+    <div class="body">
+<p class="lede">A dollar later is worth less than a dollar today, because money you have now can earn interest. Present value works the other way round from future value: it takes an amount you will receive in the future and asks what it is worth today.</p>
+<div class="calc" id="calc-widget">
+  <div class="calc-grid"><div><label for="p-amt">Amount you will receive in the future</label><input id="p-amt" type="number" inputmode="decimal" min="1" step="100" value="10000"></div><div><label for="p-rate">Discount rate, percent a year</label><input id="p-rate" type="number" inputmode="decimal" min="0" max="30" step="0.01" value="5"></div><div><label for="p-yrs">Years until you receive it</label><input id="p-yrs" type="number" inputmode="decimal" min="0" max="60" step="1" value="10"></div></div>
+  <div class="calc-actions">
+    <button type="button" id="c-go" class="calc-go">Calculate the present value</button>
+    <span class="calc-hint">Press Calculate to see the result.</span>
+  </div>
+  <p class="calc-warn" id="c-note" hidden></p>
+  <div id="c-out" hidden>
+    <div class="calc-hero"><small id="o-hero-l"></small><span class="calc-big" id="o-main">&mdash;</span></div>
+    <div class="calc-out" id="o-rows" style="margin-top:12px"></div>
+    <div id="o-table"></div>
+  </div>
+  <p class="calc-note">Assumes a steady rate and monthly compounding. Use the rate you could realistically earn on the money if you had it now. Nothing you type is stored or sent. This is general information, not financial advice.</p>
+</div>
+<script>
+(function(){
+  var SPEC={"fields": [{"id": "p-amt", "k": "amount", "label": "Amount you will receive in the future", "min": 1}, {"id": "p-rate", "k": "rate", "label": "Discount rate, percent a year", "min": 0, "max": 30}, {"id": "p-yrs", "k": "years", "label": "Years until you receive it", "min": 0, "max": 60}], "selects": []};
+  function g(id){return document.getElementById(id);}
+  function money(x){var n=Math.round(x*100)/100;return (n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:(Math.abs(n)%1?2:0),maximumFractionDigits:2});}
+  function money0(x){return (x<0?'-$':'$')+Math.abs(Math.round(x)).toLocaleString('en-US');}
+  function pct(x,d){return (Math.round(x*Math.pow(10,d||2))/Math.pow(10,d||2)).toLocaleString('en-US',{maximumFractionDigits:d||2})+'%';}
+  function hide(){g('c-out').hidden=true;}
+  function compute(v,s){ 
+var i=v.rate/100/12, n=Math.round(v.years*12);
+var pv=v.amount/Math.pow(1+i,n);
+function at(r){return v.amount/Math.pow(1+r/100/12,n);}
+return {hero:['Present value today',money(pv)],rows:[
+['Future amount you are valuing',money(v.amount)],
+['Years until you receive it',String(v.years)],
+['Rate used',pct(v.rate,2)+' a year, compounded monthly'],
+['Discount, the difference',money(v.amount-pv)],
+['If the rate were 1 point higher',money(at(v.rate+1))],
+['If the rate were 1 point lower',money(at(Math.max(v.rate-1,0)))],
+['Share of the future amount that is the discount',pct((v.amount-pv)/v.amount*100,1)]]};
+ }
+  g('c-go').addEventListener('click',function(e){
+    e.preventDefault();
+    var bad=[],missing=[],v={},s={},range=[];
+    SPEC.fields.forEach(function(f){var el=g(f.id);el.classList.remove('pb-invalid');var x=parseFloat(el.value);
+      if(isNaN(x)){bad.push(f.id);missing.push(f.label.toLowerCase());}
+      else if((f.min!==undefined&&x<f.min)||(f.max!==undefined&&x>f.max)){bad.push(f.id);range.push(f.label.toLowerCase()+' ('+(f.min!==undefined?f.min:'')+' to '+(f.max!==undefined?f.max:'')+')');}
+      v[f.k]=x;});
+    SPEC.selects.forEach(function(f){s[f.k]=g(f.id).value;});
+    var warn=g('c-note');
+    if(bad.length){
+      bad.forEach(function(i){g(i).classList.add('pb-invalid');});
+      warn.textContent=(missing.length?'Fill in: '+missing.join(', ')+'. ':'')+(range.length?'Check the range for: '+range.join(', ')+'.':'');
+      warn.hidden=false; hide(); return;
+    }
+    var r=compute(v,s);
+    if(r.error){warn.textContent=r.error;warn.hidden=false;hide();return;}
+    warn.hidden=true;
+    g('o-hero-l').textContent=r.hero[0]; g('o-main').textContent=r.hero[1];
+    g('o-rows').innerHTML=r.rows.map(function(x){return '<div class="calc-row"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>';}).join('');
+    var t=g('o-table');
+    if(r.table){t.innerHTML='<h3 style="margin-top:20px">'+r.table.title+'</h3><div class="calc-out single-col"><table class="calc-table statetable"><thead><tr>'+r.table.head.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr></thead><tbody>'+r.table.rows.map(function(row){return '<tr>'+row.map(function(c,i){return '<td data-label="'+r.table.head[i]+'">'+c+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>';}else{t.innerHTML='';}
+    g('c-out').hidden=false;
+  });
+  SPEC.fields.concat(SPEC.selects).forEach(function(f){var e=g(f.id);e.addEventListener('input',hide);e.addEventListener('change',hide);});
+})();
+</script>
+<div class="ad-slot ad-slot-inline" data-ad-slot="mid-article" hidden></div>
+<h2>Why a future dollar is worth less</h2><p>Present value is the mirror image of future value. Future value takes money you have now and grows it forward. Present value takes money you will get later and discounts it back. The reason is that money in hand can be put to work. If you could earn 5% a year, $1,000 today becomes $1,050 in a year, so $1,050 promised in a year is worth about $1,000 today.</p><p>The CFPB explains compounding the same way: a balance earns interest, and then that interest earns interest. Discounting is that process in reverse. Each year of delay divides the amount by one plus the rate.</p><h2>The formula and an example</h2><p>The present value is the future amount divided by one plus the rate raised to the number of periods. With monthly compounding, the annual rate is divided by 12 and the years are multiplied by 12.</p><p>Take $10,000 to be paid in 10 years at a 5% rate. With annual compounding the present value is $6,139.13. With monthly compounding it is $6,071.61, slightly lower, because more frequent compounding means more discount. In other words, about $3,900 of that $10,000 is the price of waiting.</p><h2>Choosing the discount rate</h2><p>The rate is a judgment, and it changes the answer a lot over long periods. A common choice is the return you could earn on a safe alternative, such as a Treasury security or a high-yield savings account. A higher rate means a lower present value, because you are giving up more by waiting.</p><p>For personal decisions, use a rate you could actually get. If your alternative is a savings account paying 4%, discount at 4%. If you are comparing an investment with a riskier alternative, a higher rate reflects the risk. Be consistent: comparing two options with different rates makes the comparison meaningless.</p><h2>Where it is useful</h2><p>Present value shows up in decisions about lump sums versus instalments. A lottery payout, a settlement, a pension buyout, or a structured payment all pose the same question: is the money offered later worth more or less than the money offered now? Discount the future payments at a realistic rate and compare.</p><p>It is also the basis for valuing anything that pays money over time, including bonds and annuities. A bond's price is the present value of its future interest and principal payments at current market rates, which is why bond prices fall when rates rise.</p><h2>Present value in everyday decisions</h2><p>The idea is useful well beyond finance. A rebate paid in six months, a warranty that pays out in five years, or a bonus promised next year all have a present value lower than their face amount. When someone offers you money later instead of now, discount it at a rate you could earn and compare the two numbers. That is the whole method.</p><p>One practical warning: the answer is only as good as the rate. Small changes in the rate move the result a lot over long periods, so state the rate you used and why. A present value of $6,072 at 5% becomes $4,976 at 7% for the same $10,000 in ten years. Presenting a single number without the rate hides the assumption.</p><h2>What it leaves out</h2><p>The calculation assumes a fixed rate and no tax. If the future payment is taxable, discount the after-tax amount. It also ignores risk of non-payment: a promise from a weak counterparty is worth less than the same promise from a strong one, and that is handled by using a higher rate or by not counting the money at all.</p><p>It also ignores inflation, which is closely related. Discounting at a nominal rate and comparing with today's prices mixes two things. To work in today's money, use a real rate, which is roughly the nominal rate minus inflation.</p><h2>Common questions</h2><h3>Is present value the same as net present value?</h3><p>No. Net present value subtracts the cost of getting the future payments, so it is present value minus the price.</p><h3>Why does a higher rate give a lower present value?</h3><p>Because a higher rate means money grows faster, so you need less today to reach the same future amount.</p><h3>Is anything saved?</h3><p>No. The calculation runs in your browser.</p><h2>Sources</h2><ul><li><a href="https://www.consumerfinance.gov/ask-cfpb/how-does-compound-interest-work-en-1683/" target="_blank" rel="noopener noreferrer">CFPB, How does compound interest work?</a></li><li><a href="https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator" target="_blank" rel="noopener noreferrer">Investor.gov, Compound Interest Calculator</a></li></ul></div>
+  </div>
+</section>
+<section class="related"><div class="wrap"><h2>Related calculators</h2><div class="list"><a href="https://paycheckbrief.github.io/calculators/future-value-calculator/"><h3>Future Value Calculator</h3><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/compound-interest-calculator/"><h3>Compound Interest Calculator</h3><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/annuity-calculator/"><h3>Annuity Calculator</h3><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/savings-goal-calculator/"><h3>Savings Goal Calculator</h3><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/interest-calculator/"><h3>Interest Calculator</h3><div class="meta">Calculator</div></a></div></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+        <p>Money systems that fit how you actually get paid. Practical guides for people paid weekly, every two weeks, or twice a month.</p>
+      </div>
+      <div>
+        <h3>Sections</h3>
+        <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+        <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+        <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+        <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+        <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+        <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+        <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+        <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      </div>
+      <div>
+        <h3>The site</h3>
+        <a href="https://paycheckbrief.github.io/about/">About</a>
+        <a href="https://paycheckbrief.github.io/how-we-make-money/">How we make money</a>
+        <a href="https://paycheckbrief.github.io/editorial-policy/">Editorial policy</a>
+        <a href="https://paycheckbrief.github.io/privacy/">Privacy</a>
+        <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 Paycheck Brief</span>
+      <span>General information, not financial advice.</span>
+    </div>
+  </div>
+</footer>
+
+<style>.pb-invalid{border-color:#b3261e !important;box-shadow:0 0 0 3px rgba(179,38,30,.16) !important;outline:none !important}</style>
+<script>
+(function(){
+  function clearEl(el){ el.classList.remove('pb-invalid'); el.removeAttribute('aria-invalid'); }
+  function labelOf(el){
+    var l=el.id?document.querySelector('label[for="'+el.id+'"]'):null;
+    return ((l&&l.textContent)||el.getAttribute('aria-label')||'').toLowerCase();
+  }
+  document.addEventListener('input',function(e){ var el=e.target; if(el&&el.classList&&el.classList.contains('pb-invalid')&&String(el.value).trim()!=='') clearEl(el); },true);
+  document.addEventListener('change',function(e){ var el=e.target; if(el&&el.classList&&el.classList.contains('pb-invalid')&&String(el.value).trim()!=='') clearEl(el); },true);
+  window.addEventListener('click',function(e){
+    var t=e.target; if(!t||!t.closest) return;
+    var b=t.closest('#c-go,#calc-go'); if(!b) return;
+    var box=b.closest('.calc, .calcin, form')||document;
+    var nums=Array.prototype.slice.call(box.querySelectorAll('input[type=number]'));
+    function visible(el){ return !!(el.offsetWidth||el.offsetHeight||el.getClientRects().length); }
+    var payRe=/(rate|pay|wage|salary|amount|amt|balance|target|goal|gross|price|income)/i;
+    var pay=null;
+    for(var i=0;i<nums.length;i++){ if(payRe.test(nums[i].id+' '+labelOf(nums[i]))){ pay=nums[i]; break; } }
+    if(!pay) pay=nums[0]||null;
+    var bad=[];
+    if(pay && visible(pay)){ var pv=parseFloat(pay.value); if(!(pv>0)) bad.push(pay); }
+    if(bad.length){
+      e.preventDefault(); e.stopImmediatePropagation();
+      bad.forEach(function(el){ el.classList.add('pb-invalid'); el.setAttribute('aria-invalid','true'); });
+      var o=document.getElementById('c-out'); if(o){o.hidden=true; Array.prototype.forEach.call(o.querySelectorAll('.calc-row b'),function(x){x.textContent='\u2014';}); var _hb=o.querySelector('.calc-big'); if(_hb) _hb.textContent='\u2014';}
+      var n=document.getElementById('c-note');
+      if(!n){n=document.createElement('p');n.id='c-note';n.className='calc-warn';(b.closest('.calc')||document.body).appendChild(n);}
+      n.hidden=false; n.textContent='Fill the highlighted field'+(bad.length>1?'s':'')+', then press the button to see the result.';
+      if(bad[0].focus) bad[0].focus();
+    }
+  },true);
+})();
+</script>
+<script>/*hideHintAfterRun*/
+(function(){window.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var b=t.closest('#c-go,#calc-go');if(!b)return;
+setTimeout(function(){var o=document.getElementById('c-out')||document.getElementById('calc-out');if(o&&!o.hidden){var p=b.parentNode;if(p){Array.prototype.forEach.call(p.querySelectorAll('.calc-hint'),function(h){h.style.display='none';});}}},60);},true);})();
+</script>
+</body>
+</html>
