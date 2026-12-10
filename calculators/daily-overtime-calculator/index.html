@@ -414,6 +414,10 @@
 <script>
 (function(){
   function clearEl(el){ el.classList.remove('pb-invalid'); el.removeAttribute('aria-invalid'); }
+  function labelOf(el){
+    var l=el.id?document.querySelector('label[for="'+el.id+'"]'):null;
+    return ((l&&l.textContent)||el.getAttribute('aria-label')||'').toLowerCase();
+  }
   document.addEventListener('input',function(e){ var el=e.target; if(el&&el.classList&&el.classList.contains('pb-invalid')&&String(el.value).trim()!=='') clearEl(el); },true);
   document.addEventListener('change',function(e){ var el=e.target; if(el&&el.classList&&el.classList.contains('pb-invalid')&&String(el.value).trim()!=='') clearEl(el); },true);
   window.addEventListener('click',function(e){
@@ -422,15 +426,21 @@
     var box=b.closest('.calc')||document;
     var nums=Array.prototype.slice.call(box.querySelectorAll('input[type=number]'));
     var times=Array.prototype.slice.call(box.querySelectorAll('input[type=time]'));
-    var all=nums.concat(times);
-    var bad=[];
-    all.forEach(function(el){ if(String(el.value).trim()==='') bad.push(el); });
-    var allZero=nums.length>0 && nums.every(function(el){var v=parseFloat(el.value);return !isNaN(v)&&v===0;});
-    if(allZero) nums.forEach(function(el){ if(bad.indexOf(el)<0) bad.push(el); });
+    var all=nums.concat(times), bad=[];
+    var anyFilled=all.some(function(el){return String(el.value).trim()!=='';});
+    all.forEach(function(el){
+      var req=el.hasAttribute('required')||el.getAttribute('aria-required')==='true';
+      if(!anyFilled || (req && String(el.value).trim()==='')) bad.push(el);
+    });
+    var payRe=/(rate|pay|wage|salary|sal\b|amount|amt|balance|bal\b|target|goal|gross|price|income)/i;
+    var pay=null;
+    for(var i=0;i<nums.length;i++){ if(payRe.test(nums[i].id+' '+labelOf(nums[i]))){ pay=nums[i]; break; } }
+    if(!pay) pay=nums[0]||null;
+    if(pay){ var pv=parseFloat(pay.value); if(!(pv>0) && bad.indexOf(pay)<0) bad.push(pay); }
     if(bad.length){
       e.preventDefault(); e.stopImmediatePropagation();
       bad.forEach(function(el){ el.classList.add('pb-invalid'); el.setAttribute('aria-invalid','true'); });
-      var o=document.getElementById('c-out'); if(o) o.hidden=true;
+      var o=document.getElementById('c-out'); if(o){o.hidden=true; Array.prototype.forEach.call(o.querySelectorAll('.calc-row b'),function(x){x.textContent='\u2014';}); var _hb=o.querySelector('.calc-big'); if(_hb) _hb.textContent='\u2014';}
       var n=document.getElementById('c-note');
       if(!n){n=document.createElement('p');n.id='c-note';n.className='calc-warn';(b.closest('.calc')||document.body).appendChild(n);}
       n.hidden=false; n.textContent='Fill the highlighted field'+(bad.length>1?'s':'')+', then press the button to see the result.';

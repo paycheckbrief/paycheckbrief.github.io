@@ -283,7 +283,9 @@
   })();
   var q=new URLSearchParams(window.location.search);
   var map={amount:'calc-amount',premium:'calc-premium',freq:'calc-freq',hours:'calc-hours',state:'calc-state',status:'calc-status',kids:'calc-kids',year:'calc-year'};
-  Object.keys(map).forEach(function(k){ var v=q.get(k); if(v!==null){var el=document.getElementById(map[k]); if(el) el.value=v;} });
+  Object.keys(map).forEach(function(k){ var v=q.get(k); if(v===null) return; var el=document.getElementById(map[k]); if(!el) return;
+    if(el.tagName==='SELECT'){ var ok=false; for(var i=0;i<el.options.length;i++){ if(el.options[i].value===v){ ok=true; break; } } if(ok) el.value=v; }
+    else { el.value=v; } });
   syncHours();
   hideResults();
 })();
@@ -414,5 +416,45 @@
     </div>
   </div>
 </footer>
+<style>.pb-invalid{border-color:#b3261e !important;box-shadow:0 0 0 3px rgba(179,38,30,.16) !important;outline:none !important}</style>
+<script>
+(function(){
+  function clearEl(el){ el.classList.remove('pb-invalid'); el.removeAttribute('aria-invalid'); }
+  function labelOf(el){
+    var l=el.id?document.querySelector('label[for="'+el.id+'"]'):null;
+    return ((l&&l.textContent)||el.getAttribute('aria-label')||'').toLowerCase();
+  }
+  document.addEventListener('input',function(e){ var el=e.target; if(el&&el.classList&&el.classList.contains('pb-invalid')&&String(el.value).trim()!=='') clearEl(el); },true);
+  document.addEventListener('change',function(e){ var el=e.target; if(el&&el.classList&&el.classList.contains('pb-invalid')&&String(el.value).trim()!=='') clearEl(el); },true);
+  window.addEventListener('click',function(e){
+    var t=e.target; if(!t||!t.closest) return;
+    var b=t.closest('#c-go,#calc-go'); if(!b) return;
+    var box=b.closest('.calc, .calcin, form')||document;
+    var nums=Array.prototype.slice.call(box.querySelectorAll('input[type=number]'));
+    var times=Array.prototype.slice.call(box.querySelectorAll('input[type=time]'));
+    var all=nums.concat(times), bad=[];
+    var anyFilled=all.some(function(el){return String(el.value).trim()!=='';});
+    all.forEach(function(el){
+      var req=el.hasAttribute('required')||el.getAttribute('aria-required')==='true';
+      if(!anyFilled || (req && String(el.value).trim()==='')) bad.push(el);
+    });
+    var payRe=/(rate|pay|wage|salary|sal\b|amount|amt|balance|bal\b|target|goal|gross|price|income)/i;
+    var pay=null;
+    for(var i=0;i<nums.length;i++){ if(payRe.test(nums[i].id+' '+labelOf(nums[i]))){ pay=nums[i]; break; } }
+    if(!pay) pay=nums[0]||null;
+    if(pay){ var pv=parseFloat(pay.value); if(!(pv>0) && bad.indexOf(pay)<0) bad.push(pay); }
+    if(bad.length){
+      e.preventDefault(); e.stopImmediatePropagation();
+      bad.forEach(function(el){ el.classList.add('pb-invalid'); el.setAttribute('aria-invalid','true'); });
+      var o=document.getElementById('c-out')||document.getElementById('calc-out');
+      if(o){o.hidden=true; Array.prototype.forEach.call(o.querySelectorAll('b, .calc-big, .big, strong'),function(x){ if(/[0-9]/.test(x.textContent)) x.textContent='\u2014'; });}
+      var n=document.getElementById('c-note')||document.getElementById('calc-note');
+      if(!n){n=document.createElement('p');n.id='c-note';n.className='calc-warn';(b.closest('.calc, .calcin, form')||document.body).appendChild(n);}
+      n.hidden=false; n.textContent='Fill the highlighted field'+(bad.length>1?'s':'')+', then press the button to see the result.';
+      if(bad[0].focus) bad[0].focus();
+    }
+  },true);
+})();
+</script>
 </body>
 </html>
