@@ -51,7 +51,7 @@
 <section class="page">
   <div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/ch/">Schweiz</a> <span>/</span> <span aria-current="page">Nettolohn-Rechner</span></nav>
-  <h1>Nettolohn-Rechner 2026</h1>
+  <h1><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" style="height:.62em;width:auto;vertical-align:-.04em;margin-right:.35em;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.08)"><rect width="32" height="32" fill="#d52b1e"/><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#fff"/></svg>Nettolohn-Rechner 2026</h1>
   <div class="byline">
       <span>Von <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a></span>
       <span>Aktualisiert <time datetime="2026-12-10">10. Dezember 2026</time></span>
@@ -73,8 +73,7 @@
           <option value="55">55&ndash;65 (18 %)</option>
         </select>
       </label>
-      <label class="check"><input type="checkbox" id="nbuv" checked> Nichtberufsunfall mitrechnen (1,06 %)</label>
-    </div>
+          </div>
     <button type="submit" class="calc-go">Nettolohn berechnen</button>
   </form>
   <div id="out" class="calc-out single-col" hidden></div>
@@ -93,13 +92,11 @@
     var b=parseFloat(document.getElementById('brutto').value);
     if(!isFinite(b)||b<=0){out.hidden=true;return;}
     var age=parseInt(document.getElementById('alter').value,10);
-    var nb=document.getElementById('nbuv').checked;
     var ahv=b*5.3/100;
     var alv=Math.min(b,148200)*1.1/100;
     var koord=b<22680?0:Math.min(Math.max(Math.min(b,90720)-26460,0),64260);
     var bvg=koord*(BVG_ALTER[age]||0)/2/100;
-    var nbv=nb?b*1.06/100:0;
-    var svs=ahv+alv+bvg+nbv;
+    var svs=ahv+alv+bvg;
     var zve=b-svs;
     var tax=bst(zve);
     var netto=b-svs-tax;
@@ -107,7 +104,6 @@
     h+=row('AHV/IV/EO (5,3 %)',eur(ahv));
     h+=row('Arbeitslosenversicherung (1,1 %)',eur(alv));
     h+=row('Pensionskasse, Arbeitnehmeranteil (koordinierter Lohn '+eur(koord)+')',eur(bvg));
-    if(nb) h+=row('Nichtberufsunfall (1,06 %, Durchschnitt)',eur(nbv));
     h+='<tr class="sub"><th>Summe Sozialabz&uuml;ge</th><td>'+eur(svs)+'</td></tr>';
     h+=row('Steuerbares Einkommen (vereinfacht)',eur(zve));
     h+=row('Direkte Bundessteuer (Alleinstehende)',eur(tax));
@@ -121,7 +117,7 @@
 })();
 </script>
   <h2>Was drin ist</h2>
-  <p>Die vier Sozialabz&uuml;ge nach den amtlichen Ans&auml;tzen und die direkte Bundessteuer nach dem Tarif f&uuml;r Alleinstehende 2026, den die Eidgen&ouml;ssische Steuerverwaltung im Formular 58c ver&ouml;ffentlicht. Die Pensionskasse rechnet der Rechner nach dem gesetzlichen Minimum: halbierte Altersgutschrift von 7, 10, 15 oder 18 Prozent des koordinierten Lohns.</p>
+  <p>Die drei Sozialabz&uuml;ge nach den amtlichen Ans&auml;tzen und die direkte Bundessteuer nach dem Tarif f&uuml;r Alleinstehende 2026, den die Eidgen&ouml;ssische Steuerverwaltung im Formular 58c ver&ouml;ffentlicht. Die Pensionskasse rechnet der Rechner nach dem gesetzlichen Minimum: halbierte Altersgutschrift von 7, 10, 15 oder 18 Prozent des koordinierten Lohns.</p>
   <h2>Was fehlt</h2>
   <p>Kantons- und Gemeindesteuern. Sie sind in der Schweiz kein Zuschlag auf die Bundessteuer, sondern ein eigenes System mit eigenem Tarif und eigenem Steuerfuss &mdash; und sie machen je nach Wohnort den gr&ouml;sseren Teil der Steuerlast aus. Wer in Zug wohnt, zahlt einen Bruchteil dessen, was jemand mit demselben Lohn in Neuenburg zahlt. Eine schweizweite Nettolohnzahl gibt es deshalb nicht, und dieser Rechner behauptet auch keine.</p>
   <p>Ebenfalls nicht abgezogen: Berufskosten, Versicherungspr&auml;mien, S&auml;ule-3a-Beitr&auml;ge und Kinderabz&uuml;ge. Alle vier senken das steuerbare Einkommen. Das hier gezeigte Netto ist deshalb eher zu tief als zu hoch.</p>

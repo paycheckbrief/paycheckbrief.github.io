@@ -51,7 +51,7 @@
 <section class="page">
   <div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/de/">Deutschland</a> <span>/</span> <span aria-current="page">Nettolohn-Rechner</span></nav>
-  <h1>Nettolohn-Rechner 2026</h1>
+  <h1><svg viewBox="0 0 5 3" aria-hidden="true" focusable="false" style="height:.62em;width:auto;vertical-align:-.04em;margin-right:.35em;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.08)"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/></svg>Nettolohn-Rechner 2026</h1>
   <div class="byline">
       <span>Von <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a></span>
       <span>Aktualisiert <time datetime="2026-12-10">10. Dezember 2026</time></span>
@@ -137,7 +137,7 @@
     h+=row('Arbeitslosenversicherung (1,3 %)',eur(av));
     h+='<tr class="sub"><th>Summe Arbeitnehmerbeitr&auml;ge</th><td>'+eur(svs)+'</td></tr>';
     h+=row('Zu versteuerndes Einkommen (gesch&auml;tzt)',eur(zve));
-    h+=row('Einkommensteuer'+(kl==='III'?' (Splittingtarif)':''),eur(st));
+    h+=row('Einkommensteuer nach &sect; 32a'+(kl==='III'?' (Splittingtarif)':''),eur(st));
     if(kist>0) h+=row('Kirchensteuer',eur(kist));
     h+='<tr class="total"><th>Netto pro Jahr</th><td>'+eur(netto)+'</td></tr>';
     h+='<tr class="total"><th>Netto pro Monat</th><td>'+eur(netto/12)+'</td></tr>';
