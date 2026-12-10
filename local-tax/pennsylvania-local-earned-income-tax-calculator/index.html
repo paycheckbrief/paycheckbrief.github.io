@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pennsylvania Local Earned Income Tax Calculator: EIT and School District | Paycheck Brief</title>
+<meta name="description" content="Pennsylvania charges local earned income tax on top of the 3.07% state rate. Enter your municipality and school district rates and see the paycheck that is left.">
+<link rel="canonical" href="https://paycheckbrief.github.io/local-tax/pennsylvania-local-earned-income-tax-calculator/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paycheck Brief">
+<meta property="og:title" content="Hourly to Salary Calculator: Your Yearly Pay | Paycheck Brief">
+<meta property="og:description" content="Pennsylvania charges local earned income tax on top of the 3.07% state rate. Enter your municipality and school district rates and see the paycheck that is left.">
+<meta property="og:url" content="https://paycheckbrief.github.io/local-tax/pennsylvania-local-earned-income-tax-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://paycheckbrief.github.io/assets/icon-180.png">
+<meta property="og:image" content="https://paycheckbrief.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=9c4e21b7">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Hourly to Salary Calculator: Your Yearly Pay", "url": "https://paycheckbrief.github.io/local-tax/pennsylvania-local-earned-income-tax-calculator/", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
+<script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap bar">
+    <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+    <input type="checkbox" id="navtoggle" class="navtoggle">
+    <label class="navbtn" for="navtoggle">Menu <span aria-hidden="true">&#9776;</span></label>
+    <nav class="nav" aria-label="Sections">
+      <a href="https://paycheckbrief.github.io/calculators/">Calculators</a>
+      <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+      <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+      <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+      <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+      <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+      <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+      <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+      <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      <a href="https://paycheckbrief.github.io/about/">About</a>
+      <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page">
+  <div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/local-tax/">Local tax calculators</a> <span>/</span> <span aria-current="page">Pennsylvania Local Earned Income Tax Calculator: EIT and School District</span></nav>
+    <h1>Pennsylvania Local Earned Income Tax Calculator</h1>
+    <div class="body">
+<p class="lede">Pennsylvania taxes wages at 3.07% and then a local earned income tax on top, set by your municipality and your school district. Enter both rates and this calculator shows the paycheck that is left after federal tax, FICA, state tax and the local line.</p>
+<div class="calc" id="paeit-calc">
+  <div class="calc-grid">
+    <div>
+      <label for="c-amount">Pay</label>
+      <input id="c-amount" type="number" inputmode="decimal" step="0.01" min="0">
+      <span class="calc-hint">Gross pay, before tax and deductions</span>
+    </div>
+    <div>
+      <label for="c-freq">How often you are paid that amount</label>
+      <select id="c-freq"><option value="annual">A year</option><option value="monthly">A month</option><option value="semimonthly">Twice a month</option><option value="biweekly">Every two weeks</option><option value="weekly">Every week</option><option value="hourly">An hour</option></select>
+    </div>
+    <div>
+      <label for="c-hours">Hours a week, if you are paid hourly</label>
+      <input id="c-hours" type="number" inputmode="decimal" step="0.5" min="0">
+      <span class="calc-hint">Only used for an hourly rate</span>
+    </div>
+    <div>
+      <label for="c-status">Filing status</label>
+      <select id="c-status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="mfs">Married filing separately</option><option value="hoh">Head of household</option></select>
+    </div>
+    <div>
+      <label for="c-kids">Children under 17</label>
+      <input id="c-kids" type="number" inputmode="decimal" step="1" min="0">
+      <span class="calc-hint">Used for the federal child tax credit</span>
+    </div>
+    <div>
+      <label for="c-muni">Municipality rate, in percent</label>
+      <input id="c-muni" type="number" inputmode="decimal" step="0.05" min="0">
+      <span class="calc-hint">From your PSD code, for example 0.5</span>
+    </div>
+    <div>
+      <label for="c-sd">School district rate, in percent</label>
+      <input id="c-sd" type="number" inputmode="decimal" step="0.05" min="0">
+      <span class="calc-hint">For example 0.5. Enter 0 if your district charges none</span>
+    </div>
+    <div>
+      <label for="c-res">Where do you fit?</label>
+      <select id="c-res"><option value="resident">I live there</option><option value="nonresident">I work there</option></select>
+    </div>
+  </div>
+  <div class="calc-actions">
+    <button type="button" id="c-go" class="calc-go">Work out my take-home</button>
+    <span class="calc-hint">Press the button to see the result.</span>
+  </div>
+  <div id="c-out" hidden>
+    <div class="calc-hero"><small>Take-home a year</small><span class="calc-big" id="o-hero">&mdash;</span></div>
+    <div class="calc-out" style="margin-top:12px">
+      <div class="calc-row total"><span>Gross pay a year</span><b id="o-gross">&mdash;</b></div>      <div class="calc-row"><span>Federal income tax</span><b id="o-fed">&mdash;</b></div>      <div class="calc-row"><span>Social Security</span><b id="o-ss">&mdash;</b></div>      <div class="calc-row"><span>Medicare</span><b id="o-med">&mdash;</b></div>      <div class="calc-row"><span>Pennsylvania income tax</span><b id="o-pa">&mdash;</b></div>      <div class="calc-row"><span>Local earned income tax</span><b id="o-local">&mdash;</b></div>      <div class="calc-row total"><span>Take-home a year</span><b id="o-net">&mdash;</b></div>      <div class="calc-row"><span>Take-home a month</span><b id="o-check">&mdash;</b></div>
+    </div>
+  </div>
+  <p class="calc-warn" id="c-note" hidden></p>
+  <p class="calc-note">Works from gross pay. Retirement contributions, pre-tax benefits and the annual local services tax are not included.</p>
+</div>
+<h2>How this is calculated</h2>
+<p>Gross pay for the year is the amount you enter times how often you are paid, or rate times hours times 52 for hourly pay. Pennsylvania income tax is 3.07% of gross wages, flat, with no standard deduction and no personal exemption. The local earned income tax is the municipality rate plus the school district rate, applied to the same gross wages.</p>
+<p>Federal income tax uses the 2026 brackets and standard deduction with the $2,200 child tax credit per child under 17. Social Security is 6.2% up to the $184,500 wage base and Medicare 1.45%, plus 0.9% above $200,000 single or $250,000 joint.</p>
+<p>For a non-resident, only the municipality where the work is done charges tax; the school district rate follows residence, so it does not apply. That is why the second choice in the calculator changes the local line.</p>
+<h2>Where the rate comes from</h2>
+<p>Pennsylvania has no state-wide local rate. Each municipality and each school district sets its own earned income tax, and the state publishes every combination with a PSD code: a six-digit number where the first two digits are the tax collection district, the first four identify the school district and all six identify the municipality. Employers use the PSD code on the Residency Certification Form to work out what to withhold, which is why two neighbours on the same street can pay different rates if the school district line falls between them.</p>
+<p>Most municipalities charge 1% in total, usually split 0.5% to the municipality and 0.5% to the school district. Higher rates exist where a district has voted one, and the totals run to several percent in a handful of places. The rate that applies to you is the one on your wage tax return, your pay stub, or the state's PSD lookup for your home address.</p>
+<p>The tax is charged on earned income only: wages, salaries, commissions, bonuses and net self-employment profit. Retirement income, interest, dividends and capital gains are outside it. That is a real difference from the city taxes in New York and Ohio, which also reach some of that income for residents.</p>
+<h2>Worked example</h2>
+<p>$60,000 a year, single, no children, living in a municipality at 0.5% with a school district at 0.5%. Federal income tax is $5,020, Social Security and Medicare come to $4,590, Pennsylvania takes $1,842 and the local tax takes $600.</p>
+<div class="tablewrap"><table class="statetable"><thead><tr><th>Line</th><th>Amount</th></tr></thead><tbody><tr><td data-label="Line">Gross pay a year</td><td data-label="Amount">$60,000</td></tr><tr><td data-label="Line">Federal income tax</td><td data-label="Amount">-$5,020</td></tr><tr><td data-label="Line">Social Security (6.2%)</td><td data-label="Amount">-$3,720</td></tr><tr><td data-label="Line">Medicare (1.45%)</td><td data-label="Amount">-$870</td></tr><tr><td data-label="Line">Pennsylvania income tax (3.07%)</td><td data-label="Amount">-$1,842</td></tr><tr><td data-label="Line">Local earned income tax, 1.0% (0.5% municipality + 0.5% school district)</td><td data-label="Amount">-$600</td></tr><tr><td data-label="Line">Take-home a year</td><td data-label="Amount">$47,948</td></tr><tr><td data-label="Line">Take-home every two weeks, 26 checks</td><td data-label="Amount">$1,844.15</td></tr></tbody></table></div>
+<p>That leaves $47,948, or $1,844 every two weeks. Every extra half point of local rate costs $300 a year at this salary.</p>
+<h2>What a point of local rate costs</h2>
+<div class="tablewrap"><table class="statetable"><thead><tr><th>Combined local rate</th><th>Local tax on $60,000</th><th>Take-home a year</th></tr></thead><tbody><tr><td data-label="Combined local rate">1.0% (the most common split: 0.5% + 0.5%)</td><td data-label="Local tax on $60,000">$600</td><td data-label="Take-home a year">$47,948</td></tr><tr><td data-label="Combined local rate">1.5%</td><td data-label="Local tax on $60,000">$900</td><td data-label="Take-home a year">$47,648</td></tr><tr><td data-label="Combined local rate">2.0%</td><td data-label="Local tax on $60,000">$1,200</td><td data-label="Take-home a year">$47,348</td></tr><tr><td data-label="Combined local rate">3.0%</td><td data-label="Local tax on $60,000">$1,800</td><td data-label="Take-home a year">$46,748</td></tr></tbody></table></div><p>The spread between the cheapest and the most expensive municipalities in the state is worth more than a thousand dollars a year on this salary, which is why the rate belongs on the list when comparing two addresses.</p>
+<h2>The local services tax, and the credit</h2>
+<p>Many municipalities also charge a local services tax, an annual flat amount withheld per employee, typically $5 to $52 a year, and separate from the earned income tax. It is small but it is not zero, and it is not in this calculator.</p>
+<p>If you live in one municipality and work in another, your home municipality must credit the tax you paid where you worked, up to its own rate. A resident of a 1% municipality who works in a 1% municipality pays once. A resident of a 1% municipality who works in a 2% municipality pays the full 2% at work and owes nothing more at home, but gets no refund of the difference.</p>
+<h2>What this leaves out</h2>
+<p>This starts from gross pay, so retirement contributions and pre-tax benefits lower every line. Pennsylvania's treatment of retirement contributions differs from the federal rules, so a large 401(k) deferral can move the state and local lines by more than this estimate shows.</p>
+<p>Also outside the model: the local services tax, the earned income tax on self-employment profit beyond wages, Philadelphia's wage tax and Pittsburgh's own local rates, which do not follow the standard EIT rules, and the state's tax forgiveness program, which can wipe out the Pennsylvania bill at low incomes.</p>
+<h2>Sources</h2>
+<p>Local rates and PSD codes: Pennsylvania Department of Community and Economic Development, PSD Codes and EIT Rates, and the 2026 municipal EIT rate report published from the same registry. Pennsylvania income tax rate: Pennsylvania Department of Revenue. Local services tax and the credit for tax paid elsewhere: the Local Tax Enabling Act, 53 P.S. 6924.101 et seq. Federal brackets and standard deduction: IRS Revenue Procedure 2025-32. Social Security wage base: Social Security Administration 2026 fact sheet.</p>
+<p class="calc-note">By Mohamed Ahmed &middot; Updated December 10, 2026. Rates on this page come from the official schedules listed under Sources; every figure the calculator uses is one of them.</p>
+    </div>
+<section class="related"><div class="wrap"><h2>Other local tax calculators</h2><div class="list"><a href="https://paycheckbrief.github.io/local-tax/philadelphia-wage-tax-calculator/"><h3>Philadelphia wage tax calculator</h3><div class="meta">Local tax</div></a><a href="https://paycheckbrief.github.io/local-tax/ohio-school-district-income-tax-calculator/"><h3>Ohio school district income tax calculator</h3><div class="meta">Local tax</div></a><a href="https://paycheckbrief.github.io/local-tax/ohio-city-income-tax-calculator/"><h3>Ohio city income tax calculator</h3><div class="meta">Local tax</div></a><a href="https://paycheckbrief.github.io/paycheck/pennsylvania-paycheck-calculator/"><h3>Pennsylvania paycheck calculator</h3><div class="meta">State guide</div></a><a href="https://paycheckbrief.github.io/calculators/net-to-gross-calculator/"><h3>Net to gross calculator</h3><div class="meta">Calculator</div></a></div></div></section>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+        <p>Money systems that fit how you actually get paid. Practical guides for people paid weekly, every two weeks, or twice a month.</p>
+      </div>
+      <div>
+        <h3>Sections</h3>
+        <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+        <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+        <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+        <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+        <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+        <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+        <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+        <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      </div>
+      <div>
+        <h3>The site</h3>
+        <a href="https://paycheckbrief.github.io/about/">About</a>
+        <a href="https://paycheckbrief.github.io/how-we-make-money/">How we make money</a>
+        <a href="https://paycheckbrief.github.io/editorial-policy/">Editorial policy</a>
+        <a href="https://paycheckbrief.github.io/privacy/">Privacy</a>
+        <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 Paycheck Brief</span>
+      <span>General information, not financial advice.</span>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  function v(id){return document.getElementById(id);}
+  function num(id,d){var e=v(id); if(!e) return d; var x=parseFloat(e.value); return isNaN(x)?d:x;}
+  function money(n){return (n<0?'-$':'$')+Math.round(Math.abs(n)).toLocaleString('en-US');}
+  function pct(n,d){return (n*100).toFixed(d===undefined?1:d)+'%';}
+  function hide(){var o=v('c-out'); if(o) o.hidden=true; var n=v('c-note'); if(n) n.hidden=true;}
+  var netCalc=(window.PB&&window.PB.netCalc)?window.PB.netCalc:null;
+  function opts(){return {status:(v('t-status')?v('t-status').value:'single'),kids:(v('t-kids')?parseInt(v('t-kids').value,10)||0:0),state:(v('t-state')?v('t-state').value:''),year:(v('t-year')?v('t-year').value:'2026')};}
+  function stateNote(r){var n=v('c-note'); if(!n) return; if(r && r.stateTax===null){n.hidden=false; n.textContent='State income tax for this state is not in the estimate yet, so the after-tax numbers here are federal-only.';} else {n.hidden=true;}}
+  function set(id,val){var e=v(id); if(e) e.textContent=val;}
+function run(){
+    var r=num('rate',0), h=num('hrs',40), w=num('wks',52), f=num('freq',26)||26;
+    var hrs=r>0?Math.max(0,h)*Math.max(0,w):0, year=r*hrs;
+    set('o-hero',money(year)+' a year');
+    set('o-year',money(year)); set('o-month',money(year/12)); set('o-check',money(year/f));
+    set('o-week',money(year/52)); set('o-day',money(r*8)); set('o-hours',Math.round(hrs).toLocaleString('en-US'));
+  }
+  var _btn=document.getElementById('c-go');
+  if(_btn) _btn.addEventListener('click',function(e){e.preventDefault(); run(); var o=document.getElementById('c-out'); if(o){o.hidden=false; if(o.scrollIntoView) o.scrollIntoView({block:'nearest'});} var _hh=document.querySelector('.calc-hint'); if(_hh) _hh.style.display='none'; });
+  var _box=document.getElementById('hourly-to-salary-calculator-calc');
+  if(_box){ _box.addEventListener('input',function(){ run(); }); _box.addEventListener('change',function(){ run(); }); }
+  try{ run(); var _o=document.getElementById('c-out'); if(_o) _o.hidden=false; var _h0=document.querySelector('.calc-hint'); if(_h0) _h0.style.display='none'; }catch(e){}
+
+})();
+</script>
+</body>
+</html>
+<script>
+(function(){
+var FED={"single": [[0, 0.1, 0], [12400, 0.12, 1240], [50400, 0.22, 5800], [105700, 0.24, 17966], [201775, 0.32, 41024], [256225, 0.35, 58448], [640600, 0.37, 192979.25]], "mfj": [[0, 0.1, 0], [24800, 0.12, 2480], [100800, 0.22, 11600], [211400, 0.24, 35932], [403550, 0.32, 82048], [512450, 0.35, 116896], [768700, 0.37, 206583.5]], "mfs": [[0, 0.1, 0], [12400, 0.12, 1240], [50400, 0.22, 5800], [105700, 0.24, 17966], [201775, 0.32, 41024], [256225, 0.35, 58448], [384350, 0.37, 103291.75]], "hoh": [[0, 0.1, 0], [17700, 0.12, 1770], [67450, 0.22, 7740], [105700, 0.24, 16155], [201750, 0.32, 39207], [256200, 0.35, 56631], [640600, 0.37, 191171]]};var STD={"single": 16100, "mfj": 32200, "mfs": 16100, "hoh": 24150};var CTC=2200;var SSB=184500;var SSR=0.062,MR=0.0145,AMR=0.009;var AM={"single": 200000, "mfj": 250000, "mfs": 125000, "hoh": 200000};
+function ftax(ti,br){var o=0;for(var i=0;i<br.length;i++){if(ti>br[i][0]){o=br[i][2]+(ti-br[i][0])*br[i][1];}}return Math.max(0,o);}
+function money(n){return (n<0?'-$':'$')+Math.round(Math.abs(n)).toLocaleString('en-US');}
+function pctf(n,d){return (n*100).toFixed(d===undefined?2:d)+'%';}
+
+var PA=0.0307;
+
+var FREQ={annual:1,monthly:12,semimonthly:24,biweekly:26,weekly:52};
+function n(id){var e=document.getElementById(id);if(!e)return null;var v=parseFloat(e.value);return isNaN(v)?null:v;}
+function val(id){var e=document.getElementById(id);return e?e.value:'';}
+function grossPack(){
+  var amt=n('c-amount'), f=val('c-freq');
+  if(amt===null||amt<=0) return null;
+  if(f==='hourly'){var h=n('c-hours'); if(h===null||h<=0) return null; return {gross:amt*h*52,periods:52,per:'week'};}
+  var p=FREQ[f]||1; return {gross:amt*p,periods:p,per:null};
+}
+function set(id,v){var e=document.getElementById(id); if(e) e.textContent=v;}
+function reset(){var o=document.getElementById('c-out'); if(o) o.hidden=true; var m=document.getElementById('c-note'); if(m) m.hidden=true;}
+
+function run(){
+  var g=grossPack(); var gross=g.gross, per=g.periods;
+  var st=val('c-status')||'single'; var kids=n('c-kids')||0;
+  var muni=(n('c-muni')||0)/100, sd=(n('c-sd')||0)/100, res=val('c-res')==='resident';
+  var ti=Math.max(0,gross-STD[st]);
+  var fed=Math.max(0,ftax(ti,FED[st])-Math.min(kids*CTC,ftax(ti,FED[st])));
+  var ss=Math.min(gross,SSB)*SSR; var med=gross*MR+Math.max(0,gross-AM[st])*AMR;
+  var pa=gross*PA;
+  var rate=res?(muni+sd):muni;
+  var local=gross*rate;
+  var net=gross-fed-ss-med-pa-local;
+  set('o-gross',money(gross)); set('o-fed','-'+money(fed)); set('o-ss','-'+money(ss));
+  set('o-med','-'+money(med)); set('o-pa','-'+money(pa)); set('o-local','-'+money(local));
+  set('o-net',money(net)); set('o-check',money(net/12)); set('o-hero',money(net)+' a year');
+  var note=document.getElementById('c-note');
+  if(note){ note.hidden=false;
+    note.textContent='Local rate applied: '+(rate*100).toFixed(2)+'% of gross wages'+(res?' (municipality plus school district).':' (municipality only; a non-resident does not pay the school district rate).'); }
+}
+
+  var go=document.getElementById('c-go');
+  if(go){go.addEventListener('click',function(e){e.preventDefault();
+    if(!grossPack()){var m=document.getElementById('c-note'); if(m){m.hidden=false;m.textContent='Enter your pay first, then press the button.';} return;}
+    run();
+    var o=document.getElementById('c-out'); if(o){o.hidden=false; if(o.scrollIntoView) o.scrollIntoView({block:'nearest'});}
+  });}
+  ["c-amount", "c-freq", "c-hours", "c-status", "c-kids", "c-muni", "c-sd", "c-res"].forEach(function(id){var el=document.getElementById(id); if(el){el.addEventListener('input',reset); el.addEventListener('change',reset);}});
+  reset();
+
+})();
+</script>
+</body>
+</html>
