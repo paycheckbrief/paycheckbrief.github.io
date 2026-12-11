@@ -51,6 +51,10 @@ def load_groups():
 
 
 SECTIONS = {
+    "cost-of-living": "Cost of living", "property-tax": "Property tax", "income": "Income",
+    "contact": "About", "privacy": "About", "editorial-policy": "About",
+    "how-we-make-money": "About", "author": "About", "about": "About",
+    "switzerland": "Countries", "expats": "Expats",
     "paycheck": "Guides", "budgeting-systems": "Guides", "fees-and-banks": "Guides",
     "debt": "Guides", "insurance": "Guides", "money-law": "Guides",
     "deductions-and-your-employer": "Guides", "insurance-and-paycheck": "Guides",
@@ -60,10 +64,20 @@ SECTIONS = {
 }
 
 
+COUNTRY_DIRS = {"us", "uk", "de", "lu", "ch", "ie", "nl", "be", "fr", "es", "it", "pl",
+                "sv", "dk", "no", "fi", "pt", "at"}
+
+
 def category(rel):
+    if rel == "index.html":
+        return "Home"
     if rel in CAT_GROUPS:
         return CAT_GROUPS[rel]
     first = rel.split("/")[0]
+    if first in COUNTRY_DIRS:
+        return "Countries"
+    if first == "calculators":
+        return "Calculators"
     return SECTIONS.get(first, first.replace("-", " ").capitalize())
 
 
