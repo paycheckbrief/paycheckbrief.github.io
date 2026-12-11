@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 244,
+ "total": 245,
  "groups": [
   {
    "id": "salary",
@@ -1747,7 +1747,7 @@
    "id": "retirement",
    "name": "Retirement & benefits",
    "path": "calculators/retirement-benefits/",
-   "count": 19,
+   "count": 20,
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/401k-calculator/",
@@ -1818,6 +1818,14 @@
      "url": "https://paycheckbrief.github.io/calculators/life-insurance-needs-calculator/",
      "title": "Life insurance needs calculator",
      "desc": "Work out how much life insurance your family would need from your income, mortgage, debts, education plans and the cover you already have, and see what the gap is worth as a multiple of your pay.",
+     "topics": [
+      "retirement"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/calculators/term-vs-whole-life-calculator/",
+     "title": "Term vs whole life",
+     "desc": "Compare term and whole life insurance: the premiums each costs, what the difference would be worth invested, and the quoted cash value at the end.",
      "topics": [
       "retirement"
      ]
