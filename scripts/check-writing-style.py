@@ -26,6 +26,12 @@ CALC = re.compile(r'<div class="calc".*?</div>\s*</div>', re.S)
 CRUMBS = re.compile(r'<[a-z]+[^>]*class="[^"]*crumbs[^"]*"[^>]*>.*?</[a-z]+>', re.S)
 # calculator boilerplate: the same note on every page, not article prose
 NOTE = re.compile(r'<p class="calc-(note|warn)"[^>]*>.*?</p>', re.S)
+# navigation and card text is not article prose: related lists, onward blocks and
+# the card grids all carry sentences that would otherwise be measured as writing
+CHROME = re.compile(r'<section class="related".*?</section>|<a class="card".*?</a>|'
+                    r'<div class="list">.*?</div>|<div class="cards">.*?</div>|'
+                    r'<p class="onward-next.*?</p>|<nav\b.*?</nav>|'
+                    r'<table\b.*?</table>|<ul\b.*?</ul>|<ol\b.*?</ol>', re.S)
 BYLINE = re.compile(r'<div class="byline">.*?</div>', re.S)
 PARA = re.compile(r'<p[^>]*>(.*?)</p>', re.S)
 HEAD = re.compile(r'<h([1-6])[^>]*>(.*?)</h\1>', re.S)
@@ -51,6 +57,7 @@ def prose_from_html(html):
     h = STRIP_BLOCK.sub(' ', html)
     h = CRUMBS.sub(' ', h)
     h = NOTE.sub(' ', h)
+    h = CHROME.sub(' ', h)
     h = CALC.sub(' ', h)
     paras = [clean(p) for p in PARA.findall(h)]
     paras = [p for p in paras if len(p.split()) >= 4]
