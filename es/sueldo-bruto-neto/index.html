@@ -131,7 +131,9 @@ var RES='Tu resultado';
   f.addEventListener('submit',run); run();
 })();
 </script>
-  <p>En una nómina española pasan dos cosas distintas y conviene no mezclarlas. Primero se descuentan las cotizaciones a la Seguridad Social, que en 2026 son el 6,50 % del salario bruto para un contrato indefinido. Después se aplica la retención del IRPF, que no es un porcentaje fijo: se calcula cada año con el procedimiento del artículo 82 del Reglamento del IRPF, a partir del sueldo anual, la situación familiar y el mínimo personal.</p>
+  <p></p>
+<p>En una nómina española pasan dos cosas distintas y conviene no mezclarlas. Primero se descuentan las cotizaciones a la Seguridad Social, que en 2026 son el 6,50 % del salario bruto para un contrato indefinido.</p>
+<p>Después se aplica la retención del IRPF, que no es un porcentaje fijo: se calcula cada año con el procedimiento del artículo 82 del Reglamento del IRPF, a partir del sueldo anual, la situación familiar y el mínimo personal.</p>
   <p>Esta página explica qué hace exactamente la calculadora, qué deja fuera y cómo se llega, número a número, al sueldo neto de un caso concreto.</p>
   <h2>Lo que sí calcula la calculadora</h2>
   <ul>
@@ -151,7 +153,9 @@ var RES='Tu resultado';
     <li>la deducción por obtención de rendimientos del trabajo de 2026 (590,89 € hasta 17 094 € de rentas), que se resta en la declaración, no en la nómina.</li>
   </ul>
   <h2>Fuente oficial y fecha de revisión</h2>
-  <p>Los tipos de cotización salen de la Orden PJC/297/2026, publicada en el BOE el 31 de marzo de 2026, y de la tabla de tipos de la Seguridad Social del ejercicio 2026. Las bases mínimas y máximas son las de la misma orden. El salario mínimo interprofesional de 2026, 1 221 € al mes en 14 pagas y 17 094 € al año, está en el Real Decreto 126/2026.</p>
+  <p></p>
+<p>Los tipos de cotización salen de la Orden PJC/297/2026, publicada en el BOE el 31 de marzo de 2026, y de la tabla de tipos de la Seguridad Social del ejercicio 2026. Las bases mínimas y máximas son las de la misma orden.</p>
+<p>El salario mínimo interprofesional de 2026, 1 221 € al mes en 14 pagas y 17 094 € al año, está en el Real Decreto 126/2026.</p>
   <p>La retención del IRPF se calcula con el algoritmo oficial de la Agencia Tributaria para 2026, en su versión del 10 de septiembre de 2026, que fija la escala de retención, los 2 000 € de gastos deducibles, el mínimo personal de 5 550 €, la reducción por rendimientos del trabajo y los límites excluyentes de retención.</p>
   <p>Última revisión de esta página: 10 de diciembre de 2026. Los enlaces completos están en el archivo de fuentes.</p>
   <h2>Ejemplo calculado paso a paso</h2>
@@ -165,7 +169,12 @@ var RES='Tu resultado';
   <p><strong>Paso 7. Tipo y nómina.</strong> El tipo es 4 926 / 30 000 = 16,42 %. Sobre 2 500 € mensuales son 410,50 € de retención. El neto mensual es 2 500 − 162,50 − 410,50 = 1 927 €. En el año, 30 000 − 1 950 − 4 926 = 23 124 €.</p>
   <p>El archivo worked_example.json guarda estas entradas y salidas para poder repetir el cálculo en otro código.</p>
   <h2>Errores habituales</h2>
-  <p>1. Aplicar un porcentaje fijo de IRPF. La retención depende del sueldo anual completo, de la situación familiar y del mínimo personal; cambia con cada subida. 2. Olvidar el límite del 43 %. En sueldos bajos con hijos, la retención real es menor que la que sale de la escala. 3. Usar el tipo marginal como tipo efectivo. Un sueldo de 30 000 € tiene un tipo de retención del 16,42 %, no del 30 %. 4. Ignorar el máximo de cotización. Por encima de 5 101,20 € al mes, la base no sube y las cotizaciones se congelan, pero la retención del IRPF sí sigue subiendo. 5. Confundir la retención con el IRPF definitivo. La nómina retiene una estimación; la declaración anual la ajusta con la escala estatal y la autonómica. 6. Sumar la parte de la empresa al neto o restarla del bruto. El coste para la empresa no aparece en la nómina del trabajador. 7. Olvidar que el SMI de 2026, 17 094 € anuales, está exento de IRPF gracias a la deducción de 590,89 €.</p>
+  <p></p>
+<p>1. Aplicar un porcentaje fijo de IRPF. La retención depende del sueldo anual completo, de la situación familiar y del mínimo personal; cambia con cada subida. 2. Olvidar el límite del 43 %.</p>
+<p>En sueldos bajos con hijos, la retención real es menor que la que sale de la escala. 3. Usar el tipo marginal como tipo efectivo. Un sueldo de 30 000 € tiene un tipo de retención del 16,42 %, no del 30 %. 4.</p>
+<p>Ignorar el máximo de cotización. Por encima de 5 101,20 € al mes, la base no sube y las cotizaciones se congelan, pero la retención del IRPF sí sigue subiendo. 5. Confundir la retención con el IRPF definitivo.</p>
+<p>La nómina retiene una estimación; la declaración anual la ajusta con la escala estatal y la autonómica. 6. Sumar la parte de la empresa al neto o restarla del bruto. El coste para la empresa no aparece en la nómina del trabajador. 7.</p>
+<p>Olvidar que el SMI de 2026, 17 094 € anuales, está exento de IRPF gracias a la deducción de 590,89 €.</p>
   <h2>Preguntas frecuentes</h2>
   <p><strong>¿Cuánto se descuenta de Seguridad Social en 2026?</strong> El 6,50 % del bruto en un contrato indefinido: 4,70 % de contingencias comunes, 1,55 % de desempleo, 0,10 % de formación profesional y 0,15 % de MEI. En un contrato temporal el desempleo sube al 1,60 % y el total al 6,55 %.</p>
   <p><strong>¿La retención de IRPF es igual para todos los sueldos?</strong> No. Se calcula con el sueldo anual, la situación familiar, el número de hijos, la discapacidad y el mínimo personal. Dos personas con el mismo bruto pueden tener retenciones distintas.</p>
@@ -187,7 +196,9 @@ var RES='Tu resultado';
 <tr><td data-label="Salario bruto anual">80.000 &euro;</td><td data-label="Neto anual">52.864,59 &euro;</td><td data-label="Neto mensual (12 pagas)">4.405,38 &euro;</td><td data-label="Retención total">33,9 %</td></tr>
 <tr><td data-label="Salario bruto anual">100.000 &euro;</td><td data-label="Neto anual">63.864,59 &euro;</td><td data-label="Neto mensual (12 pagas)">5.322,05 &euro;</td><td data-label="Retención total">36,1 %</td></tr>
 </tbody></table></div>
-<p>La retenci&oacute;n total sube de 22,9 a 36,1 por ciento, pero no sube en l&iacute;nea recta: entre 30.000 y 45.000 euros se lleva 4,7 puntos m&aacute;s, y entre 80.000 y 100.000 solo 2,2. La raz&oacute;n es que la cotizaci&oacute;n a la Seguridad Social tiene una base m&aacute;xima: a partir de cierto salario deja de crecer y lo &uacute;nico que sube es el IRPF.</p>
+<p></p>
+<p>La retenci&oacute;n total sube de 22,9 a 36,1 por ciento, pero no sube en l&iacute;nea recta: entre 30.000 y 45.000 euros se lleva 4,7 puntos m&aacute;s, y entre 80.000 y 100.000 solo 2,2.</p>
+<p>La raz&oacute;n es que la cotizaci&oacute;n a la Seguridad Social tiene una base m&aacute;xima: a partir de cierto salario deja de crecer y lo &uacute;nico que sube es el IRPF.</p>
 
 <h2>Por qu&eacute; tu n&oacute;mina no coincide con esta calculadora</h2>
 <ul>

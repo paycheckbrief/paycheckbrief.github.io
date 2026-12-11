@@ -183,24 +183,35 @@
 
 <h2 id="what">What an amortization schedule is</h2>
 <p>A fixed-rate loan is repaid in equal payments, and every payment is split in two: the interest that has built up on the balance since the last payment, and the rest, which reduces the balance. The schedule is that split, month by month, until the balance reaches zero.</p>
-<p>Investor.gov defines compound interest as interest paid on principal and on accumulated interest. A loan works the same way in reverse. The interest each month is charged on whatever balance is left, so the interest is largest at the start, when the balance is at its peak, and shrinks as the balance falls. The payment stays the same, so the principal part grows every month.</p>
+<p></p>
+<p>Investor.gov defines compound interest as interest paid on principal and on accumulated interest. A loan works the same way in reverse.</p>
+<p>The interest each month is charged on whatever balance is left, so the interest is largest at the start, when the balance is at its peak, and shrinks as the balance falls. The payment stays the same, so the principal part grows every month.</p>
 <p>That single mechanic explains almost everything people find surprising about loans: why the balance barely moves in the first year, why paying extra early is worth more than paying extra late, and why a longer term costs so much more even at the same rate.</p>
 
 <h2 id="worked">A worked schedule</h2>
 <p>Take a $25,000 loan at 7.54% APR over 60 months. The payment is $501.42 a month. In the first month the interest is $157.08 and $344.34 goes to the balance, leaving $24,655.66. By the twelfth payment the interest is down to $132.52 and $368.90 goes to the balance, which is $20,722. In the last payment the interest is $3.13.</p>
-<p>Add it up and the loan costs $5,085.44 of interest on top of the $25,000, and $1,739.17 of that, about a third, is paid in the first twelve months. The same loan over 24 months costs $1,125.44 a month and $2,010.67 of interest; over 120 months it costs $297.28 a month and $10,673.19 of interest. Same money, same rate, three very different prices.</p>
+<p></p>
+<p>Add it up and the loan costs $5,085.44 of interest on top of the $25,000, and $1,739.17 of that, about a third, is paid in the first twelve months.</p>
+<p>The same loan over 24 months costs $1,125.44 a month and $2,010.67 of interest; over 120 months it costs $297.28 a month and $10,673.19 of interest. Same money, same rate, three very different prices.</p>
 
 <h2 id="formula">The formula behind the payment</h2>
 <p>The payment comes from the standard amortisation formula: P multiplied by r, divided by one minus (1 + r) to the power of minus n, where P is the amount borrowed, r is the monthly rate (the APR divided by 12 and then by 100) and n is the number of payments. With a 7.54% APR, r is 0.00628333.</p>
-<p>Two details cause most of the errors in home-made spreadsheets. The rate has to be divided by 1200, not by 12, because the APR is a percentage: dividing by 12 leaves a rate a hundred times too big, and the schedule never pays off. And the last payment has to be trimmed to the exact remaining balance, otherwise rounding leaves a few cents or dollars on the loan after the final payment. This calculator does both.</p>
+<p></p>
+<p>Two details cause most of the errors in home-made spreadsheets. The rate has to be divided by 1200, not by 12, because the APR is a percentage: dividing by 12 leaves a rate a hundred times too big, and the schedule never pays off.</p>
+<p>And the last payment has to be trimmed to the exact remaining balance, otherwise rounding leaves a few cents or dollars on the loan after the final payment. This calculator does both.</p>
 
 <h2 id="extra">What an extra payment does</h2>
-<p>An extra payment goes straight to principal, so it removes interest from every month that follows. On the $25,000 loan, $50 a month extra clears it in 54 payments instead of 60 and cuts the interest from $5,085 to $4,518, a saving of $568. Adding $100 clears it in 49 payments for $4,066 of interest, a saving of $1,020. Adding $200 clears it in 41 payments for $3,392, a saving of $1,693.</p>
+<p></p>
+<p>An extra payment goes straight to principal, so it removes interest from every month that follows. On the $25,000 loan, $50 a month extra clears it in 54 payments instead of 60 and cuts the interest from $5,085 to $4,518, a saving of $568.</p>
+<p>Adding $100 clears it in 49 payments for $4,066 of interest, a saving of $1,020. Adding $200 clears it in 41 payments for $3,392, a saving of $1,693.</p>
 <p>The saving is not linear, and that is the useful part. Doubling the extra payment does not double the saving in months, because the interest saving per dollar falls as the balance falls. The biggest return comes from the first extra dollars, paid as early as possible.</p>
 <p>One condition: check the contract for a prepayment penalty, and check that the lender applies extra money to principal rather than treating it as an early instalment. On many car loans and personal loans the extra is applied to principal automatically; on some it is not unless you say so.</p>
 
 <h2 id="read">How to read the table</h2>
-<p>The balance column is the number to watch, not the interest column. If the balance after twelve months is close to what you borrowed, the loan is mostly paying for the money rather than the thing, which is normal for a long term at a high rate and a warning sign for a short one. If the balance falls faster than the item loses value, you are building equity; if it falls more slowly, you are not.</p>
+<p></p>
+<p>The balance column is the number to watch, not the interest column.</p>
+<p>If the balance after twelve months is close to what you borrowed, the loan is mostly paying for the money rather than the thing, which is normal for a long term at a high rate and a warning sign for a short one.</p>
+<p>If the balance falls faster than the item loses value, you are building equity; if it falls more slowly, you are not.</p>
 <p>The interest column is what a refinance or an extra payment is competing against. A refinance to a lower APR replaces the whole remaining schedule, so the saving is the difference between the two schedules over the months left, not the difference in the monthly payment.</p>
 
 <h2 id="types">Where this schedule applies</h2>
@@ -212,13 +223,22 @@
 
 <h2 id="hand">Building the schedule by hand</h2>
 <p>The arithmetic is short enough to check. Work out the payment with the formula above. Multiply the balance by the monthly rate to get the interest for the month. Subtract the interest from the payment to get the principal. Subtract the principal from the balance. Repeat with the new balance.</p>
-<p>Two checks confirm the answer. The balance after the final payment should be zero, or within a few cents of it. And the total of the interest column plus the amount borrowed should equal the total of the payment column. If either check fails, the rate is wrong or a row has been rounded before it was used in the next row, which compounds the error.</p>
+<p></p>
+<p>Two checks confirm the answer. The balance after the final payment should be zero, or within a few cents of it. And the total of the interest column plus the amount borrowed should equal the total of the payment column.</p>
+<p>If either check fails, the rate is wrong or a row has been rounded before it was used in the next row, which compounds the error.</p>
 
 <h2 id="payoff">The balance is not the payoff figure</h2>
-<p>The balance in the table is the balance after a scheduled payment on a scheduled day. A payoff quote from the lender is usually a different, slightly larger number, because interest is generally calculated daily and keeps accruing between the quote and the day the money arrives. If you are paying a loan off early, ask the lender for a written payoff quote with a date on it rather than sending the balance from the schedule. On a $25,000 loan at 7.54% the interest is about $5 a day, so a ten-day gap between quote and payment is about $50.</p>
+<p></p>
+<p>The balance in the table is the balance after a scheduled payment on a scheduled day.</p>
+<p>A payoff quote from the lender is usually a different, slightly larger number, because interest is generally calculated daily and keeps accruing between the quote and the day the money arrives.</p>
+<p>If you are paying a loan off early, ask the lender for a written payoff quote with a date on it rather than sending the balance from the schedule.</p>
+<p>On a $25,000 loan at 7.54% the interest is about $5 a day, so a ten-day gap between quote and payment is about $50.</p>
 
 <h2 id="fixedvar">Fixed and variable</h2>
-<p>Everything here assumes a fixed rate, which is what most car loans and personal loans carry and what the CFPB describes as financing where the rate does not change over the life of the loan. A variable-rate loan ties the rate to an index such as the prime rate, so the payment and the schedule can change without warning. The CFPB's warning about variable rates is about time: the longer the term, the more chances the index has to move against you, which is the same reason a long fixed term already costs more.</p>
+<p></p>
+<p>Everything here assumes a fixed rate, which is what most car loans and personal loans carry and what the CFPB describes as financing where the rate does not change over the life of the loan.</p>
+<p>A variable-rate loan ties the rate to an index such as the prime rate, so the payment and the schedule can change without warning.</p>
+<p>The CFPB's warning about variable rates is about time: the longer the term, the more chances the index has to move against you, which is the same reason a long fixed term already costs more.</p>
 
 <h2 id="questions">Questions</h2>
 <h3>Why is most of my early payment interest?</h3>

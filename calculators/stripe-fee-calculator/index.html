@@ -114,34 +114,54 @@
 </div>
 
     <div class="body">
-<p class="lede">Stripe charges 2.9% plus 30 cents on a domestic card payment, 0.8% on an ACH Direct Debit with a $5 cap, and 6% plus 30 cents on Affirm. The percentage is the part everyone quotes; the fixed 30 cents is the part that decides whether a $12 sale is worth taking. This calculator shows the fee, the net, the effective rate, and the price that nets a set amount after Stripe's cut.</p>
+<p class="lede"></p>
+<p class="lede">Stripe charges 2.9% plus 30 cents on a domestic card payment, 0.8% on an ACH Direct Debit with a $5 cap, and 6% plus 30 cents on Affirm.</p>
+<p class="lede">The percentage is the part everyone quotes; the fixed 30 cents is the part that decides whether a $12 sale is worth taking. This calculator shows the fee, the net, the effective rate, and the price that nets a set amount after Stripe's cut.</p>
 
 <h2>How this is calculated</h2>
-<p>For cards and for Affirm the fee is a percentage of the charge plus a fixed amount, so the effective rate is always above the headline rate and falls as the charge grows. For ACH the fee is 0.8% of the charge with a ceiling of $5.00, which makes ACH the cheapest option per dollar on anything above $625 and a flat $5 on anything larger.</p>
+<p></p>
+<p>For cards and for Affirm the fee is a percentage of the charge plus a fixed amount, so the effective rate is always above the headline rate and falls as the charge grows.</p>
+<p>For ACH the fee is 0.8% of the charge with a ceiling of $5.00, which makes ACH the cheapest option per dollar on anything above $625 and a flat $5 on anything larger.</p>
 <p>To charge so that a set amount arrives, the fixed fee has to be recovered before the percentage is applied: (target + fixed fee) &divide; (1 &minus; percentage). Adding the fee to the target instead undercharges every time, because Stripe takes its percentage of the larger number too. The calculator shows that figure as "charge this to net the amount".</p>
-<p>Methodology: the three rates modelled here are the ones Stripe publishes for US accounts on its pricing page, 2.9% + $0.30 for domestic cards, 0.8% for ACH Direct Debit with the published $5.00 cap, and 6% + $0.30 for Affirm. Monthly and annual figures multiply the per-payment fee by the volume you enter, which assumes every payment is the same size and the same method. Nothing is averaged or estimated.</p>
+<p></p>
+<p>Methodology: the three rates modelled here are the ones Stripe publishes for US accounts on its pricing page, 2.9% + $0.30 for domestic cards, 0.8% for ACH Direct Debit with the published $5.00 cap, and 6% + $0.30 for Affirm.</p>
+<p>Monthly and annual figures multiply the per-payment fee by the volume you enter, which assumes every payment is the same size and the same method. Nothing is averaged or estimated.</p>
 
 <h2>The 30 cents is the real rate on small sales</h2>
-<p>At $10, a card payment costs $0.59, which is 5.9% of the sale, not 2.9%. At $100 it costs $3.20, or 3.2%. At $1,000 it costs $29.30, or 2.93%. The percentage converges on 2.9% as the ticket grows, and the gap between the headline and the truth is entirely the fixed fee divided by the amount. Any business selling items under about $20 should plan around the effective rate, not the advertised one.</p>
+<p></p>
+<p>At $10, a card payment costs $0.59, which is 5.9% of the sale, not 2.9%. At $100 it costs $3.20, or 3.2%. At $1,000 it costs $29.30, or 2.93%.</p>
+<p>The percentage converges on 2.9% as the ticket grows, and the gap between the headline and the truth is entirely the fixed fee divided by the amount. Any business selling items under about $20 should plan around the effective rate, not the advertised one.</p>
 <p>The same arithmetic explains why some sellers set a minimum order value. A $4 coffee sold online at 2.9% + 30 cents pays 10.4% in fees. The fixed fee does not care about your margin, so the smaller the sale, the more the fee eats.</p>
 
 <h3>ACH is cheaper but not the same product</h3>
-<p>An ACH Direct Debit costs 0.8% up to a $5 cap, so a $2,000 invoice pays $5 instead of $58.30 on a card. That is a large difference, and it is why bank debits are popular for subscriptions and invoices. What you give up is speed and certainty: a card authorisation is confirmed in seconds and settles in a couple of days, while an ACH payment can take several business days and can fail for insufficient funds after you have delivered. The fee comparison here is exact; the risk comparison is a business decision.</p>
+<p></p>
+<p>An ACH Direct Debit costs 0.8% up to a $5 cap, so a $2,000 invoice pays $5 instead of $58.30 on a card. That is a large difference, and it is why bank debits are popular for subscriptions and invoices.</p>
+<p>What you give up is speed and certainty: a card authorisation is confirmed in seconds and settles in a couple of days, while an ACH payment can take several business days and can fail for insufficient funds after you have delivered.</p>
+<p>The fee comparison here is exact; the risk comparison is a business decision.</p>
 
 <h3>Passing the fee on without losing money</h3>
-<p>Surcharging card payments is restricted in several US states and by the card networks' rules, so the safe version of passing the fee on is to build it into your price. The pass-on figure here is the price that nets your original amount: on a $100 target at 2.9% + 30 cents it is $103.30, not $103.20. The extra 10 cents is the percentage of the fee itself, and it is the difference between breaking even and quietly losing money on every order.</p>
+<p></p>
+<p>Surcharging card payments is restricted in several US states and by the card networks' rules, so the safe version of passing the fee on is to build it into your price.</p>
+<p>The pass-on figure here is the price that nets your original amount: on a $100 target at 2.9% + 30 cents it is $103.30, not $103.20.</p>
+<p>The extra 10 cents is the percentage of the fee itself, and it is the difference between breaking even and quietly losing money on every order.</p>
 
 <h3>What the monthly figure is for</h3>
-<p>Per-transaction fees look small and monthly totals do not. At 200 payments of $100 a month, Stripe takes $640 a month, or $7,680 a year, on $240,000 of revenue. Putting the annual number next to your gross margin is the fastest way to see whether your pricing covers the rail you are using, and whether moving part of your volume to ACH is worth the slower settlement.</p>
+<p></p>
+<p>Per-transaction fees look small and monthly totals do not. At 200 payments of $100 a month, Stripe takes $640 a month, or $7,680 a year, on $240,000 of revenue.</p>
+<p>Putting the annual number next to your gross margin is the fastest way to see whether your pricing covers the rail you are using, and whether moving part of your volume to ACH is worth the slower settlement.</p>
 
 <h3>What is not in this model</h3>
-<p>International cards, currency conversion, disputes, Radar for Fraud Teams, Billing and Tax all carry their own published rates, and Stripe's pricing page lists them separately. A refund does not return the original processing fee, so a return costs you that fee in effect. If your business depends on any of those, add them on top of the figure here rather than assuming this is the whole bill.</p>
+<p></p>
+<p>International cards, currency conversion, disputes, Radar for Fraud Teams, Billing and Tax all carry their own published rates, and Stripe's pricing page lists them separately. A refund does not return the original processing fee, so a return costs you that fee in effect.</p>
+<p>If your business depends on any of those, add them on top of the figure here rather than assuming this is the whole bill.</p>
 
 <h3>What sits on top of the headline rate</h3>
 <p>The published rate is the starting point, not the whole bill. Card networks price different card types differently, so a rewards card or a corporate card can cost more than the base rate, and international cards add a cross-border component. Disputes carry their own fee, refunded separately from the original charge.</p>
 <p>That is why the calculator takes the rate you are actually charged. Read it from a recent payout statement rather than from the pricing page, and the net figure will match your bank account instead of the marketing copy.</p>
 <h3>The fee comes out before the money arrives</h3>
-<p>Stripe deducts its fee from the charge, so the amount in your payout is the sale minus the fee, and the sale itself is not reduced. That matters for bookkeeping: the customer paid the full amount, the platform kept its share, and the difference is an expense rather than a discount. Recording it the other way understates revenue and makes the fee look smaller than it is.</p>
+<p></p>
+<p>Stripe deducts its fee from the charge, so the amount in your payout is the sale minus the fee, and the sale itself is not reduced.</p>
+<p>That matters for bookkeeping: the customer paid the full amount, the platform kept its share, and the difference is an expense rather than a discount. Recording it the other way understates revenue and makes the fee look smaller than it is.</p>
 <p>Refunds are the exception worth watching. The processing fee on the original charge is generally not returned when you refund, so a refunded sale can cost money even though no revenue was kept.</p>
 <h2>Sources</h2>
 <p>Stripe, <a href="https://stripe.com/pricing">Pricing &amp; fees</a>: 2.9% + $0.30 per successful domestic card transaction, 0.8% for ACH Direct Debit with a $5.00 cap, 6% + $0.30 for Affirm. Read December 10, 2026.</p>

@@ -75,7 +75,9 @@
     <h1>Inflation Calculator: What an Amount Is Worth in Another Year</h1>
     <div class="byline">By <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a> &middot; Updated 12 December 2026</div>
     <div class="body">
-<p class="lede">Prices are not comparable across years without a conversion, and the conversion most people want is simple: what would this amount buy, or what would it cost, in another year. This calculator uses the Consumer Price Index for All Urban Consumers, the index the federal government publishes, to convert an amount between any two years from 1913 to the latest published month.</p>
+<p class="lede"></p>
+<p class="lede">Prices are not comparable across years without a conversion, and the conversion most people want is simple: what would this amount buy, or what would it cost, in another year.</p>
+<p class="lede">This calculator uses the Consumer Price Index for All Urban Consumers, the index the federal government publishes, to convert an amount between any two years from 1913 to the latest published month.</p>
 <div class="calc" id="infl-calc">
   <div class="calc-grid">
     <div>
@@ -110,25 +112,41 @@
   <p class="calc-note">CPI-U annual averages from the Bureau of Labor Statistics, series CUUR0000SA0, 1913 to 2024, the 11 published months of 2025, and the latest published month for 2026. BLS did not collect October 2025 data, so the 2025 figure is the mean of the months it did publish. Read December 10, 2026.</p>
 </div>
 <h2>How this is calculated</h2>
-<p>The conversion is a ratio: the amount multiplied by the ending index and divided by the starting index. Both indexes are annual averages of the CPI-U, which is the average of the twelve monthly index values for that year, so a conversion between whole years is a comparison of average prices rather than of prices on one particular day. The 2026 figure is the latest published month rather than a full-year average, because the year is not finished.</p>
+<p></p>
+<p>The conversion is a ratio: the amount multiplied by the ending index and divided by the starting index.</p>
+<p>Both indexes are annual averages of the CPI-U, which is the average of the twelve monthly index values for that year, so a conversion between whole years is a comparison of average prices rather than of prices on one particular day.</p>
+<p>The 2026 figure is the latest published month rather than a full-year average, because the year is not finished.</p>
 <p>Average inflation per year is the total change annualised: the ratio of the two indexes raised to the power of one over the number of years between them, minus one. That is a geometric average, which is the correct way to average rates of change; a simple average of the yearly percentages would overstate the result.</p>
-<p>Methodology: every index value comes from the Bureau of Labor Statistics series CUUR0000SA0 (CPI-U, US city average, all items, not seasonally adjusted). Annual averages are computed from the twelve published monthly values for the year, which is how BLS defines its annual average. The one exception is 2025: BLS did not collect October 2025 data because of the lapse in appropriations that year and could not publish that month's index, so the 2025 figure here is the mean of the eleven months it did publish, and the year is labelled that way in the picker. No smoothing, no chained or personal index, and no other estimate is used anywhere in the calculation.</p>
+<p></p>
+<p>Methodology: every index value comes from the Bureau of Labor Statistics series CUUR0000SA0 (CPI-U, US city average, all items, not seasonally adjusted). Annual averages are computed from the twelve published monthly values for the year, which is how BLS defines its annual average.</p>
+<p>The one exception is 2025: BLS did not collect October 2025 data because of the lapse in appropriations that year and could not publish that month's index, so the 2025 figure here is the mean of the eleven months it did publish, and the year is labelled that way in the picker.</p>
+<p>No smoothing, no chained or personal index, and no other estimate is used anywhere in the calculation.</p>
 
 <h2>What the CPI actually measures</h2>
 <p>The CPI-U tracks the price of a market basket of goods and services bought by urban consumers: food, housing, transport, medical care, clothing, and a long list of smaller categories, each weighted by how much an average household spends on it. Housing is the largest weight, which is why shelter costs move the index more than almost anything else.</p>
-<p>Because the weights are an average, the index is not your inflation rate. A household that spends a third of its income on rent, has two cars, or pays for childcare will feel a different rate from the published one, and a household that owns its home outright will feel less of the shelter increase. The index answers "how much have average prices changed", not "how much have your prices changed".</p>
+<p></p>
+<p>Because the weights are an average, the index is not your inflation rate.</p>
+<p>A household that spends a third of its income on rent, has two cars, or pays for childcare will feel a different rate from the published one, and a household that owns its home outright will feel less of the shelter increase.</p>
+<p>The index answers "how much have average prices changed", not "how much have your prices changed".</p>
 
 <h3>Annual averages versus the latest month</h3>
 <p>Most conversions use annual averages because they smooth out seasonal noise: gasoline and produce swing within a year, and a January-to-January comparison can be distorted by a single bad month. That is also why a 2026 conversion here uses the latest published month: there is no full-year average yet, and pretending there is would invent a number.</p>
 
 <h3>Purchasing power, not just price</h3>
-<p>The same arithmetic works backwards. If an amount from 1995 converts to a much larger amount today, the purchasing power of that original amount has fallen by the inverse. That is the sentence worth keeping: prices rose by some percentage, so a dollar bought that much less. Both statements describe the same ratio, and the calculator shows the change in purchasing power alongside the converted amount.</p>
+<p></p>
+<p>The same arithmetic works backwards. If an amount from 1995 converts to a much larger amount today, the purchasing power of that original amount has fallen by the inverse.</p>
+<p>That is the sentence worth keeping: prices rose by some percentage, so a dollar bought that much less. Both statements describe the same ratio, and the calculator shows the change in purchasing power alongside the converted amount.</p>
 
 <h3>Why wages are a separate question</h3>
-<p>Prices rising does not tell you whether people are better off; that requires comparing prices with wages. The Bureau of Labor Statistics publishes average hourly earnings in the same way it publishes the CPI, and the useful comparison is the two series over the same period. If prices rose faster than earnings, the average wage buys less than it did; if the reverse, it buys more. This calculator does the price half of that comparison only, and it is worth being clear about which half you are looking at.</p>
+<p></p>
+<p>Prices rising does not tell you whether people are better off; that requires comparing prices with wages.</p>
+<p>The Bureau of Labor Statistics publishes average hourly earnings in the same way it publishes the CPI, and the useful comparison is the two series over the same period.</p>
+<p>If prices rose faster than earnings, the average wage buys less than it did; if the reverse, it buys more. This calculator does the price half of that comparison only, and it is worth being clear about which half you are looking at.</p>
 
 <h3>Where the index is weakest</h3>
-<p>Three limits are worth knowing. The basket changes over long periods, so a 1913 comparison uses a basket that no longer resembles what people buy. Regional prices differ, and the CPI-U is a national urban average. And quality changes are adjusted for, which means a 2026 dollar buys a different product, not just more of the same one. For any comparison over decades, treat the result as an order of magnitude rather than a precise figure.</p>
+<p></p>
+<p>Three limits are worth knowing. The basket changes over long periods, so a 1913 comparison uses a basket that no longer resembles what people buy. Regional prices differ, and the CPI-U is a national urban average.</p>
+<p>And quality changes are adjusted for, which means a 2026 dollar buys a different product, not just more of the same one. For any comparison over decades, treat the result as an order of magnitude rather than a precise figure.</p>
 
 <h2>Sources</h2>
 <p>U.S. Bureau of Labor Statistics, <a href="https://www.bls.gov/cpi/">Consumer Price Index</a>: the CPI-U series CUUR0000SA0, US city average, all items, not seasonally adjusted. Annual averages computed from the twelve published monthly index values for each year. Read December 10, 2026.</p>

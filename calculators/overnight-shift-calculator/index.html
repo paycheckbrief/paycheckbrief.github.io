@@ -174,7 +174,9 @@
 </div>
 
 <h2 id="how">How this is calculated</h2>
-<p>The shift length is the time between clock in and clock out. If the clock-out time is earlier than the clock-in time, the shift ran past midnight, so the calculator adds 24 hours instead of returning a negative number. A 22:30 start and a 07:00 finish is 8 hours 30 minutes on the clock, and 8 paid hours after a 30-minute unpaid break.</p>
+<p></p>
+<p>The shift length is the time between clock in and clock out. If the clock-out time is earlier than the clock-in time, the shift ran past midnight, so the calculator adds 24 hours instead of returning a negative number.</p>
+<p>A 22:30 start and a 07:00 finish is 8 hours 30 minutes on the clock, and 8 paid hours after a 30-minute unpaid break.</p>
 <p>Then the shift is split at midnight. The part before midnight belongs to one workday and the part after belongs to the next, which is what a daily overtime rule cares about. The unpaid break is divided between the two parts in proportion to their length, so a 30-minute break on a 7-hour night shift comes off both sides evenly.</p>
 <p>If you pick a daily rule, each part is tested separately: hours over 8 (Alaska, California, and Nevada for lower-paid workers) or over 12 (Colorado). If you pick the federal rule, there is no daily test at all and only the weekly 40 matters.</p>
 <p>The weekly test uses the regular hours you have already worked this week, which you enter yourself. Enter them excluding any overtime you have already been paid for. The calculator adds this shift's paid hours, converts anything over 40 to overtime, and prices the shift at the margin, so the pay shown is what this shift added to the week.</p>
@@ -182,11 +184,18 @@
 
 <h2>Why midnight matters</h2>
 <p>Federal law has no daily overtime, so a night shift is only a weekly question there: a workweek is a fixed and regularly recurring 168 hours, seven consecutive 24-hour periods, and it can start on any day and at any hour (<a href="https://www.dol.gov/agencies/whd/fact-sheets/23-flsa-overtime-pay" target="_blank" rel="noopener noreferrer">DOL Fact Sheet #23</a>). A shift that crosses midnight inside the same workweek changes nothing.</p>
-<p>In the four states with a daily rule it changes a lot, because the workday is a fixed 24-hour period. Take a California nurse on 22:00 to 07:00. The workday ends at midnight, so the shift is 2 hours in Tuesday's workday and 7 in Wednesday's. Neither day passes 8 hours, so no daily overtime is owed, even though the shift was 9 hours long. Move the same 9 hours to 14:00 to 23:00 and it all falls in one workday: 8 regular and 1 at 1.5 times.</p>
-<p>That is not a loophole people should exploit, it is how the rule works, and employers who schedule a fixed night shift are used to it. If your employer's workday starts at a different hour, say 06:00, the split moves with it. The calculator splits at midnight because that is the default workday, and you can adjust the hours by hand if your employer publishes a different one.</p>
+<p></p>
+<p>In the four states with a daily rule it changes a lot, because the workday is a fixed 24-hour period. Take a California nurse on 22:00 to 07:00.</p>
+<p>The workday ends at midnight, so the shift is 2 hours in Tuesday's workday and 7 in Wednesday's. Neither day passes 8 hours, so no daily overtime is owed, even though the shift was 9 hours long.</p>
+<p>Move the same 9 hours to 14:00 to 23:00 and it all falls in one workday: 8 regular and 1 at 1.5 times.</p>
+<p></p>
+<p>That is not a loophole people should exploit, it is how the rule works, and employers who schedule a fixed night shift are used to it. If your employer's workday starts at a different hour, say 06:00, the split moves with it.</p>
+<p>The calculator splits at midnight because that is the default workday, and you can adjust the hours by hand if your employer publishes a different one.</p>
 
 <h2>Night differentials belong in the regular rate</h2>
-<p>Most night shifts pay a differential, and the differential is part of the regular rate for overtime purposes. Federal rules require non-discretionary shift pay to be included before the 1.5 multiplier is applied (DOL Fact Sheet #23 covers the regular rate calculation). A $20 base plus a $1.50 night differential is a $21.50 regular rate, so overtime is $32.25 an hour, not $30.</p>
+<p></p>
+<p>Most night shifts pay a differential, and the differential is part of the regular rate for overtime purposes. Federal rules require non-discretionary shift pay to be included before the 1.5 multiplier is applied (DOL Fact Sheet #23 covers the regular rate calculation).</p>
+<p>A $20 base plus a $1.50 night differential is a $21.50 regular rate, so overtime is $32.25 an hour, not $30.</p>
 <p>Enter the rate you are paid for those hours, differential included, and the overtime figure will be right.</p>
 
 <h2>Rounding, and the seven-minute question</h2>
@@ -198,11 +207,17 @@
 <p>In California the same shift is 2 hours on one workday and 6 on the next after the break is split, so no daily overtime from the midnight split. The weekly 40 still applies once the week passes it, which is where the 4 overtime hours come from in this example.</p>
 
 <h2>Sleep time on a long overnight shift</h2>
-<p>Some night work is a 24-hour duty rather than a shift, such as residential care or on-call cover. Federal rules allow an employer and employee to agree to exclude bona fide, regularly scheduled sleeping periods of up to 8 hours from hours worked when the employee is on duty for 24 hours or more, the employer provides adequate sleeping facilities, and the employee can usually get an uninterrupted night's sleep. No reduction is allowed unless at least 5 hours of sleep is actually taken (<a href="https://www.dol.gov/agencies/whd/fact-sheets/22-flsa-hours-worked" target="_blank" rel="noopener noreferrer">DOL Fact Sheet #22</a>).</p>
+<p></p>
+<p>Some night work is a 24-hour duty rather than a shift, such as residential care or on-call cover.</p>
+<p>Federal rules allow an employer and employee to agree to exclude bona fide, regularly scheduled sleeping periods of up to 8 hours from hours worked when the employee is on duty for 24 hours or more, the employer provides adequate sleeping facilities, and the employee can usually get an uninterrupted night's sleep.</p>
+<p>No reduction is allowed unless at least 5 hours of sleep is actually taken (<a href="https://www.dol.gov/agencies/whd/fact-sheets/22-flsa-hours-worked" target="_blank" rel="noopener noreferrer">DOL Fact Sheet #22</a>).</p>
 <p>An employee on duty for less than 24 hours is working even while asleep, so a 16-hour overnight post cannot have sleep time deducted.</p>
 
 <h2>How payroll closes a workweek</h2>
-<p>Payroll systems do not close the workweek at midnight; they close it at the hour the employer has set. That is why a Saturday night shift that runs into Sunday morning often belongs to the week that began before the shift, and why the overtime on that shift can appear on a different paycheck than the hours before it. If your stub looks short on a week with a weekend night shift, check which workweek the hours were assigned to before assuming an error.</p>
+<p></p>
+<p>Payroll systems do not close the workweek at midnight; they close it at the hour the employer has set.</p>
+<p>That is why a Saturday night shift that runs into Sunday morning often belongs to the week that began before the shift, and why the overtime on that shift can appear on a different paycheck than the hours before it.</p>
+<p>If your stub looks short on a week with a weekend night shift, check which workweek the hours were assigned to before assuming an error.</p>
 
 <h2 id="faq">Common questions</h2>
 <h3>How do I enter a shift that ends at midnight?</h3>

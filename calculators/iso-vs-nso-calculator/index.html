@@ -74,7 +74,10 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/calculators/">Calculators</a> <span>/</span> <a href="https://paycheckbrief.github.io/calculators/retirement-benefits/">Retirement & benefits</a> <span>/</span> <span aria-current="page">ISO versus NSO calculator: the same grant, taxed two ways</span></nav>
   <h1>ISO versus NSO calculator: the same grant, taxed two ways</h1>
     <div class="byline">By <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a> &middot; Last reviewed <time datetime="2026-12-11">11 December 2026</time></div>
-  <p class="lede">The same options, exercised and sold on the same day, can be taxed as pay or as capital gain. The difference is the kind of option and how long you hold the shares, and the price of the capital gain route is a tax you may have to pay in April on stock you have not sold. Enter the grant and see both routes side by side.</p>
+  <p class="lede"></p>
+<p class="lede">The same options, exercised and sold on the same day, can be taxed as pay or as capital gain.</p>
+<p class="lede">The difference is the kind of option and how long you hold the shares, and the price of the capital gain route is a tax you may have to pay in April on stock you have not sold.</p>
+<p class="lede">Enter the grant and see both routes side by side.</p>
 
 <div class="calc" id="calc-widget">
   <div class="calc-grid"><div><label for="i-count">Options you hold</label><input id="i-count" type="number" inputmode="decimal" min="1" step="1" value="10000"><span class="calc-hint">The number on the grant statement</span></div><div><label for="i-strike">Strike price per share</label><input id="i-strike" type="number" inputmode="decimal" min="0" step="any" value="10"><span class="calc-hint">What you pay for each share</span></div><div><label for="i-ex">Share price when you exercise</label><input id="i-ex" type="number" inputmode="decimal" min="0" step="any" value="45"><span class="calc-hint">The price on the day you exercise</span></div><div><label for="i-sell">Share price when you sell</label><input id="i-sell" type="number" inputmode="decimal" min="0" step="any" value="45"><span class="calc-hint">The price on the day you sell</span></div><div><label for="i-marg">Your federal marginal rate (%)</label><input id="i-marg" type="number" inputmode="decimal" min="0" max="60" step="any" value="32"><span class="calc-hint">The rate on ordinary income, federal only</span></div><div><label for="i-cg">Long-term capital gains rate (%)</label><input id="i-cg" type="number" inputmode="decimal" min="0" max="40" step="any" value="15"><span class="calc-hint">Federal only, for shares held over a year</span></div><div><label for="i-state">State income tax rate (%)</label><input id="i-state" type="number" inputmode="decimal" min="0" max="20" step="any" value="0"><span class="calc-hint">Zero in the nine states with no wage tax</span></div><div><label for="i-status">Filing status</label><select id="i-status"><option value="single">Single</option><option value="joint">Married filing jointly</option></select></div></div>
@@ -201,13 +204,17 @@
   <h2>What separates the two</h2>
   <p><strong>A non-qualified option (NSO)</strong> is pay at exercise. The gap between the strike and the share price is ordinary income, reported on your W-2, withheld at the flat supplemental rate, and taxed at your marginal rate. The shares then get a cost basis at the exercise-date price, and anything above that when you sell is a capital gain.</p>
   <p><strong>An incentive stock option (ISO)</strong> held for two years from grant and one year from exercise produces no ordinary income at all. The whole gain from the strike to the sale price is long-term capital gain. That is a large difference on a large grant, and it is the reason people exercise and hold.</p>
-  <p>The catch is the alternative minimum tax. Exercising an ISO creates an AMT preference item equal to the bargain element, and the AMT is calculated on a return you have not finished yet. The calculator shows the exposure at the 26% and 28% AMT rates on the part of the bargain above the exemption you have left, which is the worst case rather than a promise.</p>
+  <p></p>
+<p>The catch is the alternative minimum tax. Exercising an ISO creates an AMT preference item equal to the bargain element, and the AMT is calculated on a return you have not finished yet.</p>
+<p>The calculator shows the exposure at the 26% and 28% AMT rates on the part of the bargain above the exemption you have left, which is the worst case rather than a promise.</p>
 
   <h2>A worked example</h2>
   <p>10,000 options at a $10 strike, exercised when the shares are $45, sold at $45. 32% marginal federal rate, 15% capital gains, no state tax, single.</p>
   <p><strong>As an NSO:</strong> $350,000 of ordinary income, $112,000 of tax, no capital gain, net $238,000.</p>
   <p><strong>As an ISO held to qualify:</strong> the exemption for a single filer is $90,100, so the AMT base is $259,900, taxed at 26% on the first $239,100 and 28% above it, which is $67,990. The capital gain is $350,000 at 15%, $52,500. Total tax $120,490, net $229,510, so the NSO route is $8,490 ahead on this example.</p>
-  <p>At that size the ISO route is behind, because the AMT lands in the same year while the capital gains rate only helps later. Change the sale price in the boxes and the table shows where the two cross: the ISO route wins when the share price rises a lot after exercise and you hold, and loses when the AMT exposure is large relative to the gain.</p>
+  <p></p>
+<p>At that size the ISO route is behind, because the AMT lands in the same year while the capital gains rate only helps later.</p>
+<p>Change the sale price in the boxes and the table shows where the two cross: the ISO route wins when the share price rises a lot after exercise and you hold, and loses when the AMT exposure is large relative to the gain.</p>
 
   <h2>The rules that decide which route you even have</h2>
   <p><strong>The $100,000 ISO limit.</strong> Only $100,000 of stock value, measured at grant, can become exercisable as an ISO in any calendar year. Above that the options are treated as NSOs whatever the paperwork says.</p>
@@ -227,7 +234,10 @@
       <li><a href="https://www.irs.gov/irb/2025-45_IRB" rel="nofollow" target="_blank">IRS Revenue Procedure 2025-32</a>: the 2026 brackets and standard deduction behind the ordinary and capital gains rates you enter. Read 11 December 2026.</li>
       <li>The ISO rules, the $100,000 a year limit and the holding periods: Internal Revenue Code section 422. The AMT rates of 26% and 28%: Internal Revenue Code section 55.</li>
     </ul>
-    <p>The NSO route is the bargain element at the ordinary rate you enter, plus the gain from the exercise price to the sale price at the capital gains rate. The ISO route is the AMT exposure on the bargain above your remaining exemption, plus the whole gain from the strike at the capital gains rate. The AMT figure assumes the rest of your return already sits at the break-even point, which is the most it can be rather than a forecast.</p>
+    <p></p>
+<p>The NSO route is the bargain element at the ordinary rate you enter, plus the gain from the exercise price to the sale price at the capital gains rate.</p>
+<p>The ISO route is the AMT exposure on the bargain above your remaining exemption, plus the whole gain from the strike at the capital gains rate.</p>
+<p>The AMT figure assumes the rest of your return already sits at the break-even point, which is the most it can be rather than a forecast.</p>
     <p class="reviewed">Last reviewed 11 December 2026. This is an estimate for planning and not tax advice. Your grant documents and a tax adviser who can see your whole return are the authority on your own exercise.</p>
   </div>
   </section>

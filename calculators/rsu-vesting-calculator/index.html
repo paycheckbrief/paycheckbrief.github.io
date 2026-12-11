@@ -74,7 +74,9 @@
   <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/calculators/">Calculators</a> <span>/</span> <a href="https://paycheckbrief.github.io/calculators/retirement-benefits/">Retirement & benefits</a> <span>/</span> <span aria-current="page">RSU vesting calculator: what the vest pays and what you actually keep</span></nav>
   <h1>RSU vesting calculator: what the vest pays and what you actually keep</h1>
     <div class="byline">By <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a> &middot; Last reviewed <time datetime="2026-12-11">11 December 2026</time></div>
-  <p class="lede">Restricted stock units are taxed as pay on the day they vest, at the share price that day, whether or not you sell a single share. Your employer withholds at a flat rate that is usually lower than your real rate, and often sells some of your shares to cover it. Enter the vest and see the value, the withholding, the shares you keep and the gap you settle at filing.</p>
+  <p class="lede"></p>
+<p class="lede">Restricted stock units are taxed as pay on the day they vest, at the share price that day, whether or not you sell a single share.</p>
+<p class="lede">Your employer withholds at a flat rate that is usually lower than your real rate, and often sells some of your shares to cover it. Enter the vest and see the value, the withholding, the shares you keep and the gap you settle at filing.</p>
 
 <div class="calc" id="calc-widget">
   <div class="calc-grid"><div><label for="r-count">Shares vesting</label><input id="r-count" type="number" inputmode="decimal" min="1" step="1" value="1000"><span class="calc-hint">The number on the vesting statement</span></div><div><label for="r-price">Share price on the vest date</label><input id="r-price" type="number" inputmode="decimal" min="0.01" step="any" value="50"><span class="calc-hint">The closing price on the day the shares vest</span></div><div><label for="r-marg">Your federal marginal rate (%)</label><input id="r-marg" type="number" inputmode="decimal" min="0" max="60" step="any" value="24"><span class="calc-hint">The rate your next dollar of pay faces, not your average rate</span></div><div><label for="r-state">State income tax rate (%)</label><input id="r-state" type="number" inputmode="decimal" min="0" max="20" step="any" value="0"><span class="calc-hint">Zero in the nine states with no wage tax</span></div><div><label for="r-ytd">Wages you have already been paid this year</label><input id="r-ytd" type="number" inputmode="decimal" min="0" step="any" value="100000"><span class="calc-hint">Before this vest, from your last pay stub</span></div><div><label for="r-status">Filing status</label><select id="r-status"><option value="single">Single</option><option value="joint">Married filing jointly</option></select></div></div>
@@ -182,8 +184,13 @@
 </script>
 
   <h2>What actually happens on the vest date</h2>
-  <p>On the vest date the shares become yours, and the value of that vest becomes wages. The rule is in 26 CFR 1.83-1: property transferred for services is included in your gross income in the year it becomes substantially vested, at its fair market value on that date. There is no choice about it and no election to defer it, because an RSU is not stock until it vests.</p>
-  <p>From that moment the shares are ordinary shares with a cost basis equal to the vest price. If you sell later for more, the difference is a capital gain, long term if you have held the shares over a year from the vest. If you sell for less, it is a capital loss, and the tax already paid at vest does not come back.</p>
+  <p></p>
+<p>On the vest date the shares become yours, and the value of that vest becomes wages.</p>
+<p>The rule is in 26 CFR 1.83-1: property transferred for services is included in your gross income in the year it becomes substantially vested, at its fair market value on that date.</p>
+<p>There is no choice about it and no election to defer it, because an RSU is not stock until it vests.</p>
+  <p></p>
+<p>From that moment the shares are ordinary shares with a cost basis equal to the vest price. If you sell later for more, the difference is a capital gain, long term if you have held the shares over a year from the vest.</p>
+<p>If you sell for less, it is a capital loss, and the tax already paid at vest does not come back.</p>
 
   <h2>Why the number of shares goes down</h2>
   <p>Most plans use sell-to-cover: the broker sells enough shares to pay the withholding and sends the rest to you. That is why a 1,000-share vest can leave you with 700. Nothing was lost; the shares were sold to pay tax you owed anyway. The boxes above show the sale and the share count that remains.</p>
@@ -191,8 +198,12 @@
 
   <h2>22% is a withholding rate, not your tax</h2>
   <p>RSU income is supplemental wages. Under IRS Publication 15 an employer withholds 22% on supplemental wages, and 37% on the part of supplemental wages above $1 million in a year. The tax you actually owe is your marginal rate on that income, plus Social Security and Medicare.</p>
-  <p>If you are in the 24% bracket, 2 points of every vested dollar were never withheld and arrive as a bill in April. In the 32% bracket it is 10 points, and on a $50,000 vest that is $5,000. In the 12% bracket the employer over-withheld and you get it back. The calculator shows the gap for the rate you enter.</p>
-  <p>FICA is different from an incentive stock option: RSUs are wages for Social Security and Medicare from the moment they vest, at 6.2% up to the wage base and 1.45% above it, plus the additional 0.9% Medicare tax on wages over $200,000 single or $250,000 joint. That is why the wages you have already been paid this year change the answer.</p>
+  <p></p>
+<p>If you are in the 24% bracket, 2 points of every vested dollar were never withheld and arrive as a bill in April. In the 32% bracket it is 10 points, and on a $50,000 vest that is $5,000.</p>
+<p>In the 12% bracket the employer over-withheld and you get it back. The calculator shows the gap for the rate you enter.</p>
+  <p></p>
+<p>FICA is different from an incentive stock option: RSUs are wages for Social Security and Medicare from the moment they vest, at 6.2% up to the wage base and 1.45% above it, plus the additional 0.9% Medicare tax on wages over $200,000 single or $250,000 joint.</p>
+<p>That is why the wages you have already been paid this year change the answer.</p>
 
   <h2>A worked example</h2>
   <p>1,000 shares vest at $50, so $50,000 of wages. Already paid this year: $100,000. Federal marginal rate 24%, no state tax, single.</p>
@@ -225,7 +236,9 @@
       <li><a href="https://www.irs.gov/publications/p15" rel="nofollow" target="_blank">IRS Publication 15 (Circular E)</a>: supplemental wages are withheld at 22%, and at 37% on the part of supplemental wages above $1 million in a year; Social Security at 6.2% and Medicare at 1.45%; the additional 0.9% Medicare tax above the threshold. Read 11 December 2026.</li>
       <li><a href="https://www.ssa.gov/oact/COLA/cbb.html" rel="nofollow" target="_blank">Social Security Administration, contribution and benefit base</a>: $184,500 for 2026, where the 6.2% stops. Read 11 December 2026.</li>
     </ul>
-    <p>The calculation is the vest value times the share price, withholding at the flat 22% and the state rate you enter, Social Security up to the remaining wage base, Medicare at 1.45% plus the 0.9% above the threshold, and the shares sold to cover the total. The tax at your marginal rate is the value times the federal and state rates you enter. Nothing on this page quotes a share price or a forecast, because neither is knowable.</p>
+    <p></p>
+<p>The calculation is the vest value times the share price, withholding at the flat 22% and the state rate you enter, Social Security up to the remaining wage base, Medicare at 1.45% plus the 0.9% above the threshold, and the shares sold to cover the total.</p>
+<p>The tax at your marginal rate is the value times the federal and state rates you enter. Nothing on this page quotes a share price or a forecast, because neither is knowable.</p>
     <p class="reviewed">Last reviewed 11 December 2026. This is an estimate for planning and not tax advice. Your plan documents and a tax adviser who can see your whole return are the authority on your own vest.</p>
   </div>
   </section>
