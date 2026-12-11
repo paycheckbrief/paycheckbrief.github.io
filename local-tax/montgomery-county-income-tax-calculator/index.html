@@ -285,7 +285,7 @@
 <script>
 
 (function(){
-  var CFG = {"kind": "pct", "state": "MD", "rate": 0.032, "base": "taxable", "ded": 3400, "ex": 3200, "inState": true, "cityLabel": "Montgomery County tax"};
+  var CFG = {"kind": "pct", "state": "MD", "rate": 0.032, "base": "taxable", "ded": 3400, "ex": 3200, "inState": false, "cityLabel": "Montgomery County tax"};
   function v(id){return document.getElementById(id);}
   function num(id){var x=parseFloat(String(v(id).value).replace(/,/g,''));return isFinite(x)?x:0;}
   function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
