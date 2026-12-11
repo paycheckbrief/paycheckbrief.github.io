@@ -684,3 +684,17 @@ input[type=checkbox],input[type=radio],progress{accent-color:var(--green)}
 [data-theme="light"] .calc-row.total{background:#0e4d3a;border-color:#0e4d3a}
 [data-theme="light"] .calc-row.total span{color:#dfe9df}
 [data-theme="light"] .calc-row.total b{color:#ffffff}
+/* calculator controls: readable labels, live-looking buttons, visible focus and press */
+.calc label{color:var(--ink)}
+.calc-hint{color:#93a2a5}
+[data-theme="light"] .calc-hint{color:#4c5b5e}
+.calc input,.calc select{border-color:#3c4d50}
+[data-theme="light"] .calc input,[data-theme="light"] .calc select{border-color:#b9c4c1}
+.calc input:focus,.calc select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold);box-shadow:none}
+.calc-go{background:var(--gold);color:#0d1113;border:1px solid var(--gold);transition:transform .06s ease,filter .12s ease}
+.calc-go:hover{filter:brightness(1.06)}
+.calc-go:active{transform:translateY(1px);filter:brightness(.92)}
+.chipbtn{transition:background .12s ease,border-color .12s ease,transform .06s ease}
+.chipbtn:hover{border-color:var(--ink-3)}
+.chipbtn:active{transform:translateY(1px)}
+.chipbtn.is-on{background:var(--gold);color:#0d1113;border-color:var(--gold)}
