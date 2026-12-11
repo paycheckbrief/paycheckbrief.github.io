@@ -65,12 +65,12 @@
     </div>
     <div>
       <label for="hrs">Hours a week</label>
-      <input id="hrs" type="number" inputmode="decimal" min="0" step="0.5" value="">
+      <input id="hrs" type="number" inputmode="decimal" min="0" step="0.5" value="40">
       <span class="calc-hint">Paid hours, not just scheduled hours</span>
     </div>
     <div>
       <label for="wks">Weeks a year</label>
-      <input id="wks" type="number" inputmode="decimal" min="0" step="1" value="">
+      <input id="wks" type="number" inputmode="decimal" min="0" step="1" value="52">
       <span class="calc-hint">52 with no unpaid time off</span>
     </div>
     <div>
@@ -189,15 +189,9 @@ function run(){
     set('o-week',money(year/52)); set('o-day',money(r*8)); set('o-hours',Math.round(hrs).toLocaleString('en-US'));
   }
   var _btn=document.getElementById('c-go');
-  function _guard(){
-    var bad=false;
-    document.querySelectorAll('#hourly-to-salary-calculator-calc input[type=number]').forEach(function(el){ if(String(el.value).trim()==='') bad=true; });
-    return bad;
-  }
   if(_btn) _btn.addEventListener('click',function(e){
     e.preventDefault();
     var o=document.getElementById('c-out'), n=document.getElementById('c-note');
-    if(_guard()){ if(o) o.hidden=true; if(n){n.hidden=false; n.textContent='Enter your numbers above, then press the button to see the result.';} return; }
     run();
     if(o){o.hidden=false; if(o.scrollIntoView) o.scrollIntoView({block:'nearest'});}
     var _hh=document.querySelector('.calc-hint'); if(_hh) _hh.style.display='none';
