@@ -60,6 +60,9 @@ for g in manifest["groups"]:
         html = io.open(full, encoding="utf-8").read()
         if START in html:
             html = re.sub(re.escape(START) + r".*?" + re.escape(END), "", html, flags=re.S)
+        # removing a block leaves its blank lines behind, so every run used to add
+        # one. Normalise the gap before </main> so a re-run changes nothing.
+        html = re.sub(r"[ \t]*\n(?:[ \t]*\n)*[ \t]*(</main>)", r"\n\1", html)
 
         main = re.search(r'<main id="main">.*?</main>', html, re.S)
         if not main:

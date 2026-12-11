@@ -1,422 +1,432 @@
 {
- "de/einkommensteuer-rechner/": {
-  "title": "Income tax calculator (Germany)",
-  "desc": "German income tax for 2026 under the § 32a EStG tariff: the tax owed, the average rate and the marginal rate on the last euro earned.",
-  "native": "Einkommensteuer-Rechner 2026"
- },
- "de/abgeltungsteuer-rechner/": {
-  "title": "Capital gains tax calculator (Germany)",
-  "desc": "German capital gains tax on investments: 25% plus the solidarity surcharge and church tax, and what is left after the saver allowance.",
-  "native": "Abgeltungsteuer-Rechner"
- },
- "de/mehrwertsteuer-rechner/": {
-  "title": "VAT calculator (Germany)",
-  "desc": "German VAT for 2026 at the 19% standard rate and 7% reduced rate, converting net to gross and gross to net.",
-  "native": "Mehrwertsteuer-Rechner 2026"
- },
- "de/erbschaftsteuer-rechner/": {
-  "title": "Inheritance tax calculator (Germany)",
-  "desc": "German inheritance and gift tax: the allowances under § 16 ErbStG, the tax classes and rates under § 19, and the tax on what is left above the allowance.",
-  "native": "Erbschaftsteuer- und Schenkungsteuer-Rechner"
- },
- "de/kfz-steuer-rechner/": {
-  "title": "Car tax calculator (Germany)",
-  "desc": "German vehicle tax for cars first registered from 2021: the engine-size component plus the CO2 component by emission band.",
-  "native": "Kfz-Steuer-Rechner"
- },
- "de/gewerbesteuer-rechner/": {
-  "title": "Trade tax calculator (Germany)",
-  "desc": "German trade tax (Gewerbesteuer): the allowance, the 3.5% assessment rate and the multiplier set by the municipality.",
-  "native": "Gewerbesteuer-Rechner"
- },
- "de/bundeslaender/": {
-  "title": "The 16 German states compared",
-  "desc": "Church tax at 8% or 9%, care insurance at 1.8% or 2.3%, and what each of the 16 states takes on top of the federal rates.",
-  "native": "Kirchensteuer und Pflegeversicherung nach Bundesland 2026"
- },
- "at/einkommensteuer-tarif-2026/": {
-  "title": "Income tax calculator (Austria)",
-  "desc": "The seven Austrian income tax bands for 2026, from 0% to 55%, with the thresholds and a calculator.",
-  "native": "Einkommensteuertarif Österreich 2026"
- },
- "at/mehrwertsteuer-rechner/": {
-  "title": "VAT calculator (Austria)",
-  "desc": "Austrian VAT at 20%, 13%, 10% and 4.9%: net to gross and gross to net.",
-  "native": "Mehrwertsteuer-Rechner Österreich 2026"
- },
- "nl/btw-berekenen/": {
-  "title": "VAT calculator (Netherlands)",
-  "desc": "Dutch VAT (btw) at 21% and 9%: converting a price excluding VAT to including it and back.",
-  "native": "Btw berekenen 2026"
- },
- "lu/calculateur-impot-revenu/": {
-  "title": "Income tax calculator (Luxembourg)",
-  "desc": "Luxembourg income tax: the base tariff, tax classes 1 and 2, and the average and marginal rates.",
-  "native": "Calculateur d'imp&ocirc;t sur le revenu 2026"
- },
- "lu/calculateur-tva/": {
-  "title": "VAT calculator (Luxembourg)",
-  "desc": "Luxembourg VAT at 17%, 14%, 8% and 3%: the net amount, the VAT and the gross amount.",
-  "native": "Calculateur de TVA Luxembourg"
- },
- "lu/droits-succession-calculateur/": {
-  "title": "Inheritance tax calculator (Luxembourg)",
-  "desc": "Luxembourg inheritance duty: the base rate by relationship to the deceased and the increase scale that applies on top.",
-  "native": "Calculateur de droits de succession au Luxembourg"
- },
- "lu/calculateur-independants/": {
-  "title": "Social contributions for the self-employed (Luxembourg)",
-  "desc": "24.5% of professional income with a minimum contribution set at the social minimum wage: what a self-employed person in Luxembourg pays.",
-  "native": "Cotisations sociales des indépendants au Luxembourg"
- },
- "lu/frontaliers/": {
-  "title": "Cross-border workers (Luxembourg)",
-  "desc": "What a frontier worker pays in Luxembourg: contributions and tax, the 34-day teleworking threshold, and where the salary is taxed.",
-  "native": "Travailler au Luxembourg en habitant &agrave; l&rsquo;&eacute;tranger"
- },
- "lu/deductions-declaration-calculateur/": {
-  "title": "Tax deductions calculator (Luxembourg)",
-  "desc": "Professional expenses, special expenses and the joint allowance, with the real tax saved calculated on the official tariff.",
-  "native": "Déductions de la déclaration d'impôt au Luxembourg"
- },
- "ch/mehrwertsteuer-rechner/": {
-  "title": "VAT calculator (Switzerland)",
-  "desc": "Swiss VAT at the 8.1% standard rate, 2.6% reduced rate and 3.8% special rate for accommodation.",
-  "native": "Mehrwertsteuer-Rechner Schweiz 2026"
- },
- "ch/grenzgaenger-besteuerung/": {
-  "title": "Cross-border workers (Switzerland)",
-  "desc": "Who counts as a frontier worker, why Switzerland withholds only 4.5%, and where the salary is finally taxed.",
-  "native": "Grenzg&auml;nger: wo der Lohn besteuert wird"
- },
- "ch/bundessteuer-rechner/": {
-  "title": "Federal income tax calculator (Switzerland)",
-  "desc": "Swiss direct federal tax for 2026: the tariff for single filers, the average rate and the marginal rate.",
-  "native": "Bundessteuer-Rechner 2026"
- },
- "ch/kantone/": {
-  "title": "The 26 Swiss cantons compared",
-  "desc": "All 26 cantons: the cantonal multiplier, the municipal multiplier in the capital and the 2026 church tax rates.",
-  "native": "Steuerf&uuml;sse der Kantone 2026"
- },
- "be/belastingen-calculator/": {
-  "title": "Income tax calculator (Belgium)",
-  "desc": "Belgian personal income tax for 2026 on a taxable income: four bands, the tax-free allowance of 11,550 euros and the municipal surcharges.",
-  "native": "Belastingen berekenen 2026"
- },
- "be/rsz-calculator/": {
-  "title": "Social contributions calculator (Belgium)",
-  "desc": "The employee contribution in Belgium for 2026: 13.07% of gross pay, with the work bonus for low salaries shown by pay period.",
-  "native": "RSZ-calculator 2026"
- },
- "be/zelfstandigen-calculator/": {
-  "title": "Self-employed calculator (Belgium)",
-  "desc": "What a self-employed person in Belgium keeps in 2026: social contributions of 20.50% with the minimum income, and the tax on top.",
-  "native": "Zelfstandigen calculator 2026"
- },
- "fr/cotisations-salariales/": {
-  "title": "Employee contributions calculator (France)",
-  "desc": "The detail of French employee contributions in 2026: old age, Agirc-Arrco, CEG, CET, APEC, CSG and CRDS, with the amounts.",
-  "native": "Cotisations salariales 2026"
- },
- "fr/impot-revenu/": {
-  "title": "Income tax calculator (France)",
-  "desc": "French income tax for 2026 with the five-band scale, the family quotient and the decote.",
-  "native": "Calculateur d'imp&ocirc;t sur le revenu 2026"
- },
- "es/irpf-calculadora/": {
-  "title": "Income tax calculator (Spain)",
-  "desc": "Spanish income tax withholding for 2026 on the 19% to 47% scale, the personal minimum of 5,550 euros and the family minimum.",
-  "native": "Calculadora de IRPF 2026"
- },
- "es/cotizaciones-sociales/": {
-  "title": "Social contributions calculator (Spain)",
-  "desc": "The employee contributions in Spain for 2026: 4.70% for common contingencies, 1.55% unemployment, 0.10% training and the rest.",
-  "native": "Cotizaciones sociales 2026"
- },
- "it/irpef-calculator/": {
-  "title": "Income tax calculator (Italy)",
-  "desc": "Italian income tax (IRPEF) for 2026: the 23%, 33% and 43% bands, the employee deduction and the additional deduction of 1,000 euros.",
-  "native": "Calcolatrice IRPEF 2026"
- },
- "it/contributi-inps/": {
-  "title": "Social contributions calculator (Italy)",
-  "desc": "The employee contributions in Italy for 2026: 9.19%, the 122,295 euro ceiling and the extra rate above it.",
-  "native": "Contributi INPS 2026"
- },
- "pl/pit-calculator/": {
-  "title": "Income tax calculator (Poland)",
-  "desc": "Polish income tax for 2026: the 12% and 32% scale, the 120,000 zloty threshold, the 30,000 zloty tax-free amount and the reducing amount.",
-  "native": "Kalkulator PIT 2026"
- },
- "pl/skladki-zus/": {
-  "title": "Social contributions calculator (Poland)",
-  "desc": "Polish employee contributions for 2026: 9.76% pension, 1.5% disability, 2.45% sickness and the 282,600 zloty annual limit.",
-  "native": "Sk&lstrok;adki ZUS 2026"
- },
- "sv/arbetsgivaravgift/": {
-  "title": "Employer contributions calculator (Sweden)",
-  "desc": "Swedish employer contributions for 2026 at 31.42% of gross pay, and what an employee costs the employer per month and per year.",
-  "native": "Arbetsgivaravgift 2026"
- },
- "sv/skattesatser/": {
-  "title": "Tax rates in Sweden 2026",
-  "desc": "Municipal tax at an average of 32.38%, the 20% state tax above 643,000 kronor, the job tax credit and the marginal rate.",
-  "native": "Skattesatser i Sverige 2026"
- },
- "dk/skattesatser/": {
-  "title": "Tax rates in Denmark 2026",
-  "desc": "Danish tax rates for 2026: 12.01% bottom-bracket tax, 25.049% municipal tax, the middle-bracket and top-bracket taxes and the top-top rate.",
-  "native": "Skattesatser i Danmark 2026"
- },
- "no/trinnskatt-og-trygdeavgift/": {
-  "title": "Bracket tax and national insurance (Norway)",
-  "desc": "Norwegian bracket tax for 2026 in five steps and the 7.6% national insurance contribution: the rates, the thresholds and how they are worked out.",
-  "native": "Trinnskatt og trygdeavgift 2026"
- },
- "fi/tyel-maksut/": {
-  "title": "Employee contributions calculator (Finland)",
-  "desc": "Finnish employee contributions for 2026: TyEL 7.30%, unemployment insurance 0.89%, the health care contribution 1.10% and the daily allowance contribution.",
-  "native": "TyEL ja muut maksut 2026"
- },
- "fi/valtion-tulovero-ja-kunnallisvero/": {
-  "title": "State and municipal tax (Finland)",
-  "desc": "The Finnish state income tax scale for 2026 (12.64% to 37.50%) and municipal tax at an average of 7.57%.",
-  "native": "Valtion tulovero ja kunnallisvero 2026"
- },
- "pt/escaloes-irs/": {
-  "title": "Income tax brackets (Portugal)",
-  "desc": "Portuguese income tax brackets for 2026: nine bands from 12.5% to 48%, the taxable income, the effective rate and the solidarity surcharge.",
-  "native": "Escal&otilde;es do IRS 2026"
- },
- "de/": {
-  "title": "Take-home pay calculator (Germany)",
-  "desc": "German gross-to-net for 2026: wage tax, social insurance and what is left of a gross salary.",
-  "native": "Netto vom Brutto in Deutschland"
- },
- "lu/": {
-  "title": "Take-home pay calculator (Luxembourg)",
-  "desc": "Luxembourg social contributions and income tax: what is left of a gross salary in 2026.",
-  "native": "Le salaire net au Luxembourg"
- },
- "at/netto-brutto-rechner/": {
-  "title": "Gross needed for a net salary (Austria)",
-  "desc": "Which gross salary is needed in Austria for a target net figure: the reverse calculation with 18.07% social insurance and the 2026 tariff.",
-  "native": "Netto zu Brutto Rechner Österreich 2026"
- },
- "be/bruto-netto-calculator/": {
-  "title": "Gross to net calculator (Belgium)",
-  "desc": "Belgian net pay for 2026: 13.07% social contributions, the work bonus, four tax bands and the tax-free allowance.",
-  "native": "Bruto naar netto calculator 2026"
- },
- "be/netto-bruto-calculator/": {
-  "title": "Net to gross calculator (Belgium)",
-  "desc": "The gross salary needed in Belgium for a target net figure in 2026, with 13.07% contributions and the four bands.",
-  "native": "Netto naar bruto calculator 2026"
- },
- "de/nettolohn-rechner/": {
-  "title": "Net pay calculator (Germany)",
-  "desc": "Gross in, net out: German wage tax and social insurance for 2026.",
-  "native": "Nettolohn-Rechner 2026"
- },
- "at/nettolohn-rechner/": {
-  "title": "Net pay calculator (Austria)",
-  "desc": "Gross to net in Austria: 18.07% social insurance, the 2026 tariff and the contribution ceiling.",
-  "native": "Nettolohn-Rechner Österreich 2026"
- },
- "lu/asrd-primes-assurance/": {
-  "title": "Deductible insurance premiums (Luxembourg)",
-  "desc": "The 672 euro cap, the increase for a single ASRD premium and the non-deductible part: the official calculation of what insurance premiums save in tax.",
-  "native": "ASRD et primes d'assurance: ce qui est déductible"
- },
- "lu/calculateur-salaire-net/": {
-  "title": "Net salary calculator (Luxembourg)",
-  "desc": "Luxembourg net salary: 12.95% social contributions and income tax on the official tariff.",
-  "native": "Calculateur de salaire net 2026"
- },
- "lu/calculateur-impatries/": {
-  "title": "Impatriate regime (Luxembourg)",
-  "desc": "Impatriates in Luxembourg: 50% of gross salary exempt up to 400,000 euros, and what the regime leaves net.",
-  "native": "Régime des impatriés au Luxembourg 2026"
- },
- "lu/calculateur-net-vers-brut/": {
-  "title": "Net to gross calculator (Luxembourg)",
-  "desc": "You want 3,500 euros a month net in Luxembourg: the gross annual salary needed, with the contributions and tax worked through.",
-  "native": "Net souhaité vers brut au Luxembourg 2026"
- },
- "fr/salaire-brut-net/": {
-  "title": "Gross to net salary calculator (France)",
-  "desc": "French net salary for 2026: 20.84% contributions, CSG, CRDS and the 10% professional allowance.",
-  "native": "Calculateur salaire brut en net 2026"
- },
- "es/neto-bruto/": {
-  "title": "Net to gross calculator (Spain)",
-  "desc": "The gross salary to ask for in Spain in 2026 to take home a given net, with contributions and withholding.",
-  "native": "Calculadora de neto a bruto 2026"
- },
- "es/sueldo-bruto-neto/": {
-  "title": "Gross to net salary calculator (Spain)",
-  "desc": "Spanish net salary for 2026: 6.50% contributions and income tax withholding with the personal and family minimums.",
-  "native": "Calculadora de sueldo bruto a neto 2026"
- },
- "sv/lon-efter-skatt/": {
-  "title": "Salary after tax (Sweden)",
-  "desc": "Net pay for 2026 with the basic allowance, municipal tax, state tax and the job tax credit.",
-  "native": "L&ouml;n efter skatt 2026"
- },
- "sv/netto-brutto/": {
-  "title": "Net to gross calculator (Sweden)",
-  "desc": "The gross salary needed in Sweden for a given net in 2026, with the basic allowance, municipal tax and state tax.",
-  "native": "Netto till brutto 2026"
- },
- "dk/am-bidrag/": {
-  "title": "Labour market contribution (Denmark)",
-  "desc": "The 8% AM contribution for 2026: what it means for personal income and for the thresholds above it.",
-  "native": "Am-bidrag 2026"
- },
- "dk/loen-efter-skat/": {
-  "title": "Salary after tax (Denmark)",
-  "desc": "Net pay for 2026 with the 8% AM contribution, the employment allowance, the personal allowance, bottom-bracket and municipal tax.",
-  "native": "L&oslash;n efter skat 2026"
- },
- "dk/netto-brutto/": {
-  "title": "Net to gross calculator (Denmark)",
-  "desc": "The gross salary needed in Denmark for a given net in 2026, with the AM contribution, allowances and municipal tax.",
-  "native": "Netto til brutto 2026"
- },
- "no/lonn-etter-skatt/": {
-  "title": "Salary after tax (Norway)",
-  "desc": "Net pay for 2026 with the standard allowance, personal allowance, 22% tax, bracket tax and national insurance.",
-  "native": "L&oslash;nn etter skatt 2026"
- },
- "no/netto-brutto/": {
-  "title": "Net to gross calculator (Norway)",
-  "desc": "The gross salary needed in Norway for a given net in 2026, with the standard allowance, bracket tax and national insurance.",
-  "native": "Netto til brutto 2026"
- },
- "fi/palkka-verojen-jalkeen/": {
-  "title": "Salary after tax (Finland)",
-  "desc": "Net pay for 2026: TyEL 7.30%, unemployment insurance 0.89%, the health care contribution and state income tax.",
-  "native": "Palkka verojen j&auml;lkeen 2026"
- },
- "pt/liquido-bruto/": {
-  "title": "Net to gross calculator (Portugal)",
-  "desc": "The gross salary needed in Portugal for a given net in 2026, with Social Security, the specific deduction and the IRS bands.",
-  "native": "L&iacute;quido para bruto 2026"
- },
- "pt/salario-liquido/": {
-  "title": "Net salary calculator (Portugal)",
-  "desc": "Portuguese net salary for 2026: 11% Social Security, the specific deduction and the IRS bands.",
-  "native": "Sal&aacute;rio l&iacute;quido 2026"
- },
- "pt/seguranca-social/": {
-  "title": "Social Security contributions (Portugal)",
-  "desc": "Portuguese Social Security in 2026: 11% from the employee and 23.75% from the employer, and what each covers.",
-  "native": "Seguran&ccedil;a Social 2026"
- },
- "lu/calculateur-pret-immobilier/": {
-  "title": "Mortgage calculator (Luxembourg)",
-  "desc": "The monthly payment, total interest and full cost of a fixed-rate mortgage in Luxembourg.",
-  "native": "Calculateur de pr&ecirc;t immobilier"
- },
- "de/kreditrechner/": {
-  "title": "Loan calculator (Germany)",
-  "desc": "A German annuity loan: the monthly payment, the interest share in the first year and the initial repayment rate.",
-  "native": "Kreditrechner: Rate, Zinsen und Restschuld"
- },
- "lu/achat-immobilier-calculateur/": {
-  "title": "Property purchase calculator (Luxembourg)",
-  "desc": "The 7% registration duty, the Beellegen Akt credit, the monthly payment and the debt-to-income ratio for a purchase in Luxembourg.",
-  "native": "Calculateur d'achat immobilier au Luxembourg"
- },
- "ch/saeule-3a-rechner/": {
-  "title": "Pillar 3a calculator (Switzerland)",
-  "desc": "Swiss pillar 3a: the maximum contribution, the tax saved in the year of payment, and the capital at retirement.",
-  "native": "S&auml;ule-3a-Rechner: Einzahlung, Steuerersparnis und Kapital"
- },
- "lu/calculateur-interets-epargne/": {
-  "title": "Savings interest calculator (Luxembourg)",
-  "desc": "How savings grow with monthly payments and compound interest, and what the return comes to after tax.",
-  "native": "Calculateur d&rsquo;int&eacute;r&ecirc;ts d&rsquo;&eacute;pargne"
- },
- "de/tagesgeld-zinsrechner/": {
-  "title": "Savings interest calculator (Germany)",
-  "desc": "What a savings balance grows to with monthly deposits and compound interest, and how much the 25% withholding tax takes after the saver allowance."
- },
- "ch/sparzinsen-rechner/": {
-  "title": "Savings interest calculator (Switzerland)",
-  "desc": "What a savings balance grows to with monthly deposits and compound interest, and what the 35% withholding tax takes."
- },
- "ch/hypothekarrechner/": {
-  "title": "Mortgage calculator (Switzerland)",
-  "desc": "The monthly cost of a Swiss mortgage and the affordability test, with the imputed interest rate, maintenance and amortisation."
- },
- "de/rentenrechner/": {
-  "title": "State pension calculator (Germany)",
-  "desc": "The statutory pension from a gross salary: earnings points, the 2026 pension value of 42.52 euros and the average earnings figure."
- },
- "ch/ahv-renten-rechner/": {
-  "title": "AHV pension calculator (Switzerland)",
-  "desc": "The AHV old-age pension from the official scale 44 table, with the 13th monthly pension and the share from your contribution years."
- },
- "lu/pension-de-vieillesse/": {
-  "title": "Old-age pension calculator (Luxembourg)",
-  "desc": "How the CNAP works out a Luxembourg old-age pension: the flat and proportional increases, and the reference amount."
- },
- "de/firmenwagenrechner/": {
-  "title": "Company car calculator (Germany)",
-  "desc": "The taxable benefit of a company car: 1% of the list price plus 0.03% per commuting kilometre, with the electric vehicle discount."
- },
- "fr/net-brut/": {
-  "title": "Net to gross calculator (France)",
-  "desc": "The gross salary to ask for in France to end up with a given net, with contributions, the 10% allowance, the scale and the decote."
- },
- "it/netto-lordo/": {
-  "title": "Net to gross calculator (Italy)",
-  "desc": "The gross salary needed in Italy for a given net, with 9.19% INPS contributions, the three IRPEF bands and the employee deductions."
- },
- "it/stipendio-lordo-netto/": {
-  "title": "Take-home pay calculator (Italy)",
-  "desc": "Net pay in Italy for 2026: 9.19% INPS contributions, the three IRPEF bands and the employee tax deductions."
- },
- "nl/nettoloon-berekenen/": {
-  "title": "Take-home pay calculator (Netherlands)",
-  "desc": "Gross to net in the Netherlands with the three 2026 brackets, the general tax credit and the employment tax credit."
- },
- "nl/netto-bruto-berekenen/": {
-  "title": "Net to gross calculator (Netherlands)",
-  "desc": "The gross salary that matches a given net in the Netherlands, with the 2026 brackets and tax credits."
- },
- "nl/vakantiegeld-berekenen/": {
-  "title": "Holiday pay calculator (Netherlands)",
-  "desc": "Holiday pay at 8% of salary and what is left of it after tax, with the 2026 brackets and credits."
- },
- "ch/": {
-  "title": "Take-home pay calculators (Switzerland)",
-  "desc": "What a Swiss gross salary leaves after AHV/IV/EO, unemployment insurance, the pension fund, accident insurance and federal tax."
- },
- "ch/nettolohn-rechner/": {
-  "title": "Take-home pay calculator (Switzerland)",
-  "desc": "Swiss net pay for 2026: AHV/IV/EO, unemployment insurance, the pension fund, accident insurance and direct federal tax."
- },
- "lu/calculateur-salaire-couple/": {
-  "title": "Couple net pay calculator (Luxembourg)",
-  "desc": "A couple's net pay in Luxembourg: class 1 each against class 2 with splitting, 12.95% contributions, and a worked example."
- },
- "fi/netto-brutto/": {
-  "title": "Net to gross calculator (Finland)",
-  "desc": "The gross salary needed in Finland for a given net in 2026: TyEL, health contributions, state income tax and municipal tax."
- },
- "no/minstefradrag/": {
-  "title": "Standard deduction calculator (Norway)",
-  "desc": "The 2026 Norwegian standard deduction of 46% of pay capped at 95,700 kr and the personal deduction of 114,540 kr, and what they are worth."
- },
- "pl/brutto-netto/": {
-  "title": "Take-home pay calculator (Poland)",
-  "desc": "Net pay in Poland for 2026: 13.71% ZUS contributions, the 9% health contribution and PIT at 12% and 32% with the tax-free amount."
- },
- "pl/netto-brutto/": {
-  "title": "Net to gross calculator (Poland)",
-  "desc": "The gross salary needed in Poland for a given net, with ZUS contributions, the health contribution and PIT."
- }
+  "de/einkommensteuer-rechner/": {
+    "title": "Income tax calculator (Germany)",
+    "desc": "German income tax for 2026 under the § 32a EStG tariff: the tax owed, the average rate and the marginal rate on the last euro earned.",
+    "native": "Einkommensteuer-Rechner 2026"
+  },
+  "de/abgeltungsteuer-rechner/": {
+    "title": "Capital gains tax calculator (Germany)",
+    "desc": "German capital gains tax on investments: 25% plus the solidarity surcharge and church tax, and what is left after the saver allowance.",
+    "native": "Abgeltungsteuer-Rechner"
+  },
+  "de/mehrwertsteuer-rechner/": {
+    "title": "VAT calculator (Germany)",
+    "desc": "German VAT for 2026 at the 19% standard rate and 7% reduced rate, converting net to gross and gross to net.",
+    "native": "Mehrwertsteuer-Rechner 2026"
+  },
+  "de/erbschaftsteuer-rechner/": {
+    "title": "Inheritance tax calculator (Germany)",
+    "desc": "German inheritance and gift tax: the allowances under § 16 ErbStG, the tax classes and rates under § 19, and the tax on what is left above the allowance.",
+    "native": "Erbschaftsteuer- und Schenkungsteuer-Rechner"
+  },
+  "de/kfz-steuer-rechner/": {
+    "title": "Car tax calculator (Germany)",
+    "desc": "German vehicle tax for cars first registered from 2021: the engine-size component plus the CO2 component by emission band.",
+    "native": "Kfz-Steuer-Rechner"
+  },
+  "de/gewerbesteuer-rechner/": {
+    "title": "Trade tax calculator (Germany)",
+    "desc": "German trade tax (Gewerbesteuer): the allowance, the 3.5% assessment rate and the multiplier set by the municipality.",
+    "native": "Gewerbesteuer-Rechner"
+  },
+  "de/bundeslaender/": {
+    "title": "The 16 German states compared",
+    "desc": "Church tax at 8% or 9%, care insurance at 1.8% or 2.3%, and what each of the 16 states takes on top of the federal rates.",
+    "native": "Kirchensteuer und Pflegeversicherung nach Bundesland 2026"
+  },
+  "at/einkommensteuer-tarif-2026/": {
+    "title": "Income tax calculator (Austria)",
+    "desc": "The seven Austrian income tax bands for 2026, from 0% to 55%, with the thresholds and a calculator.",
+    "native": "Einkommensteuertarif Österreich 2026"
+  },
+  "at/mehrwertsteuer-rechner/": {
+    "title": "VAT calculator (Austria)",
+    "desc": "Austrian VAT at 20%, 13%, 10% and 4.9%: net to gross and gross to net.",
+    "native": "Mehrwertsteuer-Rechner Österreich 2026"
+  },
+  "nl/btw-berekenen/": {
+    "title": "VAT calculator (Netherlands)",
+    "desc": "Dutch VAT (btw) at 21% and 9%: converting a price excluding VAT to including it and back.",
+    "native": "Btw berekenen 2026"
+  },
+  "lu/calculateur-impot-revenu/": {
+    "title": "Income tax calculator (Luxembourg)",
+    "desc": "Luxembourg income tax: the base tariff, tax classes 1 and 2, and the average and marginal rates.",
+    "native": "Calculateur d'imp&ocirc;t sur le revenu 2026"
+  },
+  "lu/calculateur-tva/": {
+    "title": "VAT calculator (Luxembourg)",
+    "desc": "Luxembourg VAT at 17%, 14%, 8% and 3%: the net amount, the VAT and the gross amount.",
+    "native": "Calculateur de TVA Luxembourg"
+  },
+  "lu/droits-succession-calculateur/": {
+    "title": "Inheritance tax calculator (Luxembourg)",
+    "desc": "Luxembourg inheritance duty: the base rate by relationship to the deceased and the increase scale that applies on top.",
+    "native": "Calculateur de droits de succession au Luxembourg"
+  },
+  "lu/calculateur-independants/": {
+    "title": "Social contributions for the self-employed (Luxembourg)",
+    "desc": "24.5% of professional income with a minimum contribution set at the social minimum wage: what a self-employed person in Luxembourg pays.",
+    "native": "Cotisations sociales des indépendants au Luxembourg"
+  },
+  "lu/frontaliers/": {
+    "title": "Cross-border workers (Luxembourg)",
+    "desc": "What a frontier worker pays in Luxembourg: contributions and tax, the 34-day teleworking threshold, and where the salary is taxed.",
+    "native": "Travailler au Luxembourg en habitant &agrave; l&rsquo;&eacute;tranger"
+  },
+  "lu/deductions-declaration-calculateur/": {
+    "title": "Tax deductions calculator (Luxembourg)",
+    "desc": "Professional expenses, special expenses and the joint allowance, with the real tax saved calculated on the official tariff.",
+    "native": "Déductions de la déclaration d'impôt au Luxembourg"
+  },
+  "ch/mehrwertsteuer-rechner/": {
+    "title": "VAT calculator (Switzerland)",
+    "desc": "Swiss VAT at the 8.1% standard rate, 2.6% reduced rate and 3.8% special rate for accommodation.",
+    "native": "Mehrwertsteuer-Rechner Schweiz 2026"
+  },
+  "ch/grenzgaenger-besteuerung/": {
+    "title": "Cross-border workers (Switzerland)",
+    "desc": "Who counts as a frontier worker, why Switzerland withholds only 4.5%, and where the salary is finally taxed.",
+    "native": "Grenzg&auml;nger: wo der Lohn besteuert wird"
+  },
+  "ch/bundessteuer-rechner/": {
+    "title": "Federal income tax calculator (Switzerland)",
+    "desc": "Swiss direct federal tax for 2026: the tariff for single filers, the average rate and the marginal rate.",
+    "native": "Bundessteuer-Rechner 2026"
+  },
+  "ch/kantone/": {
+    "title": "The 26 Swiss cantons compared",
+    "desc": "All 26 cantons: the cantonal multiplier, the municipal multiplier in the capital and the 2026 church tax rates.",
+    "native": "Steuerf&uuml;sse der Kantone 2026"
+  },
+  "be/belastingen-calculator/": {
+    "title": "Income tax calculator (Belgium)",
+    "desc": "Belgian personal income tax for 2026 on a taxable income: four bands, the tax-free allowance of 11,550 euros and the municipal surcharges.",
+    "native": "Belastingen berekenen 2026"
+  },
+  "be/rsz-calculator/": {
+    "title": "Social contributions calculator (Belgium)",
+    "desc": "The employee contribution in Belgium for 2026: 13.07% of gross pay, with the work bonus for low salaries shown by pay period.",
+    "native": "RSZ-calculator 2026"
+  },
+  "be/zelfstandigen-calculator/": {
+    "title": "Self-employed calculator (Belgium)",
+    "desc": "What a self-employed person in Belgium keeps in 2026: social contributions of 20.50% with the minimum income, and the tax on top.",
+    "native": "Zelfstandigen calculator 2026"
+  },
+  "fr/cotisations-salariales/": {
+    "title": "Employee contributions calculator (France)",
+    "desc": "The detail of French employee contributions in 2026: old age, Agirc-Arrco, CEG, CET, APEC, CSG and CRDS, with the amounts.",
+    "native": "Cotisations salariales 2026"
+  },
+  "fr/impot-revenu/": {
+    "title": "Income tax calculator (France)",
+    "desc": "French income tax for 2026 with the five-band scale, the family quotient and the decote.",
+    "native": "Calculateur d'imp&ocirc;t sur le revenu 2026"
+  },
+  "es/irpf-calculadora/": {
+    "title": "Income tax calculator (Spain)",
+    "desc": "Spanish income tax withholding for 2026 on the 19% to 47% scale, the personal minimum of 5,550 euros and the family minimum.",
+    "native": "Calculadora de IRPF 2026"
+  },
+  "es/cotizaciones-sociales/": {
+    "title": "Social contributions calculator (Spain)",
+    "desc": "The employee contributions in Spain for 2026: 4.70% for common contingencies, 1.55% unemployment, 0.10% training and the rest.",
+    "native": "Cotizaciones sociales 2026"
+  },
+  "it/irpef-calculator/": {
+    "title": "Income tax calculator (Italy)",
+    "desc": "Italian income tax (IRPEF) for 2026: the 23%, 33% and 43% bands, the employee deduction and the additional deduction of 1,000 euros.",
+    "native": "Calcolatrice IRPEF 2026"
+  },
+  "it/contributi-inps/": {
+    "title": "Social contributions calculator (Italy)",
+    "desc": "The employee contributions in Italy for 2026: 9.19%, the 122,295 euro ceiling and the extra rate above it.",
+    "native": "Contributi INPS 2026"
+  },
+  "pl/pit-calculator/": {
+    "title": "Income tax calculator (Poland)",
+    "desc": "Polish income tax for 2026: the 12% and 32% scale, the 120,000 zloty threshold, the 30,000 zloty tax-free amount and the reducing amount.",
+    "native": "Kalkulator PIT 2026"
+  },
+  "pl/skladki-zus/": {
+    "title": "Social contributions calculator (Poland)",
+    "desc": "Polish employee contributions for 2026: 9.76% pension, 1.5% disability, 2.45% sickness and the 282,600 zloty annual limit.",
+    "native": "Sk&lstrok;adki ZUS 2026"
+  },
+  "sv/arbetsgivaravgift/": {
+    "title": "Employer contributions calculator (Sweden)",
+    "desc": "Swedish employer contributions for 2026 at 31.42% of gross pay, and what an employee costs the employer per month and per year.",
+    "native": "Arbetsgivaravgift 2026"
+  },
+  "sv/skattesatser/": {
+    "title": "Tax rates in Sweden 2026",
+    "desc": "Municipal tax at an average of 32.38%, the 20% state tax above 643,000 kronor, the job tax credit and the marginal rate.",
+    "native": "Skattesatser i Sverige 2026"
+  },
+  "dk/skattesatser/": {
+    "title": "Tax rates in Denmark 2026",
+    "desc": "Danish tax rates for 2026: 12.01% bottom-bracket tax, 25.049% municipal tax, the middle-bracket and top-bracket taxes and the top-top rate.",
+    "native": "Skattesatser i Danmark 2026"
+  },
+  "no/trinnskatt-og-trygdeavgift/": {
+    "title": "Bracket tax and national insurance (Norway)",
+    "desc": "Norwegian bracket tax for 2026 in five steps and the 7.6% national insurance contribution: the rates, the thresholds and how they are worked out.",
+    "native": "Trinnskatt og trygdeavgift 2026"
+  },
+  "fi/tyel-maksut/": {
+    "title": "Employee contributions calculator (Finland)",
+    "desc": "Finnish employee contributions for 2026: TyEL 7.30%, unemployment insurance 0.89%, the health care contribution 1.10% and the daily allowance contribution.",
+    "native": "TyEL ja muut maksut 2026"
+  },
+  "fi/valtion-tulovero-ja-kunnallisvero/": {
+    "title": "State and municipal tax (Finland)",
+    "desc": "The Finnish state income tax scale for 2026 (12.64% to 37.50%) and municipal tax at an average of 7.57%.",
+    "native": "Valtion tulovero ja kunnallisvero 2026"
+  },
+  "pt/escaloes-irs/": {
+    "title": "Income tax brackets (Portugal)",
+    "desc": "Portuguese income tax brackets for 2026: nine bands from 12.5% to 48%, the taxable income, the effective rate and the solidarity surcharge.",
+    "native": "Escal&otilde;es do IRS 2026"
+  },
+  "de/": {
+    "title": "Take-home pay calculator (Germany)",
+    "desc": "German gross-to-net for 2026: wage tax, social insurance and what is left of a gross salary.",
+    "native": "Netto vom Brutto in Deutschland"
+  },
+  "lu/": {
+    "title": "Take-home pay calculator (Luxembourg)",
+    "desc": "Luxembourg social contributions and income tax: what is left of a gross salary in 2026.",
+    "native": "Le salaire net au Luxembourg"
+  },
+  "at/netto-brutto-rechner/": {
+    "title": "Gross needed for a net salary (Austria)",
+    "desc": "Which gross salary is needed in Austria for a target net figure: the reverse calculation with 18.07% social insurance and the 2026 tariff.",
+    "native": "Netto zu Brutto Rechner Österreich 2026"
+  },
+  "be/bruto-netto-calculator/": {
+    "title": "Gross to net calculator (Belgium)",
+    "desc": "Belgian net pay for 2026: 13.07% social contributions, the work bonus, four tax bands and the tax-free allowance.",
+    "native": "Bruto naar netto calculator 2026"
+  },
+  "be/netto-bruto-calculator/": {
+    "title": "Net to gross calculator (Belgium)",
+    "desc": "The gross salary needed in Belgium for a target net figure in 2026, with 13.07% contributions and the four bands.",
+    "native": "Netto naar bruto calculator 2026"
+  },
+  "de/nettolohn-rechner/": {
+    "title": "Net pay calculator (Germany)",
+    "desc": "Gross in, net out: German wage tax and social insurance for 2026.",
+    "native": "Nettolohn-Rechner 2026"
+  },
+  "at/nettolohn-rechner/": {
+    "title": "Net pay calculator (Austria)",
+    "desc": "Gross to net in Austria: 18.07% social insurance, the 2026 tariff and the contribution ceiling.",
+    "native": "Nettolohn-Rechner Österreich 2026"
+  },
+  "lu/asrd-primes-assurance/": {
+    "title": "Deductible insurance premiums (Luxembourg)",
+    "desc": "The 672 euro cap, the increase for a single ASRD premium and the non-deductible part: the official calculation of what insurance premiums save in tax.",
+    "native": "ASRD et primes d'assurance: ce qui est déductible"
+  },
+  "lu/calculateur-salaire-net/": {
+    "title": "Net salary calculator (Luxembourg)",
+    "desc": "Luxembourg net salary: 12.95% social contributions and income tax on the official tariff.",
+    "native": "Calculateur de salaire net 2026"
+  },
+  "lu/calculateur-impatries/": {
+    "title": "Impatriate regime (Luxembourg)",
+    "desc": "Impatriates in Luxembourg: 50% of gross salary exempt up to 400,000 euros, and what the regime leaves net.",
+    "native": "Régime des impatriés au Luxembourg 2026"
+  },
+  "lu/calculateur-net-vers-brut/": {
+    "title": "Net to gross calculator (Luxembourg)",
+    "desc": "You want 3,500 euros a month net in Luxembourg: the gross annual salary needed, with the contributions and tax worked through.",
+    "native": "Net souhaité vers brut au Luxembourg 2026"
+  },
+  "fr/salaire-brut-net/": {
+    "title": "Gross to net salary calculator (France)",
+    "desc": "French net salary for 2026: 20.84% contributions, CSG, CRDS and the 10% professional allowance.",
+    "native": "Calculateur salaire brut en net 2026"
+  },
+  "es/neto-bruto/": {
+    "title": "Net to gross calculator (Spain)",
+    "desc": "The gross salary to ask for in Spain in 2026 to take home a given net, with contributions and withholding.",
+    "native": "Calculadora de neto a bruto 2026"
+  },
+  "es/sueldo-bruto-neto/": {
+    "title": "Gross to net salary calculator (Spain)",
+    "desc": "Spanish net salary for 2026: 6.50% contributions and income tax withholding with the personal and family minimums.",
+    "native": "Calculadora de sueldo bruto a neto 2026"
+  },
+  "sv/lon-efter-skatt/": {
+    "title": "Salary after tax (Sweden)",
+    "desc": "Net pay for 2026 with the basic allowance, municipal tax, state tax and the job tax credit.",
+    "native": "L&ouml;n efter skatt 2026"
+  },
+  "sv/netto-brutto/": {
+    "title": "Net to gross calculator (Sweden)",
+    "desc": "The gross salary needed in Sweden for a given net in 2026, with the basic allowance, municipal tax and state tax.",
+    "native": "Netto till brutto 2026"
+  },
+  "dk/am-bidrag/": {
+    "title": "Labour market contribution (Denmark)",
+    "desc": "The 8% AM contribution for 2026: what it means for personal income and for the thresholds above it.",
+    "native": "Am-bidrag 2026"
+  },
+  "dk/loen-efter-skat/": {
+    "title": "Salary after tax (Denmark)",
+    "desc": "Net pay for 2026 with the 8% AM contribution, the employment allowance, the personal allowance, bottom-bracket and municipal tax.",
+    "native": "L&oslash;n efter skat 2026"
+  },
+  "dk/netto-brutto/": {
+    "title": "Net to gross calculator (Denmark)",
+    "desc": "The gross salary needed in Denmark for a given net in 2026, with the AM contribution, allowances and municipal tax.",
+    "native": "Netto til brutto 2026"
+  },
+  "no/lonn-etter-skatt/": {
+    "title": "Salary after tax (Norway)",
+    "desc": "Net pay for 2026 with the standard allowance, personal allowance, 22% tax, bracket tax and national insurance.",
+    "native": "L&oslash;nn etter skatt 2026"
+  },
+  "no/netto-brutto/": {
+    "title": "Net to gross calculator (Norway)",
+    "desc": "The gross salary needed in Norway for a given net in 2026, with the standard allowance, bracket tax and national insurance.",
+    "native": "Netto til brutto 2026"
+  },
+  "fi/palkka-verojen-jalkeen/": {
+    "title": "Salary after tax (Finland)",
+    "desc": "Net pay for 2026: TyEL 7.30%, unemployment insurance 0.89%, the health care contribution and state income tax.",
+    "native": "Palkka verojen j&auml;lkeen 2026"
+  },
+  "pt/liquido-bruto/": {
+    "title": "Net to gross calculator (Portugal)",
+    "desc": "The gross salary needed in Portugal for a given net in 2026, with Social Security, the specific deduction and the IRS bands.",
+    "native": "L&iacute;quido para bruto 2026"
+  },
+  "pt/salario-liquido/": {
+    "title": "Net salary calculator (Portugal)",
+    "desc": "Portuguese net salary for 2026: 11% Social Security, the specific deduction and the IRS bands.",
+    "native": "Sal&aacute;rio l&iacute;quido 2026"
+  },
+  "pt/seguranca-social/": {
+    "title": "Social Security contributions (Portugal)",
+    "desc": "Portuguese Social Security in 2026: 11% from the employee and 23.75% from the employer, and what each covers.",
+    "native": "Seguran&ccedil;a Social 2026"
+  },
+  "lu/calculateur-pret-immobilier/": {
+    "title": "Mortgage calculator (Luxembourg)",
+    "desc": "The monthly payment, total interest and full cost of a fixed-rate mortgage in Luxembourg.",
+    "native": "Calculateur de pr&ecirc;t immobilier"
+  },
+  "de/kreditrechner/": {
+    "title": "Loan calculator (Germany)",
+    "desc": "A German annuity loan: the monthly payment, the interest share in the first year and the initial repayment rate.",
+    "native": "Kreditrechner: Rate, Zinsen und Restschuld"
+  },
+  "lu/achat-immobilier-calculateur/": {
+    "title": "Property purchase calculator (Luxembourg)",
+    "desc": "The 7% registration duty, the Beellegen Akt credit, the monthly payment and the debt-to-income ratio for a purchase in Luxembourg.",
+    "native": "Calculateur d'achat immobilier au Luxembourg"
+  },
+  "ch/saeule-3a-rechner/": {
+    "title": "Pillar 3a calculator (Switzerland)",
+    "desc": "Swiss pillar 3a: the maximum contribution, the tax saved in the year of payment, and the capital at retirement.",
+    "native": "S&auml;ule-3a-Rechner: Einzahlung, Steuerersparnis und Kapital"
+  },
+  "lu/calculateur-interets-epargne/": {
+    "title": "Savings interest calculator (Luxembourg)",
+    "desc": "How savings grow with monthly payments and compound interest, and what the return comes to after tax.",
+    "native": "Calculateur d&rsquo;int&eacute;r&ecirc;ts d&rsquo;&eacute;pargne"
+  },
+  "de/tagesgeld-zinsrechner/": {
+    "title": "Savings interest calculator (Germany)",
+    "desc": "What a savings balance grows to with monthly deposits and compound interest, and how much the 25% withholding tax takes after the saver allowance."
+  },
+  "ch/sparzinsen-rechner/": {
+    "title": "Savings interest calculator (Switzerland)",
+    "desc": "What a savings balance grows to with monthly deposits and compound interest, and what the 35% withholding tax takes."
+  },
+  "ch/hypothekarrechner/": {
+    "title": "Mortgage calculator (Switzerland)",
+    "desc": "The monthly cost of a Swiss mortgage and the affordability test, with the imputed interest rate, maintenance and amortisation."
+  },
+  "de/rentenrechner/": {
+    "title": "State pension calculator (Germany)",
+    "desc": "The statutory pension from a gross salary: earnings points, the 2026 pension value of 42.52 euros and the average earnings figure."
+  },
+  "ch/ahv-renten-rechner/": {
+    "title": "AHV pension calculator (Switzerland)",
+    "desc": "The AHV old-age pension from the official scale 44 table, with the 13th monthly pension and the share from your contribution years."
+  },
+  "lu/pension-de-vieillesse/": {
+    "title": "Old-age pension calculator (Luxembourg)",
+    "desc": "How the CNAP works out a Luxembourg old-age pension: the flat and proportional increases, and the reference amount."
+  },
+  "de/firmenwagenrechner/": {
+    "title": "Company car calculator (Germany)",
+    "desc": "The taxable benefit of a company car: 1% of the list price plus 0.03% per commuting kilometre, with the electric vehicle discount."
+  },
+  "fr/net-brut/": {
+    "title": "Net to gross calculator (France)",
+    "desc": "The gross salary to ask for in France to end up with a given net, with contributions, the 10% allowance, the scale and the decote."
+  },
+  "it/netto-lordo/": {
+    "title": "Net to gross calculator (Italy)",
+    "desc": "The gross salary needed in Italy for a given net, with 9.19% INPS contributions, the three IRPEF bands and the employee deductions."
+  },
+  "it/stipendio-lordo-netto/": {
+    "title": "Take-home pay calculator (Italy)",
+    "desc": "Net pay in Italy for 2026: 9.19% INPS contributions, the three IRPEF bands and the employee tax deductions."
+  },
+  "nl/nettoloon-berekenen/": {
+    "title": "Take-home pay calculator (Netherlands)",
+    "desc": "Gross to net in the Netherlands with the three 2026 brackets, the general tax credit and the employment tax credit."
+  },
+  "nl/netto-bruto-berekenen/": {
+    "title": "Net to gross calculator (Netherlands)",
+    "desc": "The gross salary that matches a given net in the Netherlands, with the 2026 brackets and tax credits."
+  },
+  "nl/vakantiegeld-berekenen/": {
+    "title": "Holiday pay calculator (Netherlands)",
+    "desc": "Holiday pay at 8% of salary and what is left of it after tax, with the 2026 brackets and credits."
+  },
+  "ch/": {
+    "title": "Take-home pay calculators (Switzerland)",
+    "desc": "What a Swiss gross salary leaves after AHV/IV/EO, unemployment insurance, the pension fund, accident insurance and federal tax."
+  },
+  "ch/nettolohn-rechner/": {
+    "title": "Take-home pay calculator (Switzerland)",
+    "desc": "Swiss net pay for 2026: AHV/IV/EO, unemployment insurance, the pension fund, accident insurance and direct federal tax."
+  },
+  "lu/calculateur-salaire-couple/": {
+    "title": "Couple net pay calculator (Luxembourg)",
+    "desc": "A couple's net pay in Luxembourg: class 1 each against class 2 with splitting, 12.95% contributions, and a worked example."
+  },
+  "fi/netto-brutto/": {
+    "title": "Net to gross calculator (Finland)",
+    "desc": "The gross salary needed in Finland for a given net in 2026: TyEL, health contributions, state income tax and municipal tax."
+  },
+  "no/minstefradrag/": {
+    "title": "Standard deduction calculator (Norway)",
+    "desc": "The 2026 Norwegian standard deduction of 46% of pay capped at 95,700 kr and the personal deduction of 114,540 kr, and what they are worth."
+  },
+  "pl/brutto-netto/": {
+    "title": "Take-home pay calculator (Poland)",
+    "desc": "Net pay in Poland for 2026: 13.71% ZUS contributions, the 9% health contribution and PIT at 12% and 32% with the tax-free amount."
+  },
+  "pl/netto-brutto/": {
+    "title": "Net to gross calculator (Poland)",
+    "desc": "The gross salary needed in Poland for a given net, with ZUS contributions, the health contribution and PIT."
+  },
+  "at/sonderzahlungen-rechner/": {
+    "title": "13th and 14th salary (Austria)",
+    "desc": "The two extra salaries in Austria: 17.07% contributions, 620 free of tax, and the threshold that decides whether any tax falls.",
+    "native": "Sonderzahlungen-Rechner Österreich 2026"
+  },
+  "at/sozialversicherung-2026/": {
+    "title": "Social insurance rates (Austria)",
+    "desc": "Health, pension, unemployment, chamber and housing contributions, with the 6,930 ceiling and the low-income unemployment taper.",
+    "native": "Sozialversicherung Österreich 2026"
+  }
 }
