@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 212,
+ "total": 213,
  "groups": [
   {
    "id": "salary",
@@ -998,12 +998,12 @@
    "id": "retirement",
    "name": "Retirement & benefits",
    "path": "calculators/retirement-benefits/",
-   "count": 15,
+   "count": 16,
    "calculators": [
     {
-     "url": "https://paycheckbrief.github.io/calculators/life-insurance-needs-calculator/",
-     "title": "Life insurance needs calculator",
-     "desc": "Work out how much life insurance your family would need from your income, mortgage, debts, education plans and the cover you already have, and see what the gap is worth as a multiple of your pay."
+     "url": "https://paycheckbrief.github.io/calculators/stock-options-calculator/",
+     "title": "Stock options calculator",
+     "desc": "Work out what exercising your stock options costs, what the tax is at exercise, and what is left if you sell, for incentive and non-qualified options, including the AMT exposure on an ISO you hold."
     },
     {
      "url": "https://paycheckbrief.github.io/401k-calculator/",
@@ -1034,6 +1034,11 @@
      "url": "https://paycheckbrief.github.io/calculators/health-plan-comparison-calculator/",
      "title": "Health plan comparison calculator",
      "desc": "Compare two health plans over a year: premiums, deductible, coinsurance, out-of-pocket maximum and employer HSA money, plus the level of care where the cheaper plan changes."
+    },
+    {
+     "url": "https://paycheckbrief.github.io/calculators/life-insurance-needs-calculator/",
+     "title": "Life insurance needs calculator",
+     "desc": "Work out how much life insurance your family would need from your income, mortgage, debts, education plans and the cover you already have, and see what the gap is worth as a multiple of your pay."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/rmd-calculator/",
