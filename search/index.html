@@ -116,6 +116,9 @@
       else if(hay.indexOf(w)>-1) s+=6;
       else return 0;
     }
+    // a page that contains the whole phrase, in order, beats one that merely
+    // contains the words somewhere
+    if(q.length>6 && (t.indexOf(q)>-1 || h.indexOf(q)>-1 || d.indexOf(q)>-1 || x.indexOf(q)>-1)) s+=80;
     return s + (q.length>3?2:0);
   }
   function run(q){
