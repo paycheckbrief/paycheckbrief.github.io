@@ -35,7 +35,11 @@ GROUP_NAME = {g["id"]: g["name"] for g in manifest["groups"]}
 
 
 def path_of(url):
-    return url.replace(BASE + "/", "").rstrip("/") + "/index.html"
+    """The file a manifest url lives in. The homepage is base + "/" and is
+    index.html at the root, not "/index.html", which os.path.join would treat as
+    an absolute path and never find."""
+    rel = url.replace(BASE, "").strip("/")
+    return rel + "/index.html" if rel else "index.html"
 
 
 def strip_tags(s):
@@ -44,12 +48,14 @@ def strip_tags(s):
 
 added = 0
 skipped = 0
+missing = []
+no_main = []
 for g in manifest["groups"]:
     for c in g["calculators"]:
         rel = path_of(c["url"])
         full = os.path.join(ROOT, rel)
         if not os.path.isfile(full):
-            print("MISSING PAGE", rel)
+            missing.append(rel)
             continue
         html = io.open(full, encoding="utf-8").read()
         if START in html:
@@ -57,6 +63,7 @@ for g in manifest["groups"]:
 
         main = re.search(r'<main id="main">.*?</main>', html, re.S)
         if not main:
+            no_main.append(rel)
             continue
         linked = set(re.findall(r'href="(%s/[^"]*)"' % re.escape(BASE), main.group(0)))
         others = [x for x in g["calculators"] if x["url"] != c["url"]]
@@ -82,3 +89,12 @@ for g in manifest["groups"]:
         added += 1
 
 print("onward blocks added: %d, pages already linked enough: %d" % (added, skipped))
+if no_main:
+    print("pages with no <main id=\"main\">, left alone: %d" % len(no_main))
+    for rel in no_main[:10]:
+        print("  ", rel)
+if missing:
+    print("MISSING PAGES: %d" % len(missing))
+    for rel in missing[:20]:
+        print("  ", rel)
+    raise SystemExit("the manifest lists %d pages that are not on disk" % len(missing))
