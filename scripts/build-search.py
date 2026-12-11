@@ -9,6 +9,7 @@ search:end markers. Re-running changes nothing.
 """
 import glob
 import io
+import hashlib
 import json
 import os
 import re
@@ -121,8 +122,9 @@ for p in sorted(glob.glob(os.path.join(ROOT, "**/index.html"), recursive=True)):
                     "h": head[:90], "d": meta(h, "description")[:180],
                     "k": " ".join(keywords), "x": text})
 
-io.open(os.path.join(ROOT, "assets/search-index.json"), "w", encoding="utf-8").write(
-    json.dumps(entries, ensure_ascii=False, separators=(",", ":")))
+INDEX_JSON = json.dumps(entries, ensure_ascii=False, separators=(",", ":"))
+io.open(os.path.join(ROOT, "assets/search-index.json"), "w", encoding="utf-8").write(INDEX_JSON)
+INDEX_V = hashlib.md5(INDEX_JSON.encode("utf-8")).hexdigest()[:8]
 
 body = """<section class="page">
   <div class="wrap">
@@ -147,7 +149,7 @@ body = """<section class="page">
   function norm(s){ return (s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
   function load(){
     if(data) return Promise.resolve(data);
-    return fetch('/assets/search-index.json').then(function(r){return r.json();}).then(function(j){data=j;return j;});
+    return fetch('/assets/search-index.json?v=%s' % INDEX_V).then(function(r){return r.json();}).then(function(j){data=j;return j;});
   }
   function snippet(e,terms){
     var x=(e.x||'');
