@@ -135,7 +135,7 @@
   <p class="calc-warn" id="c-note" hidden></p>
   <p class="calc-note">An estimate for planning, not tax advice. It assumes the severance is paid in this calendar year as a lump sum and withheld at the federal flat rate for extra pay. It does not know your plan rules, your state's unemployment rules or any agreement you signed.</p>
 </div>
-<script src="/assets/states.js?v=20261211m"></script>
+<script src="/assets/states.js?v=20261211n"></script>
 <script>
 (function(){
 
@@ -191,8 +191,8 @@
         stateTax = tax(ob, Array.isArray(sd.b) ? sd.b : (sd.b[st] || sd.b.single || []));
       }
       else if (sd.t === 'ut') {
-        var ucr = 0.06 * ((sd.pe || 0) * kids + (d.std[st] || 0));
-        var uov = Math.max(0, gross - ((sd.pb && (sd.pb[st] || sd.pb.single)) || 18696));
+        var ucr = ((sd.ub && (sd.ub[st] !== undefined ? sd.ub[st] : sd.ub.single)) || 0) + (sd.pe || 0) * kids;
+        var uov = Math.max(0, gross - ((sd.pb && (sd.pb[st] || sd.pb.single)) || 9348));
         ucr = Math.max(0, ucr - 0.013 * uov);
         stateTax = Math.max(0, gross * sd.r - ucr);
       }

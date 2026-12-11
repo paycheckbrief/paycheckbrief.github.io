@@ -146,7 +146,7 @@
   <p class="calc-warn" id="c-note" hidden></p>
   <p class="calc-note">An estimate for planning, not tax advice. Take-home uses the same engine as the <a href="/paycheck-calculator/">paycheck calculator</a>. The overtime deduction is applied at its cap only; the reduction above the income limits is not modelled, and it is a deduction on your return, not a change to withholding.</p>
 </div>
-<script src="/assets/states.js?v=20261211m"></script>
+<script src="/assets/states.js?v=20261211n"></script>
 <script>
 (function(){
 
@@ -202,8 +202,8 @@
         stateTax = tax(ob, Array.isArray(sd.b) ? sd.b : (sd.b[st] || sd.b.single || []));
       }
       else if (sd.t === 'ut') {
-        var ucr = 0.06 * ((sd.pe || 0) * kids + (d.std[st] || 0));
-        var uov = Math.max(0, gross - ((sd.pb && (sd.pb[st] || sd.pb.single)) || 18696));
+        var ucr = ((sd.ub && (sd.ub[st] !== undefined ? sd.ub[st] : sd.ub.single)) || 0) + (sd.pe || 0) * kids;
+        var uov = Math.max(0, gross - ((sd.pb && (sd.pb[st] || sd.pb.single)) || 9348));
         ucr = Math.max(0, ucr - 0.013 * uov);
         stateTax = Math.max(0, gross * sd.r - ucr);
       }

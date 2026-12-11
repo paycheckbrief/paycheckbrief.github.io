@@ -232,8 +232,8 @@
         stateTax = tax(ob, Array.isArray(sd.b) ? sd.b : (sd.b[st] || sd.b.single || []));
       }
       else if (sd.t === 'ut') {
-        var ucr = 0.06 * ((sd.pe || 0) * kids + (d.std[st] || 0));
-        var uov = Math.max(0, gross - ((sd.pb && (sd.pb[st] || sd.pb.single)) || 18696));
+        var ucr = ((sd.ub && (sd.ub[st] !== undefined ? sd.ub[st] : sd.ub.single)) || 0) + (sd.pe || 0) * kids;
+        var uov = Math.max(0, gross - ((sd.pb && (sd.pb[st] || sd.pb.single)) || 9348));
         ucr = Math.max(0, ucr - 0.013 * uov);
         stateTax = Math.max(0, gross * sd.r - ucr);
       }
