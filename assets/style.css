@@ -238,7 +238,8 @@ html,body{max-width:100%;overflow-x:clip}
 
 /* brand mark */
 .brand{display:inline-flex;align-items:center;gap:9px}
-.brand .mark{width:30px;height:30px;display:block;flex:0 0 auto}
+.brand .mark{width:30px;height:30px;display:block;flex:0 0 auto;color:#c9f24d}
+[data-theme="light"] .mark{color:#0e4d3a}
 @media (max-width:1100px){.brand .mark{width:26px;height:26px}}
 .footer .brand .mark{width:26px;height:26px}
 
