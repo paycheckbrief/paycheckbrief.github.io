@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Texas Paycheck Calculator 2026: No State Income Tax | Paycheck Brief</title>
+<title>Texas: no state income tax, and what that does to a paycheck 2026 | Paycheck Brief</title>
 <meta name="description" content="What a Texas paycheck really withholds in 2026: federal income tax, Social Security and Medicare, with the state line at zero by the Texas Constitution.">
 <link rel="canonical" href="https://paycheckbrief.github.io/us/states/texas/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Paycheck Brief">
-<meta property="og:title" content="Texas Paycheck Calculator 2026: No State Income Tax | Paycheck Brief">
+<meta property="og:title" content="Texas: no state income tax, and what that does to a paycheck 2026">
 <meta property="og:description" content="What a Texas paycheck really withholds in 2026: federal income tax, Social Security and Medicare, with the state line at zero by the Texas Constitution.">
 <meta property="og:url" content="https://paycheckbrief.github.io/us/states/texas/">
 <meta name="twitter:card" content="summary_large_image">
@@ -72,7 +72,7 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/us/">United States</a> <span>/</span> <span aria-current="page">Texas</span></nav>
     <p class="eyebrow">State taxes</p>
-    <h1>Texas paycheck calculator 2026</h1>
+    <h1>Texas: no state income tax, and what that does to a paycheck</h1>
     <div class="body">
 <p class="lede">Texas has no state income tax, so the state line on a Texas paycheck is zero. That does not make the paycheck tax free. Federal income tax, Social Security and Medicare still come out, and they are the whole bill. This calculator shows exactly those three, and what is left of your pay after them.</p>
     <div class="byline">
@@ -80,91 +80,8 @@
       <span>Updated <time datetime="2026-12-11">December 11, 2026</time></span>
       <span>6 min read</span>
     </div>
-<div class="calc" id="tx-calc">
-  <div class="calc-grid">
-    <div>
-      <label for="gross">Wages for the year ($)</label>
-      <input id="gross" type="number" inputmode="decimal" min="0" step="100" value="75000">
-      <span class="calc-hint">Gross pay before any deduction.</span>
-    </div>
-    <div>
-      <label for="status">Filing status</label>
-      <select id="status">
-        <option value="single" selected>Single</option>
-        <option value="mfj">Married, filing jointly</option>
-        <option value="mfs">Married, filing separately</option>
-        <option value="hoh">Head of household</option>
-      </select>
-    </div>
-    <div>
-      <label for="kids">Qualifying children</label>
-      <select id="kids">
-        <option value="0" selected>0</option><option value="1">1</option><option value="2">2</option>
-        <option value="3">3</option><option value="4">4</option><option value="5">5</option>
-      </select>
-    </div>
-    <div>
-      <label for="year">Tax year</label>
-      <select id="year">
-        <option value="2026" selected>2026</option>
-        <option value="2027">2027</option>
-      </select>
-    </div>
-    <button type="button" class="calc-go" id="go">Work it out</button>
-  </div>
-  <div class="calc-out" id="out" hidden></div>
-</div>
-<script>
-(function(){
-  var Y = {"2026": {"b": {"single": [[0, 0.1, 0], [12400, 0.12, 1240], [50400, 0.22, 5800], [105700, 0.24, 17966], [201775, 0.32, 41024], [256225, 0.35, 58448], [640600, 0.37, 192979.25]], "mfj": [[0, 0.1, 0], [24800, 0.12, 2480], [100800, 0.22, 11600], [211400, 0.24, 35932], [403550, 0.32, 82048], [512450, 0.35, 116896], [768700, 0.37, 206583.5]], "mfs": [[0, 0.1, 0], [12400, 0.12, 1240], [50400, 0.22, 5800], [105700, 0.24, 17966], [201775, 0.32, 41024], [256225, 0.35, 58448], [384350, 0.37, 103291.75]], "hoh": [[0, 0.1, 0], [17700, 0.12, 1770], [67450, 0.22, 7740], [105700, 0.24, 16155], [201750, 0.32, 39207], [256200, 0.35, 56631], [640600, 0.37, 191171]]}, "std": {"single": 16100, "mfj": 32200, "mfs": 16100, "hoh": 24150}, "ctc": 2200, "ssb": 184500}, "2027": {"b": {"single": [[0, 0.1, 0], [12800, 0.12, 1280], [52025, 0.22, 5987], [109125, 0.24, 18549], [208325, 0.32, 42357], [264550, 0.35, 60349], [661375, 0.37, 199237.75]], "mfj": [[0, 0.1, 0], [25600, 0.12, 2560], [104050, 0.22, 11974], [218250, 0.24, 37098], [416650, 0.32, 84714], [529100, 0.35, 120698], [793650, 0.37, 213290.5]], "mfs": [[0, 0.1, 0], [12800, 0.12, 1280], [52025, 0.22, 5987], [109125, 0.24, 18549], [208325, 0.32, 42357], [264550, 0.35, 60349], [396825, 0.37, 106645.25]], "hoh": [[0, 0.1, 0], [18250, 0.12, 1825], [69650, 0.22, 7993], [109100, 0.24, 16672], [208300, 0.32, 40480], [264550, 0.35, 58480], [661350, 0.37, 197360]]}, "std": {"single": 16600, "mfj": 33200, "mfs": 16600, "hoh": 24925}, "ctc": 2300, "ssb": 192300}}, AM = {"single": 200000, "mfj": 250000, "mfs": 125000, "hoh": 200000};
-  function usd(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
-  function sched(ti, br){ti=Math.max(0,ti);var out=0;for(var i=0;i<br.length;i++){if(ti>br[i][0]){out=br[i][2]+(ti-br[i][0])*br[i][1];}}return Math.max(0,out);}
-  function row(k,v,cls){return '<tr'+(cls?' class="'+cls+'"':'')+'><th>'+k+'</th><td>'+v+'</td></tr>';}
-  var out=document.getElementById('out');
-  function run(){
-    var gi=document.getElementById('gross');
-    var g=parseFloat(gi.value);
-    var st=document.getElementById('status').value;
-    var kids=parseInt(document.getElementById('kids').value,10)||0;
-    var yr=document.getElementById('year').value;
-    var d=Y[yr]||Y['2026'];
-    if(!isFinite(g)||g<=0){
-      gi.classList.add('pb-invalid'); gi.setAttribute('aria-invalid','true');
-      out.innerHTML='<p class="calc-error" role="alert">Enter annual wages above zero to see the result.</p>';
-      out.hidden=false; return;
-    }
-    gi.classList.remove('pb-invalid'); gi.removeAttribute('aria-invalid');
-    var std=d.std[st], ti=Math.max(0,g-std);
-    var fedBefore=sched(ti,d.b[st]);
-    var fed=Math.max(0,fedBefore-Math.min(kids*d.ctc,fedBefore));
-    var ss=Math.min(g,d.ssb)*0.062;
-    var med=g*0.0145+Math.max(0,g-AM[st])*0.009;
-    var total=fed+ss+med;
-    var net=g-total;
-    var h='<h3 class="calc-out-h">Your '+yr+' take-home in Texas</h3><table class="calc-table"><tbody>';
-    h+=row('Annual wages',usd(g));
-    h+=row('Federal standard deduction',usd(std));
-    h+=row('Federal taxable income',usd(ti));
-    h+=row('Federal income tax',usd(fed));
-    h+=row('Social Security (6.2% on the first $'+d.ssb.toLocaleString('en-US')+')',usd(ss));
-    h+=row('Medicare (1.45% plus 0.9% over the extra-Medicare threshold)',usd(med));
-    h+=row('Texas state income tax','$0.00');
-    h+=row('<strong>Total taken out</strong>','<strong>'+usd(total)+'</strong>');
-    h+=row('Take-home, a year',usd(net));
-    h+=row('Take-home, a month',usd(net/12));
-    h+=row('Take-home, every two weeks',usd(net/26));
-    h+=row('Take-home, a week',usd(net/52));
-    h+=row('Total taken out, as a share of gross',(total/g*100).toFixed(2)+'%');
-    h+='</tbody></table>';
-    h+='<p class="calc-note">Texas has no state income tax and no state withholding, so the state line is zero by law. The federal figures here are the 2026 or 2027 annual ones; an employer withholds from payroll tables, so your stub will differ by a few dollars. Pre-tax benefits, other credits and local taxes are not included.</p>';
-    out.innerHTML=h; out.hidden=false;
-  }
-  document.getElementById('go').addEventListener('click',run);
-  ['gross','status','kids','year'].forEach(function(id){var el=document.getElementById(id);
-    el.addEventListener('input',run); el.addEventListener('change',run);});
-  run();
-})();
-</script>
+  <p>This page explains the rule. The calculation itself lives on the <a href="https://paycheckbrief.github.io/paycheck/texas-paycheck-calculator/">Texas paycheck calculator</a>, so there is one place to keep the 2026 figures right.</p>
+
 
 <h2>What this calculator works out</h2>
 <p>Three deductions decide a Texas paycheck: federal income tax, Social Security and Medicare. There is no fourth one for the state. Texas levies no individual income tax, no state withholding and no local income tax, so nothing is taken for Austin or for a city or county. What you see here is the federal side, worked out on your annual wages, plus the take-home figure for a year, a month, a fortnight and a week.</p>
