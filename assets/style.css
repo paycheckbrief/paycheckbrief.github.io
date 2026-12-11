@@ -321,6 +321,7 @@ html,body{max-width:100%;overflow-x:clip}
 .calc-actions{display:flex;align-items:center;gap:14px;margin:0 0 18px;flex-wrap:wrap}
 .calc-go{appearance:none;border:0;border-radius:10px;background:var(--green);color:var(--on-accent);font:inherit;font-weight:600;font-size:16px;padding:13px 22px;cursor:pointer}
 .calc-go:hover{background:#0b3c2e}
+a.calc-go{display:inline-block;text-decoration:none}
 .calc-hint{font-size:13px;color:var(--ink-2)}
 @media (max-width:560px){.calc{padding:16px}.calc-grid{grid-template-columns:1fr}.calc-out{grid-template-columns:1fr}.calc-row{font-size:14px}.calc-go{width:100%}.calc-hint{display:block}}
 
