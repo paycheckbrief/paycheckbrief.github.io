@@ -268,17 +268,18 @@
         : 'Nothing matches that. Try \u201cmortgage\u201d, \u201cVAT\u201d or \u201cnet pay\u201d.';
     } else { status.hidden=true; }
   }
+  function syncUrl(){var p=new URLSearchParams(location.search);if(country!=='all'){p.set('c',country);}else{p.delete('c');}if(topic!=='all'){p.set('t',topic);}else{p.delete('t');}var qs=p.toString();try{history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+(location.hash||''));}catch(e){}}
   q.addEventListener('input',apply);
   chips.forEach(function(b){
     b.addEventListener('click',function(){
       chips.forEach(function(x){x.classList.remove('is-on');});
-      b.classList.add('is-on'); country=b.getAttribute('data-c'); apply();
+      b.classList.add('is-on'); country=b.getAttribute('data-c'); apply(); syncUrl();
     });
   });
   tchips.forEach(function(b){
     b.addEventListener('click',function(){
       tchips.forEach(function(x){x.classList.remove('is-on');});
-      b.classList.add('is-on'); topic=b.getAttribute('data-t'); apply();
+      b.classList.add('is-on'); topic=b.getAttribute('data-t'); apply(); syncUrl();
     });
   });
   function fromHash(){
@@ -291,6 +292,7 @@
     else if(c){ chips.forEach(function(x){x.classList.remove('is-on');}); c.classList.add('is-on'); country=c.getAttribute('data-c');
       tchips.forEach(function(x){x.classList.remove('is-on');}); var a2=document.querySelector('.chipbtn[data-t="all"]'); if(a2)a2.classList.add('is-on'); topic='all'; apply(); }
   }
+  var sp=new URLSearchParams(location.search);var pc=sp.get('c'), pt=sp.get('t');if(pc){var cb=document.querySelector('.chipbtn[data-c="'+pc+'"]'); if(cb){chips.forEach(function(x){x.classList.remove('is-on');}); cb.classList.add('is-on'); country=pc;}}if(pt){var tb=document.querySelector('.chipbtn[data-t="'+pt+'"]'); if(tb){tchips.forEach(function(x){x.classList.remove('is-on');}); tb.classList.add('is-on'); topic=pt;}}
   var qs=new URLSearchParams(location.search).get('q');
   if(qs){q.value=qs;}
   window.addEventListener('hashchange',fromHash);
