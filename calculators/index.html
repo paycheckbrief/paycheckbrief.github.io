@@ -260,7 +260,7 @@
       var nonUS=(country!=='all'&&country!=='United States'&&country!=='General');
       if(nonUS){
         var chip=document.querySelector('.chipbtn[data-c="'+country+'"]');
-        var nm=NAMES[country]||(chip?chip.textContent.trim():country);
+        var nm=NAMES[country]||country;
         var hub=HUBS[country];
         srcBody.innerHTML='<p class="sub">The figures behind the '+nm+' calculators come from that country\u2019s own published rates. Each calculator carries its own source list with the date it was checked'+(hub?', and the <a href="https://paycheckbrief.github.io/'+hub+'/">'+nm+' page</a> lists them':''+'.')+'</p>';
       } else {
