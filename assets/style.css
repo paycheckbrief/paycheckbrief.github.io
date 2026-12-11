@@ -718,7 +718,7 @@ input[type=checkbox],input[type=radio],progress{accent-color:var(--green)}
 .chipbtn-flag .cc{font-size:.76rem;font-weight:700;letter-spacing:.04em;color:inherit}
 /* desktop: the calculator breaks out to the full wrap width, inputs left, result right, article below */
 @media (min-width:960px){
-  .body>.calc{width:min(1040px,100vw - 64px);margin-left:calc((100% - min(1040px,100vw - 64px))/2);margin-right:0}
+  .body>.calc{width:min(1040px,100vw - 72px);margin-left:0;margin-right:0}
   .calc:has(> .calc-out:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start}
   .calc:has(> .calc-out:not([hidden]))>.calc-grid{grid-column:1;grid-row:1;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-bottom:0}
   .calc:has(> .calc-out:not([hidden]))>.calc-out{grid-column:2;grid-row:1;margin-top:0;position:sticky;top:84px}
