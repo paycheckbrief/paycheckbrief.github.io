@@ -279,5 +279,6 @@
     module.exports = { netto: netto, tariff: tariff, svMonth: svMonth };
   } else {
     root.atNetto = netto;
+    root.atTarif = tariff;
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this);

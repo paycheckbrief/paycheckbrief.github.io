@@ -3,8 +3,7 @@
   "read_date": "2026-12-11",
   "currency": "EUR",
   "notes": "Every figure below is transcribed from /downloads/austria-2026-facts-c69aca6e.md (read 2026-12-11) unless the source string says otherwise. Figures marked OFFICIAL are published as such by the named authority; DERIVED figures are arithmetic on official figures and say how.",
-  "tariff": {
-    "source": "BMF Steuertarif (updated 2026-01-01) https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/steuertarif-steuerabsetzbetraege.html ; confirmed identically by usp.gv.at Tarifstufen (updated 2026-01-01) https://www.usp.gv.at/themen/steuern-finanzen/einkommensteuer-ueberblick/weitere-informationen-est/tarifstufen.html",
+  "tariff": {    "source": "BMF Steuertarif (updated 2026-01-01) https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/steuertarif-steuerabsetzbetraege.html ; confirmed identically by usp.gv.at Tarifstufen (updated 2026-01-01) https://www.usp.gv.at/themen/steuern-finanzen/einkommensteuer-ueberblick/weitere-informationen-est/tarifstufen.html",
     "status": "OFFICIAL",
     "indexation": {
       "inflation_used": 0.026,
@@ -48,6 +47,21 @@
         "rate": 0.55,
         "note": "temporary until 2029, then 50 percent (OFFICIAL)"
       }
+    ]
+  },
+
+  "tariff_2025": {
+    "source": "usp.gv.at Tarifstufen, table 'Einkommensteuertarif des Jahres 2025' on the same page, read 2026-12-11. Used only to show what the 2026 adjustment is worth; nothing on the site is calculated on it.",
+    "status": "OFFICIAL",
+    "note": "2025 used an inflation figure of 5,0 percent and raised the first five bands by 3,8333 percent, above the two thirds rule. The 2025 worked example on the same page is the test: 40.000 taxable gives 7.593,10.",
+    "bands": [
+      {"from": 0, "to": 13308, "rate": 0.0},
+      {"from": 13308, "to": 21617, "rate": 0.20},
+      {"from": 21617, "to": 35836, "rate": 0.30},
+      {"from": 35836, "to": 69166, "rate": 0.40},
+      {"from": 69166, "to": 103072, "rate": 0.48},
+      {"from": 103072, "to": 1000000, "rate": 0.50},
+      {"from": 1000000, "to": null, "rate": 0.55}
     ]
   },
   "sv": {

@@ -69,6 +69,7 @@ def main():
             published,
             ENGINE.tariff_tax(edge),
         )
+    check("tariff 2025 on 40.000", "usp 2025 example", "taxable 40.000", "7593.10", ENGINE.tariff_tax_2025(40000))
     check("tariff at the zero band", "usp", "taxable 13.539", "0.00", ENGINE.tariff_tax(13539))
     check("tariff one euro over it", "usp", "taxable 13.540", "0.20", ENGINE.tariff_tax(13540))
 

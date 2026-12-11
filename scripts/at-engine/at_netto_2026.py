@@ -96,6 +96,20 @@ class Austria2026:
             total += (top - lower) * rate
         return cents(total)
 
+    def tariff_tax_2025(self, taxable_income):
+        """The 2025 tariff, used only to show what the 2026 adjustment is worth."""
+        income = max(D(0), D(taxable_income))
+        total = D(0)
+        lower = D(0)
+        for band in self.p["tariff_2025"]["bands"]:
+            upper = None if band["to"] is None else D(band["to"])
+            if income <= lower:
+                break
+            top = income if upper is None else min(income, upper)
+            total += (top - lower) * D(band["rate"])
+            lower = top if upper is None else upper
+        return cents(total)
+
     def tariff_breakdown(self, taxable_income):
         """The same calculation band by band, the way the official example prints it."""
         income = max(D(0), D(taxable_income))

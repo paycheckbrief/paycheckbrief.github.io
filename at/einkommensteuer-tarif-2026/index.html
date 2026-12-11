@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Einkommensteuertarif Österreich 2026 | Paycheck Brief</title>
-<meta name="description" content="Die sieben Tarifstufen 2026 von 0 bis 55 Prozent mit Grenzbeträgen und Rechner.">
+<meta name="description" content="Einkommensteuertarif Österreich 2026: sieben Stufen von 0 bis 55 %, das amtliche Beispiel mit 40.000 € und was die Anpassung gegenüber 2025 bringt.">
 <link rel="canonical" href="https://paycheckbrief.github.io/at/einkommensteuer-tarif-2026/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Paycheck Brief">
 <meta property="og:title" content="Einkommensteuertarif Österreich 2026 | Paycheck Brief">
-<meta property="og:description" content="Die sieben Tarifstufen 2026 von 0 bis 55 Prozent mit Grenzbeträgen und Rechner.">
+<meta property="og:description" content="Einkommensteuertarif Österreich 2026: sieben Stufen von 0 bis 55 %, das amtliche Beispiel mit 40.000 € und was die Anpassung gegenüber 2025 bringt.">
 <meta property="og:url" content="https://paycheckbrief.github.io/at/einkommensteuer-tarif-2026/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="https://paycheckbrief.github.io/assets/icon-32.png" sizes="32x32" type="image/png">
@@ -69,117 +69,469 @@
 <main id="main">
 <section class="page">
   <div class="wrap">
-<nav class="crumbs" aria-label="Brotkrümelnavigation"><a href="https://paycheckbrief.github.io/">Startseite</a> <span>/</span> <a href="https://paycheckbrief.github.io/at/">Österreich</a> <span>/</span> <span aria-current="page">Einkommensteuertarif Österreich 2026</span></nav>
-  <h1>Einkommensteuertarif Österreich 2026</h1>
+<nav class="crumbs" aria-label="Brotkr&uuml;melnavigation"><a href="https://paycheckbrief.github.io/">Startseite</a> <span>/</span> <a href="https://paycheckbrief.github.io/at/">&Ouml;sterreich</a> <span>/</span> <span aria-current="page">Einkommensteuertarif &Ouml;sterreich 2026</span></nav>
+  <h1>Einkommensteuertarif &Ouml;sterreich 2026</h1>
   <div class="byline">
       <span>Von <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a></span>
-      <span>Aktualisiert <time datetime="2026-12-10">10. Dezember 2026</time></span>
-      <span>5 Min. Lesezeit</span>
+      <span>Aktualisiert <time datetime="2026-12-11">11. Dezember 2026</time></span>
+      <span>8 Min. Lesezeit</span>
     </div>
-  <p class="lede">Sieben Tarifstufen von 0 bis 55 Prozent, mit den amtlichen Grenzbeträgen für 2026 und einem Rechner, der die Steuer Stufe für Stufe aufbaut.</p>
+  <p class="lede">Sieben Stufen von null bis f&uuml;nfundf&uuml;nfzig Prozent, angehoben um zwei Drittel der Inflationsrate: der Tarif des Jahres 2026 mit dem amtlichen Rechenbeispiel und dem, was die Anpassung gegen&uuml;ber 2025 bringt.</p>
+
   <div class="calc" id="calc">
   <form id="calcform" autocomplete="off">
     <div class="calc-grid">
-      <label>Steuerpflichtiges Einkommen (&euro;)
+      <label>Zu versteuerndes Einkommen (&euro;)
         <input type="number" id="zve" inputmode="decimal" min="0" step="500" value="40000">
       </label>
     </div>
     <button type="submit" class="calc-go">Steuer berechnen</button>
+    <div class="calc-steps">
+      <strong>Was der Tarif nicht ist</strong>
+      <ol>
+        <li>Er gilt auf das zu versteuernde Einkommen, nicht auf das Bruttogehalt</li>
+        <li>Sozialversicherung und die 132&nbsp;&euro; Werbungskostenpauschale sind vorher abgezogen</li>
+        <li>Absetzbetr&auml;ge wie der Verkehrsabsetzbetrag kommen erst von der fertigen Steuer ab</li>
+      </ol>
+    </div>
   </form>
-  <div id="out" class="calc-out single-col" hidden></div>
-  <p class="calc-hint">Tarifstufen 2026 nach § 33 EStG 1988, angepasst um zwei Drittel der Inflationsrate von 2,6 Prozent.</p>
+  <div id="out" class="calc-out" hidden></div>
+  <p class="calc-hint">Tarifstufen 2026 nach &sect;&nbsp;33 EStG 1988, angepasst um zwei Drittel der errechneten Inflationsrate von 2,6&nbsp;Prozent. Die Rechenwege sind gegen das amtliche Beispiel und den Brutto-Netto-Rechner des BMF gepr&uuml;ft.</p>
+  <p class="calc-hint"><strong>Vom Bruttogehalt ausgehen?</strong> Der <a href="https://paycheckbrief.github.io/at/nettolohn-rechner/">Nettolohn-Rechner</a> zieht Sozialversicherung, Werbungskostenpauschale und Verkehrsabsetzbetrag in der richtigen Reihenfolge ab.</p>
 </div>
+<style>
+#out td{white-space:nowrap}
+</style>
+
 <script>
-var RES='Ergebnis';
-(function(){
-  function eur(x){var p=x.toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return p[0]+','+p[1]+' \u20AC';}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
-  var UP=[13539,21992,36458,70365,104859,1000000,Infinity];
-  var RT=[0,20,30,40,48,50,55];
-  var f=document.getElementById('calcform'),out=document.getElementById('out');
-  function showErr(){
-    if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
-      if(inp){inp.classList.add('pb-invalid');inp.setAttribute('aria-invalid','true');}}
-    out.innerHTML='<p class="calc-error" role="alert" style="color:var(--err);font-weight:600;margin:8px 0">Geben Sie eine Zahl größer als null ein, um das Ergebnis zu sehen.</p>';
-    out.hidden=false;
-  }
-  function clearErr(){
-    if(document.querySelectorAll){var inps=document.querySelectorAll('#calcform input');
-      for(var i=0;i<inps.length;i++){inps[i].classList.remove('pb-invalid');inps[i].removeAttribute('aria-invalid');}}
+/* Austria 2026 gross to net, in cents.
+ *
+ * The same rules as scripts/at-engine/at_netto_2026.py, and tested against the
+ * same published figures by test_at_engine.js. Every amount is an integer number
+ * of cents so that a half cent rounds the way the official tables round it:
+ * 6.930 x 10,25 % = 710,325 appears as 710,33.
+ *
+ * Sources and read dates are in at/nettolohn-rechner/ and in the page's Quellen
+ * block. Nothing here is a guess; each constant is marked where it is set.
+ */
+(function (root) {
+  'use strict';
+
+  /* ROUND_HALF_UP on positive integers: n / d, rounded to the nearest whole. */
+  function div(n, d) {
+    return Math.floor((n + Math.floor(d / 2)) / d);
   }
 
+  /* cents x basis points, rounded to the cent. 387 bp = 3,87 %. */
+  function pct(cents, bp) {
+    return div(cents * bp, 10000);
+  }
+
+  var TARIFF = [
+    /* BMF Steuertarif 2026, confirmed by usp.gv.at Tarifstufen, both updated 2026-01-01 */
+    { upTo: 1353900, bp: 0 },
+    { upTo: 2199200, bp: 2000 },
+    { upTo: 3645800, bp: 3000 },
+    { upTo: 7036500, bp: 4000 },
+    { upTo: 10485900, bp: 4800 },
+    { upTo: 100000000, bp: 5000 },
+    { upTo: Infinity, bp: 5500 }
+  ];
+
+  var SV = {
+    /* Beitragsrechtliche Werte in der Sozialversicherung 2026, tables 1, 3 and 8d */
+    ceilingMonth: 693000,
+    ceilingSpecialYear: 1386000,
+    kvEmployee: 387,
+    kvEmployer: 378,
+    uvEmployer: 110,
+    pvEmployee: 1025,
+    pvEmployer: 1255,
+    avEmployee: 295,
+    avEmployer: 295,
+    iesgEmployer: 10,
+    akEmployee: 50,
+    wfEmployee: 50,
+    wfEmployer: 50,
+    wfVienna: 75,
+    /* section 2a AMPFG, employee unemployment share on low pay */
+    avTaper: [
+      { upTo: 222500, bp: 0 },
+      { upTo: 242700, bp: 100 },
+      { upTo: 263000, bp: 200 }
+    ]
+  };
+
+  var SZ = {
+    /* section 67 EStG 1988, BMF Steuerbuch 2026 pp. 66-67 */
+    free: 62000,
+    freigrenze: 261500,
+    brackets: [
+      { width: 2438000, bp: 600 },
+      { width: 2500000, bp: 2700 },
+      { width: 3333300, bp: 3575 }
+    ]
+  };
+
+  var VAB = 49600;      /* usp.gv.at Steuerabsetzbetraege 2026 */
+  var WK = 13200;       /* section 16 Abs 3 EStG, 132 a year */
+
+  function avRate(basis) {
+    for (var i = 0; i < SV.avTaper.length; i++) {
+      if (basis <= SV.avTaper[i].upTo) return SV.avTaper[i].bp;
+    }
+    return SV.avEmployee;
+  }
+
+  function tariff(cents) {
+    var tax = 0;
+    var lower = 0;
+    for (var i = 0; i < TARIFF.length; i++) {
+      var top = Math.min(cents, TARIFF[i].upTo);
+      if (top > lower) tax += pct(top - lower, TARIFF[i].bp);
+      lower = TARIFF[i].upTo;
+      if (cents <= TARIFF[i].upTo) break;
+    }
+    return tax;
+  }
+
+  function svMonth(grossCents, wien) {
+    var basis = Math.min(grossCents, SV.ceilingMonth);
+    var lines = {
+      kv: pct(basis, SV.kvEmployee),
+      pv: pct(basis, SV.pvEmployee),
+      av: pct(basis, avRate(basis)),
+      ak: pct(basis, SV.akEmployee),
+      wf: pct(basis, SV.wfEmployee)
+    };
+    var er = {
+      kv: pct(basis, SV.kvEmployer),
+      uv: pct(basis, SV.uvEmployer),
+      pv: pct(basis, SV.pvEmployer),
+      av: pct(basis, SV.avEmployer),
+      iesg: pct(basis, SV.iesgEmployer),
+      wf: pct(basis, SV.wfEmployer)
+    };
+    if (wien) {
+      /* Vienna's 1,5 % housing contribution has no published per-branch table,
+       * so the branch total is rounded once and the housing line takes the
+       * remainder, the way the ministry's calculator rounds it. */
+      var nominal = SV.kvEmployee + SV.pvEmployee + avRate(basis) + SV.akEmployee + SV.wfVienna;
+      var total = pct(basis, nominal);
+      lines.wf = total - (lines.kv + lines.pv + lines.av + lines.ak);
+      er.wf = total - (er.kv + er.uv + er.pv + er.av + er.iesg);
+    }
+    lines.total = lines.kv + lines.pv + lines.av + lines.ak + lines.wf;
+    er.total = er.kv + er.uv + er.pv + er.av + er.iesg + er.wf;
+    return { basis: basis, employee: lines, employer: er };
+  }
+
+  function szContributions(payments) {
+    var pool = SV.ceilingSpecialYear;
+    var out = [];
+    var basisTotal = 0;
+    var total = 0;
+    for (var i = 0; i < payments.length; i++) {
+      var pay = payments[i];
+      var basis = Math.min(pay, pool);
+      pool -= basis;
+      var bp = SV.kvEmployee + SV.pvEmployee + avRate(pay);
+      var amount = pct(basis, bp);
+      basisTotal += basis;
+      total += amount;
+      out.push({ basis: basis, bp: bp, amount: amount });
+    }
+    return { parts: out, basis: basisTotal, employee: total };
+  }
+
+  /* The bracket schedule, which keeps its place from one payment to the next:
+   * the 620 is used once, the bracket widths carry over, and each payment is
+   * rounded on its own, as payroll does. */
+  function bracketWalker() {
+    var free = SZ.free;
+    var index = 0;
+    var left = SZ.brackets[0].width;
+    return function (base) {
+      var rest = Math.max(0, base);
+      var tax = 0;
+      var above = 0;
+      if (free > 0) {
+        var take = Math.min(rest, free);
+        free -= take;
+        rest -= take;
+      }
+      while (rest > 0 && index < SZ.brackets.length) {
+        var bracket = SZ.brackets[index];
+        var part = Math.min(rest, left);
+        tax += div(part * bracket.bp, 10000);
+        left -= part;
+        rest -= part;
+        if (left <= 0) {
+          index += 1;
+          if (index < SZ.brackets.length) left = SZ.brackets[index].width;
+        }
+      }
+      if (rest > 0) above = rest;
+      return { tax: tax, above: above };
+    };
+  }
+
+  function netto(options) {
+    var opts = options || {};
+    var grossMonth = Math.round((opts.brutto || 0) * 100);
+    var months = opts.monate || 12;
+    var count = opts.sonderzahlungen === undefined ? 2 : opts.sonderzahlungen;
+    var wien = !!opts.wien;
+
+    var runningGross = grossMonth * months;
+    var svOne = svMonth(grossMonth, wien);
+    var svRunning = svOne.employee.total * months;
+
+    var payments = [];
+    for (var i = 0; i < count; i++) payments.push(grossMonth);
+    var szGross = grossMonth * count;
+
+    var jahressechstel = div(runningGross * 2, months);
+    var within = Math.min(szGross, jahressechstel);
+    var excess = szGross - within;
+
+    var szSv = szContributions(payments);
+    var remaining = within;
+    var withinParts = [];
+    var svParts = [];
+    for (var j = 0; j < payments.length; j++) {
+      var w = Math.min(payments[j], remaining);
+      remaining -= w;
+      withinParts.push(w);
+      svParts.push(szSv.parts[j].amount);
+    }
+
+    var bases = [];
+    var svWithin = 0;
+    var svExcess = 0;
+    for (var k = 0; k < payments.length; k++) {
+      if (payments[k] <= 0) { bases.push(0); continue; }
+      var share = withinParts[k] / payments[k];
+      var svW = Math.round(svParts[k] * share);
+      svWithin += svW;
+      svExcess += svParts[k] - svW;
+      bases.push(withinParts[k] - svW);
+    }
+
+    var taxParts = [];
+    var szTax = 0;
+    var unbracketed = 0;
+    if (within > 0 && within <= SZ.freigrenze) {
+      for (var m = 0; m < payments.length; m++) taxParts.push(0);
+    } else if (within > 0) {
+      var walk = bracketWalker();
+      for (var n = 0; n < bases.length; n++) {
+        var step = walk(bases[n]);
+        taxParts.push(step.tax);
+        szTax += step.tax;
+        unbracketed += step.above;
+      }
+    } else {
+      for (var q = 0; q < payments.length; q++) taxParts.push(0);
+    }
+
+    var wk = div(WK * months, 12);
+    var taxable = runningGross - svRunning - wk + (excess - svExcess) + unbracketed;
+    if (taxable < 0) taxable = 0;
+
+    var taxYear = tariff(taxable);
+    var afterVab = Math.max(0, taxYear - VAB);
+    var taxMonth = div(afterVab, 12);
+    var taxPayroll = taxMonth * months + szTax;
+
+    var totalGross = runningGross + szGross;
+    var totalSv = svRunning + szSv.employee;
+    var netYear = totalGross - totalSv - taxPayroll;
+
+    var perPayment = [];
+    for (var r = 0; r < payments.length; r++) {
+      perPayment.push({
+        gross: payments[r],
+        sv: svParts[r],
+        tax: taxParts[r],
+        net: payments[r] - svParts[r] - taxParts[r]
+      });
+    }
+
+    return {
+      bruttoJahr: totalGross,
+      bruttoMonat: grossMonth,
+      sonderzahlungen: count,
+      svJahr: totalSv,
+      svMonat: svOne.employee.total,
+      svDetail: svOne.employee,
+      svBasis: svOne.basis,
+      lohnsteuerJahr: taxPayroll,
+      lohnsteuerMonat: taxMonth,
+      steuerAufSonderzahlungen: szTax,
+      bemessungsgrundlage: taxable,
+      nettoJahr: netYear,
+      nettoMonat: months === 12 ? netYear / 12 : netYear / months,
+      nettoLaufendMonat: grossMonth - svOne.employee.total - taxMonth,
+      sonderzahlung: perPayment,
+      jahressechstel: jahressechstel,
+      freigrenze: SZ.freigrenze,
+      abgabenquote: totalGross > 0 ? (totalSv + taxPayroll) / totalGross : 0,
+      wien: wien
+    };
+  }
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { netto: netto, tariff: tariff, svMonth: svMonth };
+  } else {
+    root.atNetto = netto;
+    root.atTarif = tariff;
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+
+(function(){
+  function eur(cents){
+    var s=(cents/100).toFixed(2).split('.');
+    s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+    return s[0]+','+s[1]+'\u00a0\u20ac';
+  }
+  function pct(x){return (x*100).toFixed(1).replace('.',',')+'\u00a0%';}
+  function row(k,v,cls){return '<tr'+(cls?' class="'+cls+'"':'')+'><th>'+k+'</th><td>'+v+'</td></tr>';}
+  var UP=[1353900,2199200,3645800,7036500,10485900,100000000,Infinity];
+  var RT=[0,2000,3000,4000,4800,5000,5500];
+  var f=document.getElementById('calcform'),out=document.getElementById('out');
+  function clearErr(){
+    var inp=document.getElementById('zve');
+    inp.classList.remove('pb-invalid');inp.removeAttribute('aria-invalid');
+  }
   function run(ev){
-    if(ev) ev.preventDefault();
-    var x=parseFloat(document.getElementById('zve').value);
-    if(!isFinite(x)||x<=0){showErr();return;}
-    var t=0,lo=0,rows='';
+    if(ev)ev.preventDefault();
+    var raw=parseFloat(String(document.getElementById('zve').value).replace(',','.'));
+    if(!isFinite(raw)||raw<=0){
+      var inp=document.getElementById('zve');
+      inp.classList.add('pb-invalid');inp.setAttribute('aria-invalid','true');
+      out.innerHTML='<p class="calc-error" role="alert" style="color:var(--err);font-weight:600;margin:8px 0">Geben Sie einen Betrag gr\u00f6\u00dfer als null ein.</p>';
+      out.hidden=false;return;
+    }
+    var cents=Math.round(raw*100);
+    var tax=atTarif(cents);
+    var h='<h2>Ergebnis</h2><div class="tablewrap"><table><tbody>';
+    var lo=0,marg=0;
     for(var i=0;i<UP.length;i++){
       var hi=UP[i];
-      if(x>lo){
-        var part=Math.min(x,hi)-lo, st=part*RT[i]/100;
-        t+=st;
-        rows+=row(part.toFixed(2).replace('.',',')+' \u20AC \u00d7 '+RT[i]+' %',eur(st));
+      if(cents>lo){
+        var part=Math.min(cents,hi)-lo;
+        var t=Math.floor((part*RT[i]+5000)/10000);
+        h+=row(eur(part)+' \u00d7 '+(RT[i]/100).toFixed(2).replace('.',',')+'&nbsp;%',eur(t));
+        marg=RT[i];
       }
-      lo=hi; if(x<=hi) break;
+      lo=hi;
+      if(cents<=hi)break;
     }
-    var h='<h2>'+RES+'</h2><div class="tablewrap"><table><tbody>';
-    h+=rows;
-    h+='<tr class="total"><th>Einkommensteuer</th><td>'+eur(t)+'</td></tr>';
-    h+=row('Durchschnittssteuersatz',(t/x*100).toFixed(2).replace('.',',')+' %');
-    var idx=0; while(idx<UP.length && x>UP[idx]) idx++;
-    h+=row('Grenzsteuersatz',RT[Math.min(idx,RT.length-1)]+' %');
+    h+=row('Einkommensteuer 2026',eur(tax),'total');
+    h+=row('Grenzsteuersatz',pct(marg/10000));
+    h+=row('Durchschnittssteuersatz',pct(tax/cents));
+    h+=row('F&uuml;r Dienstnehmer: minus Verkehrsabsetzbetrag 496&nbsp;&euro;',eur(Math.max(0,tax-49600)));
     h+='</tbody></table></div>';
     out.innerHTML=h;clearErr();out.hidden=false;
   }
   f.addEventListener('submit',run);
   f.addEventListener('input',function(){if(!out.hidden)run();});
+  run();
 })();
+
 </script>
 
-  <h2>Was der Rechner macht und was nicht</h2>
-  <p>Er baut die Einkommensteuer aus den amtlichen Tarifstufen 2026 auf, Stufe für Stufe, und zeigt jeden Teilschritt in Euro. Genau diese Methode verwendet auch das Finanzministerium in seinen Beispielen.</p>
-  <p>Er rechnet keine Absetzbeträge, keine Sonderausgaben und keine außergewöhnlichen Belastungen ein. Er ist damit eine Tarifsteuer, nicht die endgültige Einkommensteuer einer Veranlagung. Wer den Lohnzettel prüfen will, braucht zusätzlich die Absetzbeträge und die Sozialversicherungsbeiträge.</p>
+  <h2>Die Stufen 2026</h2>
+  <p>Der Tarif ist ein Stufentarif, kein Freibetrag mit einem Satz. Jede Stufe gilt nur f&uuml;r den Teil des Einkommens, der in sie f&auml;llt; die letzte Spalte zeigt, wie viel Steuer bis zur Obergrenze der Stufe zusammengekommen ist. Die letzte Stufe hat keine Obergrenze.</p>
+  <div class="tablewrap"><table data-stack><thead><tr><th>Stufe</th><th>Grenzsteuersatz</th><th>Steuer bis zur Obergrenze</th></tr></thead><tbody>
+<tr><td data-label="Stufe">0 bis 13.539 &euro;</td><td data-label="Grenzsteuersatz">0&nbsp;%</td><td data-label="Steuer bis zur Obergrenze">0,00 &euro;</td></tr>
+<tr><td data-label="Stufe">13.539 bis 21.992 &euro;</td><td data-label="Grenzsteuersatz">20&nbsp;%</td><td data-label="Steuer bis zur Obergrenze">1.690,60 &euro;</td></tr>
+<tr><td data-label="Stufe">21.992 bis 36.458 &euro;</td><td data-label="Grenzsteuersatz">30&nbsp;%</td><td data-label="Steuer bis zur Obergrenze">6.030,40 &euro;</td></tr>
+<tr><td data-label="Stufe">36.458 bis 70.365 &euro;</td><td data-label="Grenzsteuersatz">40&nbsp;%</td><td data-label="Steuer bis zur Obergrenze">19.593,20 &euro;</td></tr>
+<tr><td data-label="Stufe">70.365 bis 104.859 &euro;</td><td data-label="Grenzsteuersatz">48&nbsp;%</td><td data-label="Steuer bis zur Obergrenze">36.150,32 &euro;</td></tr>
+<tr><td data-label="Stufe">104.859 bis 1.000.000 &euro;</td><td data-label="Grenzsteuersatz">50&nbsp;%</td><td data-label="Steuer bis zur Obergrenze">483.720,82 &euro;</td></tr>
+<tr><td data-label="Stufe">1.000.000 bis darüber &euro;</td><td data-label="Grenzsteuersatz">55&nbsp;%</td><td data-label="Steuer bis zur Obergrenze">—</td></tr>
+</tbody></table></div>
+  <p>Die Grenzbetr&auml;ge sind 2026 um 1,7333&nbsp;Prozent h&ouml;her als 2025. Die Bundesregierung rechnet daf&uuml;r mit einer Inflationsrate von 2,6&nbsp;Prozent und passt die Stufen um zwei Drittel davon an; das ist die Regel gegen die kalte Progression, die seit 2023 jedes Jahr greift. Der Spitzensteuersatz von 55&nbsp;Prozent gilt nur f&uuml;r den Teil &uuml;ber einer Million Euro und ist bis 2029 befristet.</p>
 
-  <h2>Ein Beispiel, Stufe für Stufe</h2>
-  <p>Steuerpflichtiges Einkommen 40.000 Euro. Die erste Stufe bis 13.539 Euro wird mit 0 Prozent belastet, sie bringt 0 Euro. Die zweite Stufe reicht bis 21.992 Euro, also 8.453 Euro zu 20 Prozent, das sind 1.690,60 Euro. Die dritte Stufe reicht bis 36.458 Euro, also 14.466 Euro zu 30 Prozent, das sind 4.339,80 Euro. Die vierte Stufe deckt die restlichen 3.542 Euro zu 40 Prozent, das sind 1.416,80 Euro.</p>
-  <p>Zusammen ergibt das 7.447,20 Euro Einkommensteuer. Der Durchschnittssteuersatz liegt bei 18,6 Prozent, der Grenzsteuersatz bei 40 Prozent. Diese beiden Zahlen fallen weit auseinander, und genau das führt bei Lohnerhöhungen zu falschen Erwartungen.</p>
-
-  <h2>Warum die Stufen jedes Jahr steigen</h2>
-  <p>Österreich passt die Tarifstufen seit 2023 jährlich um zwei Drittel der Inflationsrate an. Für 2026 wurde eine Inflationsrate von 2,6 Prozent errechnet, die Grenzbeträge stiegen daher um 1,7333 Prozent. Ohne diese Anpassung würde eine Lohnerhöhung, die nur die Teuerung ausgleicht, in eine höhere Stufe rutschen und real weniger Netto bringen.</p>
-  <p>Die Absetzbeträge werden im selben Rhythmus angepasst, ebenso die Einschleifgrenzen. Für 2026 betrifft das unter anderem den Alleinverdiener-, den Alleinerzieher- und den Unterhaltsabsetzbetrag sowie die Verkehrs- und Pensionistenabsetzbeträge.</p>
+  <h2>Das amtliche Beispiel: 40.000 Euro</h2>
+  <p>Die Tarifstufen-Seite der USP rechnet ein zu versteuerndes Einkommen von 40.000&nbsp;&euro; vor. Der Rechner hier kommt auf dieselben Zahlen, Stufe f&uuml;r Stufe:</p>
+  <div class="tablewrap"><table data-stack><thead><tr><th>Stufe</th><th>Steuer</th></tr></thead><tbody>
+<tr><td data-label="Stufe">13.539,00 &euro; &times; 0&nbsp;%</td><td data-label="Steuer">0,00 &euro;</td></tr>
+<tr><td data-label="Stufe">8.453,00 &euro; &times; 20&nbsp;%</td><td data-label="Steuer">1.690,60 &euro;</td></tr>
+<tr><td data-label="Stufe">14.466,00 &euro; &times; 30&nbsp;%</td><td data-label="Steuer">4.339,80 &euro;</td></tr>
+<tr><td data-label="Stufe">3.542,00 &euro; &times; 40&nbsp;%</td><td data-label="Steuer">1.416,80 &euro;</td></tr>
+<tr class="total"><td data-label="Summe"><strong>Einkommensteuer 2026</strong></td><td data-label="Steuer"><strong>7.447,20 &euro;</strong></td></tr>
+</tbody></table></div>
+  <p>Der Durchschnittssteuersatz liegt bei 18,6&nbsp;Prozent, obwohl der Grenzsteuersatz in der vierten Stufe 40&nbsp;Prozent betr&auml;gt. Der Unterschied zwischen den beiden Zahlen ist der h&auml;ufigste Grund, warum Menschen ihre Steuerlast falsch einsch&auml;tzen: Die 40&nbsp;Prozent gelten nur f&uuml;r den Teil &uuml;ber 36.458,00&nbsp;&euro;.</p>
 
   <h2>Wie aus dem Tarif die Lohnsteuer wird</h2>
-  <p>Der Tarif ist nur ein Baustein. Auf dem Lohnzettel wird zuerst die Sozialversicherung abgezogen, dann der Tarif auf den Rest angewendet, und erst danach kommen die Absetzbeträge, die die Steuer selbst verringern. Deshalb ist die Lohnsteuer eines Angestellten mit 40.000 Euro Brutto nicht identisch mit der Tarifsteuer auf 40.000 Euro Einkommen.</p>
-  <p>Bei der Veranlagung kommt die Steuer dann auf das gesamte Einkommen zur Anwendung, mit allen Einkunftsarten. Wer zusätzlich vermietet oder Kapitalerträge hat, rechnet diese Beträge mit demselben Tarif, soweit sie nicht einem Sondersteuersatz unterliegen.</p>
-  <p>Für die Planung ist der Grenzsteuersatz die wichtigere Zahl: Er sagt, was eine Gehaltserhöhung netto bringt. Der Durchschnittssteuersatz sagt dagegen, wie stark das Einkommen insgesamt belastet ist.</p>
+  <p>Bei einem Dienstverh&auml;ltnis steht der Tarif nicht am Anfang der Rechnung, sondern am Ende. Vorher passiert dreierlei.</p>
+  <p><strong>Erstens die Sozialversicherung.</strong> 18,07&nbsp;% des Bruttogehalts, h&ouml;chstens aber von der H&ouml;chstbeitragsgrundlage von 6.930,00&nbsp;&euro; im Monat. Diese Beitr&auml;ge mindern die Steuerbemessungsgrundlage.</p>
+  <p><strong>Zweitens die Werbungskostenpauschale.</strong> 132,00&nbsp;&euro; im Jahr werden jedem Dienstnehmer abgezogen, ohne Antrag.</p>
+  <p><strong>Drittens der Tarif</strong> auf das, was dann &uuml;brig bleibt.</p>
+  <p>Danach kommen die Absetzbetr&auml;ge von der fertigen Steuer ab, in erster Linie der Verkehrsabsetzbetrag von 496,00&nbsp;&euro;. Bei 3.000&nbsp;&euro; brutto im Monat bleiben nach Sozialversicherung und Pauschale 29.362,80&nbsp;&euro; zu versteuern, der Tarif darauf ist 3.901,84&nbsp;&euro;, und nach dem Verkehrsabsetzbetrag bleiben 283,82&nbsp;&euro; Lohnsteuer im Monat. Auf das laufende Gehalt f&auml;llt &uuml;berhaupt erst ab etwa 1.586&nbsp;&euro; brutto im Monat Lohnsteuer an, weil darunter der Tarif kleiner ist als der Absetzbetrag.</p>
+  <p>Der Zuschlag zum Verkehrsabsetzbetrag von 804,00&nbsp;&euro; taucht in dieser Rechnung nicht auf. Das USP schreibt, dass er nur im Rahmen der Veranlagung ber&uuml;cksichtigt wird; auf der monatlichen Abrechnung erscheint er nicht.</p>
 
-  <h2>Fünf häufige Fehler</h2>
-  <p><strong>1. Den Grenzsteuersatz auf das ganze Einkommen anwenden.</strong> Bei 40.000 Euro wären das 16.000 Euro statt 7.447,20 Euro.</p>
-  <p><strong>2. Die 55-Prozent-Stufe übersehen.</strong> Einkommensteile über einer Million Euro werden befristet bis 2029 mit 55 Prozent belastet.</p>
-  <p><strong>3. Steuerpflichtiges Einkommen mit Bruttolohn verwechseln.</strong> Zwischen beiden liegen Sozialversicherung und Abzüge.</p>
-  <p><strong>4. Die kalte Progression unterschätzen.</strong> Ohne jährliche Anpassung der Grenzbeträge würde jede Inflationsabgeltung zu einer höheren Steuerstufe führen.</p>
-  <p><strong>5. Absetzbeträge vergessen.</strong> Sie senken die Steuer direkt und nicht das Einkommen, und sie machen den Unterschied zwischen Tarifsteuer und tatsächlicher Steuerlast.</p>
+  <h2>Was die Anpassung gegen&uuml;ber 2025 bringt</h2>
+  <p>Dieselben Einkommen, einmal mit dem Tarif 2025 und einmal mit dem Tarif 2026 gerechnet. Die Ersparnis ist der Betrag, den die Anhebung der Grenzbetr&auml;ge wert ist.</p>
+  <div class="tablewrap"><table data-stack><thead><tr><th>Zu versteuerndes Einkommen</th><th>Steuer 2025</th><th>Steuer 2026</th><th>Weniger Steuer</th></tr></thead><tbody>
+<tr><td data-label="Zu versteuerndes Einkommen">20.000 &euro;</td><td data-label="Steuer 2025">1.338,40 &euro;</td><td data-label="Steuer 2026">1.292,20 &euro;</td><td data-label="Weniger Steuer">46,20 &euro;</td></tr>
+<tr><td data-label="Zu versteuerndes Einkommen">30.000 &euro;</td><td data-label="Steuer 2025">4.176,70 &euro;</td><td data-label="Steuer 2026">4.093,00 &euro;</td><td data-label="Weniger Steuer">83,70 &euro;</td></tr>
+<tr><td data-label="Zu versteuerndes Einkommen">40.000 &euro;</td><td data-label="Steuer 2025">7.593,10 &euro;</td><td data-label="Steuer 2026">7.447,20 &euro;</td><td data-label="Weniger Steuer">145,90 &euro;</td></tr>
+<tr><td data-label="Zu versteuerndes Einkommen">60.000 &euro;</td><td data-label="Steuer 2025">15.593,10 &euro;</td><td data-label="Steuer 2026">15.447,20 &euro;</td><td data-label="Weniger Steuer">145,90 &euro;</td></tr>
+<tr><td data-label="Zu versteuerndes Einkommen">90.000 &euro;</td><td data-label="Steuer 2025">29.259,82 &euro;</td><td data-label="Steuer 2026">29.018,00 &euro;</td><td data-label="Weniger Steuer">241,82 &euro;</td></tr>
+</tbody></table></div>
+  <p>Zwei Dinge fallen auf. Die Ersparnis ist in der Mitte am gr&ouml;&szlig;ten und w&auml;chst oben wieder, weil dort der Grenzsteuersatz h&ouml;her ist. Und sie ist nirgends proportional zum Einkommen: Wer wenig verdient, merkt die Anpassung am st&auml;rksten am Rand der n&auml;chsten Stufe, weil dort die ganze Verschiebung wirkt.</p>
+  <p>2025 war ein Ausnahmejahr: Die Inflationsrate wurde mit 5,0&nbsp;Prozent angenommen, und die ersten f&uuml;nf Stufen wurden um 3,8333&nbsp;Prozent angehoben, also st&auml;rker als die zwei Drittel. 2024 waren es 6,6&nbsp;Prozent, und die erste Stufe wurde zus&auml;tzlich um 9,6&nbsp;Prozent angehoben.</p>
 
-  <h2>Österreich und Deutschland im Vergleich</h2>
-  <p>Deutschland beginnt mit einem Grundfreibetrag von 12.348 Euro und arbeitet danach mit zwei Progressionszonen, in denen der Grenzsteuersatz gleitend steigt. Österreich arbeitet mit festen Stufen und festen Sätzen, was die Rechnung einfacher macht: Jede Stufe hat einen klaren Prozentsatz.</p>
-  <p>Ein weiterer Unterschied liegt in der Spitze. Deutschland endet bei 45 Prozent, Österreich geht bis 50 Prozent und befristet bis 2029 bis 55 Prozent für Einkommensteile über einer Million Euro. Dafür beginnt die österreichische Steuerpflicht später, nämlich erst bei 13.539 Euro statt bei 12.348 Euro.</p>
-  <p>Wer in beiden Ländern gearbeitet hat, sollte die Tarife nicht direkt nebeneinanderlegen: Die Sozialversicherungssysteme unterscheiden sich stärker als die Tarife, und das Netto hängt mehr von den Beiträgen ab als von ein bis zwei Prozentpunkten Steuer.</p>
+  <h2>Grenzsteuersatz und Durchschnittssteuersatz</h2>
+  <p>Der Grenzsteuersatz sagt, was der n&auml;chste Euro kostet. Der Durchschnittssteuersatz sagt, was das ganze Einkommen im Schnitt tr&auml;gt. F&uuml;r die Frage &bdquo;lohnt sich die Gehaltserh&ouml;hung&ldquo; ist der erste ma&szlig;geblich, f&uuml;r den Vergleich zweier Einkommen der zweite.</p>
+  <div class="tablewrap"><table data-stack><thead><tr><th>Zu versteuerndes Einkommen</th><th>Grenzsteuersatz</th><th>Durchschnittssteuersatz</th><th>Von 1.000 Euro mehr brutto bleiben</th></tr></thead><tbody>
+<tr><td data-label="Zu versteuerndes Einkommen">20.000 &euro;</td><td data-label="Grenzsteuersatz">20&nbsp;%</td><td data-label="Durchschnittssteuersatz">6,5&nbsp;%</td><td data-label="Von 1.000 Euro mehr brutto bleiben">800,00 &euro;</td></tr>
+<tr><td data-label="Zu versteuerndes Einkommen">30.000 &euro;</td><td data-label="Grenzsteuersatz">30&nbsp;%</td><td data-label="Durchschnittssteuersatz">13,6&nbsp;%</td><td data-label="Von 1.000 Euro mehr brutto bleiben">700,00 &euro;</td></tr>
+<tr><td data-label="Zu versteuerndes Einkommen">40.000 &euro;</td><td data-label="Grenzsteuersatz">40&nbsp;%</td><td data-label="Durchschnittssteuersatz">18,6&nbsp;%</td><td data-label="Von 1.000 Euro mehr brutto bleiben">600,00 &euro;</td></tr>
+<tr><td data-label="Zu versteuerndes Einkommen">60.000 &euro;</td><td data-label="Grenzsteuersatz">40&nbsp;%</td><td data-label="Durchschnittssteuersatz">25,8&nbsp;%</td><td data-label="Von 1.000 Euro mehr brutto bleiben">600,00 &euro;</td></tr>
+<tr><td data-label="Zu versteuerndes Einkommen">90.000 &euro;</td><td data-label="Grenzsteuersatz">48&nbsp;%</td><td data-label="Durchschnittssteuersatz">32,2&nbsp;%</td><td data-label="Von 1.000 Euro mehr brutto bleiben">520,00 &euro;</td></tr>
+<tr><td data-label="Zu versteuerndes Einkommen">150.000 &euro;</td><td data-label="Grenzsteuersatz">50&nbsp;%</td><td data-label="Durchschnittssteuersatz">39,2&nbsp;%</td><td data-label="Von 1.000 Euro mehr brutto bleiben">500,00 &euro;</td></tr>
+</tbody></table></div>
+  <p>Die letzte Spalte ist der Punkt, an dem die meisten Rechnungen scheitern: Von 1.000&nbsp;&euro; mehr brutto bleibt nicht der Grenzsteuersatz &uuml;brig, sondern der Grenzsteuersatz plus Sozialversicherung. Bei 60.000&nbsp;&euro; sind das 48&nbsp;Prozent Steuer und 18,07&nbsp;% Sozialversicherung, zusammen rund zwei Drittel. Wer eine Erh&ouml;hung verhandelt, sollte mit dem Nettobetrag rechnen, nicht mit dem Bruttobetrag.</p>
 
-  <h2>Häufige Fragen</h2>
-  <p><strong>Wie viele Tarifstufen gibt es?</strong> Sieben, von 0 Prozent bis 55 Prozent.</p>
-  <p><strong>Ab wann zahlt man Steuer?</strong> Erst über 13.539 Euro steuerpflichtigem Einkommen im Jahr.</p>
-  <p><strong>Gilt der Tarif auch für Selbständige?</strong> Ja, für den Gewinn aus selbständiger Arbeit gilt derselbe Tarif.</p>
-  <p><strong>Was ist der Unterschied zwischen Grenz- und Durchschnittssteuersatz?</strong> Der Grenzsteuersatz gilt für den nächsten Euro, der Durchschnittssteuersatz für das ganze Einkommen.</p>
-  <p><strong>Bleibt die 55-Prozent-Stufe dauerhaft?</strong> Nein, sie ist bis 2029 befristet, danach gilt wieder 50 Prozent.</p>
-  <p><strong>Wo finde ich die amtlichen Grenzbeträge?</strong> In der Tarifstufen-Übersicht der USP-Plattform und beim BMF, beide unten verlinkt.</p>
+  <h2>F&uuml;nf h&auml;ufige Fehler</h2>
+  <p><strong>1. Den Grenzsteuersatz auf das ganze Einkommen anwenden.</strong> Bei 60.000&nbsp;&euro; sind 48&nbsp;Prozent der Satz f&uuml;r den letzten Euro, nicht f&uuml;r alle. Die tats&auml;chliche Last liegt bei 25,7&nbsp;Prozent.</p>
+  <p><strong>2. Den Tarif auf das Bruttogehalt anwenden.</strong> Die Sozialversicherung und die 132,00&nbsp;&euro; Pauschale kommen vorher weg. Bei 3.000&nbsp;&euro; brutto sind das 6.505,20&nbsp;&euro; im Jahr.</p>
+  <p><strong>3. Absetzbetr&auml;ge von der Bemessungsgrundlage abziehen.</strong> Der Verkehrsabsetzbetrag mindert die Steuer, nicht das Einkommen. Das ist ein Unterschied von 20 bis 55 Cent je Euro Absetzbetrag.</p>
+  <p><strong>4. Die Befristung des Spitzensteuersatzes &uuml;bersehen.</strong> Die 55&nbsp;Prozent gelten bis 2029, danach wieder 50&nbsp;Prozent.</p>
+  <p><strong>5. Steuer und Sozialversicherung vermischen.</strong> Die Sozialversicherung ist proportional bis zur H&ouml;chstbeitragsgrundlage und danach gedeckelt, die Steuer steigt weiter. Bei hohen Einkommen sinkt die Abgabenquote deshalb.</p>
+
+  <h2>&Ouml;sterreich und Deutschland im Vergleich</h2>
+  <p>Deutschland beginnt 2026 mit einem Grundfreibetrag von 12.348,00&nbsp;&euro; und arbeitet danach mit zwei Progressionszonen, in denen der Grenzsteuersatz gleitend steigt. &Ouml;sterreich arbeitet mit festen Stufen und festen S&auml;tzen, was die Rechnung einfacher macht: Jede Stufe hat einen klaren Prozentsatz, und der &Uuml;bergang ist ein Sprung, kein Gleitpfad.</p>
+  <p>Auch an der Spitze unterscheiden sich die beiden: Deutschland endet bei 45&nbsp;Prozent, &Ouml;sterreich geht bis 50&nbsp;Prozent und bis 2029 bis 55&nbsp;Prozent f&uuml;r Einkommensteile &uuml;ber einer Million Euro. Daf&uuml;r beginnt die &ouml;sterreichische Steuerpflicht sp&auml;ter, bei 13.539,00&nbsp;&euro; statt bei 12.348,00&nbsp;&euro;.</p>
+  <p>Wer in beiden L&auml;ndern gearbeitet hat, sollte die Tarife nicht direkt nebeneinanderlegen: Die Sozialversicherungssysteme unterscheiden sich st&auml;rker als die Tarife, und das Netto h&auml;ngt mehr von den Beitr&auml;gen ab als von ein bis zwei Prozentpunkten Steuer.</p>
+
+  <h2>H&auml;ufige Fragen</h2>
+  <p><strong>Wie hoch ist die Einkommensteuer bei 40.000 Euro?</strong> 7.447,20&nbsp;&euro;, so rechnet es auch die USP vor. Der Durchschnittssatz liegt bei 18,6&nbsp;Prozent.</p>
+  <p><strong>Wie hoch ist die Steuer bei 60.000 Euro?</strong> 15.447,20&nbsp;&euro; nach Tarif, Durchschnitt 25,7&nbsp;Prozent.</p>
+  <p><strong>Ab welchem Einkommen zahlt man Steuer?</strong> Der Tarif beginnt bei 13.539,00&nbsp;&euro; zu versteuerndem Einkommen. Bei Dienstnehmern kommt der Verkehrsabsetzbetrag dazu, deshalb f&auml;llt Lohnsteuer erst ab etwa 1.586&nbsp;&euro; brutto im Monat an.</p>
+  <p><strong>Was ist der Grenzsteuersatz bei 3.000 Euro brutto?</strong> 30&nbsp;Prozent, weil das zu versteuernde Einkommen nach Sozialversicherung und Pauschale bei 29.362,80&nbsp;&euro; liegt.</p>
+  <p><strong>Warum steigen die Stufen jedes Jahr?</strong> Wegen der kalten Progression: Steigt das Einkommen nur mit der Inflation, w&uuml;rde es ohne Anpassung in h&ouml;here Stufen rutschen, obwohl die Kaufkraft gleich bleibt. Seit 2023 werden die Grenzbetr&auml;ge j&auml;hrlich um zwei Drittel der Inflationsrate angehoben.</p>
+  <p><strong>Gilt der Tarif auch f&uuml;r Selbst&auml;ndige?</strong> Ja, der Tarif nach &sect;&nbsp;33 EStG gilt f&uuml;r alle Einkunftsarten. Was sich unterscheidet, sind die Absetzbetr&auml;ge und Pauschalen: Selbst&auml;ndige ziehen Betriebsausgaben ab und haben keinen Verkehrsabsetzbetrag in dieser Form.</p>
+  <p><strong>Zahlt man auf das 13. und 14. Gehalt den Tarif?</strong> Nein. Sonderzahlungen werden innerhalb des Jahressechstels mit festen S&auml;tzen besteuert, beginnend mit 620&nbsp;&euro; steuerfrei und dann sechs Prozent. Erst was dar&uuml;ber hinausgeht, f&auml;llt in den Tarif. Der <a href="https://paycheckbrief.github.io/at/nettolohn-rechner/">Nettolohn-Rechner</a> zeigt beide Wege getrennt.</p>
+  <p><strong>Wo pr&uuml;fe ich das Ergebnis?</strong> Mit dem Brutto-Netto-Rechner des BMF f&uuml;r Dienstnehmer und mit der Einkommensteuertabelle f&uuml;r Selbst&auml;ndige.</p>
 
   <h2>Weiterrechnen</h2>
-  <p>Vom Bruttolohn zum Netto: <a href="https://paycheckbrief.github.io/at/nettolohn-rechner/">Nettolohn-Rechner Österreich</a>. Die Beiträge im Detail: <a href="https://paycheckbrief.github.io/at/sozialversicherung-2026/">Sozialversicherung 2026</a>. Zum Vergleich mit Deutschland: <a href="https://paycheckbrief.github.io/de/einkommensteuer-tarif-2026/">Einkommensteuertarif Deutschland</a>.</p>
+  <p>Vom Bruttogehalt zum Netto: <a href="https://paycheckbrief.github.io/at/nettolohn-rechner/">Nettolohn-Rechner &Ouml;sterreich</a>. Die Beitr&auml;ge im Detail: <a href="https://paycheckbrief.github.io/at/sozialversicherung-2026/">Sozialversicherung 2026</a>. Der Vergleich mit Deutschland: <a href="https://paycheckbrief.github.io/de/nettolohn-rechner/">Nettolohn-Rechner Deutschland</a>.</p>
+  </div>
 </section>
 <section id="sources" class="page">
   <div class="wrap">
     <h2>Quellen</h2>
-    <p>Tarifstufen 2026 und Berechnungsbeispiel: <a href="https://www.usp.gv.at/themen/steuern-finanzen/einkommensteuer-ueberblick/weitere-informationen-est/tarifstufen.html" rel="nofollow noopener" target="_blank">USP, Tarifstufen</a>. Steuertarif und Absetzbeträge: <a href="https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/steuertarif-steuerabsetzbetraege.html" rel="nofollow noopener" target="_blank">BMF, Steuertarif</a>. Geprüft am 10. Dezember 2026.</p>
+    <p>Tarifstufen 2026 mit Grenzbetr&auml;gen, dem amtlichen Rechenbeispiel und den Werten f&uuml;r 2025: <a href="https://www.usp.gv.at/themen/steuern-finanzen/einkommensteuer-ueberblick/weitere-informationen-est/tarifstufen.html" rel="nofollow noopener" target="_blank">USP, Tarifstufen</a>, Stand 1.&nbsp;J&auml;nner 2026. Dieselben Stufen und die Anpassung um zwei Drittel der Inflationsrate: <a href="https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/steuertarif-steuerabsetzbetraege.html" rel="nofollow noopener" target="_blank">BMF, Steuertarif</a>. Absetzbetr&auml;ge 2026, darunter der Verkehrsabsetzbetrag und der nur in der Veranlagung zu ber&uuml;cksichtigende Zuschlag: <a href="https://www.usp.gv.at/themen/steuern-finanzen/einkommensteuer-ueberblick/weitere-informationen-est/steuerabsetzbetraege.html" rel="nofollow noopener" target="_blank">USP, Steuerabsetzbetr&auml;ge</a>. Beitragss&auml;tze und H&ouml;chstbeitragsgrundlage: <a href="https://www.sozialversicherung.at/cdscontent/load?contentid=10008.806858" rel="nofollow noopener" target="_blank">Beitragsrechtliche Werte in der Sozialversicherung 2026</a>. Rechtsgrundlage des Tarifs: &sect;&nbsp;33 EStG 1988. Der deutsche Grundfreibetrag 2026 von 12.348,00&nbsp;&euro;: <a href="https://www.bundesfinanzministerium.de/Content/DE/Standardartikel/Themen/Steuern/das-aendert-sich-2026.html" rel="nofollow noopener" target="_blank">BMF Deutschland, Die wichtigsten steuerlichen &Auml;nderungen 2026</a>. Alle Seiten gelesen am 11. Dezember 2026; die Rechenwege sind gegen das amtliche Beispiel und den <a href="https://www.bmf.gv.at/brutto-netto-rechner" rel="nofollow noopener" target="_blank">Brutto-Netto-Rechner des BMF</a> f&uuml;r 2026 gepr&uuml;ft.</p>
+    <p class="reviewed">Gepr&uuml;ft im Dezember 2026. Alle Betr&auml;ge gelten f&uuml;r das Kalenderjahr 2026. Der Tarif wird auf das zu versteuernde Einkommen angewendet, nicht auf das Bruttogehalt; die Beispiele nennen deshalb immer, welche Gr&ouml;&szlig;e gemeint ist. Das ist eine allgemeine Information und keine Steuerberatung.</p>
   </div>
 </section>
 
