@@ -1799,6 +1799,14 @@
      ]
     },
     {
+     "url": "https://paycheckbrief.github.io/calculators/rsu-vesting-calculator/",
+     "title": "RSU vesting calculator",
+     "desc": "Work out what an RSU vest is worth, what the employer withholds at 22% plus FICA, how many shares sell to cover it, and the gap between that withholding and the tax your marginal rate says you owe.",
+     "topics": [
+      "retirement"
+     ]
+    },
+    {
      "url": "https://paycheckbrief.github.io/calculators/social-security-calculator/",
      "title": "Social Security benefit",
      "desc": "Estimate your Social Security retirement benefit from your average indexed monthly earnings and the age you claim.",
@@ -1810,14 +1818,6 @@
      "url": "https://paycheckbrief.github.io/calculators/stock-options-calculator/",
      "title": "Stock options calculator",
      "desc": "Work out what exercising your stock options costs, what the tax is at exercise, and what is left if you sell, for incentive and non-qualified options, including the AMT exposure on an ISO you hold.",
-     "topics": [
-      "retirement"
-     ]
-    },
-    {
-     "url": "https://paycheckbrief.github.io/calculators/rsu-vesting-calculator/",
-     "title": "RSU vesting calculator",
-     "desc": "Work out what an RSU vest is worth, what the employer withholds at 22% plus FICA, how many shares sell to cover it, and the gap between that withholding and the tax your marginal rate says you owe.",
      "topics": [
       "retirement"
      ]
