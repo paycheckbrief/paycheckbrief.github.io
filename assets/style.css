@@ -884,3 +884,8 @@ main [id],main h2,main h3{scroll-margin-top:84px}
 .pf-status{margin:.5rem 0 0;font-size:.95rem;color:var(--ink-2)}
 .pf-reset{margin-left:.5rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:.25rem .7rem;font:inherit;font-size:.85rem;cursor:pointer}
 .pf-reset:hover{border-color:var(--ink-3)}
+
+/* an icon inside a sentence is an icon, not an illustration: without a size an
+   inline svg takes its default 300x150 box and fills half the screen */
+.hero-links svg, p a svg, .lede a svg, .sub a svg{width:1.15em;height:1.15em;vertical-align:-.18em;margin-right:.18em;flex:0 0 auto}
+.hero-links a{display:inline-flex;align-items:center;gap:.15em}
