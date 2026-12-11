@@ -1,12 +1,12 @@
 {
  "generated": "2026-12-11",
- "total": 203,
+ "total": 200,
  "groups": [
   {
    "id": "salary",
    "name": "Salary & net pay",
    "path": "calculators/salary/",
-   "count": 66,
+   "count": 64,
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/paycheck-calculator/",
@@ -32,11 +32,6 @@
      "url": "https://paycheckbrief.github.io/local-tax/philadelphia-wage-tax-calculator/",
      "title": "Philadelphia Wage Tax Calculator: Resident and Non-Resident",
      "desc": "See what the Philadelphia wage tax leaves of a paycheck: 3.735% for residents, 3.425% for non-residents, on top of Pennsylvania and federal tax."
-    },
-    {
-     "url": "https://paycheckbrief.github.io/budgeting-systems/",
-     "title": "Budgeting systems: the guides",
-     "desc": "Envelopes, sinking funds and the systems people actually keep running past month three."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/budget-calculator/",
@@ -77,11 +72,6 @@
      "url": "https://paycheckbrief.github.io/calculators/net-to-gross-calculator/",
      "title": "Net to gross",
      "desc": "Work backwards from the take-home pay you need to the salary that produces it, after federal income tax, FICA and state tax."
-    },
-    {
-     "url": "https://paycheckbrief.github.io/paycheck/",
-     "title": "Paycheck and cash flow: the guides",
-     "desc": "How to run a budget when money arrives weekly, every two weeks, or twice a month."
     },
     {
      "url": "https://paycheckbrief.github.io/",
@@ -362,6 +352,16 @@
      "url": "https://paycheckbrief.github.io/australia-paycheck-calculator/",
      "title": "Take-home pay (US)",
      "desc": "Work out Australian take-home pay for 2026-27: resident income tax by bracket at 15%, 30%, 37% and 45%, the 2% Medicare levy, and the net weekly."
+    }
+   ],
+   "guides": [
+    {
+     "url": "https://paycheckbrief.github.io/paycheck/",
+     "title": "Paycheck and cash flow: the guides"
+    },
+    {
+     "url": "https://paycheckbrief.github.io/budgeting-systems/",
+     "title": "Budgeting systems: the guides"
     }
    ]
   },
@@ -754,7 +754,8 @@
      "desc": "Municipal tax at an average of 32.38%, the 20% state tax above 643,000 kronor, the job tax credit and the marginal rate.",
      "native": "Skattesatser i Sverige 2026"
     }
-   ]
+   ],
+   "guides": []
   },
   {
    "id": "time",
@@ -812,7 +813,8 @@
      "title": "Overnight shift",
      "desc": "Add up a night shift that runs past midnight: paid hours after breaks, the split at midnight for daily overtime states, and the weekly 40-hour test."
     }
-   ]
+   ],
+   "guides": []
   },
   {
    "id": "loans",
@@ -938,7 +940,8 @@
      "desc": "The 7% registration duty, the Beellegen Akt credit, the monthly payment and the debt-to-income ratio for a purchase in Luxembourg.",
      "native": "Calculateur d'achat immobilier au Luxembourg"
     }
-   ]
+   ],
+   "guides": []
   },
   {
    "id": "retirement",
@@ -1012,7 +1015,8 @@
      "title": "Old-age pension calculator (Luxembourg)",
      "desc": "How the CNAP works out a Luxembourg old-age pension: the flat and proportional increases, and the reference amount."
     }
-   ]
+   ],
+   "guides": []
   },
   {
    "id": "savings",
@@ -1086,13 +1090,14 @@
      "desc": "How savings grow with monthly payments and compound interest, and what the return comes to after tax.",
      "native": "Calculateur d&rsquo;int&eacute;r&ecirc;ts d&rsquo;&eacute;pargne"
     }
-   ]
+   ],
+   "guides": []
   },
   {
    "id": "fees",
    "name": "Fees & platform costs",
    "path": "calculators/fees-platform-costs/",
-   "count": 5,
+   "count": 4,
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/calculators/etsy-fee-calculator/",
@@ -1113,11 +1118,12 @@
      "url": "https://paycheckbrief.github.io/calculators/platform-fee-comparison/",
      "title": "Platform fee comparison",
      "desc": "Put one sale amount against PayPal, Stripe, Etsy and Square, see the fee, what you keep and the effective rate on each, and the monthly gap at your volume."
-    },
+    }
+   ],
+   "guides": [
     {
      "url": "https://paycheckbrief.github.io/fees-and-banks/",
-     "title": "Fees and banks: the guides",
-     "desc": "The small charges that leak money every month, and how to stop them."
+     "title": "Fees and banks: the guides"
     }
    ]
   },
@@ -1147,7 +1153,8 @@
      "title": "Due date",
      "desc": "Estimate your due date from the first day of your last menstrual period and your cycle length, with your gestational age today and the trimester dates."
     }
-   ]
+   ],
+   "guides": []
   }
  ]
 }

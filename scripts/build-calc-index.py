@@ -79,6 +79,11 @@ PRIORITY = {
 }
 LABELS = json.loads(io.open(os.path.join(ROOT, "data/calculator-labels.json"), encoding="utf-8").read())
 NATIVE = re.compile(r'<span class="card-native">(.*?)</span>', re.S)
+# Cards that point at a guide section rather than a calculator. They stay
+# on the page, under a Guides line, but they are not counted as calculators.
+GUIDE_ROOTS = ("paycheck", "budgeting-systems", "fees-and-banks", "debt", "insurance",
+               "money-law", "deductions-and-your-employer", "insurance-and-paycheck")
+GUIDES = {}
 
 
 def split_country(url):
@@ -165,6 +170,10 @@ def render_group(gid, items):
                      % COUNTRY_NAME.get(cc, cc.upper()))
         out.append(card(c, native))
     out.append('</div>\n')
+    gl = GUIDES.get(gid) or []
+    if gl:
+        out.append('<p class="groupguides">Guides for this group: %s</p>\n'
+                   % " \u00b7 ".join('<a href="%s">%s</a>' % (u, t) for u, t in gl))
     return "".join(out)
 
 CARD = re.compile(r'<a class="card" href="([^"]+)"><h3>(.*?)</h3><p>(.*?)</p></a>', re.S)
@@ -227,10 +236,15 @@ for gid, name, path in GROUPS:
         raise SystemExit("no cards found on " + path)
     seen = set()
     items = []
+    guides = []
     for url, title, desc in cards:
         if url in seen:
             continue
         seen.add(url)
+        root = url.replace(BASE + "/", "").split("/")[0]
+        if root in GUIDE_ROOTS and not url.replace(BASE + "/", "").startswith("calculators/"):
+            guides.append((url, clean(NATIVE.sub("", title))))
+            continue
         native = NATIVE.search(title)
         native = clean(native.group(1)) if native else None
         title_clean = clean(NATIVE.sub("", title))
@@ -255,9 +269,12 @@ for gid, name, path in GROUPS:
             item["native"] = native
         items.append(item)
     manifest["groups"].append({"id": gid, "name": clean(name), "path": path,
-                               "count": len(items), "calculators": items})
+                               "count": len(items), "calculators": items,
+                               "guides": [{"url": u, "title": t} for u, t in guides]})
     manifest["total"] += len(items)
 
+for g in manifest["groups"]:
+    GUIDES[g["id"]] = [(x["url"], x["title"]) for x in g.get("guides", [])]
 counts = {g["id"]: g["count"] for g in manifest["groups"]}
 by_path = {g["path"]: g["count"] for g in manifest["groups"]}
 total = manifest["total"]
