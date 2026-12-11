@@ -68,7 +68,7 @@
     {
      "url": "https://paycheckbrief.github.io/calculators/employer-payroll-cost-calculator/",
      "title": "Employer Payroll Cost Calculator",
-     "desc": "Gross wage plus employer Social Security, Medicare, FUTA, state unemployment tax and workers&#x27; compensation: the full cost of one employee for 2026.",
+     "desc": "Gross wage plus employer Social Security, Medicare, FUTA, state unemployment tax and workers&#x27. Compensation: the full cost of one employee for 2026.",
      "topics": [
       "salary"
      ]
@@ -108,7 +108,7 @@
     {
      "url": "https://paycheckbrief.github.io/calculators/net-to-gross-calculator/",
      "title": "Net to gross pay (the salary behind a take-home figure)",
-     "desc": "Work backwards from the take-home pay you need to the salary that produces it, after federal income tax, FICA and state tax.",
+     "desc": "Work backwards from your take-home pay you need to the salary that produces it, after federal income tax, FICA and state tax.",
      "topics": [
       "salary",
       "tax"
@@ -116,7 +116,7 @@
     },
     {
      "url": "https://paycheckbrief.github.io/",
-     "title": "Paycheck Brief — money systems for weekly and biweekly pay",
+     "title": "Paycheck Brief. Money systems for weekly and biweekly pay",
      "desc": "Practical, tested guides for budgeting on a weekly or biweekly paycheck: mapping bills to paydays, envelopes without…",
      "topics": [
       "salary"
@@ -133,7 +133,7 @@
     {
      "url": "https://paycheckbrief.github.io/calculators/salary-calculator/",
      "title": "Salary calculator",
-     "desc": "Enter a gross salary and see federal income tax, Social Security, Medicare and state tax, the take-home figure, and what it is per month, per paycheck and per hour.",
+     "desc": "Enter a gross salary and see federal income tax, Social Security, Medicare and state tax, your take-home figure, and what it is per month, per paycheck and per hour.",
      "topics": [
       "salary"
      ]
@@ -863,7 +863,7 @@
     {
      "url": "https://paycheckbrief.github.io/local-tax/pennsylvania-local-earned-income-tax-calculator/",
      "title": "Pennsylvania Local Earned Income Tax Calculator: EIT and School",
-     "desc": "Pennsylvania charges local earned income tax on top of the 3.07% state rate. Enter your municipality and school district rates and see the paycheck that is.",
+     "desc": "Pennsylvania charges local earned income tax on top of the 3.07% state rate. Enter your municipality and school district rates and see your paycheck that is.",
      "topics": [
       "tax"
      ]
@@ -928,7 +928,7 @@
     {
      "url": "https://paycheckbrief.github.io/calculators/reverse-tax-calculator/",
      "title": "Reverse tax",
-     "desc": "Work back from the take-home pay you want to the gross salary that produces it, using the real 2026 and 2027 brackets, FICA and state tax.",
+     "desc": "Work back from your take-home pay you want to the gross salary that produces it, using the real 2026 and 2027 brackets, FICA and state tax.",
      "topics": [
       "tax"
      ]
@@ -1401,7 +1401,7 @@
     {
      "url": "https://paycheckbrief.github.io/calculators/salary-to-hourly-calculator/",
      "title": "Salary to hourly",
-     "desc": "Convert salary to hourly and hourly to salary in one calculator, with the 2,080-hour year explained and the take-home after federal, FICA and state tax.",
+     "desc": "Convert salary to hourly and hourly to salary in one calculator, with the 2,080-hour year explained and your take-home after federal, FICA and state tax.",
      "topics": [
       "time",
       "salary"
@@ -1410,7 +1410,7 @@
     {
      "url": "https://paycheckbrief.github.io/calculators/overtime-calculator/",
      "title": "Overtime",
-     "desc": "Overtime pay at 1.5 times your regular rate, the take-home after tax, and the 2026 deduction for qualified overtime explained with the IRS rules.",
+     "desc": "Overtime pay at 1.5 times your regular rate, your take-home after tax, and the 2026 deduction for qualified overtime explained with the IRS rules.",
      "topics": [
       "time",
       "salary"
