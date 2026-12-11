@@ -144,7 +144,7 @@ caption{caption-side:bottom;text-align:left;font-family:var(--sans);font-size:13
 .footer h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9aa0a6;margin:0 0 14px;font-weight:600}
 .footer a{color:#e7e3da;text-decoration:none;display:block;margin:0 0 9px}
 .footer a:hover{color:var(--green);text-decoration:underline}
-.footer .brand{color:var(--ink);font-size:19px;margin-bottom:12px;display:block}
+.footer .brand{color:#f2f6f4;font-size:19px;margin-bottom:12px;display:inline-flex;align-items:center;gap:9px;text-decoration:none}
 .footer .brand span{color:#c9a15e}
 .footer p{margin:0 0 10px;line-height:1.55;color:#b8b4ab}
 .footer .legal{border-top:1px solid #2b2f36;margin-top:34px;padding-top:22px;color:#9aa0a6;font-size:13px;display:flex;gap:18px;flex-wrap:wrap}
