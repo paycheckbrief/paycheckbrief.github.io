@@ -1,20 +1,19 @@
 {
  "generated": "2026-12-11",
- "total": 217,
+ "total": 218,
  "groups": [
   {
    "id": "salary",
    "name": "Salary & net pay",
    "path": "calculators/salary/",
-   "count": 68,
+   "count": 69,
    "calculators": [
     {
-     "url": "https://paycheckbrief.github.io/nl/loonheffing-2026/",
-     "title": "Loonheffing 2026 (Netherlands)",
-     "desc": "Schijven 35,75 / 37,56 / 49,50 procent, algemene heffingskorting en arbeidskorting 2026.",
+     "url": "https://paycheckbrief.github.io/calculators/salary-calculator/",
+     "title": "Salary calculator",
+     "desc": "Enter a gross salary and see federal income tax, Social Security, Medicare and state tax, the take-home figure, and what it is per month, per paycheck and per hour.",
      "topics": [
-      "salary",
-      "tax"
+      "salary"
      ]
     },
     {
@@ -288,6 +287,15 @@
      "desc": "Holiday pay at 8% of salary and what is left of it after tax, with the 2026 brackets and credits.",
      "topics": [
       "salary"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/nl/loonheffing-2026/",
+     "title": "Loonheffing 2026 (Netherlands)",
+     "desc": "Schijven 35,75 / 37,56 / 49,50 procent, algemene heffingskorting en arbeidskorting 2026.",
+     "topics": [
+      "salary",
+      "tax"
      ]
     },
     {
