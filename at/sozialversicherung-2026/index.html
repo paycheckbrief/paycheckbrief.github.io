@@ -275,6 +275,32 @@
     };
   }
 
+  // Commuter allowance. The amounts are the ones printed on the BMF page; the
+  // page shows them without a year, so they are carried as published (see
+  // params-2026.json, pendlerpauschale.year_status).
+  var PENDLER_KLEIN = [[2000, 4000, 5800], [4000, 6000, 11300], [6000, null, 16800]];
+  var PENDLER_GROSS = [[200, 2000, 3100], [2000, 4000, 12300], [4000, 6000, 21400], [6000, null, 30600]];
+  var PENDLEREURO_PER_KM = 600;
+  var VAB_RAISED = 85300, VAB_RAISED_FROM = 1506900, VAB_RAISED_TO = 1605600;
+
+  function pendlerPauschale(km, gross) {
+    var cents = Math.round(km * 100);
+    var bands = gross ? PENDLER_GROSS : PENDLER_KLEIN;
+    for (var i = 0; i < bands.length; i++) {
+      var low = bands[i][0], high = bands[i][1], amount = bands[i][2];
+      var inside = i === 0 ? cents >= low : cents > low;
+      if (inside && (high === null || cents <= high)) return amount;
+    }
+    return 0;
+  }
+
+  function raisedVab(taxable) {
+    if (taxable <= VAB_RAISED_FROM) return VAB_RAISED;
+    if (taxable >= VAB_RAISED_TO) return VAB;
+    var share = (taxable - VAB_RAISED_FROM) / (VAB_RAISED_TO - VAB_RAISED_FROM);
+    return Math.round(VAB_RAISED - (VAB_RAISED - VAB) * share);
+  }
+
   function netto(options) {
     var opts = options || {};
     var grossMonth = Math.round((opts.brutto || 0) * 100);
@@ -338,8 +364,20 @@
     var taxable = runningGross - svRunning - wk + (excess - svExcess) + unbracketed;
     if (taxable < 0) taxable = 0;
 
+    // the commuter allowance: a deduction, a credit, and the raised
+    // Verkehrsabsetzbetrag that an entitlement unlocks
+    var ppMonth = 0, peYear = 0, vab = VAB;
+    if (opts.pendlerKm !== undefined && opts.pendlerKm !== null) {
+      ppMonth = pendlerPauschale(opts.pendlerKm, !!opts.pendlerGross);
+      if (ppMonth > 0) {
+        peYear = Math.round(opts.pendlerKm * PENDLEREURO_PER_KM);
+        taxable = Math.max(0, taxable - ppMonth * 12);
+        vab = raisedVab(taxable);
+      }
+    }
+
     var taxYear = tariff(taxable);
-    var afterVab = Math.max(0, taxYear - VAB);
+    var afterVab = Math.max(0, taxYear - vab - peYear);
     var taxMonth = div(afterVab, 12);
     var taxPayroll = taxMonth * months + szTax;
 
@@ -376,17 +414,20 @@
       jahressechstel: jahressechstel,
       freigrenze: SZ.freigrenze,
       abgabenquote: totalGross > 0 ? (totalSv + taxPayroll) / totalGross : 0,
-      wien: wien
+      wien: wien,
+      pendlerPauschaleMonat: ppMonth,
+      pendlerPauschaleJahr: ppMonth * 12,
+      pendlereuro: peYear,
+      verkehrsabsetzbetrag: vab
     };
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { netto: netto, tariff: tariff, svMonth: svMonth };
+    module.exports = { netto: netto, tariff: tariff, svMonth: svMonth, pendlerPauschale: pendlerPauschale };
   } else {
     root.atNetto = netto;
     root.atTarif = tariff;
-    root.atSvMonth = svMonth;
-    root.atSzSv = szContributions;
+    root.atPendlerPauschale = pendlerPauschale;
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
@@ -437,7 +478,9 @@
   }
   f.addEventListener('submit',run);
   f.addEventListener('input',function(){if(!out.hidden)run();});
-  run();
+  // No result until the reader presses the button: the rule is that no figure
+  // appears before it is asked for.
+
 })();
 
 </script>
@@ -527,7 +570,6 @@
   </div>
 </section>
 
-<!-- countrylink:start --><p class="onward-next countryback">Country: <a href="https://paycheckbrief.github.io/at"><img class="flag" src="/assets/flags/at.svg" alt="" width="18" height="13" loading="lazy"> Austria</a></p>
 <!-- onward:start -->
 <section class="related-onward"><h2>More salary & net pay calculators</h2><div class="onward-list"><a href="https://paycheckbrief.github.io/paycheck-calculator/"><strong>Take-home pay after tax (US)</strong><span>Work out what your paycheck leaves after federal income tax, Social Security and Medicare. 2026 rates, every f</span></a><a href="https://paycheckbrief.github.io/net-pay-by-state-calculator/"><strong>Net pay in all 50 states</strong><span>See what the same salary leaves in every state. Enter a salary, a filing status and children, and compare take</span></a><a href="https://paycheckbrief.github.io/calculators/cost-of-living-calculator/"><strong>Cost of living calculator</strong><span>Pick two US places and a salary and see the equivalent salary and the difference, using the Bureau of Economic</span></a><a href="https://paycheckbrief.github.io/local-tax/new-york-city-paycheck-calculator/"><strong>New York City Paycheck Calculator: City, State and Federal Tax</strong><span>Work out what a New York City paycheck leaves after federal tax, New York State tax, the New York City residen</span></a><a href="https://paycheckbrief.github.io/local-tax/philadelphia-wage-tax-calculator/"><strong>Philadelphia Wage Tax Calculator: Resident and Non-Resident</strong><span>See what the Philadelphia wage tax leaves of a paycheck: 3.735% for residents, 3.425% for non-residents, on to</span></a><a href="https://paycheckbrief.github.io/calculators/budget-calculator/"><strong>Monthly budget</strong><span>Add your monthly take-home income and your main expenses to see what is left, the share spent on needs, wants </span></a></div><p class="onward-next">Next: <a href="https://paycheckbrief.github.io/calculators/salary/">all 66 salary & net pay calculators</a>, with the rules each one runs on.</p></section>
 <!-- onward:end -->

@@ -184,7 +184,9 @@ UI_JS = """
   }
   f.addEventListener('submit',run);
   f.addEventListener('input',function(){if(!out.hidden)run();});
-  run();
+  // No result until the reader presses the button: the rule is that no figure
+  // appears before it is asked for.
+
 })();
 """
 
