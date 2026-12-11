@@ -2092,14 +2092,6 @@
      ]
     },
     {
-     "url": "https://paycheckbrief.github.io/calculators/deductible-vs-premium-calculator/",
-     "title": "Deductible vs premium",
-     "desc": "Compare two health plans over a year: premiums, deductibles and out-of-pocket maximums, and the amount of care at which the cheaper plan changes.",
-     "topics": [
-      "health"
-     ]
-    },
-    {
      "url": "https://paycheckbrief.github.io/calculators/calorie-calculator/",
      "title": "Daily calorie needs",
      "desc": "Estimate the calories you burn each day from age, sex, height, weight and activity with the Mifflin-St Jeor equation, plus a daily target for a weight goal.",
@@ -2122,6 +2114,14 @@
      "topics": [
       "health",
       "time"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/calculators/deductible-vs-premium-calculator/",
+     "title": "Deductible vs premium",
+     "desc": "Compare two health plans over a year: premiums, deductibles and out-of-pocket maximums, and the amount of care at which the cheaper plan changes.",
+     "topics": [
+      "health"
      ]
     }
    ],

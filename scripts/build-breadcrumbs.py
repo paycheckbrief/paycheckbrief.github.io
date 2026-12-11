@@ -65,10 +65,9 @@ def trail(rel, html):
     crumbs = [('Home', BASE + '/')]
     if first == 'calculators':
         crumbs.append(('Calculators', BASE + '/calculators/'))
-        if len(parts) > 1:
-            group = groups().get(parts[1])
-            if group:
-                crumbs.append((group[0], BASE + '/calculators/%s/' % parts[1]))
+        g = group_of_url().get(rel)
+        if g:
+            crumbs.append((g[0], BASE + '/calculators/%s/' % g[1]))
     elif first == 'local-tax':
         crumbs.append(('Calculators', BASE + '/calculators/'))
         crumbs.append(('Local tax', BASE + '/local-tax/'))
@@ -88,6 +87,19 @@ def trail(rel, html):
         crumbs.append((first.replace('-', ' ').capitalize(), BASE + '/%s/' % first))
     crumbs.append((label_for(rel, html), None))
     return crumbs
+
+
+def group_of_url():
+    path = os.path.join(ROOT, 'data/calculators.json')
+    out = {}
+    if os.path.isfile(path):
+        data = json.load(io.open(path, encoding='utf-8'))
+        for g in data.get('groups', []):
+            slug = g['path'].strip('/').split('/')[-1]
+            for c in g.get('calculators', []):
+                rel = c['url'].replace(BASE + '/', '').strip('/')
+                out[rel + '/index.html'] = (re.sub(r'&amp;', '&', g['name']), slug)
+    return out
 
 
 def groups():
@@ -135,7 +147,9 @@ def main():
         if m:
             have += 1
             current = m.group(0)
-            if 'aria-current="page"' not in current or len(re.findall(r'<a ', current)) < 1:
+            # an icon inside a crumb link has no size of its own and renders huge,
+            # which breaks the trail across the page; the trail is text only
+            if current != new:
                 html = html[:m.start()] + new + html[m.end():]
                 fixed += 1
                 io.open(p, 'w', encoding='utf-8').write(html)
