@@ -13,6 +13,7 @@ import glob
 import io
 import os
 import re
+from textutil import shorten
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://paycheckbrief.github.io"
@@ -35,7 +36,7 @@ def entries(pattern, strip):
             t = t.replace(a, b)
         d = re.search(r'<meta name="description" content="([^"]*)"', h)
         slug = p.split('/')[-2]
-        out.append({'slug': slug, 'title': t.strip(), 'desc': clean(d.group(1))[:150] if d else '',
+        out.append({'slug': slug, 'title': t.strip(), 'desc': shorten(clean(d.group(1)), 150) if d else '',
                     'url': '%s/%s/' % (BASE, os.path.dirname(p))})
     return out
 

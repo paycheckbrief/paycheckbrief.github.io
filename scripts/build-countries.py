@@ -94,11 +94,14 @@ for cc, groups in sorted(by_country.items()):
             label = re.sub(r"\s*\|.*$", "", re.sub(r"<[^>]+>", "", t.group(1))).strip() if t else slug
             label = re.sub(r"\s*(Income Tax|Paycheck|Tax|Calculator|20\d\d).*$", "", label).strip() or slug
             opts.append('<option value="%s/%s/">%s</option>' % (BASE, purl.rstrip("/") + "/" + slug, label))
-        parts.append('<div class="regionpick"><label for="region-%s">%s</label>'
-                     '<select id="region-%s" onchange="if(this.value)location.href=this.value">'
-                     '<option value="">Choose</option>%s</select>'
-                     '<p class="calc-hint">%s</p></div>'
-                     % (cc, plabel, cc, "".join(opts), pnote))
+        # the US hub carries its own picker at the top of the page; a second one
+        # on the same page is a trap, and one of the two ends up dead
+        if cc != 'us':
+            parts.append('<div class="regionpick"><label for="region-%s">%s</label>'
+                         '<select id="region-%s" onchange="if(this.value)location.href=this.value">'
+                         '<option value="">Choose</option>%s</select>'
+                         '<p class="calc-hint">%s</p></div>'
+                         % (cc, plabel, cc, "".join(opts), pnote))
     parts.append('<p class="calc-note">%d calculators in %d topics on this site for %s.</p>'
                  % (total, len(groups), name))
     for gid in [g["id"] for g in manifest["groups"] if g["id"] in groups]:

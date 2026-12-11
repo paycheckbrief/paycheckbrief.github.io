@@ -15,6 +15,7 @@ import io
 import json
 import os
 import re
+from textutil import shorten
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://paycheckbrief.github.io"
@@ -80,7 +81,7 @@ for g in manifest["groups"]:
             picks = others[:BLOCK]
         rows = "".join(
             '<a href="%s"><strong>%s</strong><span>%s</span></a>'
-            % (x["url"], x["title"], x["desc"][:110]) for x in picks)
+            % (x["url"], x["title"], shorten(x["desc"], 110)) for x in picks)
         hub = BASE + "/" + g["path"]
         block = (START + '\n<section class="related-onward">'
                  '<h2>More %s calculators</h2>'

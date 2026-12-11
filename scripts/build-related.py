@@ -13,6 +13,7 @@ import io
 import json
 import os
 import re
+from textutil import shorten
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://paycheckbrief.github.io"
@@ -91,7 +92,7 @@ def pick(cards, url, group, country):
 def render(chosen):
     items = ''.join(
         '<a href="%s"><h3>%s</h3><p>%s</p><div class="meta">Calculator</div></a>'
-        % (c['url'], c['title'], c['desc'][:180]) for c in chosen)
+        % (c['url'], c['title'], shorten(c['desc'], 180)) for c in chosen)
     return ('<section class="related"><div class="wrap"><h2>Related calculators</h2>'
             '<div class="list">%s</div></div></section>\n' % items)
 
@@ -132,7 +133,7 @@ def main():
             if not extra:
                 continue
             add = ''.join('<a href="%s"><h3>%s</h3><p>%s</p><div class="meta">Calculator</div></a>'
-                          % (c['url'], c['title'], c['desc'][:180]) for c in extra)
+                          % (c['url'], c['title'], shorten(c['desc'], 180)) for c in extra)
             cut = m0.end() + stop
             html = html[:cut] + add + html[cut:]
             io.open(p, 'w', encoding='utf-8').write(html)

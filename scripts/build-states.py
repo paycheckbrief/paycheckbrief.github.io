@@ -14,6 +14,7 @@ import glob
 import io
 import os
 import re
+from textutil import shorten
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://paycheckbrief.github.io"
@@ -51,7 +52,7 @@ for p in sorted(glob.glob(os.path.join(ROOT, "us/states/*/index.html"))):
     d = re.search(r'<meta name="description" content="([^"]*)"', h)
     title = clean(t.group(1)).split(" | ")[0] if t else slug
     title = re.sub(r"\s*20\d\d.*$", "", title).strip() or title
-    desc = clean(d.group(1))[:150] if d else ""
+    desc = shorten(clean(d.group(1)), 150) if d else ""
     states.append({"slug": slug, "title": title, "desc": desc,
                    "url": "%s/us/states/%s/" % (BASE, slug)})
 states.sort(key=lambda s: (rank(s["slug"]), s["title"]))

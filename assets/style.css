@@ -192,6 +192,21 @@ caption{caption-side:bottom;text-align:left;font-family:var(--sans);font-size:13
 
 /* overflow hardening */
 html,body{max-width:100%;overflow-x:clip}
+/* a phone's text-size setting scales text without widening the layout, so every
+   box has to be able to shrink and every long word has to be able to break */
+*{min-width:0}
+img,svg,video,canvas,iframe{max-width:100%;height:auto}
+select,input,textarea,button{max-width:100%}
+.brand{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.msearchbtn{flex:0 0 auto}
+.navbtn{flex:0 0 auto;white-space:nowrap}
+.body p,.body li,.body h2,.body h3,.body h4,.body td,.body th,.body blockquote,
+.card p,.cc-name,.answer p,.lede,.byline,.crumbs,.calc-note,.sourceline,
+h1,h2,h3,p,li,td,th,figcaption,summary{overflow-wrap:break-word;word-break:normal}
+@media (max-width:700px){
+  .count{white-space:normal}
+  .body,.body p,.body li{max-width:100%}
+}
 .body{min-width:0}
 .article-grid{grid-template-columns:minmax(0,1fr) 248px}
 .tablewrap{max-width:100%}
@@ -217,7 +232,7 @@ html,body{max-width:100%;overflow-x:clip}
 .navtoggle{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .navbtn{display:none}
 @media (max-width:1100px){
-  .masthead .bar{flex-wrap:nowrap;align-items:center;gap:12px;min-height:60px;padding:10px 18px;position:relative}
+  .masthead .bar{flex-wrap:wrap;align-items:center;gap:8px 10px;min-height:60px;padding:10px 18px;position:relative;max-width:100%}
   .masthead .bar .brand{order:0;font-size:19px}
   .navbtn{
     display:inline-flex;align-items:center;gap:8px;margin-left:auto;cursor:pointer;

@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""No card description may end mid-word.
+
+A card whose text was cut by a character slice ends in the middle of a word
+("the Texas Constitutio"). This repairs any card paragraph that ends without
+terminal punctuation: it cuts at the last word boundary and adds an ellipsis.
+It also fails the build if anything is still cut.
+"""
+import glob
+import io
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CARD = re.compile(r'(<a class="card"[^>]*>.*?<p[^>]*>)(.*?)(</p>)', re.S)
+TERMINAL = ('.', '!', '?', '…', ':', ')')
+
+
+def repair(text):
+    text = text.strip()
+    if not text or text.endswith(TERMINAL):
+        return text, False
+    cut = text.rstrip(' ,;:-')
+    if ' ' in cut:
+        cut = cut[:cut.rfind(' ')].rstrip(' ,;:-')
+    return cut + '…', True
+
+
+def main(fix):
+    changed = 0
+    bad = []
+    for p in sorted(glob.glob(os.path.join(ROOT, '**/index.html'), recursive=True)):
+        rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
+        if rel.startswith('assets/'):
+            continue
+        html = io.open(p, encoding='utf-8').read()
+        out = []
+        pos = 0
+        for m in CARD.finditer(html):
+            new, did = repair(m.group(2))
+            if did:
+                changed += 1
+                if not fix:
+                    bad.append((rel, m.group(2)[-40:]))
+                out.append(html[pos:m.start(2)])
+                out.append(new)
+                pos = m.end(2)
+        if out:
+            out.append(html[pos:])
+            if fix:
+                io.open(p, 'w', encoding='utf-8').write(''.join(out))
+    if fix:
+        print('card descriptions cut mid-word, repaired: %d' % changed)
+        return 0
+    for rel, tail in bad[:20]:
+        print('  CUT  %-46s ...%s' % (rel[:46], tail))
+    print('card descriptions ending mid-word: %d' % len(bad))
+    return 1 if bad else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main('--fix' in sys.argv))

@@ -18,6 +18,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import pb_shell  # noqa: E402
+from textutil import shorten
 
 BASE = "https://paycheckbrief.github.io"
 START = "<!-- search:start -->"
@@ -119,7 +120,7 @@ for p in sorted(glob.glob(os.path.join(ROOT, "**/index.html"), recursive=True)):
     main = re.search(r"<main.*?</main>", h, re.S)
     text = clean(main.group(0) if main else h)[:6000].lower()
     entries.append({"c": category(rel), "u": url, "t": title.split(" — ")[0].split(" | ")[0][:90],
-                    "h": head[:90], "d": meta(h, "description")[:180],
+                    "h": head[:90], "d": shorten(meta(h, "description"), 180),
                     "k": " ".join(keywords), "x": text})
 
 INDEX_JSON = json.dumps(entries, ensure_ascii=False, separators=(",", ":"))
