@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 209,
+ "total": 210,
  "groups": [
   {
    "id": "salary",
@@ -919,6 +919,11 @@
      "desc": "Add up your monthly debt payments and divide by gross monthly income to get your debt-to-income ratio."
     },
     {
+     "url": "https://paycheckbrief.github.io/calculators/closing-costs-calculator/",
+     "title": "Closing costs calculator",
+     "desc": "Add up the lines on your Loan Estimate with the down payment: lender fees, third-party fees, prepaid interest and escrow, and the cash you need on closing day."
+    },
+    {
      "url": "https://paycheckbrief.github.io/calculators/heloc-calculator/",
      "title": "HELOC",
      "desc": "Work out the equity line available against your home at a given loan-to-value limit, the interest-only payment during the draw."
@@ -952,11 +957,6 @@
      "url": "https://paycheckbrief.github.io/calculators/rent-vs-buy-calculator/",
      "title": "Rent or buy calculator",
      "desc": "Compare renting and buying with the same starting cash: what each costs a month, what the house is worth when you sell, and which leaves you with more after the years you actually stay."
-    },
-    {
-     "url": "https://paycheckbrief.github.io/calculators/closing-costs-calculator/",
-     "title": "Closing costs calculator",
-     "desc": "Add up the lines on your Loan Estimate with the down payment: lender fees, third-party fees, prepaid interest and escrow, and the cash you need on closing day."
     },
     {
      "url": "https://paycheckbrief.github.io/uk/mortgage-calculator/",
@@ -1073,8 +1073,13 @@
    "id": "savings",
    "name": "Interest & savings",
    "path": "calculators/interest-savings/",
-   "count": 13,
+   "count": 14,
    "calculators": [
+    {
+     "url": "https://paycheckbrief.github.io/calculators/net-worth-calculator/",
+     "title": "Net worth calculator",
+     "desc": "Work out your net worth from your own figures, with the two numbers that matter alongside the total: how much of it is home equity, and whether your debts are bigger than your liquid assets."
+    },
     {
      "url": "https://paycheckbrief.github.io/calculators/compound-interest-calculator/",
      "title": "Compound interest calculator",
