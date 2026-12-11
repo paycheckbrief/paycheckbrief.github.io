@@ -100,11 +100,14 @@ def byline_above(html):
     """Rule 1: byline and date above the first paragraph, date in words."""
     body = STRIP_BLOCK.sub(' ', CRUMBS.sub(' ', html))
     b = BYLINE.search(body) or BYLINE_TEXT.search(clean(body))
-    first_p = None
-    for m in PARA.finditer(body):
-        if len(clean(m.group(1)).split()) >= 8:
-            first_p = m
-            break
+    # the first paragraph a reader meets: the lede where a page has one,
+    # otherwise the first body paragraph of real length
+    first_p = re.search(r'<p class="lede"[^>]*>', body)
+    if not first_p:
+        for m in PARA.finditer(body):
+            if len(clean(m.group(1)).split()) >= 8:
+                first_p = m
+                break
     if not b:
         return False, 'no byline with a date in words'
     if not first_p:
@@ -144,8 +147,8 @@ def article_pages():
     out = []
     for p in sorted(glob.glob(os.path.join(ROOT, '**/index.html'), recursive=True)):
         rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
-        if rel.startswith(('assets/', 'search/')):
-            continue
+        if rel.startswith(('assets/', 'search/')) or rel == 'index.html':
+            continue                      # the home page is not an article
         html = io.open(p, encoding='utf-8').read()
         if '<html' not in html:
             continue
