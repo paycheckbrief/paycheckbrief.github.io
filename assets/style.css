@@ -435,6 +435,16 @@ h3#general{margin-top:2.6rem;padding-top:1.4rem;border-top:1px solid var(--line)
 .calcchips{display:flex;flex-wrap:nowrap;gap:.4rem;overflow-x:auto;overflow-y:hidden;padding:.5rem 2px .35rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
 .chipbtn{flex:0 0 auto;scroll-snap-align:start}
 .calcchips::-webkit-scrollbar{display:none}
+.filterbox{margin:.6rem 0 0;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.filterbox>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.6rem;padding:.7rem .95rem;font-weight:600;font-size:.95rem}
+.filterbox>summary::-webkit-details-marker{display:none}
+.filterbox>summary::after{content:'\25be';margin-left:auto;color:var(--ink-3);font-size:.9rem}
+.filterbox[open]>summary{border-bottom:1px solid var(--line)}
+.fb-state{font-weight:500;font-size:.88rem;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fb-body{padding:0 .95rem .6rem}
+.see-all{margin:.6rem 0 0}
+.see-all a{font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
+body:not(.is-filtering) .calcgroup .calccards>.calc-card:nth-child(n+4){display:none}
 .calcchips + .calcchips{margin-top:.1rem}
 .chipbtn{white-space:nowrap;flex:0 0 auto;max-width:100%;overflow-wrap:normal;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.35rem .8rem;font:inherit;font-size:.9rem;cursor:pointer;color:var(--ink)}
 .chipbtn.is-on{background:var(--green);color:var(--on-accent);border-color:var(--green)}
