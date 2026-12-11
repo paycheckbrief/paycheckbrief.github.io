@@ -42,7 +42,7 @@ for slug, name in COUNTRIES:
     code = FLAG.get(slug, slug)
     href = BASE + PATH.get(slug, "/%s/" % slug)
     cells.append('<a class="navcard" href="%s"><img class="navflag" src="/assets/flags/%s.svg" alt="" '
-                 'width="18" height="13" loading="lazy" decoding="async"><span>%s</span></a>' % (href, code, name))
+                 'width="18" height="13"><span>%s</span></a>' % (href, code, name))
 GRID = ('<li class="navgrid-wrap"><div class="navgrid">\n        ' + "\n        ".join(cells) + '\n      </div></li>')
 EXPATS = ('<li><a class="navcard navcard-expats" href="%s/expats/">%s<span>Expats in Europe</span>'
           '<small>Which country taxes you, residence and treaties</small></a></li>' % (BASE, GLOBE))
