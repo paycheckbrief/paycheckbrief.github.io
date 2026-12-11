@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 205,
+ "total": 206,
  "groups": [
   {
    "id": "salary",
@@ -219,16 +219,16 @@
      "native": "Nettolohn-Rechner Österreich 2026"
     },
     {
-     "url": "https://paycheckbrief.github.io/at/sozialversicherung-2026/",
-     "title": "Social insurance rates (Austria)",
-     "desc": "Health, pension, unemployment, chamber and housing contributions, with the 6,930 ceiling and the low-income unemployment taper.",
-     "native": "Sozialversicherung Österreich 2026"
-    },
-    {
      "url": "https://paycheckbrief.github.io/at/svs-beitraege-2026/",
      "title": "Self-employed contributions (Austria)",
      "desc": "SVS contributions for 2026: pension 18.5%, health 6.8%, self-employed provision 1.53%, a fixed accident contribution, and the 160.80 minimum.",
      "native": "SVS-Beiträge Österreich 2026"
+    },
+    {
+     "url": "https://paycheckbrief.github.io/at/sozialversicherung-2026/",
+     "title": "Social insurance rates (Austria)",
+     "desc": "Health, pension, unemployment, chamber and housing contributions, with the 6,930 ceiling and the low-income unemployment taper.",
+     "native": "Sozialversicherung Österreich 2026"
     },
     {
      "url": "https://paycheckbrief.github.io/ch/nettolohn-rechner/",
@@ -387,8 +387,14 @@
    "id": "tax",
    "name": "Taxes",
    "path": "calculators/taxes/",
-   "count": 71,
+   "count": 72,
    "calculators": [
+    {
+     "url": "https://paycheckbrief.github.io/at/kapitalertragsteuer-2026/",
+     "title": "Capital gains tax (Austria)",
+     "desc": "The 27.5% on shares, funds and bonds, the 25% on savings and current account interest, no allowance, and what is left of the interest.",
+     "native": "Kapitalertragsteuer Österreich 2026"
+    },
     {
      "url": "https://paycheckbrief.github.io/at/pendlerpauschale-2026/",
      "title": "Commuter allowance (Austria)",

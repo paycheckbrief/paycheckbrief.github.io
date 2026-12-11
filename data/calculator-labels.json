@@ -443,5 +443,10 @@
     "title": "Self-employed contributions (Austria)",
     "desc": "SVS contributions for 2026: pension 18.5%, health 6.8%, self-employed provision 1.53%, a fixed accident contribution, and the 160.80 minimum.",
     "native": "SVS-Beiträge Österreich 2026"
+  },
+  "at/kapitalertragsteuer-2026/": {
+    "title": "Capital gains tax (Austria)",
+    "desc": "The 27.5% on shares, funds and bonds, the 25% on savings and current account interest, no allowance, and what is left of the interest.",
+    "native": "Kapitalertragsteuer Österreich 2026"
   }
 }
