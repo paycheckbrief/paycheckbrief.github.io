@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=20261213a">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=20261213b">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Cotisations salariales 2026", "url": "https://paycheckbrief.github.io/fr/cotisations-salariales/", "inLanguage": "fr", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -341,5 +341,36 @@ var RES='Vos cotisations';
   else { window.addEventListener('load',function(){ setTimeout(check,300); }); }
 })();
 </script>
+<script>/*pb-max-guard*/
+(function(){
+  var MSG='That figure is far above any real amount. Enter a number under 100,000,000.';
+  function show(calc){
+    var w=calc.querySelector('#c-note,.calc-error,.calc-warn,.calc-err,.calc-state-warn');
+    if(!w){w=document.createElement('p');w.className='calc-warn';
+      var b=calc.querySelector('.calc-go');
+      if(b&&b.parentNode){b.parentNode.insertBefore(w,b.nextSibling);}else{calc.appendChild(w);}}
+    w.textContent=MSG;w.hidden=false;
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t||!t.closest)return;
+    var b=t.closest('#c-go,#calc-go,.calc-go');
+    if(!b)return;
+    var calc=b.closest('.calc');
+    if(!calc)return;
+    var bad=null;
+    [].slice.call(calc.querySelectorAll('input[type=number]')).forEach(function(el){
+      if(el.offsetParent===null)return;
+      var v=parseFloat(el.value);
+      if(!isFinite(v))return;
+      if(Math.abs(v)>100000000){bad=el;}
+    });
+    if(bad){
+      e.preventDefault();e.stopImmediatePropagation();
+      bad.classList.add('pb-invalid');bad.setAttribute('aria-invalid','true');
+      show(calc);
+    }
+  },true);
+})();</script>
 </body>
 </html>

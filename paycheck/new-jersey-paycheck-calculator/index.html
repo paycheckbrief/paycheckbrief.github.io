@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=20261213a">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=20261213b">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "New Jersey Paycheck Calculator 2026: 1.4% to 10.75% and a $1,000 Exemption", "description": "New Jersey takes $1,767 on a $60,000 salary in 2026, leaving $48,623. The seven rates, the $1,000 exemption, and why a New Jersey paycheck is withheld $187 more.", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "author": {"@type": "Organization", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}, "publisher": {"@type": "Organization", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://paycheckbrief.github.io/paycheck/new-jersey-paycheck-calculator/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://paycheckbrief.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Paycheck & cash flow", "item": "https://paycheckbrief.github.io/paycheck/"}, {"@type": "ListItem", "position": 3, "name": "New Jersey Paycheck Calculator 2026: 1.4% to 10.75% and a $1,000 Exemption", "item": "https://paycheckbrief.github.io/paycheck/new-jersey-paycheck-calculator/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much New Jersey tax is owed on a $60,000 salary?", "acceptedAnswer": {"@type": "Answer", "text": "$1,767.25 for the year: $60,000 less the $1,000 personal exemption is $59,000, and 5.525% of that less $1,492.50 is the tax. Take-home is $48,623 a year, or $1,870.11 every two weeks. The paycheck is withheld about $1,954, so roughly $187 comes back at filing."}}, {"@type": "Question", "name": "What are the New Jersey income tax rates for 2026?", "acceptedAnswer": {"@type": "Answer", "text": "1.4%, 1.75%, 3.5%, 5.525%, 6.37%, 8.97% and 10.75%, with thresholds of $20,000, $35,000, $40,000, $75,000, $500,000 and $1,000,000 of taxable income for a single filer."}}, {"@type": "Question", "name": "What is the New Jersey personal exemption for 2026?", "acceptedAnswer": {"@type": "Answer", "text": "$1,000 for the taxpayer, $1,000 for a spouse and $1,000 for each dependant. New Jersey has no standard deduction."}}, {"@type": "Question", "name": "Why is my New Jersey withholding higher than the tax?", "acceptedAnswer": {"@type": "Answer", "text": "Because the withholding rate tables run from 1.5% to 11.8% while the tax schedule runs from 1.4% to 10.75%. At a $60,000 salary that is about $187 a year more than the return charges, refunded at filing."}}, {"@type": "Question", "name": "Does New Jersey have local income tax?", "acceptedAnswer": {"@type": "Answer", "text": "No. New Jersey has no city or county income tax on wages."}}]}</script>
@@ -591,6 +591,37 @@ setTimeout(function(){var o=document.getElementById('c-out')||document.getElemen
   else { window.addEventListener('load',function(){ setTimeout(check,300); }); }
 })();
 </script>
+<script>/*pb-max-guard*/
+(function(){
+  var MSG='That figure is far above any real amount. Enter a number under 100,000,000.';
+  function show(calc){
+    var w=calc.querySelector('#c-note,.calc-error,.calc-warn,.calc-err,.calc-state-warn');
+    if(!w){w=document.createElement('p');w.className='calc-warn';
+      var b=calc.querySelector('.calc-go');
+      if(b&&b.parentNode){b.parentNode.insertBefore(w,b.nextSibling);}else{calc.appendChild(w);}}
+    w.textContent=MSG;w.hidden=false;
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t||!t.closest)return;
+    var b=t.closest('#c-go,#calc-go,.calc-go');
+    if(!b)return;
+    var calc=b.closest('.calc');
+    if(!calc)return;
+    var bad=null;
+    [].slice.call(calc.querySelectorAll('input[type=number]')).forEach(function(el){
+      if(el.offsetParent===null)return;
+      var v=parseFloat(el.value);
+      if(!isFinite(v))return;
+      if(Math.abs(v)>100000000){bad=el;}
+    });
+    if(bad){
+      e.preventDefault();e.stopImmediatePropagation();
+      bad.classList.add('pb-invalid');bad.setAttribute('aria-invalid','true');
+      show(calc);
+    }
+  },true);
+})();</script>
 
 </body>
 </html>

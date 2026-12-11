@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=20261213a">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=20261213b">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Illinois Paycheck Calculator 2026: 4.95% Flat Tax", "description": "Illinois takes $2,825 on a $60,000 salary in 2026, leaving $47,565. The $2,925 exemption, four salaries, and the $250,000 cut-off on the allowance.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Organization", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}, "publisher": {"@type": "Organization", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://paycheckbrief.github.io/paycheck/illinois-paycheck-calculator/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://paycheckbrief.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Paycheck & cash flow", "item": "https://paycheckbrief.github.io/paycheck/"}, {"@type": "ListItem", "position": 3, "name": "Illinois Paycheck Calculator 2026: 4.95% Flat Tax", "item": "https://paycheckbrief.github.io/paycheck/illinois-paycheck-calculator/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much Illinois tax is owed on a $60,000 salary?", "acceptedAnswer": {"@type": "Answer", "text": "$2,825.21, which rounds to $2,825. Illinois subtracts a $2,925 exemption allowance, leaving $57,075, and 4.95% of that is $2,825.21."}}, {"@type": "Question", "name": "What is the Illinois income tax rate?", "acceptedAnswer": {"@type": "Answer", "text": "4.95% of net income, unchanged since July 1, 2017. It is a flat rate, so there are no brackets."}}, {"@type": "Question", "name": "Does Illinois have a standard deduction?", "acceptedAnswer": {"@type": "Answer", "text": "No. Illinois uses an exemption allowance instead: $2,925 for a single filer, $5,850 for a married couple filing jointly."}}, {"@type": "Question", "name": "When does the Illinois exemption allowance disappear?", "acceptedAnswer": {"@type": "Answer", "text": "When federal adjusted gross income is greater than $250,000 for a single filer or $500,000 filing jointly. The IL-1040 instructions say to enter zero on Line 10 in that case."}}, {"@type": "Question", "name": "Why does Illinois take more than Michigan at the same salary?", "acceptedAnswer": {"@type": "Answer", "text": "Illinois charges 4.95% and subtracts $2,925; Michigan charges 4.25% and subtracts $5,900. Both differences work against Illinois, which takes $526 more on $60,000."}}]}</script>
@@ -610,6 +610,37 @@ setTimeout(function(){var o=document.getElementById('c-out')||document.getElemen
   else { window.addEventListener('load',function(){ setTimeout(check,300); }); }
 })();
 </script>
+<script>/*pb-max-guard*/
+(function(){
+  var MSG='That figure is far above any real amount. Enter a number under 100,000,000.';
+  function show(calc){
+    var w=calc.querySelector('#c-note,.calc-error,.calc-warn,.calc-err,.calc-state-warn');
+    if(!w){w=document.createElement('p');w.className='calc-warn';
+      var b=calc.querySelector('.calc-go');
+      if(b&&b.parentNode){b.parentNode.insertBefore(w,b.nextSibling);}else{calc.appendChild(w);}}
+    w.textContent=MSG;w.hidden=false;
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t||!t.closest)return;
+    var b=t.closest('#c-go,#calc-go,.calc-go');
+    if(!b)return;
+    var calc=b.closest('.calc');
+    if(!calc)return;
+    var bad=null;
+    [].slice.call(calc.querySelectorAll('input[type=number]')).forEach(function(el){
+      if(el.offsetParent===null)return;
+      var v=parseFloat(el.value);
+      if(!isFinite(v))return;
+      if(Math.abs(v)>100000000){bad=el;}
+    });
+    if(bad){
+      e.preventDefault();e.stopImmediatePropagation();
+      bad.classList.add('pb-invalid');bad.setAttribute('aria-invalid','true');
+      show(calc);
+    }
+  },true);
+})();</script>
 
 </body>
 </html>

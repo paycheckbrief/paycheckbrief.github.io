@@ -102,8 +102,8 @@ return {hero:['Gross pay for the week',money(gross)],rows:rows};
     e.preventDefault();
     var bad=[],missing=[],v={},s={},range=[];
     SPEC.fields.forEach(function(f){var el=g(f.id);el.classList.remove('pb-invalid');var x=parseFloat(el.value);
-      if(isNaN(x)){bad.push(f.id);missing.push(f.label.toLowerCase());}
-      else if((f.min!==undefined&&x<f.min)||(f.max!==undefined&&x>f.max)){bad.push(f.id);range.push(f.label.toLowerCase()+' ('+(f.min!==undefined?f.min:'')+' to '+(f.max!==undefined?f.max:'')+')');}
+      if(isNaN(x)){bad.push(f.id);missing.push(f.label);}
+      else if((f.min!==undefined&&x<f.min)||(f.max!==undefined&&x>f.max)){bad.push(f.id);range.push(f.label+' ('+(f.min!==undefined?f.min:'')+' to '+(f.max!==undefined?f.max:'')+')');}
       v[f.k]=x;});
     SPEC.selects.forEach(function(f){s[f.k]=g(f.id).value;});
     var warn=g('c-note');

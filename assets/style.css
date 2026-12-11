@@ -430,7 +430,7 @@ h3#general{margin-top:2.6rem;padding-top:1.4rem;border-top:1px solid var(--line)
   .navsub a:hover{background:transparent;text-decoration:underline}
 }
 
-.calctools{position:static;z-index:6;background:var(--paper);padding:.5rem 0 .3rem;border-bottom:1px solid var(--line);margin-bottom:.4rem}
+.calctools{position:static;z-index:6;background:var(--paper);padding:.5rem 0 .1rem;border-bottom:0;margin-bottom:.2rem}
 .calcsearch{display:block;margin:0 0 .1rem}
 .calcsearch input{width:100%;padding:.7rem .9rem;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--card);color:var(--ink)}
 .calcsearch input:focus{outline:2px solid var(--green);outline-offset:1px}
@@ -745,3 +745,5 @@ input[type=checkbox],input[type=radio],progress{accent-color:var(--green)}
 .calc-empty .ce-sub{margin:0 0 10px;color:var(--ink-2);font-size:15px}
 .calc-empty .ce-links{margin:0;display:flex;flex-wrap:wrap;gap:8px 14px;font-size:15px}
 .calc-empty .ce-links a{font-weight:600}
+/* group hub: the longer explainer sits under the cards */
+.group-note{margin:18px 0 0;color:var(--ink-2);font-size:16.5px;line-height:1.62}
