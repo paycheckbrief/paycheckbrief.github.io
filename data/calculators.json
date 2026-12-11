@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 210,
+ "total": 211,
  "groups": [
   {
    "id": "salary",
@@ -998,8 +998,13 @@
    "id": "retirement",
    "name": "Retirement & benefits",
    "path": "calculators/retirement-benefits/",
-   "count": 13,
+   "count": 14,
    "calculators": [
+    {
+     "url": "https://paycheckbrief.github.io/calculators/health-plan-comparison-calculator/",
+     "title": "Health plan comparison calculator",
+     "desc": "Compare two health plans over a year: premiums, deductible, coinsurance, out-of-pocket maximum and employer HSA money, plus the level of care where the cheaper plan changes."
+    },
     {
      "url": "https://paycheckbrief.github.io/401k-calculator/",
      "title": "401(k) balance at retirement",
@@ -1076,11 +1081,6 @@
    "count": 14,
    "calculators": [
     {
-     "url": "https://paycheckbrief.github.io/calculators/net-worth-calculator/",
-     "title": "Net worth calculator",
-     "desc": "Work out your net worth from your own figures, with the two numbers that matter alongside the total: how much of it is home equity, and whether your debts are bigger than your liquid assets."
-    },
-    {
      "url": "https://paycheckbrief.github.io/calculators/compound-interest-calculator/",
      "title": "Compound interest calculator",
      "desc": "See what a starting amount and a monthly contribution grow to, with the interest earned, the effective yearly rate and a year-by-year table. No sign-up."
@@ -1119,6 +1119,11 @@
      "url": "https://paycheckbrief.github.io/calculators/future-value-calculator/",
      "title": "Future value",
      "desc": "See what a lump sum and a monthly contribution grow to over time at a given rate, with the amount you put in, the growth, and a year-by-year table."
+    },
+    {
+     "url": "https://paycheckbrief.github.io/calculators/net-worth-calculator/",
+     "title": "Net worth calculator",
+     "desc": "Work out your net worth from your own figures, with the two numbers that matter alongside the total: how much of it is home equity, and whether your debts are bigger than your liquid assets."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/present-value-calculator/",
