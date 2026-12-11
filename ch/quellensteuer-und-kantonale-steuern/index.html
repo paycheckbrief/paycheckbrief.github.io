@@ -37,7 +37,7 @@
     <a class="msearchbtn" href="/search/" aria-label="Search Paycheck Brief" title="Search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></a>
     <label class="navbtn" for="navtoggle">Menu <span aria-hidden="true">&#9776;</span></label>
     <nav class="nav" aria-label="Sections">
-      <form class="msearchrow" action="/search/" method="get" role="search"><input type="search" name="q" aria-label="Search the site" placeholder="Search 236 calculators and guides"><button type="submit">Search</button></form>
+      <form class="msearchrow" action="/search/" method="get" role="search"><input type="search" name="q" aria-label="Search the site" placeholder="Search 237 calculators and guides"><button type="submit">Search</button></form>
       <a href="https://paycheckbrief.github.io/calculators/all/"><svg class="navsec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 15h4"/></svg>All calculators</a>
       <a href="https://paycheckbrief.github.io/calculators/salary/"><svg class="navsec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>Take-home pay</a>
       <a href="https://paycheckbrief.github.io/calculators/taxes/"><svg class="navsec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>Taxes</a>
@@ -82,7 +82,44 @@
     </div>
   <p class="lede">There is no single Swiss net salary, because income tax is levied three times: by the confederation, by the canton and by the commune. Here is how the three fit together, and what withholding tax does differently if you are not a Swiss citizen with a settlement permit.</p>
 
-  <h2>Three taxes, three masters</h2>
+  <form class="calcform" id="qstform">
+  <label for="zve">Steuerbares Einkommen (CHF)</label>
+  <input id="zve" type="number" inputmode="decimal" min="0" step="1000" value="80000">
+  <label for="kanton">Kanton</label>
+  <select id="kanton"><option value="Zürich">Zürich</option><option value="Bern">Bern</option><option value="Luzern">Luzern</option><option value="Uri">Uri</option><option value="Schwyz">Schwyz</option><option value="Obwalden">Obwalden</option><option value="Nidwalden">Nidwalden</option><option value="Glarus">Glarus</option><option value="Freiburg">Freiburg</option><option value="Basel-Landschaft">Basel-Landschaft</option><option value="Schaffhausen">Schaffhausen</option><option value="Appenzell Ausserrhoden">Appenzell Ausserrhoden</option><option value="St. Gallen">St. Gallen</option><option value="Graubünden">Graubünden</option><option value="Aargau">Aargau</option><option value="Thurgau">Thurgau</option><option value="Tessin">Tessin</option><option value="Waadt">Waadt</option><option value="Wallis">Wallis</option><option value="Neuenburg">Neuenburg</option><option value="Genf">Genf</option><option value="Jura">Jura</option></select>
+  <button type="submit" id="qst-go">Steuerlast zeigen</button>
+  <p class="calc-hint">Bundessteuer nach dem Tarif 2026, danach Kantons- und Gemeindesteuer mit dem Steuerfuss des Hauptorts. F&uuml;r Basel-Stadt, Tessin, Waadt, Neuenburg und Genf fehlt in der Tabelle auf <a href="/ch/kantone/">den 26 Kantonen</a> einer der beiden Steuerf&uuml;sse; diese f&uuml;nf werden hier nicht angeboten, statt einen Wert zu sch&auml;tzen.</p>
+</form>
+<div id="qstout" class="calc-out"></div>
+<script>
+(function(){
+  var C=[["Zürich",95.0,119.0],["Bern",297.5,154.0],["Luzern",145.0,145.0],["Uri",100.0,95.0],["Schwyz",110.0,175.0],["Obwalden",325.0,386.0],["Nidwalden",266.0,235.0],["Glarus",58.0,61.0],["Freiburg",96.0,80.0],["Basel-Landschaft",100.0,65.0],["Schaffhausen",76.0,83.0],["Appenzell Ausserrhoden",330.0,410.0],["St. Gallen",105.0,138.0],["Graubünden",92.0,88.0],["Aargau",103.0,96.0],["Thurgau",109.0,142.0],["Tessin",100.0,93.0],["Waadt",155.0,78.5],["Wallis",900.0,110.0],["Neuenburg",124.0,65.0],["Genf",48.5,45.5],["Jura",285.0,190.0]];
+  var BR=[[0,0,0],[18500,25.41,0.77],[33200,138.60,0.88],[43500,229.20,2.64],[58000,612.00,2.97],[76200,1152.50,5.94],[82100,1502.95,6.60],[108900,3271.75,8.80],[141500,6140.55,11.00],[185100,10936.55,13.20],[793900,91298.15,11.50]];
+  function bst(x){x=Math.max(0,x);var b=BR[0];for(var i=0;i<BR.length;i++){if(x>=BR[i][0])b=BR[i];else break;}return b[1]+(x-b[0])*b[2]/100;}
+  function chf(n){return n.toLocaleString("de-CH",{maximumFractionDigits:0})+" CHF";}
+  var f=document.getElementById("qstform"),out=document.getElementById("qstout");
+  function run(e){
+    if(e) e.preventDefault();
+    var z=parseFloat(document.getElementById("zve").value);
+    var name=document.getElementById("kanton").value;
+    var row=null; for(var i=0;i<C.length;i++){ if(C[i][0]===name){ row=C[i]; break; } }
+    if(!isFinite(z)||z<=0||!row){ out.innerHTML='<p class="calc-error" role="alert">Geben Sie ein Einkommen über null ein.</p>'; return; }
+    var bund=bst(z), kant=bund*row[1]/100, gem=bund*row[2]/100, tot=bund+kant+gem;
+    out.innerHTML='<h2>Ergebnis</h2><div class="tablewrap"><table><tbody>'+
+      '<tr><th>Steuerbares Einkommen</th><td>'+chf(z)+'</td></tr>'+
+      '<tr><th>Direkte Bundessteuer</th><td>'+chf(bund)+'</td></tr>'+
+      '<tr><th>Kantonssteuer ('+row[1]+' % Steuerfuss)</th><td>'+chf(kant)+'</td></tr>'+
+      '<tr><th>Gemeindesteuer ('+row[2]+' % Steuerfuss)</th><td>'+chf(gem)+'</td></tr>'+
+      '<tr class="total"><th>Zusammen, '+name+'</th><td>'+chf(tot)+'</td></tr>'+
+      '<tr><th>Durchschnittssatz auf das Einkommen</th><td>'+(tot/z*100).toFixed(2)+' %</td></tr>'+
+      '</tbody></table></div>'+
+      '<p class="calc-note">Das ist die ordentliche Steuer auf einem steuerbaren Einkommen, nicht der Quellensteuertarif. Wer der Quellensteuer unterliegt, wird nach dem Tarif seines Kantons abgezogen, und dieser Tarif ist ein anderer; die Zahlen hier zeigen, was Kanton und Gemeinde auf den Bundesbetrag aufschlagen, und nicht den Abzug auf der Lohnabrechnung.</p>';
+  }
+  f.addEventListener("submit",run);
+  f.addEventListener("input",function(){ if(out.innerHTML) run(); });
+})();
+</script>
+<h2>Three taxes, three masters</h2>
   <p>Income tax in Switzerland is collected three times over. The confederation has one tariff for the whole country. Each canton has its own tariff. Each commune then adds a percentage on top of the cantonal tax, and that percentage is the <em>Steuerfuss</em>.</p>
   <p>The consequence: two people on the same salary in the same situation pay different amounts, purely because they live in different communes. The gap can run to several thousand francs a year. The direct federal tax is usually the smallest of the three.</p>
 
