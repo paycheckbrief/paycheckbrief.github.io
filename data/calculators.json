@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 218,
+ "total": 219,
  "groups": [
   {
    "id": "salary",
@@ -8,14 +8,6 @@
    "path": "calculators/salary/",
    "count": 69,
    "calculators": [
-    {
-     "url": "https://paycheckbrief.github.io/calculators/salary-calculator/",
-     "title": "Salary calculator",
-     "desc": "Enter a gross salary and see federal income tax, Social Security, Medicare and state tax, the take-home figure, and what it is per month, per paycheck and per hour.",
-     "topics": [
-      "salary"
-     ]
-    },
     {
      "url": "https://paycheckbrief.github.io/paycheck-calculator/",
      "title": "Take-home pay after tax (US)",
@@ -134,6 +126,14 @@
      "url": "https://paycheckbrief.github.io/calculators/pto-payout-calculator/",
      "title": "PTO Payout Calculator: What Unused Time Off Is Worth",
      "desc": "Work out what unused PTO is worth when you leave a job: gross payout, the 22% supplemental withholding, FICA and an estimate of your state tax.",
+     "topics": [
+      "salary"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/calculators/salary-calculator/",
+     "title": "Salary calculator",
+     "desc": "Enter a gross salary and see federal income tax, Social Security, Medicare and state tax, the take-home figure, and what it is per month, per paycheck and per hour.",
      "topics": [
       "salary"
      ]
@@ -613,8 +613,16 @@
    "id": "tax",
    "name": "Taxes",
    "path": "calculators/taxes/",
-   "count": 72,
+   "count": 73,
    "calculators": [
+    {
+     "url": "https://paycheckbrief.github.io/nl/30-procent-regeling/",
+     "title": "30%-regeling (Nederland)",
+     "desc": "Bereken wat de 30%-regeling in 2026 oplevert: vrijgestelde vergoeding, belastbaar loon, inkomstenbelasting met en zonder de regeling, en of u aan de salarisnorm voldoet.",
+     "topics": [
+      "tax"
+     ]
+    },
     {
      "url": "https://paycheckbrief.github.io/at/kapitalertragsteuer-2026/",
      "title": "Capital gains tax (Austria)",
