@@ -72,8 +72,7 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/calculators/">Calculators</a> <span>/</span> <a href="https://paycheckbrief.github.io/calculators/loans-mortgage/">Loans &amp; mortgage</a> <span>/</span> <span aria-current="page">Loan APR Calculator</span></nav>
     <h1>Loan APR Calculator: The True Cost After Fees, Two Offers Compared</h1>
-    <div class="body">
-<p class="lede">A loan's interest rate is not its cost. Fees paid up front buy you less money than the amount on the paperwork, and the APR is the rate that folds those fees back into a single yearly number. This calculator takes two offers, works out the APR on each, and shows which one actually costs less, in rate and in dollars.</p>
+
 <div class="calc" id="apr-calc">
   <div class="calc-grid">
     <div>
@@ -137,6 +136,10 @@
   <p class="calc-warn" id="c-note" hidden></p>
   <p class="calc-note">APR here is the actuarial rate: the monthly rate that makes the present value of your payments equal the cash you actually receive. It assumes every payment is made on time and the loan runs to term.</p>
 </div>
+
+    <div class="body">
+<p class="lede">A loan's interest rate is not its cost. Fees paid up front buy you less money than the amount on the paperwork, and the APR is the rate that folds those fees back into a single yearly number. This calculator takes two offers, works out the APR on each, and shows which one actually costs less, in rate and in dollars.</p>
+
 <h2>How this is calculated</h2>
 <p>The monthly payment comes from the standard amortising formula on the amount borrowed at the stated rate over the stated number of months. The APR is then solved separately: it is the monthly rate at which the payments you will make are worth exactly the cash you actually receive, which is the amount borrowed minus the fees you pay up front. That rate is converted to a yearly figure by compounding it twelve times, which is the actuarial method the federal Truth in Lending rules require lenders to disclose.</p>
 <p>The difference between the two numbers is what the fees cost. A 7.5% loan with $500 of fees on $10,000 does not cost 7.5%; it costs more, because you are paying interest on $10,000 while only $9,500 reaches your account. The APR puts that on the same scale as the interest rate, which is the only way to compare two offers with different fees.</p>

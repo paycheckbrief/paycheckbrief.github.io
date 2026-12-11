@@ -72,8 +72,7 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/calculators/">Calculators</a> <span>/</span> <a href="https://paycheckbrief.github.io/calculators/fees-platform-costs/">Fees &amp; platform costs</a> <span>/</span> <span aria-current="page">PayPal Fee Calculator</span></nav>
     <h1>PayPal Fee Calculator: What the 3.49% and the 49 Cents Leave You</h1>
-    <div class="body">
-<p class="lede">PayPal's US merchant rate is 3.49% plus a 49-cent fixed fee on most checkouts, and 2.99% plus 49 cents on card payments. On a small ticket the fixed fee is most of what you pay, so the published percentage tells you almost nothing about your real cost. This calculator shows the fee, what actually lands in your account, and the price to charge when you need a specific amount to arrive.</p>
+
 <div class="calc" id="paypal-calc">
   <div class="calc-grid">
     <div>
@@ -124,6 +123,10 @@
   <p class="calc-warn" id="c-note" hidden></p>
   <p class="calc-note">Rates are PayPal's published US merchant rates for commercial transactions, read on December 10, 2026. Your account's rate can differ if you have a negotiated or non-profit rate.</p>
 </div>
+
+    <div class="body">
+<p class="lede">PayPal's US merchant rate is 3.49% plus a 49-cent fixed fee on most checkouts, and 2.99% plus 49 cents on card payments. On a small ticket the fixed fee is most of what you pay, so the published percentage tells you almost nothing about your real cost. This calculator shows the fee, what actually lands in your account, and the price to charge when you need a specific amount to arrive.</p>
+
 <h2>How this is calculated</h2>
 <p>The fee is the percentage rate applied to the payment, plus the fixed fee for the currency you receive, plus 1.50% of the payment when the buyer is outside the United States. The percentage applies to the whole amount, the fixed fee does not move with the size of the sale, and the international surcharge stacks on top of the domestic rate rather than replacing it.</p>
 <p>To work out what to charge so that a set amount arrives, the fee cannot simply be added on top. Adding 3.49% + 49 cents to a $100 target gives $103.98, but PayPal then takes 3.49% of that larger figure, so $3.68, leaving $99.81. The right answer divides instead: (target + fixed fee) &divide; (1 &minus; percentage &minus; international percentage). That is the number the second mode of this calculator returns.</p>

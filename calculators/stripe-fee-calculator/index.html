@@ -72,8 +72,7 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/calculators/">Calculators</a> <span>/</span> <a href="https://paycheckbrief.github.io/calculators/fees-platform-costs/">Fees &amp; platform costs</a> <span>/</span> <span aria-current="page">Stripe Fee Calculator</span></nav>
     <h1>Stripe Fee Calculator: 2.9% + 30&cent; and What You Actually Keep</h1>
-    <div class="body">
-<p class="lede">Stripe charges 2.9% plus 30 cents on a domestic card payment, 0.8% on an ACH Direct Debit with a $5 cap, and 6% plus 30 cents on Affirm. The percentage is the part everyone quotes; the fixed 30 cents is the part that decides whether a $12 sale is worth taking. This calculator shows the fee, the net, the effective rate, and the price that nets a set amount after Stripe's cut.</p>
+
 <div class="calc" id="stripe-calc">
   <div class="calc-grid">
     <div>
@@ -111,6 +110,10 @@
   <p class="calc-warn" id="c-note" hidden></p>
   <p class="calc-note">Rates are Stripe's published US pricing, read on December 10, 2026. International cards, currency conversion, disputes and Stripe Tax carry their own published rates and are not included here.</p>
 </div>
+
+    <div class="body">
+<p class="lede">Stripe charges 2.9% plus 30 cents on a domestic card payment, 0.8% on an ACH Direct Debit with a $5 cap, and 6% plus 30 cents on Affirm. The percentage is the part everyone quotes; the fixed 30 cents is the part that decides whether a $12 sale is worth taking. This calculator shows the fee, the net, the effective rate, and the price that nets a set amount after Stripe's cut.</p>
+
 <h2>How this is calculated</h2>
 <p>For cards and for Affirm the fee is a percentage of the charge plus a fixed amount, so the effective rate is always above the headline rate and falls as the charge grows. For ACH the fee is 0.8% of the charge with a ceiling of $5.00, which makes ACH the cheapest option per dollar on anything above $625 and a flat $5 on anything larger.</p>
 <p>To charge so that a set amount arrives, the fixed fee has to be recovered before the percentage is applied: (target + fixed fee) &divide; (1 &minus; percentage). Adding the fee to the target instead undercharges every time, because Stripe takes its percentage of the larger number too. The calculator shows that figure as "charge this to net the amount".</p>
