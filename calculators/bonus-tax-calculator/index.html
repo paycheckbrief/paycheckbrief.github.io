@@ -112,7 +112,7 @@
     <div class="calc-out" style="margin-top:12px">
         <div class="calc-row"><span>Bonus</span><b id="o-bonus">&mdash;</b></div>
         <div class="calc-row"><span>Withheld at 22%</span><b id="o-wh">&mdash;</b></div>
-        <div class="calc-row"><span>Real extra tax</span><b id="o-real">&mdash;</b></div>
+        <div class="calc-row"><span>Real extra federal tax</span><b id="o-real">&mdash;</b></div>
         <div class="calc-row total"><span>Refund (+) or owed (-) at filing</span><b id="o-gap">&mdash;</b></div>
         <div class="calc-row"><span>Bonus after its real tax</span><b id="o-net">&mdash;</b></div>
         <div class="calc-row"><span>Real rate on the bonus</span><b id="o-rate">&mdash;</b></div>
@@ -123,7 +123,8 @@
 </div>
 <h2>How this is calculated</h2>
 <p>The 22% is a withholding rate, not a tax rate. The calculator runs your salary through the brackets, then your salary plus the bonus, and takes the difference. That difference is what the bonus really adds to your tax, and it is the only figure that matters when you file.</p>
-<p>The refund or the bill is the 22% withheld minus that real figure. You can see both numbers before the money lands, which is the whole point of running it first.</p>
+<p>The refund or the bill is the 22% withheld minus that real figure, both of them federal income tax. You can see both numbers before the money lands, which is the whole point of running it first.</p>
+<p>Social Security and Medicare come out of a bonus as well, and the calculator shows them separately because they never settle at filing.</p>
 <h2>Worked example</h2>
 <p>Take a $60,000 salary and a $5,000 bonus. Your employer sends $1,100 to the IRS at the flat rate, because that is 22% of the extra payment.</p>
 <p>If the bonus really adds $1,100 of tax, you break even. In a higher bracket the real figure is larger, and you settle the difference at filing.</p>
@@ -327,7 +328,11 @@
 function run(){
     var s=num('sal',0), b=num('bonus',0), o=opts();
     var a=netCalc(s,o), c=netCalc(s+b,o);
-    var real=(s+b-c.net)-(s-a.net), wh=b*0.22, gap=wh-real;
+    // 22% is federal income tax withholding, so the figure it is compared
+    // against has to be the federal income tax the bonus adds. FICA is withheld
+    // from a bonus too, but it never settles at filing, so it cannot sit in a
+    // refund-or-owed line.
+    var real=(c.fed-a.fed), wh=b*0.22, gap=wh-real;
     set('o-hero',money(real));
     set('o-bonus',money(b)); set('o-wh',money(wh)); set('o-real',money(real));
     set('o-gap',(gap>=0?money(gap)+' back':money(-gap)+' owed'));

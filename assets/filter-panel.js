@@ -91,7 +91,10 @@
   function apply() {
     var n = 0;
     items.forEach(function (el) {
-      var okC = country === 'all' || el.getAttribute('data-c') === country;
+      // a calculator with no country of its own applies everywhere, so it has to
+      // survive every country filter: compound interest does not stop at a border
+      var c = el.getAttribute('data-c') || '';
+      var okC = country === 'all' || c === country || c === '' || c === 'General';
       var cats = ' ' + (el.getAttribute('data-cat') || '') + ' ';
       var okT = topic === 'all' || cats.indexOf(' ' + topic + ' ') > -1;
       var okQ = !term || norm(el.textContent).indexOf(term) > -1;
