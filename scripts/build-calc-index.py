@@ -42,6 +42,96 @@ GROUPS = [
 ]
 GROUP_PATHS = {gid: path for gid, _, path in GROUPS}
 
+# ---------------------------------------------------------------- the order
+# Every group page leads with the United States, then a separate section for
+# other countries. The rule lives here, not in the pages, so a rebuild cannot
+# undo it. Ordering is by what people search for, never alphabetically.
+US_PREFIXES = (
+    "paycheck-calculator", "paycheck/", "net-pay-by-state-calculator", "us/", "local-tax/",
+    "income-tax-calculator", "w4-withholding-calculator", "self-employment-tax-calculator",
+    "amortization-schedule-calculator", "car-payment-calculator", "student-loan-calculator",
+    "debt-payoff-calculator", "401k-calculator", "retirement-calculator", "fees-and-banks",
+    "budgeting-systems", "debt/", "insurance/", "calculators/",
+)
+COUNTRY_OF_ROOT = {"canada-paycheck-calculator": "ca", "australia-paycheck-calculator": "au",
+                   "uk-paycheck-calculator": "uk"}
+COUNTRY_ORDER = ["uk", "ie", "de", "fr", "es", "it", "nl", "be", "at", "ch", "lu",
+                 "dk", "fi", "no", "pl", "pt", "sv", "ca", "au"]
+COUNTRY_NAME = {"uk": "United Kingdom", "ie": "Ireland", "de": "Germany", "fr": "France",
+                "es": "Spain", "it": "Italy", "nl": "Netherlands", "be": "Belgium",
+                "at": "Austria", "ch": "Switzerland", "lu": "Luxembourg", "dk": "Denmark",
+                "fi": "Finland", "no": "Norway", "pl": "Poland", "pt": "Portugal",
+                "sv": "Sweden", "ca": "Canada", "au": "Australia"}
+# most-wanted first, per group
+PRIORITY = {
+    "salary": ["paycheck-calculator", "net-pay-by-state-calculator", "uk-paycheck-calculator",
+               "canada-paycheck-calculator", "australia-paycheck-calculator", "local-tax"],
+    "tax": ["income-tax-calculator", "w4-withholding-calculator", "self-employment-tax-calculator",
+            "california", "pennsylvania", "illinois", "local-tax", "detroit", "ohio"],
+    "time": ["hourly-to-salary-calculator", "overtime", "timesheet", "pto", "holiday"],
+    "loans": ["mortgage-calculator", "down-payment-calculator", "credit-card-interest",
+              "balance-transfer", "car-payment-calculator", "student-loan-calculator",
+              "amortization-schedule-calculator", "debt-payoff-calculator"],
+    "retirement": ["401k-calculator", "retirement-calculator", "hsa", "annuity", "pension"],
+    "savings": ["compound-interest-calculator", "savings-goal", "cd-", "high-yield", "bond"],
+    "fees": ["etsy", "paypal", "stripe", "upwork", "platform"],
+    "health": ["bmi", "calorie", "pregnancy", "due-date"],
+}
+LABELS = json.loads(io.open(os.path.join(ROOT, "data/calculator-labels.json"), encoding="utf-8").read())
+NATIVE = re.compile(r'<span class="card-native">(.*?)</span>', re.S)
+
+
+def split_country(url):
+    p = url.replace(BASE + "/", "")
+    root = p.split("/")[0]
+    if root in COUNTRY_OF_ROOT:
+        return COUNTRY_OF_ROOT[root], p
+    if p.startswith(US_PREFIXES) or root == "":
+        return "us", p
+    return root, p
+
+
+def demand(gid, url):
+    p = url.replace(BASE + "/", "")
+    for i, k in enumerate(PRIORITY.get(gid, [])):
+        if p.startswith(k) or p.startswith("calculators/" + k):
+            return i
+    return 99
+
+
+def render_group(gid, items):
+    """US first, then other countries under their own heading, in demand order."""
+    us, other = [], []
+    for c in items:
+        cc, p = split_country(c["url"])
+        if cc == "us":
+            us.append(c)
+        else:
+            other.append((cc, p, c))
+    us.sort(key=lambda c: (demand(gid, c["url"]), c["title"].lower()))
+    other.sort(key=lambda t: (COUNTRY_ORDER.index(t[0]) if t[0] in COUNTRY_ORDER else 99,
+                              t[2]["title"].lower()))
+    def card(c, native=None):
+        h3 = c["title"] + ('<span class="card-native">%s</span>' % native if native else "")
+        return '  <a class="card" href="%s"><h3>%s</h3><p>%s</p></a>\n' % (c["url"], h3, c["desc"])
+    out = ['<h2 id="united-states">United States <span class="card-count">%d calculators</span></h2>\n' % len(us),
+           '<div class="cards">\n', "".join(card(c) for c in us), '</div>\n']
+    out.append('<h2 id="other-countries">Other countries <span class="card-count">%d calculators</span></h2>\n' % len(other))
+    out.append('<p class="sectionnote">These pages are in the country\u2019s own language; the title and summary here are in English.</p>\n')
+    out.append('<div class="cards">\n')
+    last = None
+    for cc, p, c in other:
+        if cc != last:
+            out.append('  <p class="card-country">%s</p>\n' % COUNTRY_NAME.get(cc, cc.upper()))
+            last = cc
+        native = None
+        label = LABELS.get(p)
+        if label:
+            native = c["native"] if c.get("native") else None
+        out.append(card(c, native))
+    out.append('</div>\n')
+    return "".join(out)
+
 CARD = re.compile(r'<a class="card" href="([^"]+)"><h3>(.*?)</h3><p>(.*?)</p></a>', re.S)
 FEATURED = re.compile(r'<a class="calc-card" href="([^"]+)"[^>]*data-cat="([a-z]+)"[^>]*>(.*?)</a>', re.S)
 
@@ -106,7 +196,17 @@ for gid, name, path in GROUPS:
         if url in seen:
             continue
         seen.add(url)
-        items.append({"url": url, "title": clean(title), "desc": clean(desc)})
+        native = NATIVE.search(title)
+        native = clean(native.group(1)) if native else None
+        title_clean = clean(NATIVE.sub("", title))
+        label = LABELS.get(url.replace(BASE + "/", ""))
+        if label:
+            title_clean, desc = label["title"], label["desc"]
+            native = label.get("native") or native
+        item = {"url": url, "title": title_clean, "desc": clean(desc)}
+        if native:
+            item["native"] = native
+        items.append(item)
     manifest["groups"].append({"id": gid, "name": clean(name), "path": path,
                                "count": len(items), "calculators": items})
     manifest["total"] += len(items)
@@ -134,10 +234,25 @@ idx = re.sub(r"All \d+ calculators</a>", "All %d calculators</a>" % total, idx)
 write("calculators/index.html", idx)
 
 # ---------------------------------------------------------------- group pages
-for gid, name, path in GROUPS:
+for g in manifest["groups"]:
+    gid, path = g["id"], g["path"]
     html = read(path + "index.html")
     html = re.sub(r"All \d+ calculators in this group",
-                  "All %d calculators in this group" % counts[gid], html)
+                  "All %d calculators in this group" % g["count"], html)
+    start = re.search(r'<h2 id="(?:united-states|all)">', html)
+    if not start:
+        raise SystemExit("no card section on " + path)
+    end = None
+    for m in re.finditer(r'\n<h2 ', html[start.start():]):
+        pos = start.start() + m.start()
+        tag = html[pos:pos + 90]
+        if 'id="united-states"' in tag or 'id="other-countries"' in tag:
+            continue
+        end = pos
+        break
+    if end is None:
+        raise SystemExit("no closing heading after the cards on " + path)
+    html = html[:start.start()] + render_group(gid, g["calculators"]) + html[end:]
     write(path + "index.html", html)
 
 # ---------------------------------------------------------------- all page
