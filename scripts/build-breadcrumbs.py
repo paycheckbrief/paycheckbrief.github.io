@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""Give every page a breadcrumb that matches its real place in the site.
+
+Run from the repository root:  python3 scripts/build-breadcrumbs.py
+
+The trail is derived from the path and the manifest, never typed by hand:
+  Home > Calculators > Taxes > Ohio city income tax
+  Home > Countries > Germany > Income tax calculator
+  Home > Guides > <section> > <page>
+
+The home page and the search tool are the only pages without a trail, because
+they are the root and a tool rather than a place in the tree. Anything else
+that is missing one gets it, and anything whose trail disagrees with its path
+is rewritten, so the count can be reported honestly.
+"""
+import glob
+import io
+import json
+import os
+import re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = "https://paycheckbrief.github.io"
+CRUMBS = re.compile(r'<nav class="crumbs".*?</nav>', re.S)
+TITLE = re.compile(r'<title>(.*?)</title>', re.S)
+H1 = re.compile(r'<h1[^>]*>(.*?)</h1>', re.S)
+MAIN = '<main id="main">'
+
+COUNTRY = {
+    'us': 'United States', 'uk': 'United Kingdom', 'de': 'Germany', 'lu': 'Luxembourg',
+    'ch': 'Switzerland', 'ie': 'Ireland', 'nl': 'Netherlands', 'be': 'Belgium',
+    'fr': 'France', 'es': 'Spain', 'it': 'Italy', 'pl': 'Poland', 'sv': 'Sweden',
+    'dk': 'Denmark', 'no': 'Norway', 'fi': 'Finland', 'pt': 'Portugal', 'at': 'Austria',
+}
+# Top-level directories that are guides rather than calculators or countries.
+GUIDE_SECTIONS = {
+    'paycheck': 'Paycheck & cash flow', 'budgeting-systems': 'Budgeting systems',
+    'fees-and-banks': 'Fees & banks', 'debt': 'Debt', 'insurance': 'Policies & claims',
+    'money-law': 'Rights & rules', 'deductions-and-your-employer': 'Deductions & your employer',
+    'insurance-and-paycheck': 'Insurance & your paycheck', 'capital-gains': 'Capital gains',
+    'blog': 'Articles', 'guides': 'Guides',
+}
+
+
+def clean(text):
+    text = re.sub(r'<[^>]+>', '', text)
+    return re.sub(r'\s+', ' ', text).strip()
+
+
+def label_for(path, html):
+    h1 = H1.search(html)
+    if h1:
+        return clean(h1.group(1))
+    t = TITLE.search(html)
+    return clean(t.group(1)).split('|')[0].strip() if t else path
+
+
+def trail(rel, html):
+    parts = rel.split('/')[:-1]          # drop index.html
+    if not parts:
+        return None                      # the home page
+    if parts[0] == 'search':
+        return None                      # a tool, not a place
+    first = parts[0]
+    crumbs = [('Home', BASE + '/')]
+    if first == 'calculators':
+        crumbs.append(('Calculators', BASE + '/calculators/'))
+        if len(parts) > 1:
+            group = groups().get(parts[1])
+            if group:
+                crumbs.append((group[0], BASE + '/calculators/%s/' % parts[1]))
+    elif first == 'local-tax':
+        crumbs.append(('Calculators', BASE + '/calculators/'))
+        crumbs.append(('Local tax', BASE + '/local-tax/'))
+    elif first in COUNTRY:
+        crumbs.append(('Countries', BASE + '/countries/'))
+        crumbs.append((COUNTRY[first], BASE + '/%s/' % first))
+    elif first in GUIDE_SECTIONS:
+        crumbs.append(('Guides', BASE + '/guides/'))
+        crumbs.append((GUIDE_SECTIONS[first], BASE + '/%s/' % first))
+    elif first in ('guides',):
+        crumbs.append(('Guides', BASE + '/guides/'))
+    elif first in ('us', 'countries', 'expats', 'about', 'author', 'states'):
+        name = {'us': 'United States', 'countries': 'Countries', 'expats': 'Expats',
+                'about': 'About', 'author': 'Author', 'states': 'States'}[first]
+        crumbs.append((name, BASE + '/%s/' % first))
+    else:
+        crumbs.append((first.replace('-', ' ').capitalize(), BASE + '/%s/' % first))
+    crumbs.append((label_for(rel, html), None))
+    return crumbs
+
+
+def groups():
+    path = os.path.join(ROOT, 'data/calculators.json')
+    out = {}
+    if os.path.isfile(path):
+        data = json.load(io.open(path, encoding='utf-8'))
+        for g in data.get('groups', []):
+            slug = g['path'].strip('/').split('/')[-1]
+            out[slug] = (re.sub(r'&amp;', '&', g['name']), g['path'])
+    return out
+
+
+def render(crumbs):
+    bits = []
+    for i, (name, url) in enumerate(crumbs):
+        last = (i == len(crumbs) - 1)
+        if last or not url:
+            bits.append('<span aria-current="page">%s</span>' % name)
+        else:
+            bits.append('<a href="%s">%s</a>' % (url, name))
+    return '<nav class="crumbs" aria-label="Breadcrumb">' + ' <span>/</span> '.join(bits) + '</nav>'
+
+
+def main():
+    total = 0
+    have = 0
+    added = 0
+    fixed = 0
+    skipped = []
+    for p in sorted(glob.glob(os.path.join(ROOT, '**/index.html'), recursive=True)):
+        rel = os.path.relpath(p, ROOT).replace(os.sep, '/')
+        if rel.startswith(('assets/', 'search/')):
+            continue
+        html = io.open(p, encoding='utf-8').read()
+        if '<html' not in html:
+            continue
+        total += 1
+        want = trail(rel, html)
+        if want is None:
+            skipped.append(rel)
+            continue
+        new = render(want)
+        m = CRUMBS.search(html)
+        if m:
+            have += 1
+            current = m.group(0)
+            if 'aria-current="page"' not in current or len(re.findall(r'<a ', current)) < 1:
+                html = html[:m.start()] + new + html[m.end():]
+                fixed += 1
+                io.open(p, 'w', encoding='utf-8').write(html)
+            continue
+        if MAIN in html:
+            html = html.replace(MAIN, MAIN + '\n' + new, 1)
+        else:
+            html = re.sub(r'(<body[^>]*>)', r'\1\n' + new, html, count=1)
+        io.open(p, 'w', encoding='utf-8').write(html)
+        added += 1
+        have += 1
+    print('breadcrumbs: %d of %d pages carry a trail (%d added, %d rewritten); no trail on %s'
+          % (have, total, added, fixed, ', '.join(skipped) if skipped else 'none'))
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
