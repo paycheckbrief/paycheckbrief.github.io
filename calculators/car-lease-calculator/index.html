@@ -188,7 +188,7 @@
   <h2>How a lease payment is built</h2>
   <p>Three pieces. <strong>Depreciation:</strong> the price you negotiated, minus any cash or trade-in, minus the residual value, spread over the months. <strong>Rent charge:</strong> the lender's interest, calculated on the average of the price and the residual. <strong>Tax:</strong> your state's sales tax, in most states applied to the monthly payment rather than to the car.</p>
   <p>The residual is the part people miss. It is a percentage of the sticker price set by the lender, and it is not negotiable: a car with a 58% residual after three years is expected to be worth 58% of its sticker, whoever buys it. That is why the price you negotiate matters so much on a lease. Every dollar off the price comes straight off the depreciation you pay, and the residual does not move.</p>
-  <p>The interest is quoted as a money factor, a small decimal that looks like nothing. Multiply it by 2,400 and you have the APR: 0.00125 is 3% a year. That factor is not a rule from anywhere, it is the arithmetic of a monthly rate in percent: the money factor is the monthly interest rate written as a decimal, so APR% = money factor × 12 months × 100. Dealers can mark the money factor up above the lender's buy rate, which is why the same lease can be quoted at two different rates on the same afternoon.</p>
+  <p>The interest is not written as a percentage on a lease worksheet. It is written as a money factor, a small decimal: 0.00125, for example. The conversion to a yearly percentage is arithmetic you can follow. The rent charge each month is the money factor times the sum of the capitalized cost and the residual. A loan charges interest on a balance that falls, so its average balance over the term is about half of that sum. A rate applied to the whole sum therefore has to be about half the monthly rate to produce the same charge: the money factor is roughly the monthly rate divided by two. Multiply it by 2 to get the monthly rate, by 12 for the year, and by 100 for a percentage, and 2 × 12 × 100 is 2,400. So 0.00125 × 2,400 = 3% a year, and 0.003 × 2,400 = 7.2%. The output row above shows that figure so you can compare the lease with a loan or a savings account.</p>
 
   <h2>A worked example</h2>
   <p>A $38,000 sticker, negotiated to $36,000, with $3,000 down, a 58% residual, a 0.00125 money factor, 36 months and 7% tax.</p>
@@ -207,14 +207,14 @@
   <h2>Mistakes</h2>
   <p><strong>Negotiating the monthly payment instead of the price.</strong> The dealer can hit any payment by stretching the term or changing the residual. Negotiate the capitalized cost, then the money factor.</p>
   <p><strong>Putting money down.</strong> Cash down lowers the payment and buys no equity. If the car is totaled early, gap insurance may cover the difference, but the down payment itself is usually gone.</p>
-  <p><strong>Ignoring the money factor markup.</strong> Ask what the buy rate is and what rate you are being charged. It is a legitimate question.</p>
+  <p><strong>Not converting the money factor.</strong> A decimal that looks like nothing is a real interest rate once you multiply it by 2,400. Do that before comparing two quotes.</p>
   <p><strong>Signing a 12,000-mile allowance when you drive 15,000.</strong> The excess charge is in the contract, and it is not small.</p>
   <p><strong>Forgetting the fees.</strong> Acquisition, disposition, title and registration are real money and mostly due at signing.</p>
   <p><strong>Assuming the residual is a promise of value.</strong> It is a forecast the lender made, and it can be wrong in either direction.</p>
 
   <h2>Questions people ask</h2>
   <p><strong>Is a lease a good idea?</strong> It is a good idea if you want a new car every few years, drive within the allowance and would rather not own the depreciation. It is a bad idea if you keep cars for a decade.</p>
-  <p><strong>What is a good money factor?</strong> Multiply by 2,400 and compare the APR with a car loan or a savings rate. A money factor quoted as 0.003 is a 7.2% APR.</p>
+  <p><strong>What is a good money factor?</strong> Convert it first: the factor times 2,400 is the yearly percentage. 0.003 is 7.2% a year, which is a different decision from the 3% it looks like. Compare that with a car loan rate.</p>
   <p><strong>Can I negotiate a lease?</strong> The capitalized cost, yes. The residual and the buy rate are set by the lender, though a dealer can mark the rate up.</p>
   <p><strong>What happens if I want out early?</strong> You can usually transfer the lease or buy it out. Both cost money, and the early-termination formulas in the contract are not generous.</p>
   <p><strong>Do I pay tax twice if I buy it at the end?</strong> Usually you pay sales tax on the buyout in states that tax the monthly payment, so check your state's rule before counting the residual as the final price.</p>
@@ -226,7 +226,7 @@
   <section id="sources" class="page">
   <div class="wrap">
     <h2>Sources and method</h2>
-    <p>The payment is the capitalized cost minus the residual, divided by the term, plus the money factor times the sum of the capitalized cost and the residual, then tax. The money factor is converted to an APR by multiplying by 2,400, which is the industry convention for expressing it. Total cost is every payment plus cash down and fees, with any up-front sales tax if you select that basis.</p>
+    <p>The payment is the capitalized cost minus the residual, divided by the term, plus the money factor times the sum of the capitalized cost and the residual, then tax. The money factor is converted to a yearly percentage by multiplying by 2,400, which follows from the rent charge being applied to the sum of the capitalized cost and the residual rather than to a declining balance. Total cost is every payment plus cash down and fees, with any up-front sales tax if you select that basis.</p>
     <p>No residual value, money factor, dealer discount or manufacturer offer is quoted on this page, because those change monthly and by region, and a figure from anywhere but your own worksheet would be invented. Residuals and buy rates come from the lender, and the contract is the only document that binds them.</p>
     <p>Not modelled: disposition fees charged at return, wear-and-tear charges, early-termination costs, insurance differences between leasing and owning, and any state incentive or registration difference.</p>
     <p>What a lease discloses, and what the lessor has to tell you before you sign: Consumer Financial Protection Bureau, <a href="https://www.consumerfinance.gov/consumer-tools/auto-loans/">Auto loans</a>.</p>
