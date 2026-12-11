@@ -815,9 +815,10 @@ html{scroll-padding-top:132px}
 @media (max-width:820px){.masthead{position:static}}
 html{scroll-padding-top:84px}
 main [id],main h2,main h3{scroll-margin-top:84px}
+main p,main li{overflow-wrap:anywhere}
 .h1flag{vertical-align:-4px;margin-right:10px;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
 .othercountries{font-size:13.5px;line-height:1.9}
-.othercountries a{white-space:nowrap;margin-right:10px}
+.othercountries a{white-space:nowrap;margin-right:10px;display:inline-block}
 
 /* Country menu: a real vector flag on every row, and one icon for the expat hub.
    Flags are the site's SVG files, never emoji: Android draws regional-indicator
