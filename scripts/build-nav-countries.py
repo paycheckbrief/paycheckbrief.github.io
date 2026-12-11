@@ -44,8 +44,8 @@ for slug, name in COUNTRIES:
     cells.append('<a class="navcard" href="%s"><img class="navflag" src="/assets/flags/%s.svg" alt="" '
                  'width="18" height="13" loading="lazy" decoding="async"><span>%s</span></a>' % (href, code, name))
 GRID = ('<li class="navgrid-wrap"><div class="navgrid">\n        ' + "\n        ".join(cells) + '\n      </div></li>')
-EXPATS = ('<li><a class="navcard navcard-expats" href="%s/expats/">%s<span>Working in Europe</span>'
-          '<small>Residence, treaties, cross-border work</small></a></li>' % (BASE, GLOBE))
+EXPATS = ('<li><a class="navcard navcard-expats" href="%s/expats/">%s<span>Expats in Europe</span>'
+          '<small>Which country taxes you, residence and treaties</small></a></li>' % (BASE, GLOBE))
 ALL = '<li><a class="navrow navrow-all" href="%s/countries/">All countries</a></li>' % BASE
 BLOCK = "\n      " + EXPATS + "\n      " + GRID + "\n      " + ALL + "\n      "
 

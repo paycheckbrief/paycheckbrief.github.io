@@ -861,3 +861,8 @@ main [id],main h2,main h3{scroll-margin-top:84px}
 /* Search: show the sentence the words were found in, so a hit from deep in a
    page is recognisable rather than a bare title. */
 .search-hit .search-where{display:block;margin-top:4px;font-style:normal;opacity:.72;font-size:.86rem;line-height:1.35}
+
+/* Section rows in the menu carry a line icon, so the list reads at a glance
+   rather than as eight identical words. */
+.nav .navsec-ico{width:18px;height:18px;flex:0 0 18px;margin-right:9px;vertical-align:-4px;opacity:.9}
+.nav a{display:inline-flex;align-items:center}
