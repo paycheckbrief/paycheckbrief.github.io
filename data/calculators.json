@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 207,
+ "total": 208,
  "groups": [
   {
    "id": "salary",
@@ -856,17 +856,12 @@
    "id": "loans",
    "name": "Loans & mortgage",
    "path": "calculators/loans-mortgage/",
-   "count": 24,
+   "count": 25,
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/calculators/mortgage-calculator/",
      "title": "Mortgage payment calculator (US)",
      "desc": "Estimate a monthly mortgage payment with principal, interest, property tax, insurance, HOA dues and mortgage insurance, plus a year-by-year payoff table."
-    },
-    {
-     "url": "https://paycheckbrief.github.io/calculators/refinance-calculator/",
-     "title": "Refinance calculator",
-     "desc": "Compare your current mortgage with a refinance: the new payment, the monthly saving, how many months of saving pay back the closing costs, and the interest over the life of each loan."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/down-payment-calculator/",
@@ -947,6 +942,16 @@
      "url": "https://paycheckbrief.github.io/calculators/personal-loan-calculator/",
      "title": "Personal loan",
      "desc": "Work out the monthly payment on a personal loan, the total interest, and the cost of an origination fee, with a year-by-year balance table."
+    },
+    {
+     "url": "https://paycheckbrief.github.io/calculators/refinance-calculator/",
+     "title": "Refinance calculator",
+     "desc": "Compare your current mortgage with a refinance: the new payment, the monthly saving, how many months of saving pay back the closing costs, and the interest over the life of each loan."
+    },
+    {
+     "url": "https://paycheckbrief.github.io/calculators/rent-vs-buy-calculator/",
+     "title": "Rent or buy calculator",
+     "desc": "Compare renting and buying with the same starting cash: what each costs a month, what the house is worth when you sell, and which leaves you with more after the years you actually stay."
     },
     {
      "url": "https://paycheckbrief.github.io/uk/mortgage-calculator/",
