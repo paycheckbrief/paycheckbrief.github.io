@@ -159,6 +159,46 @@ def main():
         check(f"BMF calculator, 13th salary net, {tag}", "BMF", "13th", r["net_13"], out["special"]["payments"][0]["net"])
         check(f"BMF calculator, 14th salary net, {tag}", "BMF", "14th", r["net_14"], out["special"]["payments"][1]["net"])
 
+    # ------------------------------------------------------- Pendlerpauschale
+    # The seven amounts on the BMF page, their monthly-to-annual arithmetic, the
+    # band edges, the Pendlereuro, and the effect on the net at 3.000 a month.
+    bmf_klein = [(20.5, 58.0, 696.0), (40.0, 58.0, 696.0), (40.5, 113.0, 1356.0),
+                 (60.0, 113.0, 1356.0), (60.5, 168.0, 2016.0)]
+    bmf_gross = [(2.0, 31.0, 372.0), (20.0, 31.0, 372.0), (20.5, 123.0, 1476.0),
+                 (40.0, 123.0, 1476.0), (40.5, 214.0, 2568.0), (60.0, 214.0, 2568.0),
+                 (60.5, 306.0, 3672.0)]
+    for km, month, year in bmf_klein:
+        check(f"small commuter allowance, {km} km, monthly", "BMF", "per month",
+              month, ENGINE.pendlerpauschale_monthly(km))
+        check(f"small commuter allowance, {km} km, annual", "BMF", "per year",
+              year, ENGINE.pendlerpauschale_monthly(km) * 12)
+    for km, month, year in bmf_gross:
+        check(f"large commuter allowance, {km} km, monthly", "BMF", "per month",
+              month, ENGINE.pendlerpauschale_monthly(km, gross=True))
+        check(f"large commuter allowance, {km} km, annual", "BMF", "per year",
+              year, ENGINE.pendlerpauschale_monthly(km, gross=True) * 12)
+    check("small commuter allowance starts at 20 km", "BMF", "per month",
+          58.0, ENGINE.pendlerpauschale_monthly(20.0))
+    check("no small commuter allowance below 20 km", "BMF", "per month",
+          0.0, ENGINE.pendlerpauschale_monthly(19.5))
+    check("no small commuter allowance at 5 km", "BMF", "per month",
+          0.0, ENGINE.pendlerpauschale_monthly(5.0))
+
+    check("Pendlereuro, 30 km", "usp", "per year", 180.0, ENGINE.pendlereuro(30))
+    check("Pendlereuro, 45 km", "usp", "per year", 270.0, ENGINE.pendlereuro(45))
+
+    # the net effect at 3.000 a month, where the marginal band is 30 percent:
+    # 696.00 x 30 percent = 208.80 of tax, plus the 180.00 credit = 388.80
+    base_net = ENGINE.netto(3000)["net"]["net_year"]
+    with_30 = ENGINE.netto(3000, pendler_km=30)["net"]["net_year"]
+    check("net gain from 30 km, small allowance, at 3.000 a month", "derived",
+          "30% band plus credit", 388.80, D(with_30) - D(base_net))
+    check("no allowance and no Pendlereuro below the first band", "derived",
+          "10 km, small", 0.0, D(ENGINE.netto(3000, pendler_km=10)["net"]["net_year"]) - D(base_net))
+    check("large allowance at 10 km still gives the Pendlereuro", "derived",
+          "10 km, large", 60.0 + 372.0 * 0.30,
+          D(ENGINE.netto(3000, pendler_km=10, pendler_gross=True)["net"]["net_year"]) - D(base_net))
+
     # ------------------------------------------------------------------ print
     width = max(len(r["name"]) for r in RESULTS) + 2
     print(f"{'check':<{width}}{'source':>14}{'basis':>26}{'official':>13}{'engine':>13}{'diff':>8}")

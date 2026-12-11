@@ -3,7 +3,8 @@
   "read_date": "2026-12-11",
   "currency": "EUR",
   "notes": "Every figure below is transcribed from /downloads/austria-2026-facts-c69aca6e.md (read 2026-12-11) unless the source string says otherwise. Figures marked OFFICIAL are published as such by the named authority; DERIVED figures are arithmetic on official figures and say how.",
-  "tariff": {    "source": "BMF Steuertarif (updated 2026-01-01) https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/steuertarif-steuerabsetzbetraege.html ; confirmed identically by usp.gv.at Tarifstufen (updated 2026-01-01) https://www.usp.gv.at/themen/steuern-finanzen/einkommensteuer-ueberblick/weitere-informationen-est/tarifstufen.html",
+  "tariff": {
+    "source": "BMF Steuertarif (updated 2026-01-01) https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/steuertarif-steuerabsetzbetraege.html ; confirmed identically by usp.gv.at Tarifstufen (updated 2026-01-01) https://www.usp.gv.at/themen/steuern-finanzen/einkommensteuer-ueberblick/weitere-informationen-est/tarifstufen.html",
     "status": "OFFICIAL",
     "indexation": {
       "inflation_used": 0.026,
@@ -49,19 +50,46 @@
       }
     ]
   },
-
   "tariff_2025": {
     "source": "usp.gv.at Tarifstufen, table 'Einkommensteuertarif des Jahres 2025' on the same page, read 2026-12-11. Used only to show what the 2026 adjustment is worth; nothing on the site is calculated on it.",
     "status": "OFFICIAL",
     "note": "2025 used an inflation figure of 5,0 percent and raised the first five bands by 3,8333 percent, above the two thirds rule. The 2025 worked example on the same page is the test: 40.000 taxable gives 7.593,10.",
     "bands": [
-      {"from": 0, "to": 13308, "rate": 0.0},
-      {"from": 13308, "to": 21617, "rate": 0.20},
-      {"from": 21617, "to": 35836, "rate": 0.30},
-      {"from": 35836, "to": 69166, "rate": 0.40},
-      {"from": 69166, "to": 103072, "rate": 0.48},
-      {"from": 103072, "to": 1000000, "rate": 0.50},
-      {"from": 1000000, "to": null, "rate": 0.55}
+      {
+        "from": 0,
+        "to": 13308,
+        "rate": 0.0
+      },
+      {
+        "from": 13308,
+        "to": 21617,
+        "rate": 0.2
+      },
+      {
+        "from": 21617,
+        "to": 35836,
+        "rate": 0.3
+      },
+      {
+        "from": 35836,
+        "to": 69166,
+        "rate": 0.4
+      },
+      {
+        "from": 69166,
+        "to": 103072,
+        "rate": 0.48
+      },
+      {
+        "from": 103072,
+        "to": 1000000,
+        "rate": 0.5
+      },
+      {
+        "from": 1000000,
+        "to": null,
+        "rate": 0.55
+      }
     ]
   },
   "sv": {
@@ -421,5 +449,65 @@
     "Vienna housing contribution (1.5 percent instead of 1.0) unless --wien is passed",
     "Part-year employment: the Jahressechstel formula handles it and the 132 allowance is prorated, but nothing else is",
     "The high-income switch that taxes special payments at the tariff marginal rate once running income reaches 500000 a year (facts file section 3). Below that the brackets apply; above it this engine still applies the brackets, so its figures are wrong there"
-  ]
+  ],
+  "pendlerpauschale": {
+    "source": "BMF, Allgemeines zum Pendlerpauschale, https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/pendlerfoerderung-das-pendlerpauschale/allgemeines-zum-pendlerpauschale.html , read 2026-12-11",
+    "year_status": "UNCONFIRMED: the BMF page prints these amounts without naming a year, and nothing official says they changed for 2026. They are carried as published, not as a 2026 change.",
+    "klein": [
+      [
+        20,
+        40,
+        58.0
+      ],
+      [
+        40,
+        60,
+        113.0
+      ],
+      [
+        60,
+        null,
+        168.0
+      ]
+    ],
+    "klein_note": "kleines Pendlerpauschale: used when public transport is reasonable. Starts at 20 km; below that there is no entitlement.",
+    "gross": [
+      [
+        2,
+        20,
+        31.0
+      ],
+      [
+        20,
+        40,
+        123.0
+      ],
+      [
+        40,
+        60,
+        214.0
+      ],
+      [
+        60,
+        null,
+        306.0
+      ]
+    ],
+    "gross_note": "grosses Pendlerpauschale: used when public transport is unreasonable. Starts at 2 km.",
+    "monthly_to_annual": "x12, which reproduces the annual column on the BMF page exactly",
+    "pendlereuro": {
+      "per_km_year": 6.0,
+      "status": "OFFICIAL",
+      "previous_year": 2.0,
+      "source": "usp.gv.at Steuerabsetzbetraege (2026-01-01) and BMF Steuerbuch 2026: Pendlereuro 6 euro per kilometre of one-way distance, 2 until 2025",
+      "condition": "ASSUMED, not confirmed by the facts file: granted only where there is a Pendlerpauschale entitlement (pp > 0). The facts file gives the 6 euro rate without stating the condition; the structure of section 33 Abs 5 EStG ties the Pendlereuro to the entitlement, so the engine follows that and the page says so. Confirm before publishing."
+    },
+    "days": {
+      "full": 11,
+      "two_thirds": 8,
+      "one_third": 4,
+      "status": "OFFICIAL",
+      "note": "11 days a month for the full amount, 8 to 10 for two thirds, 4 to 7 for one third. No entitlement while a company car is available for the trip. The BMF Pendlerrechner is the binding reference."
+    }
+  }
 }

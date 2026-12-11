@@ -85,6 +85,21 @@ results.forEach((r) => {
       flag
   );
 });
+/* the commuter allowance: the seven published rows, both variants, and the net
+ * effect at 3.000 a month where the marginal band is 30 percent */
+[[20, 5800], [20.5, 5800], [40, 5800], [40.5, 11300], [60, 11300], [60.5, 16800], [19.5, 0]].forEach((row) => {
+  check('small commuter allowance ' + row[0] + ' km, monthly', 'BMF', row[1], engine.pendlerPauschale(row[0], false));
+});
+[[2, 3100], [20, 3100], [20.5, 12300], [40, 12300], [40.5, 21400], [60, 21400], [60.5, 30600]].forEach((row) => {
+  check('large commuter allowance ' + row[0] + ' km, monthly', 'BMF', row[1], engine.pendlerPauschale(row[0], true));
+});
+const baseNet = engine.netto({ brutto: 3000 }).nettoJahr;
+check('Pendlereuro 30 km', 'usp', 18000, engine.netto({ brutto: 3000, pendlerKm: 30 }).pendlereuro);
+check('net gain 30 km at 3.000 a month', 'derived', 38880, engine.netto({ brutto: 3000, pendlerKm: 30 }).nettoJahr - baseNet);
+check('nothing below the first band', 'derived', 0, engine.netto({ brutto: 3000, pendlerKm: 10 }).nettoJahr - baseNet);
+check('large allowance at 10 km gives the Pendlereuro too', 'derived', 17160,
+  engine.netto({ brutto: 3000, pendlerKm: 10, pendlerGross: true }).nettoJahr - baseNet);
+
 const failures = results.filter((r) => !r.ok);
 console.log('');
 console.log(results.length + ' checks, ' + failures.length + ' not zero');

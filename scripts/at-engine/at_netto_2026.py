@@ -324,6 +324,28 @@ class Austria2026:
         share = (income - low) / (high - low)
         return cents(top - (top - base) * share)
 
+    def pendlerpauschale_monthly(self, km, gross=False):
+        """The monthly Pendlerpauschale for a one-way distance in kilometres.
+
+        Zero below the first band. `gross=True` picks the grosses
+        Pendlerpauschale, the one for people who cannot reasonably use public
+        transport. The amounts are the ones printed on the BMF page; see the
+        year_status note in params-2026.json.
+        """
+        km = D(km)
+        bands = self.p["pendlerpauschale"]["gross" if gross else "klein"]
+        for index, (low, high, amount) in enumerate(bands):
+            # the published rows read "2 bis 20", "ueber 20 bis 40": the first row
+            # includes its lower bound, the later ones start above it
+            inside_low = km >= D(low) if index == 0 else km > D(low)
+            if inside_low and (high is None or km <= D(high)):
+                return cents(amount)
+        return cents(0)
+
+    def pendlereuro(self, km):
+        """6 euro a year per kilometre of one-way distance, a credit on the tax."""
+        return cents(D(km) * D(self.p["pendlerpauschale"]["pendlereuro"]["per_km_year"]))
+
     def zuschlag(self, taxable_income):
         """804, granted only in the annual assessment (Veranlagung)."""
         z = self.absetz["zuschlag_zum_vab"]
@@ -347,6 +369,8 @@ class Austria2026:
         wien=False,
         veranlagung=False,
         pendlerpauschale=False,
+        pendler_km=None,
+        pendler_gross=False,
         extra_special=None,
     ):
         """One calendar year from a monthly gross and a number of special payments.
@@ -434,10 +458,22 @@ class Austria2026:
             + unbracketed
         )
 
+        # the commuter allowance: a deduction from taxable income, the Pendlereuro
+        # as a credit, and the raised Verkehrsabsetzbetrag an entitlement unlocks
+        pp_year = D(0)
+        pe_year = D(0)
+        if pendler_km is not None:
+            pp_year = cents(self.pendlerpauschale_monthly(pendler_km, gross=pendler_gross) * 12)
+            if pp_year > 0:
+                pendlerpauschale = True
+                # the Pendlereuro rides on the entitlement, not on the distance alone
+                pe_year = self.pendlereuro(pendler_km)
+            taxable = cents(taxable - pp_year)
+
         tariff = self.tariff_tax(taxable)
         vab = self.verkehrsabsetzbetrag(taxable, pendlerpauschale=pendlerpauschale)
         zuschlag = self.zuschlag(taxable) if veranlagung else D(0)
-        absetz_total = cents(vab + zuschlag)
+        absetz_total = cents(vab + zuschlag + pe_year)
 
         tax_month = cents(max(D(0), tariff - absetz_total) / 12)
         tax_payroll_year = cents(tax_month * months + sz_tax)
@@ -490,6 +526,13 @@ class Austria2026:
                 ],
                 "tax": float(cents(sz_tax)),
                 "tax_rows": sz_rows,
+            },
+            "pendler": {
+                "km": float(pendler_km) if pendler_km is not None else None,
+                "pauschale_year": float(pp_year),
+                "pauschale_month": float(cents(pp_year / 12)),
+                "pendlereuro": float(pe_year),
+                "gross_variant": bool(pendler_gross),
             },
             "tax": {
                 "taxable_income": float(cents(taxable)),

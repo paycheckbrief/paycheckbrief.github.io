@@ -170,6 +170,32 @@
     };
   }
 
+  // Commuter allowance. The amounts are the ones printed on the BMF page; the
+  // page shows them without a year, so they are carried as published (see
+  // params-2026.json, pendlerpauschale.year_status).
+  var PENDLER_KLEIN = [[2000, 4000, 5800], [4000, 6000, 11300], [6000, null, 16800]];
+  var PENDLER_GROSS = [[200, 2000, 3100], [2000, 4000, 12300], [4000, 6000, 21400], [6000, null, 30600]];
+  var PENDLEREURO_PER_KM = 600;
+  var VAB_RAISED = 85300, VAB_RAISED_FROM = 1506900, VAB_RAISED_TO = 1605600;
+
+  function pendlerPauschale(km, gross) {
+    var cents = Math.round(km * 100);
+    var bands = gross ? PENDLER_GROSS : PENDLER_KLEIN;
+    for (var i = 0; i < bands.length; i++) {
+      var low = bands[i][0], high = bands[i][1], amount = bands[i][2];
+      var inside = i === 0 ? cents >= low : cents > low;
+      if (inside && (high === null || cents <= high)) return amount;
+    }
+    return 0;
+  }
+
+  function raisedVab(taxable) {
+    if (taxable <= VAB_RAISED_FROM) return VAB_RAISED;
+    if (taxable >= VAB_RAISED_TO) return VAB;
+    var share = (taxable - VAB_RAISED_FROM) / (VAB_RAISED_TO - VAB_RAISED_FROM);
+    return Math.round(VAB_RAISED - (VAB_RAISED - VAB) * share);
+  }
+
   function netto(options) {
     var opts = options || {};
     var grossMonth = Math.round((opts.brutto || 0) * 100);
@@ -233,8 +259,20 @@
     var taxable = runningGross - svRunning - wk + (excess - svExcess) + unbracketed;
     if (taxable < 0) taxable = 0;
 
+    // the commuter allowance: a deduction, a credit, and the raised
+    // Verkehrsabsetzbetrag that an entitlement unlocks
+    var ppMonth = 0, peYear = 0, vab = VAB;
+    if (opts.pendlerKm !== undefined && opts.pendlerKm !== null) {
+      ppMonth = pendlerPauschale(opts.pendlerKm, !!opts.pendlerGross);
+      if (ppMonth > 0) {
+        peYear = Math.round(opts.pendlerKm * PENDLEREURO_PER_KM);
+        taxable = Math.max(0, taxable - ppMonth * 12);
+        vab = raisedVab(taxable);
+      }
+    }
+
     var taxYear = tariff(taxable);
-    var afterVab = Math.max(0, taxYear - VAB);
+    var afterVab = Math.max(0, taxYear - vab - peYear);
     var taxMonth = div(afterVab, 12);
     var taxPayroll = taxMonth * months + szTax;
 
@@ -271,14 +309,19 @@
       jahressechstel: jahressechstel,
       freigrenze: SZ.freigrenze,
       abgabenquote: totalGross > 0 ? (totalSv + taxPayroll) / totalGross : 0,
-      wien: wien
+      wien: wien,
+      pendlerPauschaleMonat: ppMonth,
+      pendlerPauschaleJahr: ppMonth * 12,
+      pendlereuro: peYear,
+      verkehrsabsetzbetrag: vab
     };
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { netto: netto, tariff: tariff, svMonth: svMonth };
+    module.exports = { netto: netto, tariff: tariff, svMonth: svMonth, pendlerPauschale: pendlerPauschale };
   } else {
     root.atNetto = netto;
     root.atTarif = tariff;
+    root.atPendlerPauschale = pendlerPauschale;
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this);
