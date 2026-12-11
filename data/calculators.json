@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 206,
+ "total": 207,
  "groups": [
   {
    "id": "salary",
@@ -856,12 +856,17 @@
    "id": "loans",
    "name": "Loans & mortgage",
    "path": "calculators/loans-mortgage/",
-   "count": 23,
+   "count": 24,
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/calculators/mortgage-calculator/",
      "title": "Mortgage payment calculator (US)",
      "desc": "Estimate a monthly mortgage payment with principal, interest, property tax, insurance, HOA dues and mortgage insurance, plus a year-by-year payoff table."
+    },
+    {
+     "url": "https://paycheckbrief.github.io/calculators/refinance-calculator/",
+     "title": "Refinance calculator",
+     "desc": "Compare your current mortgage with a refinance: the new payment, the monthly saving, how many months of saving pay back the closing costs, and the interest over the life of each loan."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/down-payment-calculator/",
