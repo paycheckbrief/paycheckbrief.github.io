@@ -325,7 +325,7 @@ html,body{max-width:100%;overflow-x:clip}
 @media (max-width:560px){.calc{padding:16px}.calc-grid{grid-template-columns:1fr}.calc-out{grid-template-columns:1fr}.calc-row{font-size:14px}.calc-go{width:100%}.calc-hint{display:block}}
 
 /* single-purpose calculators */
-.calc-big{display:block;font-family:var(--sans);font-size:44px;line-height:1.1;font-weight:700;color:var(--green);margin-top:4px}
+.calc-big{display:block;font-family:var(--sans);font-size:44px;line-height:1.1;font-weight:700;color:var(--green-text);margin-top:4px}
 .calc-hero{background:var(--surface-2);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:18px 20px;margin-top:6px}
 .calc-hero small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#cfe3d8}
 .calc-out.single-col{grid-template-columns:1fr}
@@ -723,3 +723,7 @@ input[type=checkbox],input[type=radio],progress{accent-color:var(--green)}
   .calc:has(> .calc-out:not([hidden]))>.calc-out{grid-column:2;grid-row:1;margin-top:0;position:sticky;top:84px}
 }
 @media (max-width:959px){.calc-out{position:static!important}}
+/* result tables must fit the result panel at any width */
+.calc-out .calc-table{width:100%;table-layout:fixed}
+.calc-out .calc-table th{width:60%;white-space:normal}
+.calc-out .calc-table td{white-space:normal;overflow-wrap:anywhere}
