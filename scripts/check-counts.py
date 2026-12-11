@@ -46,6 +46,9 @@ def main():
     rc = check_sitemap()
     if rc:
         return rc
+    rc = check_asset_versions()
+    if rc:
+        return rc
     import subprocess
     return subprocess.run([sys.executable, os.path.join(ROOT, "scripts/check-links.py")]).returncode
 
@@ -80,6 +83,34 @@ def check_sitemap():
         print("sitemap.xml does not match the live pages: %d missing, %d stale" % (len(missing), len(extra)))
         return 1
     print("sitemap.xml lists exactly the %d live indexable pages" % len(live))
+    return 0
+
+
+def check_asset_versions():
+    """A changed asset has to get a new version string, or nobody's browser fetches it."""
+    import hashlib
+    css = os.path.join(ROOT, "assets/style.css")
+    if not os.path.isfile(css):
+        return 0
+    stamp = hashlib.sha1(open(css, "rb").read()).hexdigest()[:8]
+    bad = []
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if not d.startswith(".") and d not in ("node_modules", "scripts")]
+        for name in filenames:
+            if not name.endswith(".html"):
+                continue
+            path = os.path.join(dirpath, name)
+            text = io.open(path, encoding="utf-8", errors="ignore").read()
+            for m in re.finditer(r"style\.css\?v=([A-Za-z0-9]+)", text):
+                if m.group(1) != stamp:
+                    bad.append(os.path.relpath(path, ROOT))
+                    break
+    if bad:
+        for b in bad[:10]:
+            print("STALE ASSET VERSION %s: style.css is %s" % (b, stamp))
+        print("%d page(s) reference a stale style.css version" % len(bad))
+        return 1
+    print("every page stamps style.css with the current hash (%s)" % stamp)
     return 0
 
 
