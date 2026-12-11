@@ -66,6 +66,9 @@
   if (lede && (lede.compareDocumentPosition(panel) & Node.DOCUMENT_POSITION_PRECEDING)) {
     lede.parentNode.insertBefore(panel, lede.nextSibling);
   }
+  // and above the first group heading, not inside the first group
+  var prev = panel.previousElementSibling;
+  if (prev && /^H[1-4]$/.test(prev.tagName)) prev.parentNode.insertBefore(panel, prev);
 
   var q = panel.querySelector('#pfq');
   var status = panel.querySelector('#pfstatus');
