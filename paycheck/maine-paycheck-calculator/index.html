@@ -163,7 +163,7 @@
   <p class="calc-warn" id="calc-state-note" hidden></p>
   <p class="calc-note">This is an estimate for <b id="calc-year-label">2026</b>, not tax advice. It does not know about your deductions, credits, pre-tax benefits other than the health premium box above, city or local taxes. How it is calculated, and every source, is on <a href="/paycheck-calculator/#how">the calculator page</a>.</p>
 </div>
-<script src="/assets/states.js?v=20261211g"></script>
+<script src="/assets/states.js?v=20261211h"></script>
 <script>
 (function(){
   
@@ -342,12 +342,12 @@
 <tr><td data-label="Salary">$40,000</td><td data-label="Federal income tax">$2,620</td><td data-label="Social Security + Medicare">$3,060</td><td data-label="Maine tax">$1,102</td><td data-label="Take-home"><strong>$33,218</strong></td><td data-label="Share taken">17.0%</td></tr>
 <tr><td data-label="Salary">$60,000</td><td data-label="Federal income tax">$5,020</td><td data-label="Social Security + Medicare">$4,590</td><td data-label="Maine tax">$2,372</td><td data-label="Take-home"><strong>$48,018</strong></td><td data-label="Share taken">20.0%</td></tr>
 <tr><td data-label="Salary">$90,000</td><td data-label="Federal income tax">$10,970</td><td data-label="Social Security + Medicare">$6,885</td><td data-label="Maine tax">$4,414</td><td data-label="Take-home"><strong>$67,731</strong></td><td data-label="Share taken">24.7%</td></tr>
-<tr><td data-label="Salary">$120,000</td><td data-label="Federal income tax">$17,570</td><td data-label="Social Security + Medicare">$9,180</td><td data-label="Maine tax">$6,559</td><td data-label="Take-home"><strong>$86,691</strong></td><td data-label="Share taken">27.8%</td></tr>
+<tr><td data-label="Salary">$120,000</td><td data-label="Federal income tax">$17,570</td><td data-label="Social Security + Medicare">$9,180</td><td data-label="Maine tax">$6,825</td><td data-label="Take-home"><strong>$86,425</strong></td><td data-label="Share taken">28.0%</td></tr>
 </tbody></table></div>
 
 <p>Single filer, one personal exemption, no dependants, no pre-tax deductions, 26 checks. State figures are the output of the same engine as the <a href="/paycheck-calculator/">paycheck calculator</a>. Table amounts are rounded to the nearest dollar; the arithmetic in the text is exact.</p>
 
-<p><strong>Two deductions, two answers.</strong> The 2026 return allows $15,700 for a single filer. The 2026 withholding booklet allows $12,450 for a single filer until annualised wages reach $102,250, then phases the amount down to zero at $177,250. On a $60,000 salary that is a difference of $3,250 of taxable income, or $219.38 of Maine tax, withheld during the year and returned at filing. The figure on this page is the return-level tax; the withholding figure is in the table below, and the gap between them is a refund rather than an error.</p>
+<p><strong>Two deductions, two answers.</strong> The 2026 return allows $15,700 for a single filer. The 2026 withholding booklet allows $12,450 for a single filer until annualised wages reach $102,250, then phases the amount down to zero at $177,250. The return deduction phases out over the same range, from $15,700 to zero. On a $60,000 salary that is a difference of $3,250 of taxable income, or $219.38 of Maine tax, withheld during the year and returned at filing. The figure on this page is the return-level tax; the withholding figure is in the table below, and the gap between them is a refund rather than an error.</p>
 
 <h2 id="how-maine-withholding-is-worked-out">How Maine withholding is worked out</h2>
 <p>Maine publishes both wage-bracket tables and a percentage method, and the percentage method is the clearer of the two. Annualise the wages for the pay period. Multiply the number of withholding allowances on the Maine W-4ME by $5,300. Work out the standard deduction for withholding purposes, which is $12,450 for a single filer and $27,750 for a married couple at ordinary salaries. Subtract both from the annualised wages. Apply the rate schedule to the result, and divide by the number of pay periods, rounding to the nearest dollar.</p>
@@ -362,7 +362,7 @@
 <p>The withholding tables produce a different number. With $12,450 of deduction instead of $15,700, Maine taxable income for withholding is $42,250 and the tax is $1,589 plus 6.75% of $14,850, which is $2,591.38. A $60,000 Maine paycheck is therefore withheld about $2,591 over the year, and the return settles it back to $2,372.</p>
 <p>On $40,000 the return-level Maine tax is $1,102 and the withholding figure is $1,290.50. Take-home on the return basis is $33,218 a year, or $1,277.62 every two weeks.</p>
 <p>On $90,000 the return-level tax is $4,413.73 and the withholding figure is $4,646.10. Take-home on the return basis is $67,731 a year, or $2,605.04 every two weeks.</p>
-<p>On $120,000 the return-level tax is $6,558.73. Withholding is $7,001.80, because the withholding deduction has started to phase out above $102,250 and is down to $9,503.50 at this salary. Take-home on the return basis is $86,691 a year, or $3,334.27 every two weeks.</p>
+<p>On $120,000 the return-level tax is $6,825.13. Both deductions have started to phase out above $102,250: the return deduction is down to $11,974 and the withholding deduction to $9,503.50 at this salary, so withholding is $7,001.80. Take-home on the return basis is $86,425 a year, or $3,324.03 every two weeks.</p>
 
 <h2 id="the-same-salary-in-five-states">The same salary in five states</h2>
 <p>The table below runs the same $60,000 through Maine and four other states in the region. Federal income tax and FICA are identical in every row, so the whole difference is the state line.</p>
@@ -374,7 +374,7 @@
 <tr><td data-label="State">Maine</td><td data-label="State tax">$2,372</td><td data-label="Take-home">$48,018</td><td data-label="Difference">&mdash;</td></tr>
 </tbody></table></div>
 <p>Maine sits in the middle of New England at this salary. New Hampshire charges nothing on wages, Vermont charges $1,698 and New York $2,622, and Massachusetts charges the most of the five at $2,780 because its 5% rate applies to almost the whole salary with only a $4,400 personal exemption in front of it. Maine’s $2,372 is lower than Massachusetts by $408 even though Maine’s top rate is higher, because the $21,000 of exemption and deduction Maine allows is worth more than the difference in rates at this income.</p>
-<p>Above $65,000 of taxable income the picture turns. Maine’s 7.15% top rate is the highest of the five, and a $120,000 salary in Maine pays $6,559 against $5,780 in Massachusetts. The crossover is worth knowing before a raise or a move: Maine is the cheaper state at $60,000 and the more expensive one at $120,000.</p>
+<p>Above $65,000 of taxable income the picture turns. Maine’s 7.15% top rate is the highest of the five, and a $120,000 salary in Maine pays $6,825 against $5,780 in Massachusetts. The crossover is worth knowing before a raise or a move: Maine is the cheaper state at $60,000 and the more expensive one at $120,000.</p>
 
 <h2 id="what-this-estimate-leaves-out">What this estimate leaves out</h2>
 <p>The estimate leaves out the Maine earned income credit, the dependent exemption credit, the credit for taxes paid to another state and the itemised deduction, all of which are claimed on the return. It leaves out 401(k) and health premium contributions, which lower the wages that reach the tables, and it leaves out the 2% surcharge on taxable income above $1,000,000.</p>
