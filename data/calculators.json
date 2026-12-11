@@ -11,37 +11,37 @@
     {
      "url": "https://paycheckbrief.github.io/paycheck-calculator/",
      "title": "Take-home pay (US)",
-     "desc": "Work out what your paycheck leaves after federal income tax, Social Security and Medicare. 2026…"
+     "desc": "Work out what your paycheck leaves after federal income tax, Social Security and Medicare. 2026 rates, every figure sourced."
     },
     {
      "url": "https://paycheckbrief.github.io/net-pay-by-state-calculator/",
      "title": "Net pay in all 50 states",
-     "desc": "See what the same salary leaves in every state. Enter a salary, a filing status and children, and…"
+     "desc": "See what the same salary leaves in every state. Enter a salary, a filing status and children, and compare take-home pay."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/cost-of-living-calculator/",
      "title": "Cost of living calculator",
-     "desc": "Pick two places and a salary and see the equivalent salary and the difference, from the Bureau of Economic Analysis 2025 price levels for all 51 states and 25 metro areas."
+     "desc": "Pick two US places and a salary and see the equivalent salary and the difference, using the Bureau of Economic Analysis 2025 regional price parities for all 51 states and 25 metro areas."
     },
     {
      "url": "https://paycheckbrief.github.io/local-tax/new-york-city-paycheck-calculator/",
      "title": "New York City Paycheck Calculator: City, State and Federal Tax",
-     "desc": "Work out what a New York City paycheck leaves after federal tax, New York State tax, the New York City resident tax and…"
+     "desc": "Work out what a New York City paycheck leaves after federal tax, New York State tax, the New York City resident tax and Paid Family Leave."
     },
     {
      "url": "https://paycheckbrief.github.io/local-tax/philadelphia-wage-tax-calculator/",
      "title": "Philadelphia Wage Tax Calculator: Resident and Non-Resident",
-     "desc": "See what the Philadelphia wage tax leaves of a paycheck: 3.735% for residents, 3.425% for non-residents, on top of…"
+     "desc": "See what the Philadelphia wage tax leaves of a paycheck: 3.735% for residents, 3.425% for non-residents, on top of Pennsylvania and federal tax."
     },
     {
      "url": "https://paycheckbrief.github.io/budgeting-systems/",
      "title": "Budgeting systems: the guides",
-     "desc": "Envelopes, sinking funds and the systems people actually keep running past month three"
+     "desc": "Envelopes, sinking funds and the systems people actually keep running past month three."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/budget-calculator/",
      "title": "Monthly budget",
-     "desc": "Add your monthly take-home income and your main expenses to see what is left, the share spent on…"
+     "desc": "Add your monthly take-home income and your main expenses to see what is left, the share spent on needs, wants and savings, and a 50/30/20 comparison."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/commission-calculator/",
@@ -56,12 +56,12 @@
     {
      "url": "https://paycheckbrief.github.io/us/fica-medicare-calculator/",
      "title": "FICA Calculator 2026: Social Security and Medicare on Your Wages",
-     "desc": "Work out Social Security at 6.2% up to the $184,500 wage base, Medicare at 1.45% with no cap, and the 0.9% Additional…"
+     "desc": "Work out Social Security at 6.2% up to the $184,500 wage base, Medicare at 1.45% with no cap, and the 0.9% Additional Medicare Tax above $200,000."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/income-percentile-calculator/",
      "title": "Income Percentile Calculator: Where a Household Income Ranks",
-     "desc": "Where an income sits in the national distribution and inside a state, read from the Census Bureau published quintile boundaries."
+     "desc": "See where a household income sits in the national distribution and inside a state, using the Census Bureau published quintile boundaries for 2020-2024."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/job-offer-comparison-calculator/",
@@ -76,12 +76,12 @@
     {
      "url": "https://paycheckbrief.github.io/calculators/net-to-gross-calculator/",
      "title": "Net to gross",
-     "desc": "Work backwards from the take-home pay you need to the salary that produces it, after federal income…"
+     "desc": "Work backwards from the take-home pay you need to the salary that produces it, after federal income tax, FICA and state tax."
     },
     {
      "url": "https://paycheckbrief.github.io/paycheck/",
      "title": "Paycheck and cash flow: the guides",
-     "desc": "How to run a budget when money arrives weekly, every two weeks, or twice a month"
+     "desc": "How to run a budget when money arrives weekly, every two weeks, or twice a month."
     },
     {
      "url": "https://paycheckbrief.github.io/",
@@ -111,27 +111,27 @@
     {
      "url": "https://paycheckbrief.github.io/uk/",
      "title": "Take-home pay (UK)",
-     "desc": "How it works out on United Kingdom’s 2026 rules, with the official source cited."
+     "desc": "What a UK salary leaves after PAYE income tax, National Insurance, student loan and pension, using HMRC 2026/27 rates."
     },
     {
      "url": "https://paycheckbrief.github.io/uk/budget-planner/",
      "title": "UK budget planner",
-     "desc": "How it works out on United Kingdom’s 2026 rules, with the official source cited."
+     "desc": "A monthly budget planner: money in, fixed costs, flexible spending, and what is actually left at the end of the month."
     },
     {
      "url": "https://paycheckbrief.github.io/uk-paycheck-calculator/",
      "title": "UK Paycheck Calculator 2026/27: Income Tax and National",
-     "desc": "How it works out on United Kingdom’s 2026 rules, with the official source cited."
+     "desc": "Work out take-home pay in the UK for 2026/27 from a salary: income tax by band, Class 1 National Insurance at 8% and 2%, the Scottish rates."
     },
     {
      "url": "https://paycheckbrief.github.io/ie/net-pay-calculator/",
      "title": "Irish Net Pay Calculator 2026",
-     "desc": "How it works out on Ireland’s 2026 rules, with the official source cited."
+     "desc": "Work out your 2026 take-home pay in Ireland: income tax at 20% and 40%, USC bands, PRSI and your tax credits."
     },
     {
      "url": "https://paycheckbrief.github.io/ie/net-to-gross-calculator/",
      "title": "Net to Gross Calculator Ireland 2026",
-     "desc": "How it works out on Ireland’s 2026 rules, with the official source cited."
+     "desc": "Find the gross salary you need in Ireland in 2026 to end up with a given net pay, using income tax, USC and PRSI."
     },
     {
      "url": "https://paycheckbrief.github.io/de/firmenwagenrechner/",
@@ -184,9 +184,9 @@
      "desc": "Net pay in Italy for 2026: 9.19% INPS contributions, the three IRPEF bands and the employee tax deductions."
     },
     {
-     "url": "https://paycheckbrief.github.io/nl/nettoloon-berekenen/",
-     "title": "Take-home pay calculator (Netherlands)",
-     "desc": "Gross to net in the Netherlands with the three 2026 brackets, the general tax credit and the employment tax credit."
+     "url": "https://paycheckbrief.github.io/nl/vakantiegeld-berekenen/",
+     "title": "Holiday pay calculator (Netherlands)",
+     "desc": "Holiday pay at 8% of salary and what is left of it after tax, with the 2026 brackets and credits."
     },
     {
      "url": "https://paycheckbrief.github.io/nl/netto-bruto-berekenen/",
@@ -194,9 +194,9 @@
      "desc": "The gross salary that matches a given net in the Netherlands, with the 2026 brackets and tax credits."
     },
     {
-     "url": "https://paycheckbrief.github.io/nl/vakantiegeld-berekenen/",
-     "title": "Holiday pay calculator (Netherlands)",
-     "desc": "Holiday pay at 8% of salary and what is left of it after tax, with the 2026 brackets and credits."
+     "url": "https://paycheckbrief.github.io/nl/nettoloon-berekenen/",
+     "title": "Take-home pay calculator (Netherlands)",
+     "desc": "Gross to net in the Netherlands with the three 2026 brackets, the general tax credit and the employment tax credit."
     },
     {
      "url": "https://paycheckbrief.github.io/be/bruto-netto-calculator/",
@@ -223,14 +223,14 @@
      "native": "Nettolohn-Rechner Österreich 2026"
     },
     {
-     "url": "https://paycheckbrief.github.io/ch/",
-     "title": "Take-home pay calculators (Switzerland)",
-     "desc": "What a Swiss gross salary leaves after AHV/IV/EO, unemployment insurance, the pension fund, accident insurance and federal tax."
-    },
-    {
      "url": "https://paycheckbrief.github.io/ch/nettolohn-rechner/",
      "title": "Take-home pay calculator (Switzerland)",
      "desc": "Swiss net pay for 2026: AHV/IV/EO, unemployment insurance, the pension fund, accident insurance and direct federal tax."
+    },
+    {
+     "url": "https://paycheckbrief.github.io/ch/",
+     "title": "Take-home pay calculators (Switzerland)",
+     "desc": "What a Swiss gross salary leaves after AHV/IV/EO, unemployment insurance, the pension fund, accident insurance and federal tax."
     },
     {
      "url": "https://paycheckbrief.github.io/lu/calculateur-salaire-couple/",
@@ -297,11 +297,6 @@
      "native": "Palkka verojen j&auml;lkeen 2026"
     },
     {
-     "url": "https://paycheckbrief.github.io/no/minstefradrag/",
-     "title": "Standard deduction calculator (Norway)",
-     "desc": "The 2026 Norwegian standard deduction of 46% of pay capped at 95,700 kr and the personal deduction of 114,540 kr, and what they are worth."
-    },
-    {
      "url": "https://paycheckbrief.github.io/no/netto-brutto/",
      "title": "Net to gross calculator (Norway)",
      "desc": "The gross salary needed in Norway for a given net in 2026, with the standard allowance, bracket tax and national insurance.",
@@ -314,14 +309,19 @@
      "native": "L&oslash;nn etter skatt 2026"
     },
     {
-     "url": "https://paycheckbrief.github.io/pl/brutto-netto/",
-     "title": "Take-home pay calculator (Poland)",
-     "desc": "Net pay in Poland for 2026: 13.71% ZUS contributions, the 9% health contribution and PIT at 12% and 32% with the tax-free amount."
+     "url": "https://paycheckbrief.github.io/no/minstefradrag/",
+     "title": "Standard deduction calculator (Norway)",
+     "desc": "The 2026 Norwegian standard deduction of 46% of pay capped at 95,700 kr and the personal deduction of 114,540 kr, and what they are worth."
     },
     {
      "url": "https://paycheckbrief.github.io/pl/netto-brutto/",
      "title": "Net to gross calculator (Poland)",
      "desc": "The gross salary needed in Poland for a given net, with ZUS contributions, the health contribution and PIT."
+    },
+    {
+     "url": "https://paycheckbrief.github.io/pl/brutto-netto/",
+     "title": "Take-home pay calculator (Poland)",
+     "desc": "Net pay in Poland for 2026: 13.71% ZUS contributions, the 9% health contribution and PIT at 12% and 32% with the tax-free amount."
     },
     {
      "url": "https://paycheckbrief.github.io/pt/salario-liquido/",
@@ -356,12 +356,12 @@
     {
      "url": "https://paycheckbrief.github.io/canada-paycheck-calculator/",
      "title": "Take-home pay (US)",
-     "desc": "How it works out on Canada’s 2026 rules, with the official source cited."
+     "desc": "Work out Canadian take-home pay for 2026 from a salary: federal tax with the basic personal amount, provincial tax in 12 provinces and territories, CPP."
     },
     {
      "url": "https://paycheckbrief.github.io/australia-paycheck-calculator/",
      "title": "Take-home pay (US)",
-     "desc": "How it works out on Australia’s 2026 rules, with the official source cited."
+     "desc": "Work out Australian take-home pay for 2026-27: resident income tax by bracket at 15%, 30%, 37% and 45%, the 2% Medicare levy, and the net weekly."
     }
    ]
   },
@@ -374,82 +374,82 @@
     {
      "url": "https://paycheckbrief.github.io/income-tax-calculator/",
      "title": "Income tax (US)",
-     "desc": "Work out federal income tax on a salary for 2026: taxable income, the bracket you land in, the…"
+     "desc": "Work out federal income tax on a salary for 2026: taxable income, the bracket you land in, the child tax credit, the effective rate and what is left."
     },
     {
      "url": "https://paycheckbrief.github.io/w4-withholding-calculator/",
      "title": "W-4 withholding",
-     "desc": "Enter the pay, the filing status and the four W-4 steps to see the federal income tax your employer…"
+     "desc": "Enter the pay, the filing status and the four W-4 steps to see the federal income tax your employer withholds each paycheck."
     },
     {
      "url": "https://paycheckbrief.github.io/self-employment-tax-calculator/",
      "title": "Self-employment tax (1099)",
-     "desc": "Work out self-employment tax on 1099 income for 2026: the 92.35% base, the Social Security cap, the…"
+     "desc": "Work out self-employment tax on 1099 income for 2026: the 92.35% base, the Social Security cap, the half you deduct."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/bonus-tax-calculator/",
      "title": "Bonus tax",
-     "desc": "A bonus is withheld at a flat 22%, but the real tax is your marginal rate. See the gap between what…"
+     "desc": "A bonus is withheld at a flat 22%, but the real tax is your marginal rate. See the gap between what your employer sends the IRS and what the bonus actually."
     },
     {
      "url": "https://paycheckbrief.github.io/us/states/california/",
      "title": "California Income Tax Calculator 2026: Brackets, Standard",
-     "desc": "Work out California income tax on your wages with the official 2026 FTB rate schedules, the 2026 standard deduction and…"
+     "desc": "Work out California income tax on your wages with the official 2026 FTB rate schedules, the 2026 standard deduction and your effective rate."
     },
     {
      "url": "https://paycheckbrief.github.io/us/states/pennsylvania/",
      "title": "Pennsylvania Income Tax Calculator 2026: 3.07% State Plus Local",
-     "desc": "Pennsylvania charges a flat 3.07% with no standard deduction, and most residents also pay a local earned income tax.…"
+     "desc": "Pennsylvania charges a flat 3.07% with no standard deduction, and most residents also pay a local earned income tax. Work out both on your wages."
     },
     {
      "url": "https://paycheckbrief.github.io/us/states/illinois/",
      "title": "Illinois Income Tax Calculator 2026: the 4.95% Flat Rate",
-     "desc": "Illinois charges one flat 4.95% rate on individual income. Work out the state tax on your wages, the effective rate and…"
+     "desc": "Illinois charges one flat 4.95% rate on individual income. Work out the state tax on your wages, the effective rate and what is left."
     },
     {
      "url": "https://paycheckbrief.github.io/local-tax/detroit-city-income-tax-calculator/",
      "title": "Detroit City Income Tax Calculator: 2.4% Residents, 1.2%",
-     "desc": "Work out a Detroit paycheck after the city income tax, Michigan income tax, federal tax and FICA, for residents and for…"
+     "desc": "Work out a Detroit paycheck after the city income tax, Michigan income tax, federal tax and FICA, for residents and for people who work in the city."
     },
     {
      "url": "https://paycheckbrief.github.io/local-tax/",
      "title": "Local tax: NYC, Philadelphia, Detroit, Ohio",
-     "desc": "City, county and school district income tax calculators for New York City, Philadelphia, Detroit…"
+     "desc": "City, county and school district income tax calculators for New York City, Philadelphia, Detroit, Ohio cities."
     },
     {
      "url": "https://paycheckbrief.github.io/local-tax/ohio-city-income-tax-calculator/",
      "title": "Ohio City Income Tax Calculator: Municipal Tax on Top of State",
-     "desc": "Ohio cities charge their own income tax, from under 1% to 3%. Pick your city and see what it takes from a paycheck on…"
+     "desc": "Ohio cities charge their own income tax, from under 1% to 3%. Pick your city and see what it takes from a paycheck on top of Ohio and federal tax."
     },
     {
      "url": "https://paycheckbrief.github.io/local-tax/ohio-school-district-income-tax-calculator/",
      "title": "Ohio School District Income Tax Calculator: District Rates for",
-     "desc": "About a third of Ohio school districts levy their own income tax. Pick your district and see the district rate on top…"
+     "desc": "About a third of Ohio school districts levy their own income tax. Pick your district and see the district rate on top of Ohio income tax, federal tax and FICA."
     },
     {
      "url": "https://paycheckbrief.github.io/local-tax/pennsylvania-local-earned-income-tax-calculator/",
      "title": "Pennsylvania Local Earned Income Tax Calculator: EIT and School",
-     "desc": "Pennsylvania charges local earned income tax on top of the 3.07% state rate. Enter your municipality and school…"
+     "desc": "Pennsylvania charges local earned income tax on top of the 3.07% state rate. Enter your municipality and school district rates and see the paycheck that is."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/sales-tax-calculator/",
      "title": "Sales tax",
-     "desc": "Add sales tax to a price, or take it out of a total, from the tax rate and the number of items…"
+     "desc": "Add sales tax to a price, or take it out of a total, from the tax rate and the number of items. Shows the tax, the pre-tax price and the total."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/raise-calculator/",
      "title": "Raise after tax",
-     "desc": "See what a raise is worth after federal income tax, Social Security, Medicare and state tax: the…"
+     "desc": "See what a raise is worth after federal income tax, Social Security, Medicare and state tax: the extra take-home a year, per paycheck."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/capital-gains-tax-calculator/",
      "title": "Capital Gains Tax Calculator: Short-Term vs Long-Term",
-     "desc": "Federal tax on a sale at both holding periods: the 0%, 15% and 20% bands, your ordinary brackets, and the 3.8% net investment income tax, for 2026 and 2027."
+     "desc": "Federal tax on a sale: a short-term gain at your ordinary rate, a long-term gain at 0%, 15% or 20%, plus the 3.8% net investment income tax. 2026 and 2027 IRS figures."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/effective-tax-rate-calculator/",
      "title": "Effective tax rate",
-     "desc": "Your effective rate is total tax divided by gross pay, not your bracket. See the federal, Social…"
+     "desc": "Your effective rate is total tax divided by gross pay, not your bracket. See the federal, Social Security, Medicare and state pieces and the share each takes."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/marriage-penalty-calculator/",
@@ -459,72 +459,72 @@
     {
      "url": "https://paycheckbrief.github.io/calculators/property-tax-calculator/",
      "title": "Property Tax Calculator: What a Home Costs You a Year",
-     "desc": "The yearly tax on a home at the state average effective rate, with the median bill and median home value for all 51 states."
+     "desc": "Estimate the yearly property tax on a home from the statewide average rate, with the median bill and median home value for all 51 states, from the Census Bureau American Community Survey."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/refund-estimator/",
      "title": "Refund estimator",
-     "desc": "Compare the tax withheld from your paychecks with the tax you actually owe for the year, and see…"
+     "desc": "Compare the tax withheld from your paychecks with the tax you actually owe for the year, and see whether the difference is a refund or a bill."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/reverse-tax-calculator/",
      "title": "Reverse tax",
-     "desc": "Work back from the take-home pay you want to the gross salary that produces it, using the real 2026…"
+     "desc": "Work back from the take-home pay you want to the gross salary that produces it, using the real 2026 and 2027 brackets, FICA and state tax."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/severance-pay-calculator/",
      "title": "Severance pay",
-     "desc": "How severance is calculated, what 22% flat withholding leaves, the real tax, and the difference…"
+     "desc": "How severance is calculated, what 22% flat withholding leaves, the real tax, and the difference between severance, final wages and unused leave."
     },
     {
      "url": "https://paycheckbrief.github.io/uk/nations/",
      "title": "England, Scotland, Wales, Northern Ireland",
-     "desc": "How it works out on United Kingdom’s 2026 rules, with the official source cited."
+     "desc": "England, Scotland, Wales and Northern Ireland: who sets income tax, the rates for 2026/27, and why only Scotland differs."
     },
     {
      "url": "https://paycheckbrief.github.io/uk/income-tax-calculator/",
      "title": "Income tax (UK)",
-     "desc": "How it works out on United Kingdom’s 2026 rules, with the official source cited."
+     "desc": "Work out UK income tax by band and National Insurance for 2026/27, with the effective and marginal rate."
     },
     {
      "url": "https://paycheckbrief.github.io/uk/nations/england/",
      "title": "Income tax in England 2026/27",
-     "desc": "How it works out on United Kingdom’s 2026 rules, with the official source cited."
+     "desc": "Income tax bands and rates for England in 2026/27, with a take-home calculator and the official source."
     },
     {
      "url": "https://paycheckbrief.github.io/uk/nations/northern-ireland/",
      "title": "Income tax in Northern Ireland 2026/27",
-     "desc": "How it works out on United Kingdom’s 2026 rules, with the official source cited."
+     "desc": "Income tax bands and rates for Northern Ireland in 2026/27, with a take-home calculator and the official source."
     },
     {
      "url": "https://paycheckbrief.github.io/uk/nations/scotland/",
      "title": "Income tax in Scotland 2026/27",
-     "desc": "How it works out on United Kingdom’s 2026 rules, with the official source cited."
+     "desc": "Scottish income tax 2026/27: seven bands from 19 % to 48 %, a take-home calculator, and the comparison with England."
     },
     {
      "url": "https://paycheckbrief.github.io/uk/nations/wales/",
      "title": "Income tax in Wales 2026/27",
-     "desc": "How it works out on United Kingdom’s 2026 rules, with the official source cited."
+     "desc": "Income tax bands and rates for Wales in 2026/27, with a take-home calculator and the official source."
     },
     {
      "url": "https://paycheckbrief.github.io/uk/vat-calculator/",
      "title": "VAT (UK)",
-     "desc": "How it works out on United Kingdom’s 2026 rules, with the official source cited."
+     "desc": "Add or remove UK VAT at 20 %, 5 % or 0 %, with the net, VAT and gross shown separately."
     },
     {
      "url": "https://paycheckbrief.github.io/ie/prsi-calculator/",
      "title": "PRSI Calculator Ireland 2026",
-     "desc": "How it works out on Ireland’s 2026 rules, with the official source cited."
+     "desc": "Class A PRSI for 2026 at 4.2% until 30 September and 4.35% from 1 October, with the weekly threshold and the tapered credit."
     },
     {
      "url": "https://paycheckbrief.github.io/ie/self-employed-tax-calculator/",
      "title": "Self-Employed Tax Calculator Ireland 2026",
-     "desc": "How it works out on Ireland’s 2026 rules, with the official source cited."
+     "desc": "Income tax, USC and Class S PRSI on self-employed profit in Ireland in 2026, with the earned income credit and the blended PRSI rate."
     },
     {
      "url": "https://paycheckbrief.github.io/ie/usc-calculator/",
      "title": "USC Calculator Ireland 2026",
-     "desc": "How it works out on Ireland’s 2026 rules, with the official source cited."
+     "desc": "Universal Social Charge for 2026: 0.5%, 2%, 3% and 8% bands with a calculator that shows what each band costs you."
     },
     {
      "url": "https://paycheckbrief.github.io/de/abgeltungsteuer-rechner/",
@@ -765,52 +765,52 @@
     {
      "url": "https://paycheckbrief.github.io/calculators/hourly-to-salary-calculator/",
      "title": "Hourly to salary",
-     "desc": "Turn an hourly wage into a yearly salary, a monthly figure and a per-paycheck amount, using the…"
+     "desc": "Turn an hourly wage into a yearly salary, a monthly figure and a per-paycheck amount, using the hours and weeks you actually work."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/salary-to-hourly-calculator/",
      "title": "Salary to hourly",
-     "desc": "Convert salary to hourly and hourly to salary in one calculator, with the 2,080-hour year explained…"
+     "desc": "Convert salary to hourly and hourly to salary in one calculator, with the 2,080-hour year explained and the take-home after federal, FICA and state tax."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/overtime-calculator/",
      "title": "Overtime",
-     "desc": "Overtime pay at 1.5 times your regular rate, the take-home after tax, and the 2026 deduction for…"
+     "desc": "Overtime pay at 1.5 times your regular rate, the take-home after tax, and the 2026 deduction for qualified overtime explained with the IRS rules."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/time-card-calculator/",
      "title": "Time card",
-     "desc": "A seven-day time card calculator: clock in and out, unpaid breaks, daily and weekly hours, overtime…"
+     "desc": "A seven-day time card calculator: clock in and out, unpaid breaks, daily and weekly hours, overtime after 40 hours, and the gross pay for the week."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/time-card-calculators/",
      "title": "Time card and overtime",
-     "desc": "Six time card and overtime calculators that handle unpaid breaks, daily overtime rules by state…"
+     "desc": "Six time card and overtime calculators that handle unpaid breaks, daily overtime rules by state, the California seventh day and shifts that cross midnight."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/alaska-overtime-calculator/",
      "title": "Alaska overtime",
-     "desc": "Alaska overtime under the Wage and Hour Act: 1.5 times after 8 hours in a day or 40 in a week, the…"
+     "desc": "Alaska overtime under the Wage and Hour Act: 1.5 times after 8 hours in a day or 40 in a week, the four-employee threshold, no comp time, and the weekly split."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/california-overtime-calculator/",
      "title": "California overtime",
-     "desc": "California overtime under Labor Code 510: 1.5 times over 8 hours a day, double time over 12, the…"
+     "desc": "California overtime under Labor Code 510: 1.5 times over 8 hours a day, double time over 12, the seventh consecutive day rule, and the weekly 40-hour test."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/colorado-overtime-calculator/",
      "title": "Colorado overtime",
-     "desc": "Colorado overtime under the 2026 COMPS Order: 1.5 times after 12 hours in a day, 12 consecutive…"
+     "desc": "Colorado overtime under the 2026 COMPS Order: 1.5 times after 12 hours in a day, 12 consecutive hours or 40 in a week, with the daily split and take-home pay."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/daily-overtime-calculator/",
      "title": "Daily overtime",
-     "desc": "Enter daily hours and pick the rule: federal 40-hour week, California 8 and 12, Alaska 8, Colorado…"
+     "desc": "Enter daily hours and pick the rule: federal 40-hour week, California 8 and 12, Alaska 8, Colorado 12 or Nevada 8. See regular, overtime and double-time pay."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/overnight-shift-calculator/",
      "title": "Overnight shift",
-     "desc": "Add up a night shift that runs past midnight: paid hours after breaks, the split at midnight for…"
+     "desc": "Add up a night shift that runs past midnight: paid hours after breaks, the split at midnight for daily overtime states, and the weekly 40-hour test."
     }
    ]
   },
@@ -823,97 +823,97 @@
     {
      "url": "https://paycheckbrief.github.io/calculators/mortgage-calculator/",
      "title": "Mortgage (US)",
-     "desc": "Estimate a monthly mortgage payment with principal, interest, property tax, insurance, HOA dues and…"
+     "desc": "Estimate a monthly mortgage payment with principal, interest, property tax, insurance, HOA dues and mortgage insurance, plus a year-by-year payoff table."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/down-payment-calculator/",
      "title": "Down payment",
-     "desc": "See the cash you need for a down payment at any percentage, the mortgage that leaves, the monthly…"
+     "desc": "See the cash you need for a down payment at any percentage, the mortgage that leaves, the monthly payment, and what putting 20% down would change."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/credit-card-interest-calculator/",
      "title": "Credit card interest",
-     "desc": "What a balance costs a day at its APR, the interest over one billing cycle, and how much of a payment is left for the balance."
+     "desc": "Work out the interest a card balance earns each day at its APR, what one billing cycle costs, and how much of a payment is left to touch the balance."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/balance-transfer-calculator/",
      "title": "Balance transfer",
-     "desc": "Compare a transfer against staying on the card: the fee, the promotional period, the interest after it, and the total cost of each route."
+     "desc": "Compare a balance transfer against staying on the card: the transfer fee, the interest during the promotional period, the interest after it ends, and the total cost of each route."
     },
     {
      "url": "https://paycheckbrief.github.io/car-payment-calculator/",
      "title": "Car payment",
-     "desc": "Work out the monthly payment on a car loan from the price, your down payment, the trade-in, sales…"
+     "desc": "Work out the monthly payment on a car loan from the price, your down payment, the trade-in, sales tax, the term and the APR."
     },
     {
      "url": "https://paycheckbrief.github.io/student-loan-calculator/",
      "title": "Student loan",
-     "desc": "Work out the monthly payment on a student loan, the interest over the life of it, and how much an…"
+     "desc": "Work out the monthly payment on a student loan, the interest over the life of it, and how much an extra payment a month saves in interest and time."
     },
     {
      "url": "https://paycheckbrief.github.io/amortization-schedule-calculator/",
      "title": "Amortization schedule",
-     "desc": "Build a full amortization schedule for any fixed-rate loan: the monthly payment, the interest and…"
+     "desc": "Build a full amortization schedule for any fixed-rate loan: the monthly payment, the interest and principal in each payment."
     },
     {
      "url": "https://paycheckbrief.github.io/debt-payoff-calculator/",
      "title": "Debt payoff",
-     "desc": "Work out how long a balance takes to clear at a fixed monthly payment, what the interest costs, and…"
+     "desc": "Work out how long a balance takes to clear at a fixed monthly payment, what the interest costs, and what happens if you pay $25, $50 or $100 more."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/loan-calculator/",
      "title": "Loan (US)",
-     "desc": "Work out the monthly payment on any fixed-rate loan, the total interest over the term, and what an…"
+     "desc": "Work out the monthly payment on any fixed-rate loan, the total interest over the term, and what an extra payment each month saves."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/credit-card-payoff-calculator/",
      "title": "Credit card payoff",
-     "desc": "See how long a balance takes to clear at a fixed monthly payment, and how much of what you pay is…"
+     "desc": "See how long a balance takes to clear at a fixed monthly payment, and how much of what you pay is interest rather than the balance."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/debt-consolidation-calculator/",
      "title": "Debt consolidation",
-     "desc": "Compare what you pay now on a balance with what a consolidation loan at a lower rate would cost, in…"
+     "desc": "Compare what you pay now on a balance with what a consolidation loan at a lower rate would cost, in monthly payment, months to clear and total interest."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/debt-to-income-ratio-calculator/",
      "title": "Debt-to-income ratio",
-     "desc": "Add up your monthly debt payments and divide by gross monthly income to get your debt-to-income…"
+     "desc": "Add up your monthly debt payments and divide by gross monthly income to get your debt-to-income ratio."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/heloc-calculator/",
      "title": "HELOC",
-     "desc": "Work out the equity line available against your home at a given loan-to-value limit, the…"
+     "desc": "Work out the equity line available against your home at a given loan-to-value limit, the interest-only payment during the draw."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/home-equity-loan-calculator/",
      "title": "Home equity loan",
-     "desc": "See the monthly payment and total interest on a fixed-rate home equity loan, the equity you have…"
+     "desc": "See the monthly payment and total interest on a fixed-rate home equity loan, the equity you have, and the loan-to-value after borrowing."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/house-affordability-calculator/",
      "title": "House affordability",
-     "desc": "Work out the home price that fits your income and debts, using the front-end and back-end ratios…"
+     "desc": "Work out the home price that fits your income and debts, using the front-end and back-end ratios, your down payment and the rate."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/loan-apr-calculator/",
      "title": "Loan APR",
-     "desc": "Compare two loan offers by APR, not by rate: enter the amount, the rate, the term and the fees, and…"
+     "desc": "Compare two loan offers by APR, not by rate: enter the amount, the rate, the term and the fees, and see which loan actually costs less in rate and in dollars."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/personal-loan-calculator/",
      "title": "Personal loan",
-     "desc": "Work out the monthly payment on a personal loan, the total interest, and the cost of an origination…"
+     "desc": "Work out the monthly payment on a personal loan, the total interest, and the cost of an origination fee, with a year-by-year balance table."
     },
     {
      "url": "https://paycheckbrief.github.io/uk/mortgage-calculator/",
      "title": "Mortgage (UK)",
-     "desc": "How it works out on United Kingdom’s 2026 rules, with the official source cited."
+     "desc": "Work out the monthly payment on a repayment mortgage, the total interest over the term, the loan to value and what a bigger deposit saves."
     },
     {
      "url": "https://paycheckbrief.github.io/uk/student-loan-repayment-calculator/",
      "title": "Student loan repayment",
-     "desc": "How it works out on United Kingdom’s 2026 rules, with the official source cited."
+     "desc": "Work out student loan repayments for Plan 1, 2, 4, 5 and Postgraduate loans: 9 % or 6 % of income above the threshold."
     },
     {
      "url": "https://paycheckbrief.github.io/de/kreditrechner/",
@@ -949,17 +949,17 @@
     {
      "url": "https://paycheckbrief.github.io/401k-calculator/",
      "title": "401(k)",
-     "desc": "Work out what a 401(k) is worth at retirement. 2026 contribution limits, employer match, growth and…"
+     "desc": "Work out what a 401(k) is worth at retirement. 2026 contribution limits, employer match, growth and the balance you can draw on."
     },
     {
      "url": "https://paycheckbrief.github.io/retirement-calculator/",
      "title": "Retirement",
-     "desc": "Work out the balance you retire with, the income it can pay each month, and whether it lasts to the…"
+     "desc": "Work out the balance you retire with, the income it can pay each month, and whether it lasts to the age you plan for."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/ira-calculator/",
      "title": "IRA",
-     "desc": "Work out how much of a traditional IRA contribution you can deduct for 2026 or 2027, using your…"
+     "desc": "Work out how much of a traditional IRA contribution you can deduct for 2026 or 2027, using your income, filing status and workplace plan coverage."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/hsa-calculator/",
@@ -969,27 +969,27 @@
     {
      "url": "https://paycheckbrief.github.io/calculators/annuity-calculator/",
      "title": "Annuity",
-     "desc": "See what regular contributions grow to by the time payouts start, then the monthly income that…"
+     "desc": "See what regular contributions grow to by the time payouts start, then the monthly income that balance supports over a set number of years."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/rmd-calculator/",
      "title": "RMD",
-     "desc": "Work out your 2026 required minimum distribution from an IRA or 401(k) with the IRS Uniform…"
+     "desc": "Work out your 2026 required minimum distribution from an IRA or 401(k) with the IRS Uniform Lifetime Table, plus a table of the years ahead."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/roth-ira-calculator/",
      "title": "Roth IRA",
-     "desc": "Find out how much you can put into a Roth IRA for 2026 or 2027 from your income, filing status and…"
+     "desc": "Find out how much you can put into a Roth IRA for 2026 or 2027 from your income, filing status and age, using the IRS limit and phase-out ranges."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/social-security-calculator/",
      "title": "Social Security benefit",
-     "desc": "Estimate your Social Security retirement benefit from your average indexed monthly earnings and the…"
+     "desc": "Estimate your Social Security retirement benefit from your average indexed monthly earnings and the age you claim."
     },
     {
      "url": "https://paycheckbrief.github.io/uk/state-pension-calculator/",
      "title": "State pension",
-     "desc": "How it works out on United Kingdom’s 2026 rules, with the official source cited."
+     "desc": "Work out the State Pension from your qualifying years, and what a workplace pension at the 8 % minimum builds up by retirement."
     },
     {
      "url": "https://paycheckbrief.github.io/de/rentenrechner/",
@@ -1023,52 +1023,52 @@
     {
      "url": "https://paycheckbrief.github.io/calculators/compound-interest-calculator/",
      "title": "Compound interest",
-     "desc": "See what a starting amount and a monthly contribution grow to, with the interest earned, the…"
+     "desc": "See what a starting amount and a monthly contribution grow to, with the interest earned, the effective yearly rate and a year-by-year table. No sign-up."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/savings-goal-calculator/",
      "title": "Savings goal",
-     "desc": "Work out how many months of saving it takes to reach a target, with or without growth, and see how…"
+     "desc": "Work out how many months of saving it takes to reach a target, with or without growth, and see how much of the total comes from interest."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/cd-calculator/",
      "title": "CD earnings",
-     "desc": "See what a certificate of deposit earns at maturity from the deposit, the APY and the term, with…"
+     "desc": "See what a certificate of deposit earns at maturity from the deposit, the APY and the term, with interest after tax and a balance table."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/bond-calculator/",
      "title": "Bond price",
-     "desc": "Work out what a bond is worth today from its face value, coupon rate, years to maturity and the…"
+     "desc": "Work out what a bond is worth today from its face value, coupon rate, years to maturity and the yield the market demands, with the current yield."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/interest-calculator/",
      "title": "Interest, simple and compound",
-     "desc": "Find the interest on a sum of money at a given rate, as simple interest or compounded yearly…"
+     "desc": "Find the interest on a sum of money at a given rate, as simple interest or compounded yearly, monthly or daily, with a year-by-year table."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/inflation-calculator/",
      "title": "Inflation",
-     "desc": "Convert any amount between 1913 and the latest published month using the CPI-U, and see total…"
+     "desc": "Convert any amount between 1913 and the latest published month using the CPI-U, and see total inflation."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/depreciation-calculator/",
      "title": "Depreciation",
-     "desc": "Work out yearly depreciation on an asset from its cost, salvage value and useful life, by straight…"
+     "desc": "Work out yearly depreciation on an asset from its cost, salvage value and useful life, by straight line or double declining balance, with a year-by-year table."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/future-value-calculator/",
      "title": "Future value",
-     "desc": "See what a lump sum and a monthly contribution grow to over time at a given rate, with the amount…"
+     "desc": "See what a lump sum and a monthly contribution grow to over time at a given rate, with the amount you put in, the growth, and a year-by-year table."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/present-value-calculator/",
      "title": "Present value",
-     "desc": "Find what a sum of money you will receive later is worth today at a given rate, with the discount…"
+     "desc": "Find what a sum of money you will receive later is worth today at a given rate, with the discount and the effect of a higher or lower rate."
     },
     {
      "url": "https://paycheckbrief.github.io/uk/savings-interest-calculator/",
      "title": "Savings interest (UK)",
-     "desc": "How it works out on United Kingdom’s 2026 rules, with the official source cited."
+     "desc": "Work out what a savings pot grows to with monthly deposits, and how much tax is due after the Personal Savings Allowance."
     },
     {
      "url": "https://paycheckbrief.github.io/de/tagesgeld-zinsrechner/",
@@ -1097,27 +1097,27 @@
     {
      "url": "https://paycheckbrief.github.io/calculators/etsy-fee-calculator/",
      "title": "Etsy fee",
-     "desc": "Stack every Etsy fee on one sale, transaction, payment processing, listing and Offsite Ads, and see…"
+     "desc": "Stack every Etsy fee on one sale, transaction, payment processing, listing and Offsite Ads, and see the profit left after your cost of goods."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/paypal-fee-calculator/",
      "title": "PayPal fee",
-     "desc": "See the PayPal fee on any payment, what actually lands in your account, and the price to charge so…"
+     "desc": "See the PayPal fee on any payment, what actually lands in your account, and the price to charge so a set amount arrives."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/stripe-fee-calculator/",
      "title": "Stripe fee",
-     "desc": "Work out the Stripe fee on a card, ACH or Affirm payment, what lands in your account, the effective…"
+     "desc": "Work out the Stripe fee on a card, ACH or Affirm payment, what lands in your account, the effective rate, and the price that nets a set amount."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/platform-fee-comparison/",
      "title": "Platform fee comparison",
-     "desc": "Put one sale amount against PayPal, Stripe, Etsy and Square, see the fee, what you keep and the…"
+     "desc": "Put one sale amount against PayPal, Stripe, Etsy and Square, see the fee, what you keep and the effective rate on each, and the monthly gap at your volume."
     },
     {
      "url": "https://paycheckbrief.github.io/fees-and-banks/",
      "title": "Fees and banks: the guides",
-     "desc": "The small charges that leak money every month, and how to stop them"
+     "desc": "The small charges that leak money every month, and how to stop them."
     }
    ]
   },
@@ -1130,22 +1130,22 @@
     {
      "url": "https://paycheckbrief.github.io/calculators/bmi-calculator/",
      "title": "BMI",
-     "desc": "Work out your body mass index from height and weight, see the CDC adult category, and the weight…"
+     "desc": "Work out your body mass index from height and weight, see the CDC adult category, and the weight range that matches a BMI of 18.5 up to 25."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/calorie-calculator/",
      "title": "Calories a day",
-     "desc": "Estimate the calories you burn each day from age, sex, height, weight and activity with the…"
+     "desc": "Estimate the calories you burn each day from age, sex, height, weight and activity with the Mifflin-St Jeor equation, plus a daily target for a weight goal."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/pregnancy-calculator/",
      "title": "Pregnancy weeks",
-     "desc": "Enter your due date to see how many weeks and days pregnant you are today, which trimester you are…"
+     "desc": "Enter your due date to see how many weeks and days pregnant you are today, which trimester you are in, and the dates ahead, worked out on the 40-week count."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/due-date-calculator/",
      "title": "Due date",
-     "desc": "Estimate your due date from the first day of your last menstrual period and your cycle length, with…"
+     "desc": "Estimate your due date from the first day of your last menstrual period and your cycle length, with your gestational age today and the trimester dates."
     }
    ]
   }

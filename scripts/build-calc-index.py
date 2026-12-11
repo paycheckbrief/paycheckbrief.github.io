@@ -238,6 +238,18 @@ for gid, name, path in GROUPS:
         if label:
             title_clean, desc = label["title"], label["desc"]
             native = label.get("native") or native
+        # the summary always comes from the page itself or from the label file,
+        # never from the card text, so a rebuilt card cannot feed on its own output
+        own = ""
+        rel = url.replace(BASE + "/", "").rstrip("/") + "/index.html"
+        full = os.path.join(ROOT, rel)
+        if os.path.isfile(full):
+            meta = re.search(r'<meta name="description" content="([^"]*)"',
+                             io.open(full, encoding="utf-8").read())
+            if meta:
+                own = clean(meta.group(1))
+        if not label and own:
+            desc = own
         item = {"url": url, "title": title_clean, "desc": clean(desc)}
         if native:
             item["native"] = native
