@@ -294,6 +294,8 @@ for g in manifest["groups"]:
 allrel = "calculators/all/index.html"
 html = read(allrel)
 html = re.sub(r"<h1>All \d+ calculators</h1>", "<h1>All %d calculators</h1>" % total, html)
+html = re.sub(r"<title>All \d+ Calculators, by Group",
+              "<title>All %d Calculators, by Group" % total, html)
 for gid, name, path in GROUPS:
     html = re.sub(r'(<h2 id="%s">.*?<span class="count">)\d+(</span>)' % gid,
                   lambda m, n=counts[gid]: m.group(1) + str(n) + m.group(2), html, flags=re.S)
