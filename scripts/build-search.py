@@ -35,6 +35,38 @@ STATES = ["Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", 
           "Vermont", "Virginia", "Washington", "West Virginia", "Wisconsin", "Wyoming"]
 
 
+
+CAT_GROUPS = {}
+
+
+def load_groups():
+    path = os.path.join(ROOT, "data/calculators.json")
+    if not os.path.isfile(path):
+        return
+    data = json.load(io.open(path, encoding="utf-8"))
+    for g in data.get("groups", []):
+        for c in g.get("calculators", []):
+            rel = c["url"].replace(BASE + "/", "").strip("/")
+            CAT_GROUPS[rel + "/index.html"] = g["name"].replace("&amp;", "&")
+
+
+SECTIONS = {
+    "paycheck": "Guides", "budgeting-systems": "Guides", "fees-and-banks": "Guides",
+    "debt": "Guides", "insurance": "Guides", "money-law": "Guides",
+    "deductions-and-your-employer": "Guides", "insurance-and-paycheck": "Guides",
+    "capital-gains": "Guides", "blog": "Guides", "guides": "Guides",
+    "local-tax": "Local tax", "expats": "Expats", "about": "About", "author": "About",
+    "countries": "Countries", "us": "United States", "search": "Search",
+}
+
+
+def category(rel):
+    if rel in CAT_GROUPS:
+        return CAT_GROUPS[rel]
+    first = rel.split("/")[0]
+    return SECTIONS.get(first, first.replace("-", " ").capitalize())
+
+
 def clean(s):
     s = re.sub(r"<script.*?</script>", " ", s, flags=re.S)
     s = re.sub(r"<[^>]+>", " ", s)
@@ -47,6 +79,7 @@ def meta(h, name):
     return clean(m.group(1)) if m else ""
 
 
+load_groups()
 entries = []
 for p in sorted(glob.glob(os.path.join(ROOT, "**/index.html"), recursive=True)):
     rel = os.path.relpath(p, ROOT).replace(os.sep, "/")
@@ -70,7 +103,7 @@ for p in sorted(glob.glob(os.path.join(ROOT, "**/index.html"), recursive=True)):
         keywords += ["take home", "take-home", "net pay", "paycheck"]
     main = re.search(r"<main.*?</main>", h, re.S)
     text = clean(main.group(0) if main else h)[:6000].lower()
-    entries.append({"u": url, "t": title.split(" — ")[0].split(" | ")[0][:90],
+    entries.append({"c": category(rel), "u": url, "t": title.split(" — ")[0].split(" | ")[0][:90],
                     "h": head[:90], "d": meta(h, "description")[:180],
                     "k": " ".join(keywords), "x": text})
 
@@ -86,6 +119,7 @@ body = """<section class="page">
       <input id="q" name="q" type="search" placeholder="Search %d pages" autocomplete="off" autofocus>
       <button type="submit">Search</button>
     </form>
+    <div class="search-facets" id="facets" role="group" aria-label="Filter by category"></div>
     <p class="calc-note" id="count" aria-live="polite"></p>
     <div class="search-results" id="results"></div>
   </div>
@@ -93,6 +127,7 @@ body = """<section class="page">
 <script>
 (function(){
   var results=document.getElementById('results'), count=document.getElementById('count');
+  var facets=document.getElementById('facets'), cat='All';
   var input=document.getElementById('q');
   var data=null;
   function norm(s){ return (s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
@@ -129,13 +164,31 @@ body = """<section class="page">
     if(q.length>6 && (t.indexOf(q)>-1 || h.indexOf(q)>-1 || d.indexOf(q)>-1 || x.indexOf(q)>-1)) s+=80;
     return s + (q.length>3?2:0);
   }
+  function buildFacets(list){
+    var seen={};
+    list.forEach(function(e){ if(e.c) seen[e.c]=(seen[e.c]||0)+1; });
+    var names=['All'].concat(Object.keys(seen).sort());
+    facets.innerHTML=names.map(function(n){
+      var c=n==='All'?list.length:seen[n];
+      return '<button type="button" class="facet'+(n===cat?' is-on':'')+'" data-cat="'+n+'">'+n+' <span>'+c+'</span></button>';
+    }).join('');
+    facets.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click',function(){ cat=b.getAttribute('data-cat'); buildFacets(list); run(input.value); });
+    });
+  }
   function run(q){
     var query=norm(q);
-    if(!query){ results.innerHTML=''; count.textContent=''; return; }
+    if(!query){
+      results.innerHTML=''; count.textContent='';
+      load().then(function(list){ if(!facets.dataset.built){ facets.dataset.built='1'; buildFacets(list); } });
+      return;
+    }
     var terms=query.split(' ').filter(Boolean);
     load().then(function(list){
+      if(!facets.dataset.built){ facets.dataset.built='1'; buildFacets(list); }
       var hits=[];
       for(var i=0;i<list.length;i++){
+        if(cat!=='All' && list[i].c!==cat) continue;
         var s=score(list[i],query,terms);
         if(s>0) hits.push([s,list[i]]);
       }
@@ -145,7 +198,7 @@ body = """<section class="page">
       results.innerHTML = top.map(function(x){
         var e=x[1];
         var sn=snippet(e,terms);
-        return '<a class="search-hit" href="'+e.u+'"><strong>'+e.t+'</strong><span>'+(e.d||e.h)+'</span>'+(sn?'<em class="search-where">'+sn+'</em>':'')+'</a>';
+        return '<a class="search-hit" href="'+e.u+'"><strong>'+e.t+'</strong><span>'+(e.c?'<b class="search-cat">'+e.c+'</b> ':'')+(e.d||e.h)+'</span>'+(sn?'<em class="search-where">'+sn+'</em>':'')+'</a>';
       }).join('');
     });
   }

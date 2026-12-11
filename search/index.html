@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=83e10faa">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=7e9ab119">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Search Paycheck Brief: every calculator and guide", "url": "https://paycheckbrief.github.io/search/", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -76,6 +76,7 @@
       <input id="q" name="q" type="search" placeholder="Search 655 pages" autocomplete="off" autofocus>
       <button type="submit">Search</button>
     </form>
+    <div class="search-facets" id="facets" role="group" aria-label="Filter by category"></div>
     <p class="calc-note" id="count" aria-live="polite"></p>
     <div class="search-results" id="results"></div>
   </div>
@@ -83,6 +84,7 @@
 <script>
 (function(){
   var results=document.getElementById('results'), count=document.getElementById('count');
+  var facets=document.getElementById('facets'), cat='All';
   var input=document.getElementById('q');
   var data=null;
   function norm(s){ return (s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
@@ -119,13 +121,31 @@
     if(q.length>6 && (t.indexOf(q)>-1 || h.indexOf(q)>-1 || d.indexOf(q)>-1 || x.indexOf(q)>-1)) s+=80;
     return s + (q.length>3?2:0);
   }
+  function buildFacets(list){
+    var seen={};
+    list.forEach(function(e){ if(e.c) seen[e.c]=(seen[e.c]||0)+1; });
+    var names=['All'].concat(Object.keys(seen).sort());
+    facets.innerHTML=names.map(function(n){
+      var c=n==='All'?list.length:seen[n];
+      return '<button type="button" class="facet'+(n===cat?' is-on':'')+'" data-cat="'+n+'">'+n+' <span>'+c+'</span></button>';
+    }).join('');
+    facets.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click',function(){ cat=b.getAttribute('data-cat'); buildFacets(list); run(input.value); });
+    });
+  }
   function run(q){
     var query=norm(q);
-    if(!query){ results.innerHTML=''; count.textContent=''; return; }
+    if(!query){
+      results.innerHTML=''; count.textContent='';
+      load().then(function(list){ if(!facets.dataset.built){ facets.dataset.built='1'; buildFacets(list); } });
+      return;
+    }
     var terms=query.split(' ').filter(Boolean);
     load().then(function(list){
+      if(!facets.dataset.built){ facets.dataset.built='1'; buildFacets(list); }
       var hits=[];
       for(var i=0;i<list.length;i++){
+        if(cat!=='All' && list[i].c!==cat) continue;
         var s=score(list[i],query,terms);
         if(s>0) hits.push([s,list[i]]);
       }
@@ -135,7 +155,7 @@
       results.innerHTML = top.map(function(x){
         var e=x[1];
         var sn=snippet(e,terms);
-        return '<a class="search-hit" href="'+e.u+'"><strong>'+e.t+'</strong><span>'+(e.d||e.h)+'</span>'+(sn?'<em class="search-where">'+sn+'</em>':'')+'</a>';
+        return '<a class="search-hit" href="'+e.u+'"><strong>'+e.t+'</strong><span>'+(e.c?'<b class="search-cat">'+e.c+'</b> ':'')+(e.d||e.h)+'</span>'+(sn?'<em class="search-where">'+sn+'</em>':'')+'</a>';
       }).join('');
     });
   }

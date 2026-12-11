@@ -898,3 +898,10 @@ main p,main li{overflow-wrap:anywhere}
 .footer svg.navsec-ico, .footer a svg{width:18px;height:18px;flex:0 0 18px;display:inline-block}
 
 .pf-hint{margin:.1rem 0 .6rem;font-size:.86rem;color:var(--ink-3)}
+
+/* Search facets: filter the index by category without a server. */
+.search-facets{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.facet{flex:0 0 auto;max-width:100%;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.32rem .8rem;font:inherit;font-size:.86rem;color:var(--ink);cursor:pointer;overflow-wrap:anywhere}
+.facet span{opacity:.6;font-size:.8em;margin-left:2px}
+.facet.is-on{border-color:currentColor;font-weight:600}
+.search-cat{font-weight:600}
