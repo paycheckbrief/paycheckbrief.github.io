@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 202,
+ "total": 203,
  "groups": [
   {
    "id": "salary",
@@ -381,8 +381,14 @@
    "id": "tax",
    "name": "Taxes",
    "path": "calculators/taxes/",
-   "count": 69,
+   "count": 70,
    "calculators": [
+    {
+     "url": "https://paycheckbrief.github.io/at/pendlerpauschale-2026/",
+     "title": "Commuter allowance (Austria)",
+     "desc": "The small and large commuter allowance for 2026, the Pendlereuro at 6 euro per kilometre, the day rule, and what it saves in net pay.",
+     "native": "Pendlerpauschale Österreich 2026"
+    },
     {
      "url": "https://paycheckbrief.github.io/income-tax-calculator/",
      "title": "Federal income tax calculator (US)",

@@ -428,5 +428,10 @@
     "title": "Social insurance rates (Austria)",
     "desc": "Health, pension, unemployment, chamber and housing contributions, with the 6,930 ceiling and the low-income unemployment taper.",
     "native": "Sozialversicherung Österreich 2026"
+  },
+  "at/pendlerpauschale-2026/": {
+    "title": "Commuter allowance (Austria)",
+    "desc": "The small and large commuter allowance for 2026, the Pendlereuro at 6 euro per kilometre, the day rule, and what it saves in net pay.",
+    "native": "Pendlerpauschale Österreich 2026"
   }
 }
