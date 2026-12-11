@@ -196,6 +196,15 @@
     return Math.round(VAB_RAISED - (VAB_RAISED - VAB) * share);
   }
 
+  // Familienbonus Plus: a credit against the tax, capped at the tax itself, and
+  // not indexed for 2026 or 2027. See params-2026.json, familienbonus.
+  var FB_UNDER18 = 200016, FB_OVER18 = 70008;
+
+  function familienbonus(under, over, share) {
+    var s = share === undefined ? 1 : share;
+    return Math.round((FB_UNDER18 * (under || 0) + FB_OVER18 * (over || 0)) * s);
+  }
+
   function netto(options) {
     var opts = options || {};
     var grossMonth = Math.round((opts.brutto || 0) * 100);
@@ -318,10 +327,11 @@
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { netto: netto, tariff: tariff, svMonth: svMonth, pendlerPauschale: pendlerPauschale };
+    module.exports = { netto: netto, tariff: tariff, svMonth: svMonth, pendlerPauschale: pendlerPauschale, familienbonus: familienbonus };
   } else {
     root.atNetto = netto;
     root.atTarif = tariff;
     root.atPendlerPauschale = pendlerPauschale;
+    root.atFamilienbonus = familienbonus;
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this);

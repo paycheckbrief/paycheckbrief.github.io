@@ -346,6 +346,22 @@ class Austria2026:
         """6 euro a year per kilometre of one-way distance, a credit on the tax."""
         return cents(D(km) * D(self.p["pendlerpauschale"]["pendlereuro"]["per_km_year"]))
 
+    def familienbonus(self, children_under=0, children_over=0, share=1.0):
+        """The Familienbonus Plus as a credit, before the cap at the tax itself."""
+        f = self.p["familienbonus"]
+        total = D(f["under18_year"]) * D(children_under) + D(f["over18_year"]) * D(children_over)
+        return cents(total * D(share))
+
+    def kindermehrbetrag(self, children, income):
+        """700 a year per child, but only up to the published income limits."""
+        if children <= 0:
+            return cents(0)
+        limits = self.p["familienbonus"]["kindermehrbetrag"]["income_limits"]
+        key = str(min(int(children), 4))
+        if D(income) > D(limits[key]):
+            return cents(0)
+        return cents(D(self.p["familienbonus"]["kindermehrbetrag"]["amount_per_child"]) * D(children))
+
     def zuschlag(self, taxable_income):
         """804, granted only in the annual assessment (Veranlagung)."""
         z = self.absetz["zuschlag_zum_vab"]

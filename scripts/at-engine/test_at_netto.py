@@ -199,6 +199,19 @@ def main():
           "10 km, large", 60.0 + 372.0 * 0.30,
           D(ENGINE.netto(3000, pendler_km=10, pendler_gross=True)["net"]["net_year"]) - D(base_net))
 
+    # ---------------------------------------------------------- Familienbonus
+    check("Familienbonus, one child under 18", "BMF", "per year", 2000.16, ENGINE.familienbonus(1, 0))
+    check("Familienbonus, two children under 18", "BMF", "per year", 4000.32, ENGINE.familienbonus(2, 0))
+    check("Familienbonus, one child over 18", "BMF", "per year", 700.08, ENGINE.familienbonus(0, 1))
+    check("Familienbonus, half share, one child", "BMF", "per year", 1000.08, ENGINE.familienbonus(1, 0, 0.5))
+    check("Familienbonus, one under and one over", "BMF", "per year", 2700.24, ENGINE.familienbonus(1, 1))
+    check("Kindermehrbetrag, one child, income at the limit", "BMF", "per year",
+          700.0, ENGINE.kindermehrbetrag(1, 17038))
+    check("Kindermehrbetrag, one child, one euro over", "BMF", "per year",
+          0.0, ENGINE.kindermehrbetrag(1, 17039))
+    check("Kindermehrbetrag, three children, at their limit", "BMF", "per year",
+          2100.0, ENGINE.kindermehrbetrag(3, 23356))
+
     # ------------------------------------------------------------------ print
     width = max(len(r["name"]) for r in RESULTS) + 2
     print(f"{'check':<{width}}{'source':>14}{'basis':>26}{'official':>13}{'engine':>13}{'diff':>8}")

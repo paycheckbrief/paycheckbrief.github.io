@@ -100,6 +100,13 @@ check('nothing below the first band', 'derived', 0, engine.netto({ brutto: 3000,
 check('large allowance at 10 km gives the Pendlereuro too', 'derived', 17160,
   engine.netto({ brutto: 3000, pendlerKm: 10, pendlerGross: true }).nettoJahr - baseNet);
 
+/* Familienbonus Plus, the published amounts */
+check('Familienbonus one child under 18', 'BMF', 200016, engine.familienbonus(1, 0));
+check('Familienbonus two children under 18', 'BMF', 400032, engine.familienbonus(2, 0));
+check('Familienbonus one child over 18', 'BMF', 70008, engine.familienbonus(0, 1));
+check('Familienbonus half share', 'BMF', 100008, engine.familienbonus(1, 0, 0.5));
+check('Familienbonus one under and one over', 'BMF', 270024, engine.familienbonus(1, 1));
+
 const failures = results.filter((r) => !r.ok);
 console.log('');
 console.log(results.length + ' checks, ' + failures.length + ' not zero');

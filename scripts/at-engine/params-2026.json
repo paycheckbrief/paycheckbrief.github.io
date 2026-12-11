@@ -509,5 +509,28 @@
       "status": "OFFICIAL",
       "note": "11 days a month for the full amount, 8 to 10 for two thirds, 4 to 7 for one third. No entitlement while a company car is available for the trip. The BMF Pendlerrechner is the binding reference."
     }
+  },
+  "familienbonus": {
+    "source": "BMF, Familienbonus Plus - alle Informationen, updated 2026-01-01, https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/familienbonus-plus.html ; usp.gv.at Steuerabsetzbetraege",
+    "under18_year": 2000.16,
+    "under18_month": 166.68,
+    "over18_year": 700.08,
+    "over18_month": 58.34,
+    "status": "OFFICIAL",
+    "indexation": "NOT INDEXED for 2026 or 2027: the BMF page files these amounts under 2024-2026 and usp says the family allowances are unchanged for both years.",
+    "nature": "OFFICIAL: a credit against the tax, capped at the tax itself. It is not a cash refund.",
+    "age_limit": "OFFICIAL: tied to the Familienbeihilfe and ends when that ends, for example at 24 for a child in education. No age limit for children with a disability and the higher allowance.",
+    "split": "OFFICIAL: shared between the parents, once per child in total.",
+    "kindermehrbetrag": {
+      "amount_per_child": 700.0,
+      "status": "OFFICIAL",
+      "income_limits": {
+        "1": 17038.0,
+        "2": 20538.0,
+        "3": 23356.0,
+        "4": 25689.0
+      },
+      "note": "the low-income alternative to the Familienbonus, 700 a year per child, with the income limits as published for 2026"
+    }
   }
 }
