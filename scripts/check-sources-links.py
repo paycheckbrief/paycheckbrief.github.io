@@ -8,22 +8,46 @@ contain no link to it. A named authority with no URL is worse than no source at
 all: the reader cannot verify the figure and neither can the gate.
 """
 import glob
+import html as htmllib
 import io
 import os
 import re
 import sys
+import unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HEAD = re.compile(r'<h2[^>]*>[^<]*(Sources|Quellen|Bronnen|Fonti|Fuentes|Źródła|Källor|Kilder|Kilde|Bron|Quellen und Methode|Bronnen en methode)[^<]*</h2>', re.I)
+HEAD = re.compile(r'<h2[^>]*>(.*?)</h2>', re.I | re.S)
+# The heading is in the page's own language and may be entity-encoded (K&auml;llor).
+# Compare accents-stripped, lowercased words so every locale is recognised.
+# Stems of the word each locale uses for the sources block, accents stripped.
+STEMS = ('source', 'quell', 'bron', 'fonti', 'fuent', 'zrodl', 'kall', 'kild',
+         'lahte', 'fonte', 'kaynak', 'izvor', 'literatur')
+
+
+LETTERS = str.maketrans({'ł': 'l', 'Ł': 'L', 'ø': 'o', 'Ø': 'O', 'đ': 'd', 'Đ': 'D',
+                        'ß': 'ss', 'æ': 'ae', 'Æ': 'AE', 'ı': 'i', 'İ': 'I'})
+
+
+def _norm(text):
+    text = htmllib.unescape(re.sub(r'<[^>]+>', ' ', text)).translate(LETTERS)
+    text = unicodedata.normalize('NFKD', text)
+    text = ''.join(c for c in text if not unicodedata.combining(c)).lower()
+    return re.sub(r'[^a-z ]+', ' ', text).split()
+
+
+def _is_sources(text):
+    joined = ' '.join(_norm(text))
+    return any(stem in joined for stem in STEMS)
 
 
 def block(html):
-    m = None
+    last = None
     for m in HEAD.finditer(html):
-        pass
-    if not m:
+        if _is_sources(m.group(1)):
+            last = m
+    if not last:
         return None
-    rest = html[m.end():]
+    rest = html[last.end():]
     end = len(rest)
     for stop in ('</section>', '</main>'):
         i = rest.find(stop)
