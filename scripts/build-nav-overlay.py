@@ -11,7 +11,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MARK = "<!-- nav-overlay -->"
 SCRIPT = MARK + """<script>(function(){
   var t=document.getElementById('navtoggle'); if(!t) return;
-  function sync(){document.body.classList.toggle('nav-open',t.checked);}
+  function sync(){
+    document.body.classList.toggle('nav-open',t.checked);
+    if(t.checked){ window.scrollTo(0,0); }
+  }
   t.addEventListener('change',sync); sync();
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&t.checked){t.checked=false;sync();} });
   document.addEventListener('click',function(e){
