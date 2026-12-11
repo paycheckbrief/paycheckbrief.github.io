@@ -1,0 +1,403 @@
+{
+ "asOf": "2026-12-11",
+ "backupWithholding": {
+  "rate": 0.24,
+  "source": "IRS Topic no. 307, Backup withholding",
+  "url": "https://www.irs.gov/taxtopics/tc307"
+ },
+ "capitalLosses": {
+  "limit": 3000,
+  "limitMfs": 1500,
+  "source": "IRS Publication 550 (2025), Investment Income and Expenses, Capital Losses",
+  "url": "https://www.irs.gov/pub/irs-pdf/p550.pdf"
+ },
+ "homeSale": {
+  "exclusion": {
+   "hoh": 250000,
+   "mfj": 500000,
+   "mfs": 250000,
+   "single": 250000
+  },
+  "lookBackMonths": 24,
+  "monthsOwned": 24,
+  "monthsUsed": 24,
+  "source": "IRS Publication 523 (2025), Selling Your Home",
+  "url": "https://www.irs.gov/pub/irs-pdf/p523.pdf"
+ },
+ "inherited": {
+  "source": "IRS Publication 551 (12-2025), Basis of Assets, Inherited Property",
+  "url": "https://www.irs.gov/pub/irs-pdf/p551.pdf"
+ },
+ "niit": {
+  "rate": 0.038,
+  "source": "IRS Instructions for Form 8960 (2025), Net Investment Income Tax, applicable threshold amounts",
+  "threshold": {
+   "hoh": 200000,
+   "mfj": 250000,
+   "mfs": 125000,
+   "single": 200000
+  },
+  "url": "https://www.irs.gov/pub/irs-pdf/i8960.pdf"
+ },
+ "washSaleDays": 30,
+ "years": {
+  "2026": {
+   "brackets": {
+    "hoh": [
+     {
+      "from": 0.0,
+      "rate": 10.0,
+      "to": 17700.0
+     },
+     {
+      "from": 17700.0,
+      "rate": 12.0,
+      "to": 67450.0
+     },
+     {
+      "from": 67450.0,
+      "rate": 22.0,
+      "to": 105700.0
+     },
+     {
+      "from": 105700.0,
+      "rate": 24.0,
+      "to": 201750.0
+     },
+     {
+      "from": 201750.0,
+      "rate": 32.0,
+      "to": 256200.0
+     },
+     {
+      "from": 256200.0,
+      "rate": 35.0,
+      "to": 640600.0
+     },
+     {
+      "from": 640600.0,
+      "rate": 37.0,
+      "to": null
+     }
+    ],
+    "mfj": [
+     {
+      "from": 0.0,
+      "rate": 10.0,
+      "to": 24800.0
+     },
+     {
+      "from": 24800.0,
+      "rate": 12.0,
+      "to": 100800.0
+     },
+     {
+      "from": 100800.0,
+      "rate": 22.0,
+      "to": 211400.0
+     },
+     {
+      "from": 211400.0,
+      "rate": 24.0,
+      "to": 403550.0
+     },
+     {
+      "from": 403550.0,
+      "rate": 32.0,
+      "to": 512450.0
+     },
+     {
+      "from": 512450.0,
+      "rate": 35.0,
+      "to": 768700.0
+     },
+     {
+      "from": 768700.0,
+      "rate": 37.0,
+      "to": null
+     }
+    ],
+    "mfs": [
+     {
+      "from": 0.0,
+      "rate": 10.0,
+      "to": 12400.0
+     },
+     {
+      "from": 12400.0,
+      "rate": 12.0,
+      "to": 50400.0
+     },
+     {
+      "from": 50400.0,
+      "rate": 22.0,
+      "to": 105700.0
+     },
+     {
+      "from": 105700.0,
+      "rate": 24.0,
+      "to": 201775.0
+     },
+     {
+      "from": 201775.0,
+      "rate": 32.0,
+      "to": 256225.0
+     },
+     {
+      "from": 256225.0,
+      "rate": 35.0,
+      "to": 384350.0
+     },
+     {
+      "from": 384350.0,
+      "rate": 37.0,
+      "to": null
+     }
+    ],
+    "single": [
+     {
+      "from": 0.0,
+      "rate": 10.0,
+      "to": 12400.0
+     },
+     {
+      "from": 12400.0,
+      "rate": 12.0,
+      "to": 50400.0
+     },
+     {
+      "from": 50400.0,
+      "rate": 22.0,
+      "to": 105700.0
+     },
+     {
+      "from": 105700.0,
+      "rate": 24.0,
+      "to": 201775.0
+     },
+     {
+      "from": 201775.0,
+      "rate": 32.0,
+      "to": 256225.0
+     },
+     {
+      "from": 256225.0,
+      "rate": 35.0,
+      "to": 640600.0
+     },
+     {
+      "from": 640600.0,
+      "rate": 37.0,
+      "to": null
+     }
+    ]
+   },
+   "cg": {
+    "hoh": [
+     66200,
+     579600
+    ],
+    "mfj": [
+     98900,
+     613700
+    ],
+    "mfs": [
+     49450,
+     306850
+    ],
+    "single": [
+     49450,
+     545500
+    ]
+   },
+   "citation": "Rev. Proc. 2025-32",
+   "source": "IRS Rev. Proc. 2025-32 (2026): section 3.01 for the ordinary brackets, 3.03 for the 0% and 15% capital gain amounts, 3.14 for the standard deduction",
+   "std": {
+    "hoh": 24150,
+    "mfj": 32200,
+    "mfs": 16100,
+    "single": 16100
+   },
+   "url": "https://www.irs.gov/irb/2025-45_IRB"
+  },
+  "2027": {
+   "brackets": {
+    "hoh": [
+     {
+      "from": 0.0,
+      "rate": 10.0,
+      "to": 18250.0
+     },
+     {
+      "from": 18250.0,
+      "rate": 12.0,
+      "to": 69650.0
+     },
+     {
+      "from": 69650.0,
+      "rate": 22.0,
+      "to": 109100.0
+     },
+     {
+      "from": 109100.0,
+      "rate": 24.0,
+      "to": 208300.0
+     },
+     {
+      "from": 208300.0,
+      "rate": 32.0,
+      "to": 264550.0
+     },
+     {
+      "from": 264550.0,
+      "rate": 35.0,
+      "to": 661350.0
+     },
+     {
+      "from": 661350.0,
+      "rate": 37.0,
+      "to": null
+     }
+    ],
+    "mfj": [
+     {
+      "from": 0.0,
+      "rate": 10.0,
+      "to": 25600.0
+     },
+     {
+      "from": 25600.0,
+      "rate": 12.0,
+      "to": 104050.0
+     },
+     {
+      "from": 104050.0,
+      "rate": 22.0,
+      "to": 218250.0
+     },
+     {
+      "from": 218250.0,
+      "rate": 24.0,
+      "to": 416650.0
+     },
+     {
+      "from": 416650.0,
+      "rate": 32.0,
+      "to": 529100.0
+     },
+     {
+      "from": 529100.0,
+      "rate": 35.0,
+      "to": 793650.0
+     },
+     {
+      "from": 793650.0,
+      "rate": 37.0,
+      "to": null
+     }
+    ],
+    "mfs": [
+     {
+      "from": 0.0,
+      "rate": 10.0,
+      "to": 12800.0
+     },
+     {
+      "from": 12800.0,
+      "rate": 12.0,
+      "to": 52025.0
+     },
+     {
+      "from": 52025.0,
+      "rate": 22.0,
+      "to": 109125.0
+     },
+     {
+      "from": 109125.0,
+      "rate": 24.0,
+      "to": 208325.0
+     },
+     {
+      "from": 208325.0,
+      "rate": 32.0,
+      "to": 264550.0
+     },
+     {
+      "from": 264550.0,
+      "rate": 35.0,
+      "to": 396825.0
+     },
+     {
+      "from": 396825.0,
+      "rate": 37.0,
+      "to": null
+     }
+    ],
+    "single": [
+     {
+      "from": 0.0,
+      "rate": 10.0,
+      "to": 12800.0
+     },
+     {
+      "from": 12800.0,
+      "rate": 12.0,
+      "to": 52025.0
+     },
+     {
+      "from": 52025.0,
+      "rate": 22.0,
+      "to": 109125.0
+     },
+     {
+      "from": 109125.0,
+      "rate": 24.0,
+      "to": 208325.0
+     },
+     {
+      "from": 208325.0,
+      "rate": 32.0,
+      "to": 264550.0
+     },
+     {
+      "from": 264550.0,
+      "rate": 35.0,
+      "to": 661375.0
+     },
+     {
+      "from": 661375.0,
+      "rate": 37.0,
+      "to": null
+     }
+    ]
+   },
+   "cg": {
+    "hoh": [
+     68350,
+     598400
+    ],
+    "mfj": [
+     102100,
+     633600
+    ],
+    "mfs": [
+     51050,
+     316800
+    ],
+    "single": [
+     51050,
+     563200
+    ]
+   },
+   "citation": "Rev. Proc. 2026-35",
+   "source": "IRS Rev. Proc. 2026-35 (2027): section 3.01 for the ordinary brackets, 3.03 for the 0% and 15% capital gain amounts, 3.14 for the standard deduction",
+   "std": {
+    "hoh": 24925,
+    "mfj": 33200,
+    "mfs": 16600,
+    "single": 16600
+   },
+   "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
+  }
+ }
+}
