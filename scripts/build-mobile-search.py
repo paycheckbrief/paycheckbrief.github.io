@@ -12,6 +12,7 @@ Re-running changes nothing.
 """
 import glob
 import io
+import json
 import os
 import re
 
@@ -21,9 +22,10 @@ BTN = ('<a class="msearchbtn" href="/search/" aria-label="Search Paycheck Brief"
        '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" '
        'stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/>'
        '<path d="M20 20l-3.6-3.6"/></svg></a>')
+TOTAL = json.load(io.open(os.path.join(ROOT, "data/calculators.json"), encoding="utf-8"))["total"]
 ROW = ('<form class="msearchrow" action="/search/" method="get" role="search">'
-       '<input type="search" name="q" aria-label="Search the site" placeholder="Search 200 calculators and guides">'
-       '<button type="submit">Search</button></form>')
+       '<input type="search" name="q" aria-label="Search the site" placeholder="Search %d calculators and guides">'
+       '<button type="submit">Search</button></form>' % TOTAL)
 
 touched = 0
 for p in glob.glob(os.path.join(ROOT, "**/index.html"), recursive=True):

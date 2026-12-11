@@ -1,12 +1,12 @@
 {
  "generated": "2026-12-11",
- "total": 200,
+ "total": 201,
  "groups": [
   {
    "id": "salary",
    "name": "Salary & net pay",
    "path": "calculators/salary/",
-   "count": 64,
+   "count": 65,
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/paycheck-calculator/",
@@ -199,6 +199,11 @@
      "title": "Net to gross calculator (Belgium)",
      "desc": "The gross salary needed in Belgium for a target net figure in 2026, with 13.07% contributions and the four bands.",
      "native": "Netto naar bruto calculator 2026"
+    },
+    {
+     "url": "https://paycheckbrief.github.io/at/sonderzahlungen-rechner/",
+     "title": "13th and 14th salary (Austria)",
+     "desc": "Was vom 13. und 14. Gehalt in Österreich 2026 bleibt: 17,07 % Sozialversicherung, 620 € steuerfrei, 6 % feste Steuer und die Freigrenze von 2.615 €."
     },
     {
      "url": "https://paycheckbrief.github.io/at/netto-brutto-rechner/",

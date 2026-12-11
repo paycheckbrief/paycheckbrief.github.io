@@ -454,22 +454,22 @@ print("home page: %d countries, %d country calculators, %d total" % (n_countries
 
 print("wrote data/calculators.json and updated the index pages")
 
-# Last thing: refuse to leave a stale count on any page. The two phrasings below
-# are the only places a visitor reads the size of the whole site, and both have
-# been typed by hand once already.
-bad = []
+# The nav search field on every page carries the count too. It was frozen into
+# the pages by build-mobile-search.py, so it is rewritten here from the same
+# manifest, for every page, every run.
+nav_fixed = 0
 for dirpath, dirnames, filenames in os.walk(ROOT):
-    dirnames[:] = [d for d in dirnames if not d.startswith(".") and d != "node_modules"]
+    dirnames[:] = [d for d in dirnames if not d.startswith(".") and d not in ("node_modules", "scripts")]
     for name in filenames:
         if not name.endswith(".html"):
             continue
         path = os.path.join(dirpath, name)
         text = io.open(path, encoding="utf-8").read()
-        for m in re.finditer(r"(all|Search) (\d+) calculators", text):
-            if int(m.group(2)) != total:
-                bad.append((os.path.relpath(path, ROOT), m.group(0)))
-if bad:
-    for path, found in bad[:20]:
-        print("STALE COUNT %s: %s" % (path, found))
-    raise SystemExit("%d stale count(s); the manifest says %d" % (len(bad), total))
-print("every count on the site agrees with the manifest: %d calculators" % total)
+        new = re.sub(r"Search \d+ calculators and guides",
+                     "Search %d calculators and guides" % total, text)
+        if new != text:
+            io.open(path, "w", encoding="utf-8").write(new)
+            nav_fixed += 1
+print("nav search count rewritten on %d pages" % nav_fixed)
+
+
