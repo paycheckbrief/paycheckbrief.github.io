@@ -1,12 +1,12 @@
 {
  "generated": "2026-12-11",
- "total": 204,
+ "total": 205,
  "groups": [
   {
    "id": "salary",
    "name": "Salary & net pay",
    "path": "calculators/salary/",
-   "count": 66,
+   "count": 67,
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/paycheck-calculator/",
@@ -223,6 +223,12 @@
      "title": "Social insurance rates (Austria)",
      "desc": "Health, pension, unemployment, chamber and housing contributions, with the 6,930 ceiling and the low-income unemployment taper.",
      "native": "Sozialversicherung Österreich 2026"
+    },
+    {
+     "url": "https://paycheckbrief.github.io/at/svs-beitraege-2026/",
+     "title": "Self-employed contributions (Austria)",
+     "desc": "SVS contributions for 2026: pension 18.5%, health 6.8%, self-employed provision 1.53%, a fixed accident contribution, and the 160.80 minimum.",
+     "native": "SVS-Beiträge Österreich 2026"
     },
     {
      "url": "https://paycheckbrief.github.io/ch/nettolohn-rechner/",

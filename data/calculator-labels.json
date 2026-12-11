@@ -438,5 +438,10 @@
     "title": "Family bonus (Austria)",
     "desc": "The Familienbonus Plus for 2026: 2,000.16 a year per child under 18, 700.08 above, how parents split it, and the low-income alternative.",
     "native": "Familienbonus Plus Österreich 2026"
+  },
+  "at/svs-beitraege-2026/": {
+    "title": "Self-employed contributions (Austria)",
+    "desc": "SVS contributions for 2026: pension 18.5%, health 6.8%, self-employed provision 1.53%, a fixed accident contribution, and the 160.80 minimum.",
+    "native": "SVS-Beiträge Österreich 2026"
   }
 }
