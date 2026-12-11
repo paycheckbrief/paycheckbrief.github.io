@@ -158,9 +158,9 @@ def render_group(gid, items):
         label = LABELS.get(p)
         if label:
             native = c["native"] if c.get("native") else None
-        else:
-            # no English label written for this page yet: keep the card, but say
-            # in English what it is rather than showing the country's own language
+        elif not re.search(r"\b(the|and|for|with|your|what|how|work|pay|tax)\b", c["desc"], re.I):
+            # no English label and the page's own summary is not in English: say in
+            # English what the card is rather than showing the country's language
             c = dict(c, desc="How it works out on %s\u2019s 2026 rules, with the official source cited."
                      % COUNTRY_NAME.get(cc, cc.upper()))
         out.append(card(c, native))

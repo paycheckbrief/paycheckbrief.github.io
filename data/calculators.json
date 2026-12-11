@@ -135,8 +135,8 @@
     },
     {
      "url": "https://paycheckbrief.github.io/de/firmenwagenrechner/",
-     "title": "Company car",
-     "desc": "How it works out on Germany’s 2026 rules, with the official source cited."
+     "title": "Company car calculator (Germany)",
+     "desc": "The taxable benefit of a company car: 1% of the list price plus 0.03% per commuting kilometre, with the electric vehicle discount."
     },
     {
      "url": "https://paycheckbrief.github.io/de/nettolohn-rechner/",
@@ -158,8 +158,8 @@
     },
     {
      "url": "https://paycheckbrief.github.io/fr/net-brut/",
-     "title": "Net en brut 2026 : quel salaire demander",
-     "desc": "How it works out on France’s 2026 rules, with the official source cited."
+     "title": "Net to gross calculator (France)",
+     "desc": "The gross salary to ask for in France to end up with a given net, with contributions, the 10% allowance, the scale and the decote."
     },
     {
      "url": "https://paycheckbrief.github.io/es/sueldo-bruto-neto/",
@@ -175,28 +175,28 @@
     },
     {
      "url": "https://paycheckbrief.github.io/it/netto-lordo/",
-     "title": "Netto lordo 2026: quanto lordo chiedere",
-     "desc": "How it works out on Italy’s 2026 rules, with the official source cited."
+     "title": "Net to gross calculator (Italy)",
+     "desc": "The gross salary needed in Italy for a given net, with 9.19% INPS contributions, the three IRPEF bands and the employee deductions."
     },
     {
      "url": "https://paycheckbrief.github.io/it/stipendio-lordo-netto/",
-     "title": "Stipendio lordo netto 2026: calcolatore Italia",
-     "desc": "How it works out on Italy’s 2026 rules, with the official source cited."
+     "title": "Take-home pay calculator (Italy)",
+     "desc": "Net pay in Italy for 2026: 9.19% INPS contributions, the three IRPEF bands and the employee tax deductions."
     },
     {
      "url": "https://paycheckbrief.github.io/nl/nettoloon-berekenen/",
-     "title": "Bruto naar netto 2026",
-     "desc": "How it works out on Netherlands’s 2026 rules, with the official source cited."
+     "title": "Take-home pay calculator (Netherlands)",
+     "desc": "Gross to net in the Netherlands with the three 2026 brackets, the general tax credit and the employment tax credit."
     },
     {
      "url": "https://paycheckbrief.github.io/nl/netto-bruto-berekenen/",
-     "title": "Netto naar bruto berekenen 2026",
-     "desc": "How it works out on Netherlands’s 2026 rules, with the official source cited."
+     "title": "Net to gross calculator (Netherlands)",
+     "desc": "The gross salary that matches a given net in the Netherlands, with the 2026 brackets and tax credits."
     },
     {
      "url": "https://paycheckbrief.github.io/nl/vakantiegeld-berekenen/",
-     "title": "Vakantiegeld berekenen 2026: bruto en netto",
-     "desc": "How it works out on Netherlands’s 2026 rules, with the official source cited."
+     "title": "Holiday pay calculator (Netherlands)",
+     "desc": "Holiday pay at 8% of salary and what is left of it after tax, with the 2026 brackets and credits."
     },
     {
      "url": "https://paycheckbrief.github.io/be/bruto-netto-calculator/",
@@ -224,18 +224,18 @@
     },
     {
      "url": "https://paycheckbrief.github.io/ch/",
-     "title": "Net salary (Switzerland)",
-     "desc": "How it works out on Switzerland’s 2026 rules, with the official source cited."
+     "title": "Take-home pay calculators (Switzerland)",
+     "desc": "What a Swiss gross salary leaves after AHV/IV/EO, unemployment insurance, the pension fund, accident insurance and federal tax."
     },
     {
      "url": "https://paycheckbrief.github.io/ch/nettolohn-rechner/",
-     "title": "Nettolohn-Rechner Schweiz 2026",
-     "desc": "How it works out on Switzerland’s 2026 rules, with the official source cited."
+     "title": "Take-home pay calculator (Switzerland)",
+     "desc": "Swiss net pay for 2026: AHV/IV/EO, unemployment insurance, the pension fund, accident insurance and direct federal tax."
     },
     {
      "url": "https://paycheckbrief.github.io/lu/calculateur-salaire-couple/",
-     "title": "Couple: class 1a vs class 2",
-     "desc": "How it works out on Luxembourg’s 2026 rules, with the official source cited."
+     "title": "Couple net pay calculator (Luxembourg)",
+     "desc": "A couple's net pay in Luxembourg: class 1 each against class 2 with splitting, 12.95% contributions, and a worked example."
     },
     {
      "url": "https://paycheckbrief.github.io/lu/asrd-primes-assurance/",
@@ -287,8 +287,8 @@
     },
     {
      "url": "https://paycheckbrief.github.io/fi/netto-brutto/",
-     "title": "Netto bruttoksi 2026: bruttopalkkalaskuri",
-     "desc": "How it works out on Finland’s 2026 rules, with the official source cited."
+     "title": "Net to gross calculator (Finland)",
+     "desc": "The gross salary needed in Finland for a given net in 2026: TyEL, health contributions, state income tax and municipal tax."
     },
     {
      "url": "https://paycheckbrief.github.io/fi/palkka-verojen-jalkeen/",
@@ -298,8 +298,8 @@
     },
     {
      "url": "https://paycheckbrief.github.io/no/minstefradrag/",
-     "title": "Minstefradrag og personfradrag 2026",
-     "desc": "How it works out on Norway’s 2026 rules, with the official source cited."
+     "title": "Standard deduction calculator (Norway)",
+     "desc": "The 2026 Norwegian standard deduction of 46% of pay capped at 95,700 kr and the personal deduction of 114,540 kr, and what they are worth."
     },
     {
      "url": "https://paycheckbrief.github.io/no/netto-brutto/",
@@ -315,13 +315,13 @@
     },
     {
      "url": "https://paycheckbrief.github.io/pl/brutto-netto/",
-     "title": "Kalkulator brutto netto 2026 Polska",
-     "desc": "How it works out on Poland’s 2026 rules, with the official source cited."
+     "title": "Take-home pay calculator (Poland)",
+     "desc": "Net pay in Poland for 2026: 13.71% ZUS contributions, the 9% health contribution and PIT at 12% and 32% with the tax-free amount."
     },
     {
      "url": "https://paycheckbrief.github.io/pl/netto-brutto/",
-     "title": "Kalkulator netto brutto 2026 Polska",
-     "desc": "How it works out on Poland’s 2026 rules, with the official source cited."
+     "title": "Net to gross calculator (Poland)",
+     "desc": "The gross salary needed in Poland for a given net, with ZUS contributions, the health contribution and PIT."
     },
     {
      "url": "https://paycheckbrief.github.io/pt/salario-liquido/",
@@ -923,8 +923,8 @@
     },
     {
      "url": "https://paycheckbrief.github.io/ch/hypothekarrechner/",
-     "title": "Mortgage (Switzerland)",
-     "desc": "How it works out on Switzerland’s 2026 rules, with the official source cited."
+     "title": "Mortgage calculator (Switzerland)",
+     "desc": "The monthly cost of a Swiss mortgage and the affordability test, with the imputed interest rate, maintenance and amortisation."
     },
     {
      "url": "https://paycheckbrief.github.io/lu/calculateur-pret-immobilier/",
@@ -993,13 +993,13 @@
     },
     {
      "url": "https://paycheckbrief.github.io/de/rentenrechner/",
-     "title": "Pension",
-     "desc": "How it works out on Germany’s 2026 rules, with the official source cited."
+     "title": "State pension calculator (Germany)",
+     "desc": "The statutory pension from a gross salary: earnings points, the 2026 pension value of 42.52 euros and the average earnings figure."
     },
     {
      "url": "https://paycheckbrief.github.io/ch/ahv-renten-rechner/",
-     "title": "AHV pension",
-     "desc": "How it works out on Switzerland’s 2026 rules, with the official source cited."
+     "title": "AHV pension calculator (Switzerland)",
+     "desc": "The AHV old-age pension from the official scale 44 table, with the 13th monthly pension and the share from your contribution years."
     },
     {
      "url": "https://paycheckbrief.github.io/ch/saeule-3a-rechner/",
@@ -1009,8 +1009,8 @@
     },
     {
      "url": "https://paycheckbrief.github.io/lu/pension-de-vieillesse/",
-     "title": "Old-age pension",
-     "desc": "How it works out on Luxembourg’s 2026 rules, with the official source cited."
+     "title": "Old-age pension calculator (Luxembourg)",
+     "desc": "How the CNAP works out a Luxembourg old-age pension: the flat and proportional increases, and the reference amount."
     }
    ]
   },
@@ -1072,13 +1072,13 @@
     },
     {
      "url": "https://paycheckbrief.github.io/de/tagesgeld-zinsrechner/",
-     "title": "Savings interest (Germany)",
-     "desc": "How it works out on Germany’s 2026 rules, with the official source cited."
+     "title": "Savings interest calculator (Germany)",
+     "desc": "What a savings balance grows to with monthly deposits and compound interest, and how much the 25% withholding tax takes after the saver allowance."
     },
     {
      "url": "https://paycheckbrief.github.io/ch/sparzinsen-rechner/",
-     "title": "Savings interest (Switzerland)",
-     "desc": "How it works out on Switzerland’s 2026 rules, with the official source cited."
+     "title": "Savings interest calculator (Switzerland)",
+     "desc": "What a savings balance grows to with monthly deposits and compound interest, and what the 35% withholding tax takes."
     },
     {
      "url": "https://paycheckbrief.github.io/lu/calculateur-interets-epargne/",

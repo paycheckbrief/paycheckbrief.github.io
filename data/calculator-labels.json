@@ -338,5 +338,85 @@
   "title": "Savings interest calculator (Luxembourg)",
   "desc": "How savings grow with monthly payments and compound interest, and what the return comes to after tax.",
   "native": "Calculateur d&rsquo;int&eacute;r&ecirc;ts d&rsquo;&eacute;pargne"
+ },
+ "de/tagesgeld-zinsrechner/": {
+  "title": "Savings interest calculator (Germany)",
+  "desc": "What a savings balance grows to with monthly deposits and compound interest, and how much the 25% withholding tax takes after the saver allowance."
+ },
+ "ch/sparzinsen-rechner/": {
+  "title": "Savings interest calculator (Switzerland)",
+  "desc": "What a savings balance grows to with monthly deposits and compound interest, and what the 35% withholding tax takes."
+ },
+ "ch/hypothekarrechner/": {
+  "title": "Mortgage calculator (Switzerland)",
+  "desc": "The monthly cost of a Swiss mortgage and the affordability test, with the imputed interest rate, maintenance and amortisation."
+ },
+ "de/rentenrechner/": {
+  "title": "State pension calculator (Germany)",
+  "desc": "The statutory pension from a gross salary: earnings points, the 2026 pension value of 42.52 euros and the average earnings figure."
+ },
+ "ch/ahv-renten-rechner/": {
+  "title": "AHV pension calculator (Switzerland)",
+  "desc": "The AHV old-age pension from the official scale 44 table, with the 13th monthly pension and the share from your contribution years."
+ },
+ "lu/pension-de-vieillesse/": {
+  "title": "Old-age pension calculator (Luxembourg)",
+  "desc": "How the CNAP works out a Luxembourg old-age pension: the flat and proportional increases, and the reference amount."
+ },
+ "de/firmenwagenrechner/": {
+  "title": "Company car calculator (Germany)",
+  "desc": "The taxable benefit of a company car: 1% of the list price plus 0.03% per commuting kilometre, with the electric vehicle discount."
+ },
+ "fr/net-brut/": {
+  "title": "Net to gross calculator (France)",
+  "desc": "The gross salary to ask for in France to end up with a given net, with contributions, the 10% allowance, the scale and the decote."
+ },
+ "it/netto-lordo/": {
+  "title": "Net to gross calculator (Italy)",
+  "desc": "The gross salary needed in Italy for a given net, with 9.19% INPS contributions, the three IRPEF bands and the employee deductions."
+ },
+ "it/stipendio-lordo-netto/": {
+  "title": "Take-home pay calculator (Italy)",
+  "desc": "Net pay in Italy for 2026: 9.19% INPS contributions, the three IRPEF bands and the employee tax deductions."
+ },
+ "nl/nettoloon-berekenen/": {
+  "title": "Take-home pay calculator (Netherlands)",
+  "desc": "Gross to net in the Netherlands with the three 2026 brackets, the general tax credit and the employment tax credit."
+ },
+ "nl/netto-bruto-berekenen/": {
+  "title": "Net to gross calculator (Netherlands)",
+  "desc": "The gross salary that matches a given net in the Netherlands, with the 2026 brackets and tax credits."
+ },
+ "nl/vakantiegeld-berekenen/": {
+  "title": "Holiday pay calculator (Netherlands)",
+  "desc": "Holiday pay at 8% of salary and what is left of it after tax, with the 2026 brackets and credits."
+ },
+ "ch/": {
+  "title": "Take-home pay calculators (Switzerland)",
+  "desc": "What a Swiss gross salary leaves after AHV/IV/EO, unemployment insurance, the pension fund, accident insurance and federal tax."
+ },
+ "ch/nettolohn-rechner/": {
+  "title": "Take-home pay calculator (Switzerland)",
+  "desc": "Swiss net pay for 2026: AHV/IV/EO, unemployment insurance, the pension fund, accident insurance and direct federal tax."
+ },
+ "lu/calculateur-salaire-couple/": {
+  "title": "Couple net pay calculator (Luxembourg)",
+  "desc": "A couple's net pay in Luxembourg: class 1 each against class 2 with splitting, 12.95% contributions, and a worked example."
+ },
+ "fi/netto-brutto/": {
+  "title": "Net to gross calculator (Finland)",
+  "desc": "The gross salary needed in Finland for a given net in 2026: TyEL, health contributions, state income tax and municipal tax."
+ },
+ "no/minstefradrag/": {
+  "title": "Standard deduction calculator (Norway)",
+  "desc": "The 2026 Norwegian standard deduction of 46% of pay capped at 95,700 kr and the personal deduction of 114,540 kr, and what they are worth."
+ },
+ "pl/brutto-netto/": {
+  "title": "Take-home pay calculator (Poland)",
+  "desc": "Net pay in Poland for 2026: 13.71% ZUS contributions, the 9% health contribution and PIT at 12% and 32% with the tax-free amount."
+ },
+ "pl/netto-brutto/": {
+  "title": "Net to gross calculator (Poland)",
+  "desc": "The gross salary needed in Poland for a given net, with ZUS contributions, the health contribution and PIT."
  }
 }
