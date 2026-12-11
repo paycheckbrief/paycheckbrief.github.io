@@ -312,39 +312,7 @@ function run(){
 })();
 </script>
 <style>.pb-invalid{border-color:#b3261e !important;box-shadow:0 0 0 3px rgba(179,38,30,.16) !important;outline:none !important}</style>
-<script>
-(function(){
-  function clearEl(el){ el.classList.remove('pb-invalid'); el.removeAttribute('aria-invalid'); }
-  function labelOf(el){
-    var l=el.id?document.querySelector('label[for="'+el.id+'"]'):null;
-    return ((l&&l.textContent)||el.getAttribute('aria-label')||'').toLowerCase();
-  }
-  document.addEventListener('input',function(e){ var el=e.target; if(el&&el.classList&&el.classList.contains('pb-invalid')&&String(el.value).trim()!=='') clearEl(el); },true);
-  document.addEventListener('change',function(e){ var el=e.target; if(el&&el.classList&&el.classList.contains('pb-invalid')&&String(el.value).trim()!=='') clearEl(el); },true);
-  window.addEventListener('click',function(e){
-    var t=e.target; if(!t||!t.closest) return;
-    var b=t.closest('#c-go,#calc-go'); if(!b) return;
-    var box=b.closest('.calc, .calcin, form')||document;
-    var nums=Array.prototype.slice.call(box.querySelectorAll('input[type=number]'));
-    function visible(el){ return !!(el.offsetWidth||el.offsetHeight||el.getClientRects().length); }
-    var payRe=/(rate|pay|wage|salary|amount|amt|balance|target|goal|gross|price|income)/i;
-    var pay=null;
-    for(var i=0;i<nums.length;i++){ if(payRe.test(nums[i].id+' '+labelOf(nums[i]))){ pay=nums[i]; break; } }
-    if(!pay) pay=nums[0]||null;
-    var bad=[];
-    if(pay && visible(pay)){ var pv=parseFloat(pay.value); if(!(pv>0)) bad.push(pay); }
-    if(bad.length){
-      e.preventDefault(); e.stopImmediatePropagation();
-      bad.forEach(function(el){ el.classList.add('pb-invalid'); el.setAttribute('aria-invalid','true'); });
-      var o=document.getElementById('c-out'); if(o){o.hidden=true; Array.prototype.forEach.call(o.querySelectorAll('.calc-row b'),function(x){x.textContent='\u2014';}); var _hb=o.querySelector('.calc-big'); if(_hb) _hb.textContent='\u2014';}
-      var n=document.getElementById('c-note');
-      if(!n){n=document.createElement('p');n.id='c-note';n.className='calc-warn';(b.closest('.calc')||document.body).appendChild(n);}
-      n.hidden=false; n.textContent='Fill the highlighted field'+(bad.length>1?'s':'')+', then press the button to see the result.';
-      if(bad[0].focus) bad[0].focus();
-    }
-  },true);
-})();
-</script>
+
 <script>/*hideHintAfterRun*/
 (function(){window.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var b=t.closest('#c-go,#calc-go');if(!b)return;
 setTimeout(function(){var o=document.getElementById('c-out')||document.getElementById('calc-out');if(o&&!o.hidden){var p=b.parentNode;if(p){Array.prototype.forEach.call(p.querySelectorAll('.calc-hint'),function(h){h.style.display='none';});}}},60);},true);})();
@@ -369,5 +337,65 @@ setTimeout(function(){var o=document.getElementById('c-out')||document.getElemen
   }
   if(document.readyState!=='loading') init(); else document.addEventListener('DOMContentLoaded',init);
 })();</script>
+<script>
+/*pb-validation*/
+(function(){
+  var REQ={fields:["raise"],btn:'#c-go'}, PAY=false;
+  function labelOf(el){
+    var l=el.id?document.querySelector('label[for="'+el.id+'"]'):null;
+    var t=(l&&l.textContent)||el.getAttribute('aria-label')||el.name||'';
+    return t.replace(/\s+/g,' ').trim().replace(/[:*]+$/,'');
+  }
+  function clearEl(el){ el.classList.remove('pb-invalid'); el.removeAttribute('aria-invalid'); }
+  function msgBox(btn){
+    var box=btn.closest('.calc, .calcin, form')||document.body;
+    var m=document.getElementById('pb-msg');
+    if(!m){ m=document.createElement('p'); m.id='pb-msg'; m.className='calc-err'; m.setAttribute('role','alert'); m.hidden=true; box.appendChild(m); }
+    else if(!box.contains(m)){ box.appendChild(m); }
+    return m;
+  }
+  function hideOut(){
+    var o=document.getElementById('c-out')||document.getElementById('calc-out');
+    if(o){
+      o.hidden=true;
+      Array.prototype.forEach.call(o.querySelectorAll('b, .calc-big, .big, strong'),function(x){ if(/[0-9]/.test(x.textContent)) x.textContent='\u2014'; });
+    }
+  }
+  document.addEventListener('input',function(e){ var el=e.target; if(el&&el.classList&&el.classList.contains('pb-invalid')&&String(el.value).trim()!=='') clearEl(el); },true);
+  document.addEventListener('change',function(e){ var el=e.target; if(el&&el.classList&&el.classList.contains('pb-invalid')&&String(el.value).trim()!=='') clearEl(el); },true);
+  window.addEventListener('click',function(e){
+    var t=e.target; if(!t||!t.closest) return;
+    var b=t.closest(REQ.btn); if(!b) return;
+    var box=b.closest('.calc, .calcin, form')||document;
+    var bad=[], names=[], isSelect=false;
+    REQ.fields.forEach(function(id){
+      var el=document.getElementById(id); if(!el) return;
+      var v=String(el.value).trim();
+      var empty=(el.tagName==='SELECT')? (v==='') : (v==='' || (el.type==='number' && !(parseFloat(v)>0)));
+      if(empty){ bad.push(el); names.push(labelOf(el)||id); if(el.tagName==='SELECT') isSelect=true; }
+    });
+    if(REQ.payfield){
+      var nums=Array.prototype.slice.call(box.querySelectorAll('input[type=number]'));
+      var payRe=/(rate|pay|wage|salary|amount|amt|balance|target|goal|gross|price|income)/i;
+      var pay=null;
+      for(var i=0;i<nums.length;i++){ if(payRe.test(nums[i].id+' '+labelOf(nums[i]))){ pay=nums[i]; break; } }
+      if(!pay) pay=nums[0]||null;
+      function visible(el){ return !!(el.offsetWidth||el.offsetHeight||el.getClientRects().length); }
+      if(pay && visible(pay) && bad.indexOf(pay)<0){ var pv=parseFloat(pay.value); if(!(pv>0)){ bad.push(pay); names.push(labelOf(pay)||pay.id); } }
+    }
+    if(!bad.length){ var m=document.getElementById('pb-msg'); if(m) m.hidden=true; return; }
+    e.preventDefault(); e.stopImmediatePropagation();
+    bad.forEach(function(el){ el.classList.add('pb-invalid'); el.setAttribute('aria-invalid','true'); });
+    hideOut();
+    var msg;
+    if(isSelect && bad.length===1){ msg='Choose your '+names[0].toLowerCase().replace(/^your /,'')+' to see the result.'; }
+    else if(bad.length===1){ msg='Enter '+names[0].toLowerCase()+' to see the result.'; }
+    else { msg='Enter '+names.slice(0,-1).map(function(n){return n.toLowerCase();}).join(', ')+' and '+names[names.length-1].toLowerCase()+' to see the result.'; }
+    var box2=msgBox(b);
+    box2.textContent=msg; box2.hidden=false;
+    if(bad[0].focus) bad[0].focus();
+  },true);
+})();
+</script>
 </body>
 </html>
