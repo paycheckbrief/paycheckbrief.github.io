@@ -716,13 +716,19 @@ input[type=checkbox],input[type=radio],progress{accent-color:var(--green)}
 .calcchips{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 34px),transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 34px),transparent 100%);padding-right:36px}
 .chipbtn-flag{padding:.34rem .62rem;line-height:1;display:inline-flex;align-items:center;gap:.4rem}
 .chipbtn-flag .cc{font-size:.76rem;font-weight:700;letter-spacing:.04em;color:inherit}
-/* desktop: inputs left, result panel beside them, article stays below */
+/* desktop: the calculator breaks out to the full wrap width, inputs left, result right, article below */
 @media (min-width:960px){
-  .calc:has(> .calc-out:not([hidden])){display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);column-gap:26px;align-items:start}
-  .calc:has(> .calc-out:not([hidden]))>.calc-grid{grid-column:1;grid-row:1;grid-template-columns:1fr 1fr;margin-bottom:0}
+  .body>.calc{width:min(1040px,100vw - 64px);margin-left:calc((100% - min(1040px,100vw - 64px))/2);margin-right:0}
+  .calc:has(> .calc-out:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start}
+  .calc:has(> .calc-out:not([hidden]))>.calc-grid{grid-column:1;grid-row:1;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-bottom:0}
   .calc:has(> .calc-out:not([hidden]))>.calc-out{grid-column:2;grid-row:1;margin-top:0;position:sticky;top:84px}
 }
 @media (max-width:959px){.calc-out{position:static!important}}
+/* nothing inside a calculator may clip at its container edge */
+.calc input,.calc select,.calc textarea{max-width:100%;box-sizing:border-box}
+.calc select{min-width:0}
+.calc-go{max-width:100%;box-sizing:border-box}
+.calc label,.calc-hint{overflow-wrap:anywhere}
 /* result tables must fit the result panel at any width */
 .calc-out .calc-table{width:100%;table-layout:fixed;min-width:0}
 .calc-out .calc-table th{width:60%;white-space:normal}
