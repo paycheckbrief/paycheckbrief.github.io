@@ -77,6 +77,10 @@
 <p class="lede">Work out what overtime actually pays. Overtime is one and a half times your <em>regular rate</em>, not your base rate, and the extra half is the part that can be deducted on your federal return for 2025 to 2028. Put in your hourly rate and the hours you work and the calculator does the rest.</p>
 <div class="calc" id="ot-calc">
   <div class="calc-grid">
+    <div class="calc-state">
+      <label for="t-state">Your state</label>
+      <select id="t-state"><option value="" selected>Choose your state</option><option value="AL">Alabama</option><option value="AK">Alaska — no wage tax</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="DC">District of Columbia</option><option value="FL">Florida — no wage tax</option><option value="GA">Georgia</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MS">Mississippi</option><option value="NV">Nevada — no wage tax</option><option value="NH">New Hampshire — no wage tax</option><option value="NJ">New Jersey</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="OH">Ohio</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SD">South Dakota — no wage tax</option><option value="TN">Tennessee — no wage tax</option><option value="TX">Texas — no wage tax</option><option value="UT">Utah</option><option value="VA">Virginia</option><option value="WA">Washington — no wage tax until 2028</option><option value="WY">Wyoming — no wage tax</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="HI">Hawaii</option><option value="MD">Maryland</option><option value="MN">Minnesota</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NM">New Mexico</option><option value="ND">North Dakota</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="SC">South Carolina</option><option value="VT">Vermont</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option></select>
+    </div>
     <div>
       <label for="c-rate">Regular hourly rate</label>
       <input id="c-rate" type="number" inputmode="decimal" min="0" step="0.01">
@@ -101,10 +105,6 @@
     <div>
       <label for="t-year">Tax year</label>
       <select id="t-year"><option value="2026">2026</option><option value="2027">2027</option></select>
-    </div>
-    <div>
-      <label for="t-state">State</label>
-      <select id="t-state"><option value="AL">Alabama</option><option value="AK">Alaska — no wage tax</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="DC">District of Columbia</option><option value="FL">Florida — no wage tax</option><option value="GA">Georgia</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MS">Mississippi</option><option value="NV">Nevada — no wage tax</option><option value="NH">New Hampshire — no wage tax</option><option value="NJ">New Jersey</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="OH">Ohio</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SD">South Dakota — no wage tax</option><option value="TN">Tennessee — no wage tax</option><option value="TX">Texas — no wage tax</option><option value="UT">Utah</option><option value="VA">Virginia</option><option value="WA">Washington — no wage tax until 2028</option><option value="WY">Wyoming — no wage tax</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="HI">Hawaii</option><option value="MD">Maryland</option><option value="MN">Minnesota</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NM">New Mexico</option><option value="ND">North Dakota</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="SC">South Carolina</option><option value="VT">Vermont</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option></select>
     </div>
     <div>
       <label for="t-status">Filing status</label>
@@ -134,6 +134,7 @@
       <div class="calc-row"><span>Overtime hours</span><b id="o-othrs">&mdash;</b></div>
       <div class="calc-row"><span>Overtime pay</span><b id="o-ot">&mdash;</b></div>
       <div class="calc-row"><span>Gross, a year at this pattern</span><b id="o-year">&mdash;</b></div>
+      <div class="calc-row"><span id="o-statelbl">State income tax</span><b id="o-state">&mdash;</b></div>
       <div class="calc-row total"><span>Take-home, a year</span><b id="o-net">&mdash;</b></div>
       <div class="calc-row"><span>The "half" part of overtime, a year</span><b id="o-half">&mdash;</b></div>
       <div class="calc-row"><span>Deductible overtime, capped</span><b id="o-cap">&mdash;</b></div>
@@ -248,7 +249,9 @@
   function stateNote(r,o){
     var n=v('c-note');
     if(r.stateTax===null){n.hidden=false;
-      n.textContent=(r.stateData&&o.year!=='2026')?'State figures on this site are for tax year 2026, so for '+o.year+' the state line is left out.':'State income tax for '+v('t-state').selectedOptions[0].text.replace(' \u2014 not yet','')+' is not in the estimate yet, so the after-tax numbers are federal-only.';}
+      if(!o.state){n.textContent='Federal only: pick your state above and press Calculate again to take its income tax off the take-home figure.';}
+      else if(r.stateData&&o.year!=='2026'){n.textContent='State figures on this site are for tax year 2026, so for '+o.year+' the state line is left out.';}
+      else {n.textContent='State income tax for '+v('t-state').selectedOptions[0].text.replace(' \u2014 not yet','')+' is not in the estimate yet, so the after-tax numbers are federal-only.';}}
     else{n.hidden=true;}
   }
 
@@ -266,6 +269,9 @@
     v('o-net').textContent=money(r.net);
     v('o-half').textContent=money(half);
     v('o-cap').textContent=money(Math.min(half, o.status==='mfj'?25000:12500));
+    var stName=v('t-state').selectedOptions[0].text.replace(/ \u2014 .*$/,'');
+    v('o-statelbl').textContent=r.stateTax===null?'State income tax':'State income tax ('+stName+')';
+    v('o-state').textContent=r.stateTax===null?'not included':'\u2212'+money(r.stateTax);
     stateNote(r,o);
   }
   wire(['c-rate','c-hpw','c-mult','c-weeks','t-year','t-state','t-status','t-kids'],run);
