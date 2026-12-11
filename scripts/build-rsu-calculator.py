@@ -92,7 +92,7 @@ COMPUTE = """
     var kept=v.count-sold;
     var keptValue=kept*v.price;
     var cashOut=withheld-sold*v.price;
-    var taxAtMarg=value*marg;
+    var taxAtMarg=value*marg+ss+med+addl;
     var gap=taxAtMarg-withheld;
     var hero=['Value of the vest before tax', money(value)];
     var rows=[];
@@ -108,7 +108,7 @@ COMPUTE = """
     rows.push(['Shares you keep', kept.toLocaleString('en-US')]);
     rows.push(['Worth at the vest price', money(keptValue)]);
     if(cashOut>0.005){rows.push(['Extra cash you have to add', money(cashOut)]);}
-    rows.push(['Tax your marginal rate says you owe', money(taxAtMarg)]);
+    rows.push(['Tax you owe at your marginal rate plus FICA', money(taxAtMarg)]);
     rows.push([gap>=0?'Shortfall to plan for at filing':'Refund of over-withholding', money(Math.abs(gap))]);
     var tr=[], mult=[0.5,0.75,1,1.25,1.5];
     mult.forEach(function(m){
