@@ -1,0 +1,216 @@
+{
+ "asOf": "2026-12-11",
+ "basis": "state withholding, single filer, tax year 2026, $60,000 gross",
+ "states": {
+  "AK": {
+   "name": "Alaska",
+   "net": 50390.0,
+   "source": "no state wage tax",
+   "status": "verified",
+   "tax": 0.0
+  },
+  "AL": {
+   "name": "Alabama",
+   "net": 47630,
+   "source": "Alabama Department of Revenue 2026 withholding tables",
+   "status": "verified",
+   "tax": 2760
+  },
+  "AR": {
+   "name": "Arkansas",
+   "net": 48595.29,
+   "source": "Arkansas Department of Finance and Administration 2026 withholding tables",
+   "status": "verified",
+   "tax": 1794.71
+  },
+  "CA": {
+   "name": "California",
+   "net": 48816.92,
+   "source": "California FTB and EDD 2026 withholding tables",
+   "status": "verified",
+   "tax": 1573.08
+  },
+  "DE": {
+   "name": "Delaware",
+   "net": 47736.88,
+   "source": "Delaware Division of Revenue 2026 withholding tables",
+   "status": "verified",
+   "tax": 2653.13
+  },
+  "FL": {
+   "name": "Florida",
+   "net": 50390.0,
+   "source": "no state wage tax",
+   "status": "verified",
+   "tax": 0.0
+  },
+  "HI": {
+   "name": "Hawaii",
+   "net": 47633.74,
+   "source": "Hawaii Department of Taxation 2026 withholding tables",
+   "status": "verified",
+   "tax": 2756.26
+  },
+  "IL": {
+   "name": "Illinois",
+   "net": 47564.79,
+   "source": "Illinois Department of Revenue 2026 withholding tables",
+   "status": "verified",
+   "tax": 2825.21
+  },
+  "IN": {
+   "name": "Indiana",
+   "net": 48649.5,
+   "source": "Indiana Department of Revenue 2026 withholding tables",
+   "status": "verified",
+   "tax": 1740.5
+  },
+  "KS": {
+   "name": "Kansas",
+   "net": 47841.69,
+   "source": "Kansas Department of Revenue 2026 withholding tables",
+   "status": "verified",
+   "tax": 2548.31
+  },
+  "MD": {
+   "name": "Maryland",
+   "net": 46144.7,
+   "source": "Comptroller of Maryland 2026 withholding tables",
+   "status": "verified",
+   "tax": 4245.3
+  },
+  "MI": {
+   "name": "Michigan",
+   "net": 48090.75,
+   "source": "Michigan Department of Treasury 2026 withholding tables",
+   "status": "verified",
+   "tax": 2299.25
+  },
+  "MS": {
+   "name": "Mississippi",
+   "net": 48722,
+   "source": "Mississippi Department of Revenue 2026 withholding tables",
+   "status": "verified",
+   "tax": 1668
+  },
+  "NE": {
+   "name": "Nebraska",
+   "net": 48265.59,
+   "source": "Nebraska Department of Revenue 2026 withholding tables",
+   "status": "verified",
+   "tax": 2124.41
+  },
+  "NH": {
+   "name": "New Hampshire",
+   "net": 50390.0,
+   "source": "no state wage tax",
+   "status": "verified",
+   "tax": 0.0
+  },
+  "NV": {
+   "name": "Nevada",
+   "net": 50390.0,
+   "source": "no state wage tax",
+   "status": "verified",
+   "tax": 0.0
+  },
+  "NY": {
+   "name": "New York",
+   "net": 47746.6,
+   "source": "New York Department of Taxation and Finance 2026 withholding tables",
+   "status": "verified",
+   "tax": 2643.4
+  },
+  "OK": {
+   "name": "Oklahoma",
+   "net": 48235.5,
+   "source": "Oklahoma Tax Commission 2026 withholding tables",
+   "status": "verified",
+   "tax": 2154.5
+  },
+  "OR": {
+   "name": "Oregon",
+   "net": 46415.88,
+   "source": "Oregon Department of Revenue 2026 withholding tables",
+   "status": "verified",
+   "tax": 3974.13
+  },
+  "RI": {
+   "name": "Rhode Island",
+   "net": 48177.5,
+   "source": "Rhode Island Division of Taxation 2026 withholding tables",
+   "status": "verified",
+   "tax": 2212.5
+  },
+  "SC": {
+   "name": "South Carolina",
+   "net": 48106.1,
+   "source": "South Carolina Department of Revenue 2026 withholding tables",
+   "status": "verified",
+   "tax": 2283.9
+  },
+  "SD": {
+   "name": "South Dakota",
+   "net": 50390.0,
+   "source": "no state wage tax",
+   "status": "verified",
+   "tax": 0.0
+  },
+  "TN": {
+   "name": "Tennessee",
+   "net": 50390.0,
+   "source": "no state wage tax",
+   "status": "verified",
+   "tax": 0.0
+  },
+  "TX": {
+   "name": "Texas",
+   "net": 50390.0,
+   "source": "no state wage tax",
+   "status": "verified",
+   "tax": 0.0
+  },
+  "VA": {
+   "name": "Virginia",
+   "net": 47754.1,
+   "source": "Virginia Department of Taxation 2026 withholding tables",
+   "status": "verified",
+   "tax": 2635.9
+  },
+  "VT": {
+   "name": "Vermont",
+   "net": 48692.39,
+   "source": "Vermont Department of Taxes 2026 withholding tables",
+   "status": "verified",
+   "tax": 1697.61
+  },
+  "WA": {
+   "name": "Washington",
+   "net": 50390.0,
+   "source": "no state wage tax",
+   "status": "verified",
+   "tax": 0.0
+  },
+  "WI": {
+   "name": "Wisconsin",
+   "net": 48321.77,
+   "source": "Wisconsin Department of Revenue 2026 withholding tables",
+   "status": "verified",
+   "tax": 2068.23
+  },
+  "WV": {
+   "name": "West Virginia",
+   "net": 48523.9,
+   "source": "West Virginia Department of Tax and Revenue 2026 withholding tables",
+   "status": "verified",
+   "tax": 1866.1
+  },
+  "WY": {
+   "name": "Wyoming",
+   "net": 50390.0,
+   "source": "no state wage tax",
+   "status": "verified",
+   "tax": 0.0
+  }
+ }
+}
