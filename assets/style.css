@@ -815,3 +815,6 @@ html{scroll-padding-top:132px}
 @media (max-width:820px){.masthead{position:static}}
 html{scroll-padding-top:84px}
 main [id],main h2,main h3{scroll-margin-top:84px}
+.h1flag{vertical-align:-4px;margin-right:10px;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.othercountries{font-size:13.5px;line-height:1.9}
+.othercountries a{white-space:nowrap;margin-right:10px}
