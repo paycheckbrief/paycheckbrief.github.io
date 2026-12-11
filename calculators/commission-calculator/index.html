@@ -117,6 +117,13 @@
         <div class="calc-row"><span>State income tax (estimate)</span><b id="o-st">&mdash;</b></div>
         <div class="calc-row total"><span>Commission after tax</span><b id="o-net">&mdash;</b></div>
         <div class="calc-row"><span>Total pay for the year after tax</span><b id="o-total">&mdash;</b></div>
+        <div id="o-year" hidden>
+          <div class="calc-row"><span>Full year, gross pay</span><b id="o-y-gross">&mdash;</b></div>
+          <div class="calc-row"><span>Full year, federal income tax</span><b id="o-y-fed">&mdash;</b></div>
+          <div class="calc-row"><span>Full year, Social Security and Medicare</span><b id="o-y-fica">&mdash;</b></div>
+          <div class="calc-row"><span>Full year, state income tax</span><b id="o-y-state">&mdash;</b></div>
+          <div class="calc-row total"><span>Full year, take-home pay</span><b id="o-y-net">&mdash;</b></div>
+        </div>
         <div class="calc-row"><span>Effective rate on the commission</span><b id="o-rate">&mdash;</b></div>
     </div>
   </div>
@@ -291,22 +298,37 @@
     var comm=sale*pct/100;
     var fed=comm*0.22, fica=comm*(0.062+0.0145);
     var st=0, stState=v('com-state').value;
+    var opts={state:stState,status:v('com-status').value,year:v('com-year').value};
+    var t1=null, t2=null;
     try{
-      var o={state:stState,status:v('com-status').value,year:v('com-year').value};
-      var t1=PB.netCalc(base>0?base:0,o).stateTax||0;
-      var t2=PB.netCalc((base>0?base:0)+comm,o).stateTax||0;
-      st=Math.max(0,t2-t1);
-    }catch(e){ st=0; }
+      t1=PB.netCalc(base>0?base:0,opts);
+      t2=PB.netCalc((base>0?base:0)+comm,opts);
+      if(base>0){
+        fed=t2.fed-t1.fed;
+        fica=(t2.ss+t2.medTotal)-(t1.ss+t1.medTotal);
+        st=Math.max(0,(t2.stateTax||0)-(t1.stateTax||0));
+      } else {
+        fed=t2.fed; fica=t2.ss+t2.medTotal; st=t2.stateTax||0;
+      }
+    }catch(e){ t1=null; t2=null; }
     var net=comm-fed-fica-st;
     show('o-comm',money(comm)); show('o-fed','-'+money(fed)); show('o-fica','-'+money(fica));
     var hasStateTax=!(window.ST&&ST[stState]&&ST[stState].t==='none');
     show('o-st',st>0?'-'+money(st):(hasStateTax?'$0 (under the state standard deduction)':'$0 (no wage tax)')); show('o-net',money(net));
     show('o-rate',(100*(comm-net)/comm).toFixed(1)+'%');
-    if(base>0){
-      var yr=v('com-year').value;
-      var n=PB.netCalc(base+comm,{state:v('com-state').value,status:v('com-status').value,year:yr});
-      show('o-total',money(n.net)+' on '+money(base+comm)+' gross');
-    } else { show('o-total','Add a base salary to see the year'); }
+    var yrEl=document.getElementById('o-year');
+    if(base>0 && t2){
+      show('o-total',money(t2.net)+' on '+money(base+comm)+' gross');
+      show('o-y-gross',money(base+comm));
+      show('o-y-fed','-'+money(t2.fed));
+      show('o-y-fica','-'+money(t2.ss+t2.medTotal));
+      show('o-y-state',(t2.stateTax>0?'-'+money(t2.stateTax):'$0'));
+      show('o-y-net',money(t2.net));
+      if(yrEl) yrEl.hidden=false;
+    } else {
+      show('o-total','Add a base salary to see the year');
+      if(yrEl) yrEl.hidden=true;
+    }
     v('c-out').hidden=false;
   });
 })();
