@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=20261212b">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=20261212c">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "USC Calculator Ireland 2026", "url": "https://paycheckbrief.github.io/ie/usc-calculator/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -81,7 +81,7 @@ var RES='Result';
   function showErr(){
     if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
       if(inp){inp.classList.add('pb-invalid');inp.setAttribute('aria-invalid','true');}}
-    out.innerHTML='<p class="calc-error" role="alert" style="color:#b42318;font-weight:600;margin:8px 0">Enter a number greater than zero to see your result.</p>';
+    out.innerHTML='<p class="calc-error" role="alert" style="color:var(--err);font-weight:600;margin:8px 0">Enter a number greater than zero to see your result.</p>';
     out.hidden=false;
   }
   function clearErr(){
