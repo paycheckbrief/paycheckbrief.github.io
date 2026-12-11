@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Rewrite ch/quellensteuer-und-kantonale-steuern/ in English.
+
+Run from the repository root:  python3 scripts/build-en-ch-quellensteuer.py
+
+Same URL, same facts, English text, and the residence question separated from
+the collection question: in Switzerland the permit decides how the tax is
+collected, not whether you owe it.
+"""
+import io
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PAGE = "ch/quellensteuer-und-kantonale-steuern/index.html"
+TEMPLATE = "ch/nettolohn-rechner/index.html"
+URL = "https://paycheckbrief.github.io/ch/quellensteuer-und-kantonale-steuern/"
+
+HEAD = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cantonal, communal and withholding tax in Switzerland 2026 | Paycheck Brief</title>
+<meta name="description" content="Why there is no single Swiss net salary: the federal rate, the cantonal tariff, the communal multiplier, and what withholding tax does differently for foreign employees without a settlement permit.">
+<link rel="canonical" href="{URL}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Paycheck Brief">
+<meta property="og:title" content="Cantonal, communal and withholding tax in Switzerland 2026">
+<meta property="og:description" content="Three taxes, three levels: the federal rate, the cantonal tariff and the communal multiplier, plus what withholding tax changes.">
+<meta property="og:url" content="{URL}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://paycheckbrief.github.io/assets/icon-180.png">
+<meta property="og:image" content="https://paycheckbrief.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=791752ef">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Cantonal, communal and withholding tax in Switzerland 2026", "url": "{URL}", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
+<script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>(function(){try{var t=localStorage.getItem("pb-theme");if(t!=="dark"&&t!=="light"){t="dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://paycheckbrief.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Countries", "item": "https://paycheckbrief.github.io/countries/"}, {"@type": "ListItem", "position": 3, "name": "Switzerland", "item": "https://paycheckbrief.github.io/ch/"}, {"@type": "ListItem", "position": 4, "name": "Cantonal and withholding tax", "item": "{URL}"}]}</script>
+</head><body>
+""".replace("{URL}", URL)
+
+BODY = """
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/ch/">Switzerland</a> <span>/</span> <span aria-current="page">Cantonal, communal and withholding tax</span></nav>
+  <h1><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" style="height:.62em;width:auto;vertical-align:-.04em;margin-right:.35em;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.08)"><rect width="32" height="32" fill="#d52b1e"/><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#fff"/></svg>Cantonal, communal and withholding tax in Switzerland</h1>
+  <div class="byline">
+      <span>By <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a></span>
+      <span>Updated <time datetime="2026-12-11">11 December 2026</time></span>
+      <span>6 min read</span>
+    </div>
+  <p class="lede">There is no single Swiss net salary, because income tax is levied three times: by the confederation, by the canton and by the commune. Here is how the three fit together, and what withholding tax does differently if you are not a Swiss citizen with a settlement permit.</p>
+
+  <h2>Three taxes, three masters</h2>
+  <p>Income tax in Switzerland is collected three times over. The confederation has one tariff for the whole country. Each canton has its own tariff. Each commune then adds a percentage on top of the cantonal tax, and that percentage is the <em>Steuerfuss</em>.</p>
+  <p>The consequence: two people on the same salary in the same situation pay different amounts, purely because they live in different communes. The gap can run to several thousand francs a year. The direct federal tax is usually the smallest of the three.</p>
+
+  <h2>What that means for a calculator</h2>
+  <p>Our <a href="https://paycheckbrief.github.io/ch/nettolohn-rechner/">Swiss net pay calculator</a> shows the social contributions and the federal tax. It deliberately shows no cantonal or communal tax, because every figure for those needs a home address. If you want the whole bill, use the official Swiss Tax Calculator from the Federal Tax Administration, which does count canton and commune.</p>
+
+  <h2>Withholding tax</h2>
+  <p>A foreign employee without a settlement permit does not pay income tax by invoice but through the salary: the employer deducts the withholding tax and passes it on. The rate depends on the canton, marital status, children and the size of the salary.</p>
+  <p>At higher incomes, and after a longer stay, you are assessed on a return instead. Then a tax return is filed and the amount withheld is credited against it, which can mean a payment on account of the difference. Most people only notice in their second year.</p>
+
+  <h2>Resident or non-resident: the rule that decides everything else</h2>
+  <p>In Switzerland the permit decides how the tax is collected, not whether you owe it. Someone with a B or L permit is taxed at source on the salary; someone with a C settlement permit is assessed on a return from the start, like a Swiss national. Being taxed at source is a collection method, not a separate kind of tax.</p>
+  <p>The other half of the question is where you are resident for tax purposes, and that is decided by the treaty with your home country. If you live in Germany and commute, the treaty gives your home country the first claim on the salary and Switzerland withholds a fixed percentage instead of the ordinary rate; our <a href="https://paycheckbrief.github.io/ch/grenzgaenger-besteuerung/">page on cross-border commuters</a> works that through. Live in Switzerland and you are taxed here on your worldwide income, with the three levels above applying to it.</p>
+  <p>What that costs when you are on the wrong side is a return you did not expect and a payment on account: taxed at source during the year, assessed afterwards, with the difference settled in one direction or the other.</p>
+
+  <h2>What the place you live is worth</h2>
+  <p>A commune's multiplier is set in its own tax regulation and can change at a communal assembly. Whether a move pays is not only the multiplier: commuting time and rent count too. Running both addresses through the official calculator answers the tax half of that question in two minutes.</p>
+
+  <h2>How the three levels interact</h2>
+  <p>The federal tax follows a single tariff for the whole country, and on taxable income of 63,343 francs that is 770.69 francs a year. The cantonal tax follows the tariff of the canton you live in, and the commune adds a percentage of it.</p>
+  <p>At a multiplier of 100 percent of the cantonal tax, the communal charge doubles the cantonal bill; at 120 percent it adds a fifth.</p>
+  <p>That explains why moving across a cantonal border can do more for your finances than a pay rise. A 20 percentage point difference in the multiplier is not rare, and at middle incomes it quickly runs to several thousand francs a year.</p>
+
+  <h2>What withholding tax does differently</h2>
+  <p>A foreign employee without a settlement permit pays through the salary rather than by invoice. The employer deducts it and passes it to the canton. The rate sits in a tariff the canton maintains, and it depends on marital status, children and salary.</p>
+  <p>The decisive difference is that withholding is not final. Above 120,000 francs of salary, or where there is wealth or other income, a full return is required. The amount withheld is then credited, and a further payment can follow.</p>
+  <p>With a C settlement permit, by contrast, you are assessed on a return from the start. Withholding tax is therefore not a tax of its own but a collection procedure for a defined group of people.</p>
+
+  <h2>Five common mistakes</h2>
+  <p><strong>One:</strong> treating the net figure from a calculator as final. Canton and commune are missing from it.</p>
+  <p><strong>Two:</strong> assuming the canton has one flat rate. It has a tariff, and the commune sets its multiplier on top.</p>
+  <p><strong>Three:</strong> treating withholding as final. At a high salary or with other assets, the assessment follows.</p>
+  <p><strong>Four:</strong> carrying on with the old canton's tariff after a move. Liability follows where you live at the end of the period.</p>
+  <p><strong>Five:</strong> forgetting the church tax. It is regulated by the canton and falls only on members of a recognised church.</p>
+
+  <h2>Questions people ask</h2>
+  <p><strong>Why does the calculator show no cantonal tax?</strong> Because it would need a home address. It shows the social contributions and the federal tax, which are the same across the country.</p>
+  <p><strong>Who pays withholding tax?</strong> Foreign employees without a settlement permit, normally with a B or L permit, and cross-border commuters under the rules of the treaty that applies to them.</p>
+  <p><strong>When is withholding replaced by an assessment?</strong> When the gross salary passes a cantonal threshold, or when there is relevant wealth or income beside the salary. The threshold differs by canton.</p>
+  <p><strong>Do I pay Swiss tax as a cross-border commuter?</strong> That depends on the treaty with your country of residence. Germany has one rule, France another. This page gives no rates, because they differ by treaty.</p>
+  <p><strong>What is the multiplier?</strong> The percentage of the cantonal tax that the commune adds. At 100 percent the communal tax equals the cantonal tax.</p>
+  <p><strong>Where do I find the total?</strong> In the official Swiss Tax Calculator from the Federal Tax Administration, which adds confederation, canton and commune together.</p>
+
+  <h2>Where to go next</h2>
+  <p>Social contributions and federal tax: <a href="https://paycheckbrief.github.io/ch/nettolohn-rechner/">the Swiss net pay calculator</a>. The federal tariff: <a href="https://paycheckbrief.github.io/ch/bundessteuer-tarif-2026/">federal tax bands 2026</a>. The contributions in detail: <a href="https://paycheckbrief.github.io/ch/sozialversicherungen-2026/">social insurance 2026</a>. One salary worked through: <a href="https://paycheckbrief.github.io/ch/70000-franken-brutto-netto/">70,000 francs gross to net</a>.</p>
+
+  <section id="sources" class="page">
+  <div class="wrap">
+  <h2>Sources</h2>
+  <ul>
+    <li>Federal Tax Administration (ESTV), tariffs for the direct federal tax: <a href="https://www.estv.admin.ch" rel="nofollow noopener" target="_blank">estv.admin.ch</a></li>
+    <li>ESTV, Swiss Tax Calculator, the official calculator for federal, cantonal and communal tax: <a href="https://swisstaxcalculator.estv.admin.ch" rel="nofollow noopener" target="_blank">swisstaxcalculator.estv.admin.ch</a></li>
+    <li>Federal Social Insurance Office (BSV), contributions to the social insurance schemes: AHV 4.35%, IV 0.7%, EO 0.25%, ALV 1.1% up to an insured salary of 148,200 francs, with average values of 7.9% for the occupational pension and 1.06% for non-occupational accident insurance: <a href="https://www.bsv.admin.ch" rel="nofollow noopener" target="_blank">bsv.admin.ch</a></li>
+  </ul>
+  <p class="calc-hint">Every figure on this page was read from these sources on 10 December 2026.</p>
+  <p class="reviewed">This is general information, not tax advice. Your canton, your commune and your permit decide your case.</p>
+  </div>
+  </section>
+"""
+
+
+def main():
+    tpl = io.open(os.path.join(ROOT, TEMPLATE), encoding="utf-8").read()
+    header = tpl[tpl.index('<a class="skip"'):tpl.index('<main id="main">')]
+    footer = tpl[tpl.index('<footer class="footer">'):]
+    new = HEAD + header + '<main id="main">\n<section class="page">\n  <div class="wrap">\n' + BODY + '  </div>\n</section>\n</main>\n\n' + footer
+    path = os.path.join(ROOT, PAGE)
+    if os.path.isfile(path) and io.open(path, encoding="utf-8").read() == new:
+        print("page unchanged")
+        return
+    io.open(path, "w", encoding="utf-8").write(new)
+    print("wrote %s (%d bytes)" % (PAGE, len(new)))
+
+
+if __name__ == "__main__":
+    main()
