@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 240,
+ "total": 241,
  "groups": [
   {
    "id": "salary",
@@ -1486,7 +1486,7 @@
    "id": "loans",
    "name": "Loans & mortgage",
    "path": "calculators/loans-mortgage/",
-   "count": 28,
+   "count": 29,
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/calculators/mortgage-calculator/",
@@ -1565,6 +1565,14 @@
      "url": "https://paycheckbrief.github.io/calculators/credit-card-payoff-calculator/",
      "title": "Credit card payoff",
      "desc": "See how long a balance takes to clear at a fixed monthly payment, and how much of what you pay is interest rather than the balance.",
+     "topics": [
+      "loans"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/calculators/credit-card-minimum-payment-calculator/",
+     "title": "Credit card minimum payment",
+     "desc": "Work out how long a credit card balance lasts at the minimum payment, what it costs in interest, and what an extra payment each month saves.",
      "topics": [
       "loans"
      ]
@@ -1775,17 +1783,17 @@
      ]
     },
     {
-     "url": "https://paycheckbrief.github.io/calculators/iso-vs-nso-calculator/",
-     "title": "ISO vs NSO calculator",
-     "desc": "Compare an incentive stock option held to qualify against a non-qualified option on the same grant: the ordinary income, the AMT exposure, the capital gain and what is left after tax.",
+     "url": "https://paycheckbrief.github.io/calculators/health-plan-comparison-calculator/",
+     "title": "Health plan comparison calculator",
+     "desc": "Compare two health plans over a year: premiums, deductible, coinsurance, out-of-pocket maximum and employer HSA money, plus the level of care where the cheaper plan changes.",
      "topics": [
       "retirement"
      ]
     },
     {
-     "url": "https://paycheckbrief.github.io/calculators/health-plan-comparison-calculator/",
-     "title": "Health plan comparison calculator",
-     "desc": "Compare two health plans over a year: premiums, deductible, coinsurance, out-of-pocket maximum and employer HSA money, plus the level of care where the cheaper plan changes.",
+     "url": "https://paycheckbrief.github.io/calculators/iso-vs-nso-calculator/",
+     "title": "ISO vs NSO calculator",
+     "desc": "Compare an incentive stock option held to qualify against a non-qualified option on the same grant: the ordinary income, the AMT exposure, the capital gain and what is left after tax.",
      "topics": [
       "retirement"
      ]
