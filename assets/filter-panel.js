@@ -61,6 +61,11 @@
     if (child && child !== anchor) { host = anchor; before = child; }
   }
   host.insertBefore(panel, before);
+  // the filter belongs under the intro text, whatever the page nesting is
+  var lede = scope.querySelector('.lede');
+  if (lede && (lede.compareDocumentPosition(panel) & Node.DOCUMENT_POSITION_PRECEDING)) {
+    lede.parentNode.insertBefore(panel, lede.nextSibling);
+  }
 
   var q = panel.querySelector('#pfq');
   var status = panel.querySelector('#pfstatus');
