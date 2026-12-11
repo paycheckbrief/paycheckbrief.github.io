@@ -401,7 +401,7 @@ h4.catsub{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:v
 h3#general{margin-top:2.6rem;padding-top:1.4rem;border-top:1px solid var(--line)}
 /* nav dropdown */
 .navdrop{position:relative;display:inline-block}
-.navsub{display:none;position:absolute;left:0;top:100%;z-index:50;min-width:250px;margin:.2rem 0 0;padding:.4rem 0;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow-lg)}
+.navsub{display:none;position:absolute;right:0;top:100%;z-index:50;min-width:250px;margin:.2rem 0 0;padding:.4rem 0;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow-lg)}
 .navdrop:hover .navsub,.navdrop:focus-within .navsub{display:block}
 .navsub li{margin:0}
 .navsub a{display:block;padding:.35rem .9rem;font-size:.9rem;text-decoration:none;white-space:nowrap}
@@ -580,7 +580,7 @@ th{background:var(--surface-2);color:var(--ink-2)}
 
 /* header */
 .masthead{background:var(--card);border-bottom:1px solid var(--line)}
-.navsub{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-lg)}
+@media (min-width:821px){.navsub{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-lg)}}
 
 /* theme toggle button */
 .themebtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-left:10px;
