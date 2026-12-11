@@ -271,7 +271,7 @@
     v('o-cap').textContent=money(Math.min(half, o.status==='mfj'?25000:12500));
     var stName=v('t-state').selectedOptions[0].text.replace(/ \u2014 .*$/,'');
     v('o-statelbl').textContent=r.stateTax===null?'State income tax':'State income tax ('+stName+')';
-    v('o-state').textContent=r.stateTax===null?'not included':'\u2212'+money(r.stateTax);
+    v('o-state').textContent=r.stateTax===null?'not included':(r.stateTax>0?'\u2212':'')+money(r.stateTax);
     stateNote(r,o);
   }
   wire(['c-rate','c-hpw','c-mult','c-weeks','t-year','t-state','t-status','t-kids'],run);
