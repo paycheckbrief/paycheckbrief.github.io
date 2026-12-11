@@ -80,7 +80,7 @@ COMPUTE = """
     var ordinary, capital, note=[];
     if(s.hold==='qualify'){
       ordinary=Math.max(0,Math.min(discount,gain));
-      capital=Math.max(0,gain-ordinary);
+      capital=gain-ordinary;
       note.push('On the qualifying route the ordinary income is the smaller of the discount you were given and the gain you actually made. Anything above that is long-term capital gain.');
     } else {
       ordinary=discount;
@@ -109,7 +109,7 @@ COMPUTE = """
     mult.forEach(function(m){
       var p=v.sell*m, pr=v.count*p, g=pr-cost;
       var o=s.hold==='qualify'?Math.max(0,Math.min(discount,g)):discount;
-      var c=s.hold==='qualify'?Math.max(0,g-o):g-discount;
+      var c=s.hold==='qualify'?(g-o):g-discount;
       var t=o*ordRate+Math.max(0,c)*cgRate;
       tr.push([money(p), money(g), money(pr-cost-t)]);
     });
