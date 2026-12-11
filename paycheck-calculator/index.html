@@ -285,7 +285,9 @@
     document.getElementById('o-period').textContent=money(net/periods)+(freq==='hourly'?' / week':'');
     if(stateTax===null){
       stateNote.hidden=false;
-      stateNote.textContent = (sd && yr!=='2026')
+      stateNote.textContent = !state
+        ? 'No state is chosen, so this is the federal-only figure. Pick your state to add its income tax.'
+        : (sd && yr!=='2026')
         ? 'State figures on this site are for tax year 2026. For '+yr+' the state line is left out rather than carried over.'
         : 'State income tax for '+document.getElementById('calc-state').selectedOptions[0].text.replace(' — not yet','')+' is not in the estimate yet, so the take-home figure is the federal-only number.';
     } else if(sw){ stateNote.hidden=false; stateNote.textContent='\u2020 '+sw; }
@@ -511,7 +513,7 @@
 <script>
 /*pb-validation*/
 (function(){
-  var REQ={fields:["calc-state"],btn:'#c-go,#calc-go'}, PAY=true;
+  var REQ={fields:[],btn:'#c-go,#calc-go'}, PAY=true;
   function labelOf(el){
     var l=el.id?document.querySelector('label[for="'+el.id+'"]'):null;
     var t=(l&&l.textContent)||el.getAttribute('aria-label')||el.name||'';
