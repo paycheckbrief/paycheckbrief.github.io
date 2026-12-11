@@ -123,6 +123,14 @@
   }
   function hide(){var o=v('c-out'); if(o) o.hidden=true;}
   function run(){
+    var rateIn=num('c-r',0);
+    if(!isFinite(rateIn)||rateIn>100){
+      var o0=v('c-out'); if(o0) o0.hidden=true;
+      var n0=v('c-note');
+      if(!n0){n0=document.createElement('p');n0.id='c-note';n0.className='calc-warn';v('c-go').parentNode.parentNode.appendChild(n0);}
+      n0.hidden=false; n0.textContent='Enter an interest rate of 100% a year or less.';
+      return;
+    }
     var P=Math.max(0,num('c-p',0)), C=Math.max(0,num('c-c',0)), rate=num('c-r',0),
         years=Math.max(0,Math.min(60,num('c-y',0))), due=(v('c-when').value==='start');
     var n=Math.round(years*12), contributed=P+C*n, bal=balance(P,C,rate,years,due);

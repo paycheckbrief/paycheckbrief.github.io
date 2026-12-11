@@ -86,10 +86,10 @@
   function eur(x){var neg=x<0;var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?'-':'')+p[0]+','+p[1]+' \u20AC';}
   function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
   var f=document.getElementById('calcform'),out=document.getElementById('out');
-  function showErr(){
+  function showErr(msg){
     if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
       if(inp){inp.classList.add('pb-invalid');inp.setAttribute('aria-invalid','true');}}
-    out.innerHTML='<p class="calc-error" role="alert" style="color:var(--err);font-weight:600;margin:8px 0">Saisissez un nombre supérieur à zéro pour voir le résultat.</p>';
+    out.innerHTML='<p class="calc-error" role="alert" style="color:var(--err);font-weight:600;margin:8px 0">'+(msg||'Saisissez un nombre supérieur à zéro pour voir le résultat.')+'</p>';
     out.hidden=false;
   }
   function clearErr(){
@@ -104,6 +104,7 @@
     var yrs=parseFloat(document.getElementById('years').value);
     var app=parseFloat(document.getElementById('apport').value)||0;
     if(!isFinite(P)||P<=0||!isFinite(yrs)||yrs<=0||!isFinite(rate)||rate<0){showErr();return;}
+    if(rate>100||yrs>100){showErr('Saisissez un taux de 100 % maximum et 100 ans au plus.');return;}
     var r=rate/100/12,n=Math.round(yrs*12);
     var M=r===0?P/n:P*r/(1-Math.pow(1+r,-n));
     var total=M*n,interest=total-P;
@@ -119,6 +120,7 @@
     }
     h+='</tbody></table></div>';
     h+='<p class="calc-hint">Chaque 10.000 euros d&rsquo;apport en plus r&eacute;duisent le capital emprunt&eacute; et donc les int&eacute;r&ecirc;ts de toute la dur&eacute;e. Sur 25 ans &agrave; 3,5 pour cent, cela repr&eacute;sente environ 50 euros de mensualit&eacute; en moins.</p>';
+    if(/Infinity|NaN|undefined/.test(h)){showErr('Saisissez un taux de 100 % maximum et 100 ans au plus.');return;}
     out.innerHTML=h;clearErr();out.hidden=false;
   }
   f.addEventListener('submit',run);

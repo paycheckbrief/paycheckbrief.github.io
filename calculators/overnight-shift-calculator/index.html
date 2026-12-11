@@ -29,16 +29,18 @@
 .tc-days{display:grid;gap:8px;margin:0 0 18px}
 .tc-head,.tc-row{display:grid;grid-template-columns:118px 1fr 1fr 128px;gap:10px;align-items:center}
 .tc-head.two,.tc-row.two{grid-template-columns:118px 1fr}
-.tc-head{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6b6a63}
+.tc-head{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
 .tc-row label{font-weight:600;font-size:15px}
-.tc-row input{padding:9px 10px;border:1px solid #d8d3c6;border-radius:8px;font:inherit;background:#fff;width:100%;box-sizing:border-box;min-width:0}
-.tc-row input:focus{outline:2px solid #0e4d3a;outline-offset:1px}
-.tc-breakdown{margin:14px 0 0;border-top:1px solid #e3ded2;padding-top:10px}
-.tc-breakdown h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#6b6a63;margin:0 0 6px}
-.tc-breakdown div{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:3px 0;border-bottom:1px dotted #e3ded2}
+.tc-row input{padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;color:var(--ink);background:var(--field);width:100%;box-sizing:border-box;min-width:0}
+.tc-row input[type=time]{color-scheme:light}
+[data-theme="dark"] .tc-row input[type=time]{color-scheme:dark}
+.tc-row input:focus{outline:2px solid var(--green);outline-offset:1px}
+.tc-breakdown{margin:14px 0 0;border-top:1px solid var(--line);padding-top:10px}
+.tc-breakdown h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:0 0 6px}
+.tc-breakdown div{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:3px 0;border-bottom:1px dotted var(--line)}
 @media (max-width:560px){
 .tc-head{display:none}
-.tc-row{grid-template-columns:1fr 1fr;gap:6px;padding:10px;border:1px solid #e3ded2;border-radius:10px}
+.tc-row{grid-template-columns:1fr 1fr;gap:6px;padding:10px;border:1px solid var(--line);border-radius:10px}
 .tc-row.two{grid-template-columns:1fr}
 .tc-row label{grid-column:1/-1;font-size:14px}
 .tc-row input[type=number]{grid-column:1/-1}

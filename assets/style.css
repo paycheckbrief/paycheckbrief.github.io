@@ -563,8 +563,12 @@ a{color:var(--green-text)}
 .btn:hover,.calc-go:hover,.hero-search button:hover{filter:brightness(1.08)}
 
 /* form fields */
-input[type=number],input[type=text],input[type=search],select,textarea{
+input[type=number],input[type=text],input[type=search],input[type=time],input[type=date],input[type=datetime-local],input[type=month],input[type=week],select,textarea{
   background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius-sm)}
+input[type=time],input[type=date],input[type=datetime-local],input[type=month],input[type=week]{color-scheme:light}
+[data-theme="dark"] input[type=time],[data-theme="dark"] input[type=date],[data-theme="dark"] input[type=datetime-local],[data-theme="dark"] input[type=month],[data-theme="dark"] input[type=week]{color-scheme:dark}
+.warn-note{color:#8a6d3b}
+[data-theme="dark"] .warn-note{color:#d8b36a}
 input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft);outline:none}
 
 /* tables */

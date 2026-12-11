@@ -86,10 +86,10 @@
   function eur(x){var neg=x<0;var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,"'");return 'CHF '+(neg?'-':'')+p[0]+'.'+p[1];}
   function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
   var f=document.getElementById('calcform'),out=document.getElementById('out');
-  function showErr(){
+  function showErr(msg){
     if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
       if(inp){inp.classList.add('pb-invalid');inp.setAttribute('aria-invalid','true');}}
-    out.innerHTML='<p class="calc-error" role="alert" style="color:var(--err);font-weight:600;margin:8px 0">Geben Sie eine Zahl größer als null ein, um das Ergebnis zu sehen.</p>';
+    out.innerHTML='<p class="calc-error" role="alert" style="color:var(--err);font-weight:600;margin:8px 0">'+(msg||'Geben Sie eine Zahl größer als null ein, um das Ergebnis zu sehen.')+'</p>';
     out.hidden=false;
   }
   function clearErr(){
@@ -104,6 +104,7 @@
     var rate=parseFloat(document.getElementById('rate').value);
     var yrs=parseFloat(document.getElementById('years').value);
     if(!isFinite(rate)||rate<0||!isFinite(yrs)||yrs<=0||(start<=0&&mon<=0)){showErr();return;}
+    if(rate>100||yrs>100){showErr('Geben Sie einen Zinssatz bis 100 % und höchstens 100 Jahre ein.');return;}
     var r=rate/100/12,n=Math.round(yrs*12),bal=start;
     for(var i=1;i<=n;i++){var ip=bal*r; bal=bal+ip+mon;}
     var paid=start+mon*n,interest=bal-paid;
@@ -117,6 +118,7 @@
     h+=row('Zinsertrag nach Abzug',eur(interest-vst));
     h+='</tbody></table></div>';
     h+='<p class="calc-hint">Die Verrechnungssteuer ist keine definitive Steuer: Wer in der Schweiz wohnt und die Zinsen deklariert, erh&auml;lt die 35 Prozent mit der Steuererkl&auml;rung zur&uuml;ck &mdash; versteuert wird der Ertrag dann mit dem pers&ouml;nlichen Satz.</p>';
+    if(/Infinity|NaN|undefined/.test(h)){showErr('Geben Sie einen Zinssatz bis 100 % und höchstens 100 Jahre ein.');return;}
     out.innerHTML=h;clearErr();out.hidden=false;
   }
   f.addEventListener('submit',run);
