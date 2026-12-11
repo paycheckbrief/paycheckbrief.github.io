@@ -198,7 +198,7 @@ def build_main():
   <p><strong>Gibt es das 13. und 14. Gehalt gesetzlich?</strong> Kein Gesetz schreibt zwei Sonderzahlungen vor. In den meisten Kollektivvertr&auml;gen sind sie aber vereinbart, und dann gelten die Steuerregeln des &sect;&nbsp;67 EStG.</p>
 
   <h2>Weiterrechnen</h2>
-  <p>Das ganze Jahr: <a href="https://paycheckbrief.github.io/at/nettolohn-rechner/">Nettolohn-Rechner &Ouml;sterreich</a>. Die Beitr&auml;ge: <a href="https://paycheckbrief.github.io/at/sozialversicherung-2026/">Sozialversicherung 2026</a>. Der Tarif darauf: <a href="https://paycheckbrief.github.io/at/einkommensteuer-tarif-2026/">Einkommensteuertarif 2026</a>.</p>
+  <p>Dasselbe an einer Zahl durchgerechnet: <a href="https://paycheckbrief.github.io/at/45000-euro-brutto-netto/">45.000 Euro brutto, Schritt f&uuml;r Schritt</a>. Das ganze Jahr: <a href="https://paycheckbrief.github.io/at/nettolohn-rechner/">Nettolohn-Rechner &Ouml;sterreich</a>. Die Beitr&auml;ge: <a href="https://paycheckbrief.github.io/at/sozialversicherung-2026/">Sozialversicherung 2026</a>. Der Tarif darauf: <a href="https://paycheckbrief.github.io/at/einkommensteuer-tarif-2026/">Einkommensteuertarif 2026</a>.</p>
 """
 
 
