@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 211,
+ "total": 212,
  "groups": [
   {
    "id": "salary",
@@ -998,12 +998,12 @@
    "id": "retirement",
    "name": "Retirement & benefits",
    "path": "calculators/retirement-benefits/",
-   "count": 14,
+   "count": 15,
    "calculators": [
     {
-     "url": "https://paycheckbrief.github.io/calculators/health-plan-comparison-calculator/",
-     "title": "Health plan comparison calculator",
-     "desc": "Compare two health plans over a year: premiums, deductible, coinsurance, out-of-pocket maximum and employer HSA money, plus the level of care where the cheaper plan changes."
+     "url": "https://paycheckbrief.github.io/calculators/life-insurance-needs-calculator/",
+     "title": "Life insurance needs calculator",
+     "desc": "Work out how much life insurance your family would need from your income, mortgage, debts, education plans and the cover you already have, and see what the gap is worth as a multiple of your pay."
     },
     {
      "url": "https://paycheckbrief.github.io/401k-calculator/",
@@ -1029,6 +1029,11 @@
      "url": "https://paycheckbrief.github.io/calculators/annuity-calculator/",
      "title": "Annuity",
      "desc": "See what regular contributions grow to by the time payouts start, then the monthly income that balance supports over a set number of years."
+    },
+    {
+     "url": "https://paycheckbrief.github.io/calculators/health-plan-comparison-calculator/",
+     "title": "Health plan comparison calculator",
+     "desc": "Compare two health plans over a year: premiums, deductible, coinsurance, out-of-pocket maximum and employer HSA money, plus the level of care where the cheaper plan changes."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/rmd-calculator/",
