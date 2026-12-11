@@ -447,7 +447,7 @@ h3#general{margin-top:2.6rem;padding-top:1.4rem;border-top:1px solid var(--line)
 .fb-body{padding:0 .95rem .6rem}
 .see-all{margin:.6rem 0 0}
 .see-all a{font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
-body:not(.is-filtering) .calcgroup .calccards>.calc-card:nth-child(n+4){display:none}
+/* every card is always rendered: filtering is the only thing that hides one */
 .fb-rowlbl{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ink-3);margin:.55rem 0 .1rem}
 .idx-country{display:inline-flex;align-items:center;gap:.35rem;font-size:.82rem;color:var(--ink-3);white-space:nowrap}
 .idx-country .flag{width:16px;height:11px;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}

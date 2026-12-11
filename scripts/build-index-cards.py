@@ -87,7 +87,7 @@ def main():
                               c.get("topics", [cat]),
                               oldcountry.get(c["url"].rstrip("/"), country_for(c["url"]))))
         cards.extend(extras.get(cat, []))
-        count = len(cards)
+        count = len(by_group.get(cat, []))
         head = re.sub(r'(<span class="count">)\d+(</span>)', r'\g<1>%d\g<2>' % count, head)
         return '<section class="calcgroup" data-cat="%s">%s%s</section>' % (cat, head, "".join(cards))
 
