@@ -201,7 +201,7 @@ def render_group(gid, items):
                    % " \u00b7 ".join('<a href="%s">%s</a>' % (u, t) for u, t in gl))
     return "".join(out)
 
-CARD = re.compile(r'<a class="card" href="([^"]+)"><h3>(.*?)</h3><p>(.*?)</p></a>', re.S)
+CARD = re.compile(r'<a class="card" href="([^"]+)"[^>]*><h3>(.*?)</h3><p>(.*?)</p></a>', re.S)
 FEATURED = re.compile(r'<a class="calc-card" href="([^"]+)"[^>]*data-cat="([a-z]+)"[^>]*>(.*?)</a>', re.S)
 
 
