@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=20261212i">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=20261212j">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Credit Card Payoff Calculator: Months and Interest", "url": "https://paycheckbrief.github.io/calculators/credit-card-payoff-calculator/", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -207,7 +207,7 @@ function run(){
     var b=Math.max(0,num('bal',0)), apr=Math.max(0,num('apr',0))/100, p=Math.max(0,num('pay',0));
     var m=apr/12, first=b*m;
     if(b<=0){ set('o-hero','Nothing owed'); set('o-months','0'); set('o-years','0'); set('o-interest',money(0)); set('o-total',money(0)); set('o-first',money(0)); set('o-last',money(0)); return; }
-    if(p<=first){ set('o-hero','Payment never clears it'); set('o-months','Never'); set('o-years','&mdash;'); set('o-interest','&mdash;'); set('o-total','&mdash;'); set('o-first',money(first)); set('o-last','&mdash;'); return; }
+    if(p<=first){ set('o-hero','Payment never clears it'); set('o-months','Never'); set('o-years','—'); set('o-interest','—'); set('o-total','—'); set('o-first',money(first)); set('o-last','—'); return; }
     var bal=b, months=0, interest=0, paid=0, last=0;
     while(bal>0.005 && months<1200){ var i=bal*m; interest+=i; var pay=Math.min(p,bal+i); bal=bal+i-pay; paid+=pay; last=pay; months++; }
     set('o-hero',months+' months');

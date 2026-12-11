@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=20261212i">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=20261212j">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Savings Goal Calculator: How Long to Reach a Target", "url": "https://paycheckbrief.github.io/calculators/savings-goal-calculator/", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -210,9 +210,9 @@
   function set(id,val){var e=v(id); if(e) e.textContent=val;}
 function run(){
     var goal=Math.max(0,num('goal',0)), have=Math.max(0,num('have',0)), add=Math.max(0,num('mo',0)), r=Math.max(0,num('ret',0))/100/12;
-    if(goal<=0){ set('o-hero','No goal set'); set('o-months','0'); set('o-years','0'); set('o-contrib',money(0)); set('o-growth',money(0)); set('o-final',money(have)); set('o-date','&mdash;'); return; }
+    if(goal<=0){ set('o-hero','No goal set'); set('o-months','0'); set('o-years','0'); set('o-contrib',money(0)); set('o-growth',money(0)); set('o-final',money(have)); set('o-date','—'); return; }
     if(have>=goal){ set('o-hero','Already there'); set('o-months','0'); set('o-years','0'); set('o-contrib',money(0)); set('o-growth',money(0)); set('o-final',money(have)); set('o-date','Now'); return; }
-    if(add<=0 && r<=0){ set('o-hero','Never at this rate'); set('o-months','Never'); set('o-years','&mdash;'); set('o-contrib',money(0)); set('o-growth',money(0)); set('o-final',money(have)); set('o-date','&mdash;'); return; }
+    if(add<=0 && r<=0){ set('o-hero','Never at this rate'); set('o-months','Never'); set('o-years','—'); set('o-contrib',money(0)); set('o-growth',money(0)); set('o-final',money(have)); set('o-date','—'); return; }
     var bal=have, m=0, contrib=0;
     while(bal<goal && m<1200){ bal=bal*(1+r)+add; contrib+=add; m++; }
     var reached = bal>=goal;
@@ -220,7 +220,7 @@ function run(){
     var dt=d.toLocaleDateString('en-US',{month:'long',year:'numeric'});
     set('o-hero',(reached?m+' months':'Over 100 years'));
     set('o-months',reached?m+' months':'Over 100 years'); set('o-years',(m/12).toFixed(1)+' years');
-    set('o-contrib',money(contrib)); set('o-growth',money(Math.max(0,bal-have-contrib))); set('o-final',money(bal)); set('o-date',reached?dt:'&mdash;');
+    set('o-contrib',money(contrib)); set('o-growth',money(Math.max(0,bal-have-contrib))); set('o-final',money(bal)); set('o-date',reached?dt:'—');
   }
   var _btn=document.getElementById('c-go');
   function _guard(){
