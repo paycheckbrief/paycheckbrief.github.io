@@ -52,7 +52,15 @@
     anchor = anchor.parentElement;
   }
   var host = (anchor && anchor.parentElement) || scope;
-  host.insertBefore(panel, anchor || scope.firstChild);
+  var before = anchor || scope.firstChild;
+  // if the block we found also holds the intro text, go one level in so the
+  // filter lands under the lede rather than above it
+  if (anchor && anchor !== items[0].parentElement) {
+    var child = anchor.firstElementChild;
+    while (child && child.querySelectorAll(ITEM).length === 0) child = child.nextElementSibling;
+    if (child && child !== anchor) { host = anchor; before = child; }
+  }
+  host.insertBefore(panel, before);
 
   var q = panel.querySelector('#pfq');
   var status = panel.querySelector('#pfstatus');
