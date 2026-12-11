@@ -43,6 +43,39 @@ def main():
         return 1
     print("every count on the site agrees with the manifest: %d calculators, %d pages checked"
           % (total, checked))
+    return check_sitemap()
+
+
+def check_sitemap():
+    """sitemap.xml has to list exactly the live, indexable pages. Not fewer, not more."""
+    import html as _html
+    path = os.path.join(ROOT, "sitemap.xml")
+    if not os.path.isfile(path):
+        print("SITEMAP MISSING: sitemap.xml is not in the repository")
+        return 1
+    text = io.open(path, encoding="utf-8").read()
+    listed = {_html.unescape(u) for u in re.findall(r"<loc>(.*?)</loc>", text)}
+    live = set()
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if not d.startswith(".") and d not in ("node_modules", "scripts")]
+        if "index.html" not in filenames:
+            continue
+        rel = os.path.relpath(dirpath, ROOT)
+        rel = "" if rel == "." else rel.replace(os.sep, "/")
+        head = io.open(os.path.join(dirpath, "index.html"), encoding="utf-8", errors="ignore").read(4000)
+        if re.search(r'<meta[^>]+name="robots"[^>]+content="[^"]*noindex', head, re.I):
+            continue
+        live.add("https://paycheckbrief.github.io/%s" % (rel + "/" if rel else ""))
+    missing = sorted(live - listed)
+    extra = sorted(listed - live)
+    if missing or extra:
+        for u in missing[:20]:
+            print("NOT IN SITEMAP: %s" % u)
+        for u in extra[:20]:
+            print("IN SITEMAP BUT NOT LIVE: %s" % u)
+        print("sitemap.xml does not match the live pages: %d missing, %d stale" % (len(missing), len(extra)))
+        return 1
+    print("sitemap.xml lists exactly the %d live indexable pages" % len(live))
     return 0
 
 
