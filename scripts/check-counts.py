@@ -46,6 +46,9 @@ def main():
     rc = check_sitemap()
     if rc:
         return rc
+    rc = check_defaults()
+    if rc:
+        return rc
     rc = check_asset_versions()
     if rc:
         return rc
@@ -112,6 +115,16 @@ def check_asset_versions():
         return 1
     print("every page stamps style.css with the current hash (%s)" % stamp)
     return 0
+
+
+def check_defaults():
+    """A select must not rest on a place the reader never picked. See check-defaults.py."""
+    import subprocess
+    script = os.path.join(ROOT, "scripts/check-defaults.py")
+    if not os.path.isfile(script):
+        return 0
+    rc = subprocess.call([sys.executable, script])
+    return 1 if rc else 0
 
 
 if __name__ == "__main__":
