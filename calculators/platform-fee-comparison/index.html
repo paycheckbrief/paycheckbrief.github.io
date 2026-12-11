@@ -124,7 +124,7 @@
 <h2>How this is calculated</h2>
 <p></p>
 <p>Each platform's own published rate is applied to the same sale amount. Stripe and Square charge a percentage plus a fixed fee. PayPal Checkout charges a higher percentage plus a larger fixed fee.</p>
-<p>Etsy charges a 6.5% transaction fee plus payment processing at 3% + $0.25 plus a 20 cent listing fee, which is the cheapest possible Etsy order: no shipping charge, no Offsite Ads, and a listing renewal paid on the sale.</p>
+<p>Etsy charges a 6.5% transaction fee plus payment processing at 3% + $0 plus a 20 cent listing fee, which is the cheapest possible Etsy order: no shipping charge, no Offsite Ads, and a listing renewal paid on the sale.</p>
 <p></p>
 <p>Methodology: the comparison is deliberately narrow. It uses one sale, one price, the standard published rate for each platform, and no add-ons.</p>
 <p>It does not model international cards, currency conversion, disputes, subscriptions, Etsy's regulatory operating fee, or Square's in-person rate, because none of those apply to the same sale in the same way.</p>
@@ -132,8 +132,8 @@
 
 <h2>Why the cheapest rail is not automatically the best decision</h2>
 <p></p>
-<p>On a $50 sale, Stripe keeps $48.25, Square on its free plan keeps $48.05, PayPal Checkout keeps $47.76, and Etsy keeps $44.80 once the transaction, processing and listing fees are all counted.</p>
-<p>The spread between Stripe and Etsy is $3.45, which is about 7% of the sale. If Etsy brings the buyer and Stripe requires you to spend $8 on ads to find one, Etsy is cheaper in practice despite charging more.</p>
+<p>On a $50 sale, Stripe keeps $48, Square on its free plan keeps $48, PayPal Checkout keeps $48, and Etsy keeps $45 once the transaction, processing and listing fees are all counted.</p>
+<p>The spread between Stripe and Etsy is $3, which is about 7% of the sale. If Etsy brings the buyer and Stripe requires you to spend $8 on ads to find one, Etsy is cheaper in practice despite charging more.</p>
 <p>If you already have the buyer, paying a marketplace fee is money you did not need to spend.</p>
 <p>That is the honest way to read this table: it prices the rail, not the acquisition. Use it to see what each channel costs you on the same ticket, then add the cost of getting the buyer to the cheaper rail.</p>
 
@@ -144,7 +144,7 @@
 
 <h3>Square's two online rates</h3>
 <p></p>
-<p>Square publishes 3.3% + $0.30 for online payments on its free plan and 2.9% + $0.30 on its paid plan, with in-person rates of 2.6% + 15 cents and 2.5% + 15 cents respectively.</p>
+<p>Square publishes 3.3% + $0 for online payments on its free plan and 2.9% + $0 on its paid plan, with in-person rates of 2.6% + 15 cents and 2.5% + 15 cents respectively.</p>
 <p>If most of your volume is in person, Square's structure is cheaper than a card processor's per-transaction rate, and the calculator's online comparison understates it. Switch the plan selector to see the online difference between the two Square tiers.</p>
 
 <h3>Where the monthly number comes from</h3>
@@ -167,10 +167,10 @@
 <p>At low order values the fixed fee dominates and a platform with a small fixed fee wins; at high order values the percentage dominates and a lower percentage wins. Somewhere between them the ranking flips, and that point is specific to your average sale.</p>
 <p>Run the calculator at your real average order value, then at half and double it. If the ranking changes across that range, the right platform depends on your product mix rather than on the fee table.</p>
 <h2>Sources</h2>
-<p>Stripe, <a href="https://stripe.com/pricing">Pricing &amp; fees</a>: 2.9% + $0.30 domestic cards. Read December 10, 2026.</p>
-<p>PayPal, <a href="https://www.paypal.com/us/webapps/mpp/merchant-fees">Merchant fees</a>: 3.49% + $0.49 for PayPal Checkout, $0.49 US dollar fixed fee. Read December 10, 2026.</p>
-<p>Etsy, <a href="https://www.etsy.com/legal/fees/">Fees &amp; Payments Policy</a> and <a href="https://www.etsy.com/legal/etsy-payments/">Etsy Payments Policy</a>: 6.5% transaction fee, $0.20 listing, 3% + $0.25 US processing. Read December 10, 2026.</p>
-<p>Square, <a href="https://squareup.com/us/en/pricing">Pricing</a>: 3.3% + $0.30 online on the free plan, 2.9% + $0.30 online on the paid plan. Read December 10, 2026.</p>
+<p>Stripe, <a href="https://stripe.com/pricing">Pricing &amp; fees</a>: 2.9% + $0 domestic cards. Read December 10, 2026.</p>
+<p>PayPal, <a href="https://www.paypal.com/us/webapps/mpp/merchant-fees">Merchant fees</a>: 3.49% + $0 for PayPal Checkout, $0 US dollar fixed fee. Read December 10, 2026.</p>
+<p>Etsy, <a href="https://www.etsy.com/legal/fees/">Fees &amp; Payments Policy</a> and <a href="https://www.etsy.com/legal/etsy-payments/">Etsy Payments Policy</a>: 6.5% transaction fee, $0 listing, 3% + $0 US processing. Read December 10, 2026.</p>
+<p>Square, <a href="https://squareup.com/us/en/pricing">Pricing</a>: 3.3% + $0 online on the free plan, 2.9% + $0 online on the paid plan. Read December 10, 2026.</p>
 
 <p class="calc-note">By Mohamed Ahmed &middot; Updated December 10, 2026. Every rate in this comparison is published by the platform it belongs to and linked above.</p>
 <script>
