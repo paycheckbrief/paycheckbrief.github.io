@@ -81,6 +81,31 @@ LABELS = json.loads(io.open(os.path.join(ROOT, "data/calculator-labels.json"), e
 NATIVE = re.compile(r'<span class="card-native">(.*?)</span>', re.S)
 # Cards that point at a guide section rather than a calculator. They stay
 # on the page, under a Guides line, but they are not counted as calculators.
+# A card title has to work on its own: on a phone the group heading is often
+# off screen, so "FICA" or "RMD" tells a first-time reader nothing.
+TITLES = {
+    "Take-home pay (US)": "Take-home pay after tax (US)",
+    "FICA": "FICA tax (Social Security and Medicare)",
+    "RMD": "Required minimum distribution (RMD)",
+    "HSA": "HSA contribution limit",
+    "Net to gross": "Net to gross pay (the salary behind a take-home figure)",
+    "Income tax (US)": "Federal income tax calculator (US)",
+    "W-4 withholding": "W-4 withholding calculator",
+    "Self-employment tax (1099)": "Self-employment tax calculator (1099)",
+    "Bonus tax": "Bonus tax calculator",
+    "Mortgage (US)": "Mortgage payment calculator (US)",
+    "401(k)": "401(k) balance at retirement",
+    "IRA": "IRA contribution calculator",
+    "Roth IRA": "Roth IRA contribution calculator",
+    "Compound interest": "Compound interest calculator",
+    "CD earnings": "CD earnings calculator",
+    "Bond price": "Bond price calculator",
+    "BMI": "BMI calculator",
+    "Due date": "Pregnancy due date calculator",
+    "Calories a day": "Daily calorie needs",
+    "Mortgage": "Mortgage payment calculator",
+    "Paycheck": "Paycheck calculator",
+}
 GUIDE_ROOTS = ("paycheck", "budgeting-systems", "fees-and-banks", "debt", "insurance",
                "money-law", "deductions-and-your-employer", "insurance-and-paycheck")
 GUIDES = {}
@@ -264,6 +289,7 @@ for gid, name, path in GROUPS:
                 own = clean(meta.group(1))
         if not label and own:
             desc = own
+        title_clean = TITLES.get(title_clean, title_clean)
         item = {"url": url, "title": title_clean, "desc": clean(desc)}
         if native:
             item["native"] = native

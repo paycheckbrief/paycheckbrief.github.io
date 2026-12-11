@@ -10,7 +10,7 @@
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/paycheck-calculator/",
-     "title": "Take-home pay (US)",
+     "title": "Take-home pay after tax (US)",
      "desc": "Work out what your paycheck leaves after federal income tax, Social Security and Medicare. 2026 rates, every figure sourced."
     },
     {
@@ -70,7 +70,7 @@
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/net-to-gross-calculator/",
-     "title": "Net to gross",
+     "title": "Net to gross pay (the salary behind a take-home figure)",
      "desc": "Work backwards from the take-home pay you need to the salary that produces it, after federal income tax, FICA and state tax."
     },
     {
@@ -345,12 +345,12 @@
     },
     {
      "url": "https://paycheckbrief.github.io/canada-paycheck-calculator/",
-     "title": "Take-home pay (US)",
+     "title": "Take-home pay after tax (US)",
      "desc": "Work out Canadian take-home pay for 2026 from a salary: federal tax with the basic personal amount, provincial tax in 12 provinces and territories, CPP."
     },
     {
      "url": "https://paycheckbrief.github.io/australia-paycheck-calculator/",
-     "title": "Take-home pay (US)",
+     "title": "Take-home pay after tax (US)",
      "desc": "Work out Australian take-home pay for 2026-27: resident income tax by bracket at 15%, 30%, 37% and 45%, the 2% Medicare levy, and the net weekly."
     }
    ],
@@ -373,22 +373,22 @@
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/income-tax-calculator/",
-     "title": "Income tax (US)",
+     "title": "Federal income tax calculator (US)",
      "desc": "Work out federal income tax on a salary for 2026: taxable income, the bracket you land in, the child tax credit, the effective rate and what is left."
     },
     {
      "url": "https://paycheckbrief.github.io/w4-withholding-calculator/",
-     "title": "W-4 withholding",
+     "title": "W-4 withholding calculator",
      "desc": "Enter the pay, the filing status and the four W-4 steps to see the federal income tax your employer withholds each paycheck."
     },
     {
      "url": "https://paycheckbrief.github.io/self-employment-tax-calculator/",
-     "title": "Self-employment tax (1099)",
+     "title": "Self-employment tax calculator (1099)",
      "desc": "Work out self-employment tax on 1099 income for 2026: the 92.35% base, the Social Security cap, the half you deduct."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/bonus-tax-calculator/",
-     "title": "Bonus tax",
+     "title": "Bonus tax calculator",
      "desc": "A bonus is withheld at a flat 22%, but the real tax is your marginal rate. See the gap between what your employer sends the IRS and what the bonus actually."
     },
     {
@@ -824,7 +824,7 @@
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/calculators/mortgage-calculator/",
-     "title": "Mortgage (US)",
+     "title": "Mortgage payment calculator (US)",
      "desc": "Estimate a monthly mortgage payment with principal, interest, property tax, insurance, HOA dues and mortgage insurance, plus a year-by-year payoff table."
     },
     {
@@ -951,7 +951,7 @@
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/401k-calculator/",
-     "title": "401(k)",
+     "title": "401(k) balance at retirement",
      "desc": "Work out what a 401(k) is worth at retirement. 2026 contribution limits, employer match, growth and the balance you can draw on."
     },
     {
@@ -961,7 +961,7 @@
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/ira-calculator/",
-     "title": "IRA",
+     "title": "IRA contribution calculator",
      "desc": "Work out how much of a traditional IRA contribution you can deduct for 2026 or 2027, using your income, filing status and workplace plan coverage."
     },
     {
@@ -976,12 +976,12 @@
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/rmd-calculator/",
-     "title": "RMD",
+     "title": "Required minimum distribution (RMD)",
      "desc": "Work out your 2026 required minimum distribution from an IRA or 401(k) with the IRS Uniform Lifetime Table, plus a table of the years ahead."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/roth-ira-calculator/",
-     "title": "Roth IRA",
+     "title": "Roth IRA contribution calculator",
      "desc": "Find out how much you can put into a Roth IRA for 2026 or 2027 from your income, filing status and age, using the IRS limit and phase-out ranges."
     },
     {
@@ -1026,7 +1026,7 @@
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/calculators/compound-interest-calculator/",
-     "title": "Compound interest",
+     "title": "Compound interest calculator",
      "desc": "See what a starting amount and a monthly contribution grow to, with the interest earned, the effective yearly rate and a year-by-year table. No sign-up."
     },
     {
@@ -1036,12 +1036,12 @@
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/cd-calculator/",
-     "title": "CD earnings",
+     "title": "CD earnings calculator",
      "desc": "See what a certificate of deposit earns at maturity from the deposit, the APY and the term, with interest after tax and a balance table."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/bond-calculator/",
-     "title": "Bond price",
+     "title": "Bond price calculator",
      "desc": "Work out what a bond is worth today from its face value, coupon rate, years to maturity and the yield the market demands, with the current yield."
     },
     {
@@ -1135,12 +1135,12 @@
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/calculators/bmi-calculator/",
-     "title": "BMI",
+     "title": "BMI calculator",
      "desc": "Work out your body mass index from height and weight, see the CDC adult category, and the weight range that matches a BMI of 18.5 up to 25."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/calorie-calculator/",
-     "title": "Calories a day",
+     "title": "Daily calorie needs",
      "desc": "Estimate the calories you burn each day from age, sex, height, weight and activity with the Mifflin-St Jeor equation, plus a daily target for a weight goal."
     },
     {
@@ -1150,7 +1150,7 @@
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/due-date-calculator/",
-     "title": "Due date",
+     "title": "Pregnancy due date calculator",
      "desc": "Estimate your due date from the first day of your last menstrual period and your cycle length, with your gestational age today and the trimester dates."
     }
    ],
