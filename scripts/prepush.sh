@@ -11,7 +11,7 @@ cd "$(dirname "$0")/.."
 for s in build-calc-index.py build-topics.py build-country-sources.py build-countries.py \
          build-onward.py build-hub-sources.py build-index-cards.py build-search.py \
          build-state-indexes.py build-nav-expats.py build-nav-countries.py build-nav-icons.py \
-         build-assets.py build-sitemap.py build-page-filters.py build-header-search.py; do
+         build-page-filters.py build-header-search.py build-assets.py build-sitemap.py; do
   [ -f "scripts/$s" ] || continue
   python3 "scripts/$s" >/dev/null
 done
