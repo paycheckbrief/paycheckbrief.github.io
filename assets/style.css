@@ -847,3 +847,13 @@ main [id],main h2,main h3{scroll-margin-top:84px}
 .navsub .navcard-expats span{font-weight:600;white-space:normal}
 .navsub .navcard-expats small{opacity:.7;font-size:.78rem;white-space:normal}
 .navsub .navrow-all{display:block;margin:6px 8px 2px;padding:10px 12px;border-top:1px solid rgba(127,127,127,.22);font-weight:600}
+
+/* Menu cards: explicit spacing, because the mobile nav rules above reset anchor
+   padding and would otherwise pull the flag against the label. */
+.navtoggle:checked ~ .nav .navsub .navcard{padding:8px 10px;display:flex;align-items:center;gap:10px}
+.navtoggle:checked ~ .nav .navsub .navcard .navflag{margin:0;flex:0 0 18px}
+.navsub .navcard-expats{display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:center;padding:10px 12px}
+.navsub .navcard-expats .navicon{grid-column:1;grid-row:1 / span 2}
+.navsub .navcard-expats span{grid-column:2;grid-row:1;display:block}
+.navsub .navcard-expats small{grid-column:2;grid-row:2;display:block;line-height:1.25}
+.navtoggle:checked ~ .nav .navsub .navcard-expats{padding:10px 12px;display:grid}
