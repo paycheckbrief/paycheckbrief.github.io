@@ -55,39 +55,41 @@ def main():
     for g in data["groups"]:
         for c in g["calculators"]:
             facts[c["url"].rstrip("/")] = (country_for(c["url"]), " ".join(c.get("topics") or [g["id"]]))
-    tag = '<script src="/assets/filter-panel.js?v=9" defer></script>'
+    tag = '<script src="/assets/filter-panel.js?v=0" defer></script>'
+    NAMES = {"United States", "Germany", "Austria", "Belgium", "France", "Spain", "Italy", "Poland",
+             "Sweden", "Denmark", "Norway", "Finland", "Portugal", "Netherlands", "Luxembourg",
+             "Ireland", "Switzerland", "United Kingdom", "Canada", "Australia"}
     touched = cards = 0
     for p in pages():
         s = io.open(p, encoding="utf-8").read()
+        # the section heading on a group page knows the country; the URL does not
+        heads = [(m.start(), re.sub(r'<[^>]+>', '', m.group(1)).strip()) for m in re.finditer(r'<h2[^>]*>(.*?)</h2>', s, re.S)]
+        def heading_country(pos):
+            name = None
+            for at, text in heads:
+                if at < pos:
+                    name = text
+            if not name:
+                return None
+            for n in NAMES:
+                if name.startswith(n):
+                    return n
+            return None
         def add(m):
             nonlocal cards
             url = m.group(2).rstrip("/")
             f = facts.get(url)
-            if not f or 'data-c=' in m.group(3):
+            if not f:
                 return m.group(0)
+            country = heading_country(m.start()) or f[0]
             cards += 1
-            return '%s data-c="%s" data-cat="%s"%s' % (m.group(1), f[0], f[1], m.group(3))
-        new = re.sub(r'(<a class="card" href="([^"]+)")((?: [^>]*)?>)', add, s)
+            return '%s data-c="%s" data-cat="%s"%s' % (m.group(1), country, f[1], m.group(4))
+        new = re.sub(r'(<a class="card" href="([^"]+)")((?: data-c="[^"]*")?(?: data-cat="[^"]*")?)((?: [^>]*)?>)', add, s)
         new = re.sub(r'<script src="/assets/filter-panel\.js[^"]*" defer></script>', tag, new)
         if tag not in new:
             new = new.replace("</body>", "  " + tag + "\n</body>", 1)
         if new != s:
             io.open(p, "w", encoding="utf-8").write(new)
-            touched += 1
-    # /calculators/all/ is a plain list of every calculator, one <li> per link.
-    allp = os.path.join(ROOT, "calculators", "all", "index.html")
-    if os.path.isfile(allp):
-        s = io.open(allp, encoding="utf-8").read()
-        def addli(m):
-            nonlocal cards
-            f = facts.get(m.group(2).rstrip("/"))
-            if not f:
-                return m.group(0)
-            cards += 1
-            return '<li data-c="%s" data-cat="%s">%s' % (f[0], f[1], m.group(1))
-        new_all = re.sub(r'<li>(<a href="([^"]+)")', addli, s)
-        if new_all != s:
-            io.open(allp, "w", encoding="utf-8").write(new_all)
             touched += 1
     print("page filters: %d pages touched, %d cards tagged" % (touched, cards))
 

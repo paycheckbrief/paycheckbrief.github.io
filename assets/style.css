@@ -893,3 +893,5 @@ main [id],main h2,main h3{scroll-margin-top:84px}
 /* footer icons are icons: the footer's generic svg rule was sizing them by the
    container, which turned a 24px glyph into a 346px block */
 .footer svg.navsec-ico, .footer a svg{width:18px;height:18px;flex:0 0 18px;display:inline-block}
+
+.pf-hint{margin:.1rem 0 .6rem;font-size:.86rem;color:var(--ink-3)}

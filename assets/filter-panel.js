@@ -30,8 +30,10 @@
     html += '<div class="pf-row pf-chips" role="group" aria-label="Country">' +
       '<button type="button" class="chipbtn is-on" data-c="all">All</button>' +
       countries.map(function (c) {
-        return '<button type="button" class="chipbtn" data-c="' + c.replace(/"/g, '&quot;') + '">' + c + '</button>';
-      }).join('') + '</div>';
+        var label = c === 'General' ? 'Everywhere' : c;
+        return '<button type="button" class="chipbtn" data-c="' + c.replace(/"/g, '&quot;') + '">' + label + '</button>';
+      }).join('') + '</div>' +
+      (countries.indexOf('General') > -1 ? '<p class="pf-hint">Everywhere means the calculator is not tied to one country\u2019s rules.</p>' : '');
   }
   if (topics.length > 1) {
     html += '<div class="pf-row pf-chips" role="group" aria-label="Kind">' +
