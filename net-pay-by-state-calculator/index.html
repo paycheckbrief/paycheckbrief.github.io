@@ -122,7 +122,7 @@
 <p>Want the state-by-state list instead of one salary ranked 51 ways? <a href="https://paycheckbrief.github.io/us/states/">All 50 states and DC</a> shows each state's own income tax figure and links the calculator for that state.</p>
 </div>
 
-<script src="/assets/states.js?v=20261211f"></script>
+<script src="/assets/states.js?v=20261211g"></script>
 <script>
 (function(){
   var NAMES = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California", "CO": "Colorado", "DC": "District of Columbia", "FL": "Florida", "GA": "Georgia", "ID": "Idaho", "IL": "Illinois", "IN": "Indiana", "IA": "Iowa", "KS": "Kansas", "KY": "Kentucky", "LA": "Louisiana", "ME": "Maine", "MA": "Massachusetts", "MI": "Michigan", "MS": "Mississippi", "NV": "Nevada", "NH": "New Hampshire", "NJ": "New Jersey", "NY": "New York", "NC": "North Carolina", "OH": "Ohio", "PA": "Pennsylvania", "RI": "Rhode Island", "SD": "South Dakota", "TN": "Tennessee", "TX": "Texas", "UT": "Utah", "VA": "Virginia", "WA": "Washington until 2028", "WY": "Wyoming", "CT": "Connecticut", "DE": "Delaware", "HI": "Hawaii", "MD": "Maryland", "MN": "Minnesota", "MO": "Missouri", "MT": "Montana", "NE": "Nebraska", "NM": "New Mexico", "ND": "North Dakota", "OK": "Oklahoma", "OR": "Oregon", "SC": "South Carolina", "VT": "Vermont", "WV": "West Virginia", "WI": "Wisconsin"};
@@ -168,7 +168,7 @@
     if (sd && yr === '2026') {
       var stdv = function (sd, st, g) { if (sd.stdc) { var rows = sd.stdc[st] || sd.stdc.single; for (var i = 0; i < rows.length; i++) { if (g <= rows[i][0]) { return rows[i][1]; } } return rows[rows.length - 1][1]; } return sd.std ? sd.std[st] : 0; };
       var exAmt = 0;
-      if (sd.ex) { exAmt = sd.ex * ((st === 'mfj') ? 2 : 1); if (sd.exp && gross > (st === 'mfj' ? sd.expj : sd.exp)) { exAmt = 0; } }
+      if (sd.ex) { exAmt = (typeof sd.ex === 'object') ? (sd.ex[st] !== undefined ? sd.ex[st] : sd.ex.single) : sd.ex * ((st === 'mfj') ? 2 : 1); if (sd.exp && gross > (st === 'mfj' ? sd.expj : sd.exp)) { exAmt = 0; } }
       if (sd.t === 'none') { stateTax = 0; }
       else if (sd.t === 'or') {
         var po = (sd.po && (sd.po[st] || sd.po.single)) || [[50000, 8750]];

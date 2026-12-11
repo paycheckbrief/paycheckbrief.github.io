@@ -249,7 +249,7 @@
     </div>
   </div>
 </footer>
-<script src="/assets/states.js?v=20261211f"></script>
+<script src="/assets/states.js?v=20261211g"></script>
 <script>
 
 (function(){
@@ -296,7 +296,7 @@
     if (sd && yr === '2026') {
       var stdv = function (sd, st, g) { if (sd.stdc) { var rows = sd.stdc[st] || sd.stdc.single; for (var i = 0; i < rows.length; i++) { if (g <= rows[i][0]) { return rows[i][1]; } } return rows[rows.length - 1][1]; } return sd.std ? sd.std[st] : 0; };
       var exAmt = 0;
-      if (sd.ex) { exAmt = sd.ex * ((st === 'mfj') ? 2 : 1); if (sd.exp && gross > (st === 'mfj' ? sd.expj : sd.exp)) { exAmt = 0; } }
+      if (sd.ex) { exAmt = (typeof sd.ex === 'object') ? (sd.ex[st] !== undefined ? sd.ex[st] : sd.ex.single) : sd.ex * ((st === 'mfj') ? 2 : 1); if (sd.exp && gross > (st === 'mfj' ? sd.expj : sd.exp)) { exAmt = 0; } }
       if (sd.t === 'none') { stateTax = 0; }
       else if (sd.t === 'or') {
         var po = (sd.po && (sd.po[st] || sd.po.single)) || [[50000, 8750]];
