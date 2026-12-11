@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 235,
+ "total": 236,
  "groups": [
   {
    "id": "salary",
@@ -604,7 +604,7 @@
    "id": "tax",
    "name": "Taxes",
    "path": "calculators/taxes/",
-   "count": 89,
+   "count": 90,
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/germany/",
@@ -1207,6 +1207,15 @@
      "title": "Federal income tax calculator (Switzerland)",
      "desc": "Swiss direct federal tax for 2026: the tariff for single filers, the average rate and the marginal rate.",
      "native": "Bundessteuer-Rechner 2026",
+     "topics": [
+      "tax"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/ch/quellensteuer-und-kantonale-steuern/",
+     "title": "Cantonal, communal and withholding tax (Switzerland)",
+     "desc": "Why there is no single Swiss net salary: the federal rate, the cantonal tariff, the communal multiplier, and what withholding tax does differently for foreign employees without a settlement permit.",
+     "native": "Quellensteuer und kantonale Steuern",
      "topics": [
       "tax"
      ]
