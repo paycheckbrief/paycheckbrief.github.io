@@ -1101,11 +1101,6 @@
    "count": 15,
    "calculators": [
     {
-     "url": "https://paycheckbrief.github.io/calculators/emergency-fund-calculator/",
-     "title": "Emergency fund calculator",
-     "desc": "Work out how much emergency fund you need from your own essential spending, how many months of cover you have today, and how long the gap takes to fill at what you can put aside."
-    },
-    {
      "url": "https://paycheckbrief.github.io/calculators/compound-interest-calculator/",
      "title": "Compound interest calculator",
      "desc": "See what a starting amount and a monthly contribution grow to, with the interest earned, the effective yearly rate and a year-by-year table. No sign-up."
@@ -1139,6 +1134,11 @@
      "url": "https://paycheckbrief.github.io/calculators/depreciation-calculator/",
      "title": "Depreciation",
      "desc": "Work out yearly depreciation on an asset from its cost, salvage value and useful life, by straight line or double declining balance, with a year-by-year table."
+    },
+    {
+     "url": "https://paycheckbrief.github.io/calculators/emergency-fund-calculator/",
+     "title": "Emergency fund calculator",
+     "desc": "Work out how much emergency fund you need from your own essential spending, how many months of cover you have today, and how long the gap takes to fill at what you can put aside."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/future-value-calculator/",
