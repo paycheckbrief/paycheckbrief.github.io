@@ -830,3 +830,20 @@ main [id],main h2,main h3{scroll-margin-top:84px}
 .navsub .navrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .navsub .navrow-expats{font-weight:600;margin:2px 0 6px;padding-bottom:8px;border-bottom:1px solid rgba(127,127,127,.22)}
 .navsub .navrow-all{margin-top:6px;padding-top:8px;border-top:1px solid rgba(127,127,127,.22);font-weight:600}
+
+/* Country menu as a compact grid of cards, not a column of names. Two across on
+   a phone, three when there is room; one card size, flag and name aligned. The
+   expat hub is its own card because it is a different kind of destination. */
+.navsub .navgrid-wrap{padding:2px 8px 0}
+.navsub .navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px}
+.navsub .navcard{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 10px;border-radius:10px;
+  border:1px solid rgba(127,127,127,.22);text-decoration:none;line-height:1.15;font-size:.92rem}
+.navsub .navcard:hover,.navsub .navcard:focus-visible{background:rgba(127,127,127,.14)}
+.navsub .navcard .navflag{width:18px;height:13px;flex:0 0 18px;border-radius:2px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.16)}
+.navsub .navcard span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.navsub .navcard-expats{display:grid;grid-template-columns:20px 1fr;grid-template-rows:auto auto;column-gap:10px;
+  align-items:center;margin:2px 8px 8px;padding:10px 12px;min-height:52px}
+.navsub .navcard-expats .navicon{grid-row:1 / span 2;width:20px;height:20px}
+.navsub .navcard-expats span{font-weight:600;white-space:normal}
+.navsub .navcard-expats small{opacity:.7;font-size:.78rem;white-space:normal}
+.navsub .navrow-all{display:block;margin:6px 8px 2px;padding:10px 12px;border-top:1px solid rgba(127,127,127,.22);font-weight:600}

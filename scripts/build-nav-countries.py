@@ -32,16 +32,24 @@ GLOBE = ('<svg class="navicon" viewBox="0 0 24 24" fill="none" stroke="currentCo
          'stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/>'
          '<path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>')
 
-rows = ['<li><a class="navrow navrow-expats" href="%s/expats/">%s<span>Working in Europe</span></a></li>' % (BASE, GLOBE)]
+GLOBE = ('<svg class="navicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" '
+         'stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/>'
+         '<path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>')
+
+# a compact grid of cards, two across on a phone, rather than one long column
+cells = []
 for slug, name in COUNTRIES:
     code = FLAG.get(slug, slug)
     href = BASE + PATH.get(slug, "/%s/" % slug)
-    rows.append('<li><a class="navrow" href="%s"><img class="navflag" src="/assets/flags/%s.svg" alt="" '
-                'width="18" height="13" loading="lazy" decoding="async"><span>%s</span></a></li>' % (href, code, name))
-rows.append('<li><a class="navrow navrow-all" href="%s/countries/">All countries</a></li>' % BASE)
-BLOCK = "\n      " + "\n      ".join(rows) + "\n      "
+    cells.append('<a class="navcard" href="%s"><img class="navflag" src="/assets/flags/%s.svg" alt="" '
+                 'width="18" height="13" loading="lazy" decoding="async"><span>%s</span></a>' % (href, code, name))
+GRID = ('<li class="navgrid-wrap"><div class="navgrid">\n        ' + "\n        ".join(cells) + '\n      </div></li>')
+EXPATS = ('<li><a class="navcard navcard-expats" href="%s/expats/">%s<span>Working in Europe</span>'
+          '<small>Residence, treaties, cross-border work</small></a></li>' % (BASE, GLOBE))
+ALL = '<li><a class="navrow navrow-all" href="%s/countries/">All countries</a></li>' % BASE
+BLOCK = "\n      " + EXPATS + "\n      " + GRID + "\n      " + ALL + "\n      "
 
-LABEL = '<li class="navlbl">Paycheck calculators</li>'
+LABEL = '<li class="navlbl">Countries</li>'
 # everything from the label to the end of the country list, in one go
 PATTERN = re.compile(r'<li class="navlbl">Paycheck calculators</li>.*?(?=</ul></div>)', re.S)
 
