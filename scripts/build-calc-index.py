@@ -422,6 +422,10 @@ home = re.sub(r"Paycheck and tax calculators for \d+ countries",
               "Paycheck and tax calculators for %d countries" % n_countries, home)
 home = re.sub(r'placeholder="Search \d+ calculators"',
               'placeholder="Search %d calculators"' % total, home)
+# The hero sentence "Or start from all N calculators" carries the same count.
+# It is written here as well as by build-home-hero.py, so a run of this script
+# alone cannot leave the two numbers disagreeing.
+home = re.sub(r'all \d+ calculators', 'all %d calculators' % total, home)
 home = re.sub(r'<span class="count">\d+ countries &middot; \d+ country calculators</span>',
               '<span class="count">%d countries &middot; %d country calculators</span>'
               % (n_countries, other_total), home)
@@ -449,3 +453,23 @@ write(homerel, home)
 print("home page: %d countries, %d country calculators, %d total" % (n_countries, other_total, total))
 
 print("wrote data/calculators.json and updated the index pages")
+
+# Last thing: refuse to leave a stale count on any page. The two phrasings below
+# are the only places a visitor reads the size of the whole site, and both have
+# been typed by hand once already.
+bad = []
+for dirpath, dirnames, filenames in os.walk(ROOT):
+    dirnames[:] = [d for d in dirnames if not d.startswith(".") and d != "node_modules"]
+    for name in filenames:
+        if not name.endswith(".html"):
+            continue
+        path = os.path.join(dirpath, name)
+        text = io.open(path, encoding="utf-8").read()
+        for m in re.finditer(r"(all|Search) (\d+) calculators", text):
+            if int(m.group(2)) != total:
+                bad.append((os.path.relpath(path, ROOT), m.group(0)))
+if bad:
+    for path, found in bad[:20]:
+        print("STALE COUNT %s: %s" % (path, found))
+    raise SystemExit("%d stale count(s); the manifest says %d" % (len(bad), total))
+print("every count on the site agrees with the manifest: %d calculators" % total)
