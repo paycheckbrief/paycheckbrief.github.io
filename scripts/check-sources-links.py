@@ -82,7 +82,7 @@ def main():
         print('  NOLINK %-52s %s' % (rel[:52], text))
     for rel in no_block:
         print('  NOBLOCK %s' % rel)
-    return 0
+    return 1 if (flagged or no_block) else 0
 
 
 if __name__ == '__main__':
