@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=2ea8c904">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=49640ffe">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Hypothekarrechner: Kosten und Tragbarkeit", "url": "https://paycheckbrief.github.io/ch/hypothekarrechner/", "inLanguage": "de", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -84,19 +84,19 @@
   <form id="calcform" autocomplete="off">
     <div class="calc-grid">
       <label>Hypothek (CHF)
-        <input type="number" id="amount" inputmode="decimal" min="0" step="10000" value="600000">
+        <input type="number" id="amount" inputmode="decimal" min="0" step="any" value="600000">
       </label>
       <label>Zinssatz pro Jahr (%)
-        <input type="number" id="rate" inputmode="decimal" min="0" step="0.1" value="1.6">
+        <input type="number" id="rate" inputmode="decimal" min="0" step="any" value="1.6">
       </label>
       <label>Laufzeit (Jahre)
         <input type="number" id="years" inputmode="decimal" min="1" step="1" value="25">
       </label>
       <label>Bruttoeinkommen pro Jahr (CHF)
-        <input type="number" id="income" inputmode="decimal" min="0" step="5000" value="140000">
+        <input type="number" id="income" inputmode="decimal" min="0" step="any" value="140000">
       </label>
       <label>Kalkulatorischer Zins (%)
-        <input type="number" id="kzins" inputmode="decimal" min="0" step="0.1" value="5">
+        <input type="number" id="kzins" inputmode="decimal" min="0" step="any" value="5">
       </label>
     </div>
     <button type="submit" class="calc-go">Kosten berechnen</button>

@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=2ea8c904">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=49640ffe">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Alabama Paycheck Calculator 2026: 5% Top Rate and a Shrinking Deduction", "description": "Alabama takes $2,760 on a $60,000 salary in 2026, leaving $47,630. The standard deduction that falls as income rises, the $1,500 exemption, and four salaries.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Person", "name": "Mohamed Ahmed", "url": "https://paycheckbrief.github.io/author/mohamed-ahmed/"}, "publisher": {"@type": "Organization", "name": "Paycheck Brief"}, "mainEntityOfPage": "https://paycheckbrief.github.io/paycheck/alabama-paycheck-calculator/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://paycheckbrief.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Paycheck & cash flow", "item": "https://paycheckbrief.github.io/paycheck/"}, {"@type": "ListItem", "position": 3, "name": "How Overtime Is Taxed (and What You Actually Keep)", "item": "https://paycheckbrief.github.io/paycheck/how-overtime-is-taxed/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is overtime taxed at a higher rate?", "acceptedAnswer": {"@type": "Answer", "text": "No. There is no separate overtime tax. The extra dollars are taxed at your marginal rate, the same as the last dollars of your salary, plus the same Social Security and Medicare percentages."}}, {"@type": "Question", "name": "Why did my overtime check have so much tax taken out?", "acceptedAnswer": {"@type": "Answer", "text": "Because withholding assumes that larger check repeats all year. The system withholds as if you always earn that much, which usually means too much, and the excess comes back at filing."}}, {"@type": "Question", "name": "Does overtime count toward the Social Security wage base?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Overtime is wages, so 6.2% applies until your year-to-date pay passes the annual wage base, and then it stops for the rest of the year."}}, {"@type": "Question", "name": "Can my employer offer comp time instead of overtime pay?", "acceptedAnswer": {"@type": "Answer", "text": "For most private-sector employees, no. Comp time in lieu of overtime is generally limited to public-sector employers, and private employers owe the premium in wages."}}]}</script>
@@ -83,12 +83,12 @@
   <div class="calc-grid">
     <div>
       <label for="calc-amount" id="calc-amount-label">Amount per paycheck</label>
-      <input id="calc-amount" type="number" inputmode="decimal" min="0" step="0.01" value="" placeholder="Your pay">
+      <input id="calc-amount" type="number" inputmode="decimal" min="0" step="any" value="" placeholder="Your pay">
       <span class="calc-hint" id="calc-amount-hint">Gross, before tax and deductions</span>
     </div>
     <div>
       <label for="calc-premium" id="calc-premium-label">Health premium taken before tax, per paycheck</label>
-      <input id="calc-premium" type="number" inputmode="decimal" min="0" step="0.01" value="0" placeholder="0">
+      <input id="calc-premium" type="number" inputmode="decimal" min="0" step="any" value="0" placeholder="0">
       <span class="calc-hint">Optional. A Section 125 medical premium. Leave 0 if you pay it after tax.</span>
     </div>
     <div>
@@ -103,7 +103,7 @@
     </div>
     <div id="calc-hours-wrap" style="display:none">
       <label for="calc-hours">Hours per week</label>
-      <input id="calc-hours" type="number" inputmode="decimal" min="1" max="100" step="0.5" value="40">
+      <input id="calc-hours" type="number" inputmode="decimal" min="1" max="100" step="any" value="40">
     </div>
     <div>
       <label for="calc-year">Tax year</label>

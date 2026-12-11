@@ -889,3 +889,7 @@ main [id],main h2,main h3{scroll-margin-top:84px}
    inline svg takes its default 300x150 box and fills half the screen */
 .hero-links svg, p a svg, .lede a svg, .sub a svg{width:1.15em;height:1.15em;vertical-align:-.18em;margin-right:.18em;flex:0 0 auto}
 .hero-links a{display:inline-flex;align-items:center;gap:.15em}
+
+/* footer icons are icons: the footer's generic svg rule was sizing them by the
+   container, which turned a 24px glyph into a 346px block */
+.footer svg.navsec-ico, .footer a svg{width:18px;height:18px;flex:0 0 18px;display:inline-block}

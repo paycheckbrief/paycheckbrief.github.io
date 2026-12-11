@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=2ea8c904">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=49640ffe">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Sales Tax Calculator", "url": "https://paycheckbrief.github.io/calculators/sales-tax-calculator/", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -79,7 +79,7 @@
     <div class="body">
 <p class="lede">Enter a price and your local sales tax rate. The calculator adds the tax to find the total, or works backward from a total that already includes tax to find the price before tax. Combine the state, county and city rates into one figure first.</p>
 <div class="calc" id="calc-widget">
-  <div class="calc-grid"><div><label for="t-price">Price</label><input id="t-price" type="number" inputmode="decimal" min="0" step="0.01" value="100"><span class="calc-hint">The price of one item</span></div><div><label for="t-rate">Combined sales tax rate, %</label><input id="t-rate" type="number" inputmode="decimal" min="0" max="25" step="0.001" value="7"><span class="calc-hint">State plus local. Check your state revenue department.</span></div><div><label for="t-qty">Number of items</label><input id="t-qty" type="number" inputmode="decimal" min="1" max="100000" step="1" value="1"></div><div><label for="t-mode">What do you want to find</label><select id="t-mode"><option value="add" selected>Add tax to a price</option><option value="remove">Take tax out of a total</option></select></div></div>
+  <div class="calc-grid"><div><label for="t-price">Price</label><input id="t-price" type="number" inputmode="decimal" min="0" step="any" value="100"><span class="calc-hint">The price of one item</span></div><div><label for="t-rate">Combined sales tax rate, %</label><input id="t-rate" type="number" inputmode="decimal" min="0" max="25" step="any" value="7"><span class="calc-hint">State plus local. Check your state revenue department.</span></div><div><label for="t-qty">Number of items</label><input id="t-qty" type="number" inputmode="decimal" min="1" max="100000" step="1" value="1"></div><div><label for="t-mode">What do you want to find</label><select id="t-mode"><option value="add" selected>Add tax to a price</option><option value="remove">Take tax out of a total</option></select></div></div>
   <div class="calc-actions">
     <button type="button" id="c-go" class="calc-go">Calculate the sales tax</button>
     <span class="calc-hint">Press Calculate to see the result.</span>
