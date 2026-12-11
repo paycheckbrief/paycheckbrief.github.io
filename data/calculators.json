@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 208,
+ "total": 209,
  "groups": [
   {
    "id": "salary",
@@ -856,7 +856,7 @@
    "id": "loans",
    "name": "Loans & mortgage",
    "path": "calculators/loans-mortgage/",
-   "count": 25,
+   "count": 26,
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/calculators/mortgage-calculator/",
@@ -952,6 +952,11 @@
      "url": "https://paycheckbrief.github.io/calculators/rent-vs-buy-calculator/",
      "title": "Rent or buy calculator",
      "desc": "Compare renting and buying with the same starting cash: what each costs a month, what the house is worth when you sell, and which leaves you with more after the years you actually stay."
+    },
+    {
+     "url": "https://paycheckbrief.github.io/calculators/closing-costs-calculator/",
+     "title": "Closing costs calculator",
+     "desc": "Add up the lines on your Loan Estimate with the down payment: lender fees, third-party fees, prepaid interest and escrow, and the cash you need on closing day."
     },
     {
      "url": "https://paycheckbrief.github.io/uk/mortgage-calculator/",

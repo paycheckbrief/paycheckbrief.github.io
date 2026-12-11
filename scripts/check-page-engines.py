@@ -22,7 +22,9 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_DIRS = {"node_modules", ".git", "scripts", "assets", "downloads"}
 
-CALL = re.compile(r"\b(at[A-Z][A-Za-z]*)\((?!=)")
+CALL = re.compile(r"\b(at[A-Z][A-Za-z]*|pct|money|money0|pmt)\((?!=)")
+# helpers a page has to define itself if it calls them
+HELPERS = ("pct", "money", "money0", "pmt")
 DEF = re.compile(r"\b(?:root|module\.exports)\b[^\n]*")
 
 
@@ -39,7 +41,7 @@ def main():
     checked = 0
     for path in sorted(pages()):
         html = io.open(path, encoding="utf-8", errors="replace").read()
-        if "atNetto" not in html and "atSvMonth" not in html:
+        if not any(marker in html for marker in ("atNetto", "atSvMonth", "var SPEC=", "function compute(")):
             continue
         checked += 1
         # only the page's own scripts count, and the engine is inline, so the whole
@@ -49,6 +51,7 @@ def main():
         for line in DEF.findall(html):
             defined.update(re.findall(r"\b(at[A-Z][A-Za-z]*)\s*=", line))
             defined.update(re.findall(r"\broot\.(at[A-Z][A-Za-z]*)", line))
+        defined.update(h for h in HELPERS if re.search(r"function\s+%s\s*\(" % h, html))
         missing = sorted(c for c in called if c not in defined)
         if missing:
             problems += 1
