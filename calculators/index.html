@@ -265,7 +265,20 @@
         +(country!=='all'?' in '+country:'')
         +(topic!=='all'&&tt?' for '+tt.textContent:'')
         +(term?' matching \u201c'+term+'\u201d':''))
-        : 'Nothing matches that. Try \u201cmortgage\u201d, \u201cVAT\u201d or \u201cnet pay\u201d.';
+        : (country!=='all'||topic!=='all' ? 'No '+(topic!=='all'&&tt?tt.textContent:'calculators')+(country!=='all'?' in '+country:'')+' yet. ' : 'Nothing matches that. ')
+          + 'Every calculator is listed here.';
+      if(!shown){
+        var rst=document.createElement('button');
+        rst.type='button'; rst.className='pf-reset'; rst.textContent='Show all '+total;
+        rst.addEventListener('click',function(){
+          country='all'; topic='all'; q.value='';
+          chips.forEach(function(x){x.classList.toggle('is-on',x.getAttribute('data-c')==='all');});
+          tchips.forEach(function(x){x.classList.toggle('is-on',x.getAttribute('data-t')==='all');});
+          apply(); syncUrl();
+        });
+        status.textContent=status.textContent.replace(' Every calculator is listed here.',' ');
+        status.appendChild(rst);
+      }
     } else { status.hidden=true; }
   }
   function syncUrl(){var p=new URLSearchParams(location.search);if(country!=='all'){p.set('c',country);}else{p.delete('c');}if(topic!=='all'){p.set('t',topic);}else{p.delete('t');}var qs=p.toString();try{history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+(location.hash||''));}catch(e){}}

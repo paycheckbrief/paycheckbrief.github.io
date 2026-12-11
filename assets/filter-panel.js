@@ -2,7 +2,8 @@
    Reads data-c / data-cat off the cards, which scripts/build-page-filters.py
    writes from the manifest. Writes its choice into the URL. */
 (function () {
-  var cards = [].slice.call(document.querySelectorAll('a.card[data-c]')).filter(function (c) {
+  var scope = document.querySelector('main') || document.body;
+  var cards = [].slice.call(scope.querySelectorAll('a.card[data-c]')).filter(function (c) {
     return !c.closest('.nav');
   });
   if (cards.length < 3) return;
@@ -39,12 +40,13 @@
   }
   html += '<p class="pf-status" id="pfstatus" hidden></p>';
   panel.innerHTML = html;
-  var first = cards[0];
-  var anchor = first.parentElement;
-  while (anchor && anchor.parentElement && anchor.tagName !== 'MAIN' && anchor.parentElement.querySelectorAll('a.card').length === cards.length) {
+  var anchor = cards[0].parentElement;
+  while (anchor && anchor.parentElement && anchor.parentElement !== scope &&
+         anchor.parentElement.querySelectorAll('a.card').length === cards.length) {
     anchor = anchor.parentElement;
   }
-  anchor.parentElement.insertBefore(panel, anchor);
+  var host = (anchor && anchor.parentElement) || scope;
+  host.insertBefore(panel, anchor || scope.firstChild);
 
   var q = panel.querySelector('#pfq');
   var status = panel.querySelector('#pfstatus');
@@ -79,7 +81,19 @@
       if (country !== 'all') parts.push('in ' + country);
       if (topic !== 'all') parts.push('for ' + (TNAME[topic] || topic));
       if (term) parts.push('matching \u201c' + q.value.trim() + '\u201d');
-      status.textContent = n ? n + ' of ' + cards.length + ' calculators ' + parts.join(' ') : 'Nothing here matches that.';
+      if (n) { status.textContent = n + ' of ' + cards.length + ' calculators ' + parts.join(' '); }
+      else {
+        status.textContent = 'Nothing here ' + parts.join(' ') + ' yet. ';
+        var rst = document.createElement('button');
+        rst.type = 'button'; rst.className = 'pf-reset'; rst.textContent = 'Show all ' + cards.length;
+        rst.addEventListener('click', function () {
+          country = 'all'; topic = 'all'; q.value = ''; term = '';
+          cbtns.forEach(function (x) { x.classList.toggle('is-on', x.getAttribute('data-c') === 'all'); });
+          tbtns.forEach(function (x) { x.classList.toggle('is-on', x.getAttribute('data-t') === 'all'); });
+          apply();
+        });
+        status.appendChild(rst);
+      }
     }
     var p = new URLSearchParams(location.search);
     if (country !== 'all') p.set('c', country); else p.delete('c');
