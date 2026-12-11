@@ -112,7 +112,7 @@
     status.hidden = !filtering;
     if (filtering) {
       var parts = [];
-      if (country !== 'all') parts.push('in ' + country);
+      if (country !== 'all') parts.push('in ' + (country === 'General' ? 'Everywhere' : country));
       if (topic !== 'all') parts.push('for ' + (TNAME[topic] || topic));
       if (term) parts.push('matching \u201c' + q.value.trim() + '\u201d');
       if (n) {
