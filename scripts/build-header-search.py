@@ -14,6 +14,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TAG = '<script src="/assets/header-search.js?v=0" defer></script>'
+NAV = '<script src="/assets/nav-toggle.js?v=0" defer></script>'
 
 touched = 0
 for p in glob.glob(os.path.join(ROOT, "**/index.html"), recursive=True):
@@ -23,8 +24,11 @@ for p in glob.glob(os.path.join(ROOT, "**/index.html"), recursive=True):
     if 'action="/search/"' not in h:
         continue
     new = re.sub(r'<script src="/assets/header-search\.js[^"]*" defer></script>', TAG, h)
+    new = re.sub(r'<script src="/assets/nav-toggle\.js[^"]*" defer></script>', NAV, new)
     if TAG not in new:
         new = new.replace("</body>", "  " + TAG + "\n</body>", 1)
+    if NAV not in new:
+        new = new.replace("</body>", "  " + NAV + "\n</body>", 1)
     if new != h:
         io.open(p, "w", encoding="utf-8").write(new)
         touched += 1
