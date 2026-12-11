@@ -302,7 +302,7 @@
   function hide(){var o=v('c-out'); if(o) o.hidden=true; var n=v('c-note'); if(n) n.hidden=true;}
   var netCalc=(window.PB&&window.PB.netCalc)?window.PB.netCalc:null;
   function opts(){return {status:(v('t-status')?v('t-status').value:'single'),kids:(v('t-kids')?parseInt(v('t-kids').value,10)||0:0),state:(v('t-state')?v('t-state').value:''),year:(v('t-year')?v('t-year').value:'2026')};}
-  function stateNote(r){var n=v('c-note'); if(!n) return; if(r && r.stateTax===null){n.hidden=false; n.textContent='State income tax for this state is not in the estimate yet, so the after-tax numbers here are federal-only.';} else {n.hidden=true;}}
+  function stateNote(r){var n=v('c-note'); if(!n) return; if(r && r.stateTax===null){n.hidden=false; n.textContent=(function(){var s=document.querySelector('select[id$="state"],select[id$="-state"]');return s&&!s.value;})()?'Federal only: choose your state above to take its income tax off these figures.':'State income tax for this state is not in the estimate yet, so the after-tax numbers here are federal-only.';} else {n.hidden=true;}}
   function set(id,val){var e=v(id); if(e) e.textContent=val;}
 function run(){
     var s=num('sal',0), b=num('bonus',0), o=opts();
