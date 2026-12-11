@@ -64,15 +64,15 @@ COUNTRY_NAME = {"uk": "United Kingdom", "ie": "Ireland", "de": "Germany", "fr": 
                 "sv": "Sweden", "ca": "Canada", "au": "Australia"}
 # most-wanted first, per group
 PRIORITY = {
-    "salary": ["paycheck-calculator", "net-pay-by-state-calculator", "uk-paycheck-calculator",
+    "salary": ["paycheck-calculator", "net-pay-by-state-calculator", "cost-of-living", "uk-paycheck-calculator",
                "canada-paycheck-calculator", "australia-paycheck-calculator", "local-tax"],
-    "tax": ["income-tax-calculator", "w4-withholding-calculator", "self-employment-tax-calculator",
+    "tax": ["income-tax-calculator", "w4-withholding-calculator", "self-employment-tax-calculator", "bonus-tax",
             "california", "pennsylvania", "illinois", "local-tax", "detroit", "ohio"],
-    "time": ["hourly-to-salary-calculator", "overtime", "timesheet", "pto", "holiday"],
+    "time": ["hourly-to-salary-calculator", "salary-to-hourly", "overtime", "time-card", "pto", "holiday"],
     "loans": ["mortgage-calculator", "down-payment-calculator", "credit-card-interest",
               "balance-transfer", "car-payment-calculator", "student-loan-calculator",
               "amortization-schedule-calculator", "debt-payoff-calculator"],
-    "retirement": ["401k-calculator", "retirement-calculator", "hsa", "annuity", "pension"],
+    "retirement": ["401k-calculator", "retirement-calculator", "ira", "hsa", "annuity", "pension"],
     "savings": ["compound-interest-calculator", "savings-goal", "cd-", "high-yield", "bond"],
     "fees": ["etsy", "paypal", "stripe", "upwork", "platform"],
     "health": ["bmi", "calorie", "pregnancy", "due-date"],
@@ -91,12 +91,42 @@ def split_country(url):
     return root, p
 
 
+# How much people search for a calculator, in order, across every group. The
+# order follows the order the market leaders use on their own hubs (calculator.net
+# lists mortgage, loan, auto loan, interest, payment, retirement, amortization,
+# investment, inflation, tax, compound interest, salary first), which is the
+# closest public evidence of demand we have. Group priority wins first, this
+# list decides inside a group, and the alphabet is only the last tie-break.
+GLOBAL = ["paycheck-calculator", "take-home", "income-tax", "mortgage", "auto-loan",
+          "car-payment", "loan-calculator", "interest-calculator", "retirement-calculator",
+          "401k", "compound", "sales-tax", "inflation", "credit-card", "debt", "student-loan",
+          "budget", "cd-calculator", "savings", "overtime", "raise", "bonus", "calorie", "bmi"]
+
+
+STATE_ORDER = ["california", "texas", "florida", "new-york", "pennsylvania", "illinois",
+               "ohio", "georgia", "north-carolina", "michigan", "new-jersey", "virginia",
+               "washington", "arizona", "massachusetts", "tennessee", "indiana", "missouri",
+               "maryland", "wisconsin", "colorado", "minnesota", "south-carolina", "alabama",
+               "louisiana", "kentucky", "oregon", "oklahoma", "connecticut", "utah", "iowa",
+               "nevada", "arkansas", "mississippi", "kansas", "new-mexico", "nebraska", "idaho",
+               "west-virginia", "hawaii", "new-hampshire", "maine", "montana", "rhode-island",
+               "delaware", "south-dakota", "north-dakota", "alaska", "vermont", "wyoming"]
+
+
 def demand(gid, url):
+    """Lower comes first. Group order, then the state order, then the general order."""
     p = url.replace(BASE + "/", "")
     for i, k in enumerate(PRIORITY.get(gid, [])):
-        if p.startswith(k) or p.startswith("calculators/" + k):
+        if p.startswith(k) or p.startswith("calculators/" + k) or p.startswith("us/states/" + k):
             return i
-    return 99
+    if p.startswith("us/states/"):
+        st = p.split("/")[2]
+        if st in STATE_ORDER:
+            return 40 + STATE_ORDER.index(st)
+    for i, k in enumerate(GLOBAL):
+        if p.startswith(k) or p.startswith("calculators/" + k):
+            return 100 + i
+    return 999
 
 
 def render_group(gid, items):
@@ -128,6 +158,11 @@ def render_group(gid, items):
         label = LABELS.get(p)
         if label:
             native = c["native"] if c.get("native") else None
+        else:
+            # no English label written for this page yet: keep the card, but say
+            # in English what it is rather than showing the country's own language
+            c = dict(c, desc="How it works out on %s\u2019s 2026 rules, with the official source cited."
+                     % COUNTRY_NAME.get(cc, cc.upper()))
         out.append(card(c, native))
     out.append('</div>\n')
     return "".join(out)

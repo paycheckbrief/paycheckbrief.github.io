@@ -19,6 +19,11 @@
      "desc": "See what the same salary leaves in every state. Enter a salary, a filing status and children, and…"
     },
     {
+     "url": "https://paycheckbrief.github.io/calculators/cost-of-living-calculator/",
+     "title": "Cost of living calculator",
+     "desc": "Pick two places and a salary and see the equivalent salary and the difference, from the Bureau of Economic Analysis 2025 price levels for all 51 states and 25 metro areas."
+    },
+    {
      "url": "https://paycheckbrief.github.io/local-tax/new-york-city-paycheck-calculator/",
      "title": "New York City Paycheck Calculator: City, State and Federal Tax",
      "desc": "Work out what a New York City paycheck leaves after federal tax, New York State tax, the New York City resident tax and…"
@@ -34,14 +39,14 @@
      "desc": "Envelopes, sinking funds and the systems people actually keep running past month three"
     },
     {
+     "url": "https://paycheckbrief.github.io/calculators/budget-calculator/",
+     "title": "Monthly budget",
+     "desc": "Add your monthly take-home income and your main expenses to see what is left, the share spent on…"
+    },
+    {
      "url": "https://paycheckbrief.github.io/calculators/commission-calculator/",
      "title": "Commission Calculator: What a Sale Pays After Tax",
      "desc": "Turn a sale into take-home pay: the commission at your rate, the 22% supplemental withholding, FICA and an estimate of state tax, plus the effect on overtime."
-    },
-    {
-     "url": "https://paycheckbrief.github.io/calculators/cost-of-living-calculator/",
-     "title": "Cost of living calculator",
-     "desc": "Pick two places and a salary and see the equivalent salary and the difference, from the Bureau of Economic Analysis 2025 price levels for all 51 states and 25 metro areas."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/employer-payroll-cost-calculator/",
@@ -67,11 +72,6 @@
      "url": "https://paycheckbrief.github.io/calculators/mileage-reimbursement-calculator/",
      "title": "Mileage Reimbursement Calculator: 2026 IRS Rates",
      "desc": "Work out mileage pay at the 2026 IRS rate: 76 cents a mile from July 1 and 72.5 cents for January to June, plus the charity and medical rates."
-    },
-    {
-     "url": "https://paycheckbrief.github.io/calculators/budget-calculator/",
-     "title": "Monthly budget",
-     "desc": "Add your monthly take-home income and your main expenses to see what is left, the share spent on…"
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/net-to-gross-calculator/",
@@ -387,6 +387,26 @@
      "desc": "Work out self-employment tax on 1099 income for 2026: the 92.35% base, the Social Security cap, the…"
     },
     {
+     "url": "https://paycheckbrief.github.io/calculators/bonus-tax-calculator/",
+     "title": "Bonus tax",
+     "desc": "A bonus is withheld at a flat 22%, but the real tax is your marginal rate. See the gap between what…"
+    },
+    {
+     "url": "https://paycheckbrief.github.io/us/states/california/",
+     "title": "California Income Tax Calculator 2026: Brackets, Standard",
+     "desc": "Work out California income tax on your wages with the official 2026 FTB rate schedules, the 2026 standard deduction and…"
+    },
+    {
+     "url": "https://paycheckbrief.github.io/us/states/pennsylvania/",
+     "title": "Pennsylvania Income Tax Calculator 2026: 3.07% State Plus Local",
+     "desc": "Pennsylvania charges a flat 3.07% with no standard deduction, and most residents also pay a local earned income tax.…"
+    },
+    {
+     "url": "https://paycheckbrief.github.io/us/states/illinois/",
+     "title": "Illinois Income Tax Calculator 2026: the 4.95% Flat Rate",
+     "desc": "Illinois charges one flat 4.95% rate on individual income. Work out the state tax on your wages, the effective rate and…"
+    },
+    {
      "url": "https://paycheckbrief.github.io/local-tax/detroit-city-income-tax-calculator/",
      "title": "Detroit City Income Tax Calculator: 2.4% Residents, 1.2%",
      "desc": "Work out a Detroit paycheck after the city income tax, Michigan income tax, federal tax and FICA, for residents and for…"
@@ -412,14 +432,14 @@
      "desc": "Pennsylvania charges local earned income tax on top of the 3.07% state rate. Enter your municipality and school…"
     },
     {
-     "url": "https://paycheckbrief.github.io/calculators/bonus-tax-calculator/",
-     "title": "Bonus tax",
-     "desc": "A bonus is withheld at a flat 22%, but the real tax is your marginal rate. See the gap between what…"
+     "url": "https://paycheckbrief.github.io/calculators/sales-tax-calculator/",
+     "title": "Sales tax",
+     "desc": "Add sales tax to a price, or take it out of a total, from the tax rate and the number of items…"
     },
     {
-     "url": "https://paycheckbrief.github.io/us/states/california/",
-     "title": "California Income Tax Calculator 2026: Brackets, Standard",
-     "desc": "Work out California income tax on your wages with the official 2026 FTB rate schedules, the 2026 standard deduction and…"
+     "url": "https://paycheckbrief.github.io/calculators/raise-calculator/",
+     "title": "Raise after tax",
+     "desc": "See what a raise is worth after federal income tax, Social Security, Medicare and state tax: the…"
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/capital-gains-tax-calculator/",
@@ -432,29 +452,14 @@
      "desc": "Your effective rate is total tax divided by gross pay, not your bracket. See the federal, Social…"
     },
     {
-     "url": "https://paycheckbrief.github.io/us/states/illinois/",
-     "title": "Illinois Income Tax Calculator 2026: the 4.95% Flat Rate",
-     "desc": "Illinois charges one flat 4.95% rate on individual income. Work out the state tax on your wages, the effective rate and…"
-    },
-    {
      "url": "https://paycheckbrief.github.io/calculators/marriage-penalty-calculator/",
      "title": "Marriage Penalty Calculator",
      "desc": "Two salaries as two single filers against one joint return: the combined federal and state tax, and whether the couple gets a marriage penalty or a bonus."
     },
     {
-     "url": "https://paycheckbrief.github.io/us/states/pennsylvania/",
-     "title": "Pennsylvania Income Tax Calculator 2026: 3.07% State Plus Local",
-     "desc": "Pennsylvania charges a flat 3.07% with no standard deduction, and most residents also pay a local earned income tax.…"
-    },
-    {
      "url": "https://paycheckbrief.github.io/calculators/property-tax-calculator/",
      "title": "Property Tax Calculator: What a Home Costs You a Year",
      "desc": "The yearly tax on a home at the state average effective rate, with the median bill and median home value for all 51 states."
-    },
-    {
-     "url": "https://paycheckbrief.github.io/calculators/raise-calculator/",
-     "title": "Raise after tax",
-     "desc": "See what a raise is worth after federal income tax, Social Security, Medicare and state tax: the…"
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/refund-estimator/",
@@ -465,11 +470,6 @@
      "url": "https://paycheckbrief.github.io/calculators/reverse-tax-calculator/",
      "title": "Reverse tax",
      "desc": "Work back from the take-home pay you want to the gross salary that produces it, using the real 2026…"
-    },
-    {
-     "url": "https://paycheckbrief.github.io/calculators/sales-tax-calculator/",
-     "title": "Sales tax",
-     "desc": "Add sales tax to a price, or take it out of a total, from the tax rate and the number of items…"
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/severance-pay-calculator/",
@@ -768,9 +768,24 @@
      "desc": "Turn an hourly wage into a yearly salary, a monthly figure and a per-paycheck amount, using the…"
     },
     {
+     "url": "https://paycheckbrief.github.io/calculators/salary-to-hourly-calculator/",
+     "title": "Salary to hourly",
+     "desc": "Convert salary to hourly and hourly to salary in one calculator, with the 2,080-hour year explained…"
+    },
+    {
      "url": "https://paycheckbrief.github.io/calculators/overtime-calculator/",
      "title": "Overtime",
      "desc": "Overtime pay at 1.5 times your regular rate, the take-home after tax, and the 2026 deduction for…"
+    },
+    {
+     "url": "https://paycheckbrief.github.io/calculators/time-card-calculator/",
+     "title": "Time card",
+     "desc": "A seven-day time card calculator: clock in and out, unpaid breaks, daily and weekly hours, overtime…"
+    },
+    {
+     "url": "https://paycheckbrief.github.io/calculators/time-card-calculators/",
+     "title": "Time card and overtime",
+     "desc": "Six time card and overtime calculators that handle unpaid breaks, daily overtime rules by state…"
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/alaska-overtime-calculator/",
@@ -796,21 +811,6 @@
      "url": "https://paycheckbrief.github.io/calculators/overnight-shift-calculator/",
      "title": "Overnight shift",
      "desc": "Add up a night shift that runs past midnight: paid hours after breaks, the split at midnight for…"
-    },
-    {
-     "url": "https://paycheckbrief.github.io/calculators/salary-to-hourly-calculator/",
-     "title": "Salary to hourly",
-     "desc": "Convert salary to hourly and hourly to salary in one calculator, with the 2,080-hour year explained…"
-    },
-    {
-     "url": "https://paycheckbrief.github.io/calculators/time-card-calculator/",
-     "title": "Time card",
-     "desc": "A seven-day time card calculator: clock in and out, unpaid breaks, daily and weekly hours, overtime…"
-    },
-    {
-     "url": "https://paycheckbrief.github.io/calculators/time-card-calculators/",
-     "title": "Time card and overtime",
-     "desc": "Six time card and overtime calculators that handle unpaid breaks, daily overtime rules by state…"
     }
    ]
   },
@@ -861,6 +861,11 @@
      "desc": "Work out how long a balance takes to clear at a fixed monthly payment, what the interest costs, and…"
     },
     {
+     "url": "https://paycheckbrief.github.io/calculators/loan-calculator/",
+     "title": "Loan (US)",
+     "desc": "Work out the monthly payment on any fixed-rate loan, the total interest over the term, and what an…"
+    },
+    {
      "url": "https://paycheckbrief.github.io/calculators/credit-card-payoff-calculator/",
      "title": "Credit card payoff",
      "desc": "See how long a balance takes to clear at a fixed monthly payment, and how much of what you pay is…"
@@ -889,11 +894,6 @@
      "url": "https://paycheckbrief.github.io/calculators/house-affordability-calculator/",
      "title": "House affordability",
      "desc": "Work out the home price that fits your income and debts, using the front-end and back-end ratios…"
-    },
-    {
-     "url": "https://paycheckbrief.github.io/calculators/loan-calculator/",
-     "title": "Loan (US)",
-     "desc": "Work out the monthly payment on any fixed-rate loan, the total interest over the term, and what an…"
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/loan-apr-calculator/",
@@ -957,6 +957,11 @@
      "desc": "Work out the balance you retire with, the income it can pay each month, and whether it lasts to the…"
     },
     {
+     "url": "https://paycheckbrief.github.io/calculators/ira-calculator/",
+     "title": "IRA",
+     "desc": "Work out how much of a traditional IRA contribution you can deduct for 2026 or 2027, using your…"
+    },
+    {
      "url": "https://paycheckbrief.github.io/calculators/hsa-calculator/",
      "title": "HSA Calculator",
      "desc": "The 2026 HSA contribution limits with the catch-up, the income tax and FICA you save, and what the balance becomes if the money is invested."
@@ -965,11 +970,6 @@
      "url": "https://paycheckbrief.github.io/calculators/annuity-calculator/",
      "title": "Annuity",
      "desc": "See what regular contributions grow to by the time payouts start, then the monthly income that…"
-    },
-    {
-     "url": "https://paycheckbrief.github.io/calculators/ira-calculator/",
-     "title": "IRA",
-     "desc": "Work out how much of a traditional IRA contribution you can deduct for 2026 or 2027, using your…"
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/rmd-calculator/",
@@ -1041,6 +1041,16 @@
      "desc": "Work out what a bond is worth today from its face value, coupon rate, years to maturity and the…"
     },
     {
+     "url": "https://paycheckbrief.github.io/calculators/interest-calculator/",
+     "title": "Interest, simple and compound",
+     "desc": "Find the interest on a sum of money at a given rate, as simple interest or compounded yearly…"
+    },
+    {
+     "url": "https://paycheckbrief.github.io/calculators/inflation-calculator/",
+     "title": "Inflation",
+     "desc": "Convert any amount between 1913 and the latest published month using the CPI-U, and see total…"
+    },
+    {
      "url": "https://paycheckbrief.github.io/calculators/depreciation-calculator/",
      "title": "Depreciation",
      "desc": "Work out yearly depreciation on an asset from its cost, salvage value and useful life, by straight…"
@@ -1049,16 +1059,6 @@
      "url": "https://paycheckbrief.github.io/calculators/future-value-calculator/",
      "title": "Future value",
      "desc": "See what a lump sum and a monthly contribution grow to over time at a given rate, with the amount…"
-    },
-    {
-     "url": "https://paycheckbrief.github.io/calculators/inflation-calculator/",
-     "title": "Inflation",
-     "desc": "Convert any amount between 1913 and the latest published month using the CPI-U, and see total…"
-    },
-    {
-     "url": "https://paycheckbrief.github.io/calculators/interest-calculator/",
-     "title": "Interest, simple and compound",
-     "desc": "Find the interest on a sum of money at a given rate, as simple interest or compounded yearly…"
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/present-value-calculator/",
