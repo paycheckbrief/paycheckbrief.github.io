@@ -96,9 +96,9 @@ for cc, groups in sorted(by_country.items()):
             opts.append('<option value="%s/%s/">%s</option>' % (BASE, purl.rstrip("/") + "/" + slug, label))
         parts.append('<div class="regionpick"><label for="region-%s">%s</label>'
                      '<select id="region-%s" onchange="if(this.value)location.href=this.value">'
-                     '<option value="">%s</option>%s</select>'
+                     '<option value="">Choose</option>%s</select>'
                      '<p class="calc-hint">%s</p></div>'
-                     % (cc, plabel, cc, plabel, "".join(opts), pnote))
+                     % (cc, plabel, cc, "".join(opts), pnote))
     parts.append('<p class="calc-note">%d calculators in %d topics on this site for %s.</p>'
                  % (total, len(groups), name))
     for gid in [g["id"] for g in manifest["groups"] if g["id"] in groups]:
@@ -131,9 +131,9 @@ for cc, groups in by_country.items():
     if cc not in COUNTRIES:
         continue
     name, hub, flag, _, _ = COUNTRIES[cc]
-    line = ('%s<p class="onward-next">Country: <a href="%s/%s"><img class="flag" src="/assets/flags/%s.svg" '
-            'alt="" width="18" height="13" loading="lazy"> %s</a>, with everything on this site for it.</p>'
-            % (BACK, BASE, hub.rstrip("/"), flag, name))
+    line = ('<p class="onward-next countryback">Country: <a href="%s/%s"><img class="flag" src="/assets/flags/%s.svg" '
+            'alt="" width="18" height="13" loading="lazy"> %s</a></p>'
+            % (BASE, hub.rstrip("/"), flag, name))
     for gid, items in groups.items():
         for c in items:
             rel = c["url"].replace(BASE + "/", "").rstrip("/") + "/index.html"
@@ -141,10 +141,14 @@ for cc, groups in by_country.items():
             if not os.path.isfile(full):
                 continue
             h = io.open(full, encoding="utf-8").read()
-            if BACK in h:
-                h = re.sub(re.escape(BACK) + r".*?</p>", lambda m: line.split(BACK, 1)[1], h, count=1, flags=re.S)
-            else:
-                h = h.replace("</main>", line + "\n</main>", 1)
+            # exactly one country line, ever: drop every previous copy first
+            h = re.sub(r'\s*' + re.escape(BACK) + r'.*?</p>', '', h, flags=re.S)
+            h = re.sub(r'\s*<p class="onward-next countryback">.*?</p>', '', h, flags=re.S)
+            h = re.sub(r'\s*<p class="onward-next">Country: <a .*?</p>', '', h, flags=re.S)
+            if rel == hub.rstrip("/") + "/index.html":
+                io.open(full, "w", encoding="utf-8").write(h)
+                continue
+            h = h.replace("</main>", BACK + line + "\n</main>", 1)
             io.open(full, "w", encoding="utf-8").write(h)
             backed += 1
 
