@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=20261213j">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=20261213k">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Commission Calculator: What a Sale Pays After Tax", "url": "https://paycheckbrief.github.io/calculators/commission-calculator/", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -290,11 +290,17 @@
     v('c-note').hidden=true;
     var comm=sale*pct/100;
     var fed=comm*0.22, fica=comm*(0.062+0.0145);
-    var st=0;
-    try{ st=PB.netCalc(comm,{state:v('com-state').value,status:v('com-status').value,year:v('com-year').value}).stateTax||0; }catch(e){ st=0; }
+    var st=0, stState=v('com-state').value;
+    try{
+      var o={state:stState,status:v('com-status').value,year:v('com-year').value};
+      var t1=PB.netCalc(base>0?base:0,o).stateTax||0;
+      var t2=PB.netCalc((base>0?base:0)+comm,o).stateTax||0;
+      st=Math.max(0,t2-t1);
+    }catch(e){ st=0; }
     var net=comm-fed-fica-st;
     show('o-comm',money(comm)); show('o-fed','-'+money(fed)); show('o-fica','-'+money(fica));
-    show('o-st',st>0?'-'+money(st):'$0'); show('o-net',money(net));
+    var hasStateTax=!(window.ST&&ST[stState]&&ST[stState].t==='none');
+    show('o-st',st>0?'-'+money(st):(hasStateTax?'$0 (under the state standard deduction)':'$0 (no wage tax)')); show('o-net',money(net));
     show('o-rate',(100*(comm-net)/comm).toFixed(1)+'%');
     if(base>0){
       var yr=v('com-year').value;
