@@ -23,16 +23,20 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 STRIP_BLOCK = re.compile(r'<(script|style|nav|header|footer|table|svg)[^>]*>.*?</\1>', re.S | re.I)
 CALC = re.compile(r'<div class="calc".*?</div>\s*</div>', re.S)
-CRUMBS = re.compile(r'<nav class="crumbs".*?</nav>', re.S)
+CRUMBS = re.compile(r'<[a-z]+[^>]*class="[^"]*crumbs[^"]*"[^>]*>.*?</[a-z]+>', re.S)
+# calculator boilerplate: the same note on every page, not article prose
+NOTE = re.compile(r'<p class="calc-(note|warn)"[^>]*>.*?</p>', re.S)
 BYLINE = re.compile(r'<div class="byline">.*?</div>', re.S)
 PARA = re.compile(r'<p[^>]*>(.*?)</p>', re.S)
 HEAD = re.compile(r'<h([1-6])[^>]*>(.*?)</h\1>', re.S)
 TAG = re.compile(r'<[^>]+>')
-SENT_SPLIT = re.compile(r'(?<=[.!?])\s+(?=[A-Z0-9“"\'$])')
+# a sentence ends at . ! ? followed by a capital, quote or dollar sign; never inside a
+# decimal such as 12.3% or an amount such as 1,573.08
+SENT_SPLIT = re.compile(r'(?<=[.!?])\s+(?=[A-Z“"\'$\u201c])')
 MONEY = re.compile(r'\$[\d,]+')
 CENTS = re.compile(r'\$\d[\d,]*\.\d{2}')
 YOU = re.compile(r'\b(you|your|you\'re|yours)\b', re.I)
-FIGURE = re.compile(r'\d')
+FIGURE = re.compile(r'\d[\d,]*(?:\.\d+)?')
 
 
 def clean(s):
@@ -46,6 +50,7 @@ def clean(s):
 def prose_from_html(html):
     h = STRIP_BLOCK.sub(' ', html)
     h = CRUMBS.sub(' ', h)
+    h = NOTE.sub(' ', h)
     h = CALC.sub(' ', h)
     paras = [clean(p) for p in PARA.findall(h)]
     paras = [p for p in paras if len(p.split()) >= 4]

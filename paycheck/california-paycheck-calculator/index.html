@@ -77,7 +77,7 @@
     <p class="eyebrow">Paycheck &amp; cash flow</p>
     <h1>California Paycheck Calculator</h1>
     <div class="byline">By <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a> &middot; Updated <time datetime="2026-12-10">10 December 2026</time></div>
-<p class="lede">State Disability Insurance takes 1.3% of nearly every California paycheck, and it is not an income tax: the state income tax is separate, and on a $60,000 salary it comes to $1,573.08, leaving $48,817 a year, or $1,877.58 every two weeks.</p>
+<p class="lede">California takes up to 12.3% of your pay in state income tax. Type in your salary and see what actually reaches your account each payday, with disability insurance taken out.</p>
 <div class="calc" id="paycheck-calculator-widget">
   <div class="calc-grid">
     <div>
@@ -150,12 +150,12 @@
 
     <div class="article-grid">
     <div class="body">
-<p>California’s 2026 rate schedule is the Franchise Tax Board’s indexed one. Form 540’s 2026 rate schedules carry nine bands for a single filer, from 1% up to 12.3% above $768,213 of taxable income, and the 1% Mental Health Services Tax on taxable income above $1,000,000 sits on top of that, which is why the top marginal rate you see quoted is 13.3%.</p>
-<p>Withholding works by the exact calculation method. Take the pay for the period, subtract the standard deduction for the period, apply the band table for the filing status, then subtract the exemption credit: $158 a year for each allowance and $491 for each dependent. California is one of the few states that gives its credit as a subtraction from the tax rather than from the income.</p>
-<p>This page works the calculation through four salaries using the 2026 annual table from the Employer’s Guide, and separates the state income tax from SDI so the two are not confused.</p>
+<p>Your take-home depends on which band your salary lands in, and on the allowances you claimed on Form DE 4. Most estimates blur the state tax and the disability insurance together, which is the mistake this page avoids by keeping the two lines apart from the first table to the last.</p>
+<p>This page works out your take-home on the 2026 Franchise Tax Board schedule, for whatever salary you type in. You see the California line on its own, before federal tax gets involved.</p>
+<p>You also pay State Disability Insurance, and that is not income tax. It comes off almost every California stub at 1.3% of wages with no ceiling, so this page keeps it separate and never folds it into the state line.</p>
 
-<h2 id="work-out-your-own-take-home-in-california">Work out your own take-home in California</h2>
-<p>The calculator below has California selected and the 2026 California figures loaded. It applies the 2026 annual table for a single filer with one allowance: the $5,900 standard deduction, the nine bands, and the $158 credit.</p>
+<h2 id="work-out-your-own-take-home-in-california">Your take-home in California</h2>
+<p>The calculator has California loaded with the 2026 figures. It applies the annual table for a single filer with one allowance: the $5,900 standard deduction, the nine bands, and the $158 credit. Change the salary and every line moves with it.</p>
 
 <script src="/assets/states.js?v=936172ae"></script>
 <script>
@@ -328,7 +328,7 @@
 })();
 </script>
 
-<p>The federal side of the estimate uses the 2026 federal standard deduction and the 2026 federal rate schedule, Social Security at 6.2% up to the wage base and Medicare at 1.45% plus the 0.9% additional tax above the threshold. The California side uses the Franchise Tax Board’s 2026 rate schedule and 2026 standard deduction.</p>
+<p>Federal tax comes from the 2026 IRS brackets and standard deduction. Social Security takes 6.2% of your pay up to the wage base, and Medicare takes 1.45% plus the extra 0.9% above the threshold. The state side uses the Franchise Tax Board schedule.</p>
 
 <div class="tablewrap"><table data-stack class="statetable">
 <thead><tr><th>Salary</th><th>Federal income tax</th><th>Social Security + Medicare</th><th>California tax</th><th>Take-home</th><th>Share taken</th></tr></thead>
@@ -339,54 +339,67 @@
 <tr><td data-label="Salary">$120,000</td><td data-label="Federal income tax">$17,570</td><td data-label="Social Security + Medicare">$9,180</td><td data-label="California tax">$6,771</td><td data-label="Take-home"><strong>$86,479</strong></td><td data-label="Share taken">27.9%</td></tr>
 </tbody></table></div>
 
-<p>Single filer, one allowance, no dependants, no pre-tax deductions, 26 checks. State figures are the output of the same engine as the <a href="/paycheck-calculator/">paycheck calculator</a>. Table amounts are rounded to the nearest dollar; the arithmetic in the text is exact.</p>
+<p>Each row is one salary, worked the same way: single filer, one allowance, no dependants, no pre-tax deductions, 26 checks. Table amounts are rounded to the nearest dollar. The arithmetic in the text is exact.</p>
 
-<p><strong>SDI is not in this number.</strong> California withholds State Disability Insurance at 1.3% of wages in 2026, with no wage ceiling, from almost every employee. On $60,000 that is $780 a year, or $30 a check, and it is separate from the income tax shown here. A real California stub is lower than this estimate by that amount. SDI is not a tax: it funds paid family leave and disability benefits, and it is withheld whether or not any income tax is due.</p>
+<p><strong>SDI is not in this number.</strong> California withholds 1.3% of wages in 2026, with no wage ceiling, from almost every employee. On $60,000 that is $780 a year, so a real stub lands below the estimate here. The money pays for family leave and disability benefits, not for the general fund.</p>
 
 <h2 id="how-california-withholding-is-worked-out">How California withholding is worked out</h2>
-<p>The 2026 Employer’s Guide offers two methods. The wage bracket method reads a table by wage band and allowance count; the exact calculation method, Method B, subtracts the standard deduction and applies the rate table. Payroll software uses Method B, and it is the method this page follows.</p>
-<p>The standard deduction is published per pay period: $113 weekly, $227 biweekly, $246 semi-monthly, $492 monthly and $5,900 a year for a single filer. A married employee gets $11,800, and so does an unmarried head of household. The exemption credit is $158 a year per allowance, which is $6.08 biweekly, and $491 for each dependent.</p>
+<p>The 2026 Employer’s Guide gives payroll two methods. The wage bracket method reads a table by wage band and allowance count. The exact calculation method subtracts your standard deduction and applies the rate table, and that is the one this page follows.</p>
+<p>Your standard deduction is published per pay period, from weekly to monthly, and a married employee gets double the single amount on the same schedule. Each allowance on Form DE 4 is worth $158 a year, about $6 a pay period, and each dependent is worth $491, which adds up to real money over twelve months.</p>
+<p>Claim them on Form DE 4, or you overpay all year and wait for the refund.</p>
+<p>Two allowances and one child is the common case, and it changes the answer.</p>
 <div class="tablewrap"><table data-stack class="statetable"><thead><tr><th>Taxable income, single</th><th>Rate</th><th>Tax</th></tr></thead><tbody><tr><td data-label="Income">Up to $11,456</td><td data-label="Rate">1%</td><td data-label="Tax">1% of the amount</td></tr><tr><td data-label="Income">$11,456 to $27,157</td><td data-label="Rate">2%</td><td data-label="Tax">$114.56 plus 2% of the excess</td></tr><tr><td data-label="Income">$27,157 to $42,861</td><td data-label="Rate">4%</td><td data-label="Tax">$428.58 plus 4% of the excess</td></tr><tr><td data-label="Income">$42,861 to $59,498</td><td data-label="Rate">6%</td><td data-label="Tax">$1,056.74 plus 6% of the excess</td></tr><tr><td data-label="Income">$59,498 to $75,197</td><td data-label="Rate">8%</td><td data-label="Tax">$2,054.96 plus 8% of the excess</td></tr><tr><td data-label="Income">$75,197 to $384,109</td><td data-label="Rate">9.3%</td><td data-label="Tax">$3,310.88 plus 9.3% of the excess</td></tr><tr><td data-label="Income">$384,109 to $460,927</td><td data-label="Rate">10.3%</td><td data-label="Tax">$32,039.70 plus 10.3% of the excess</td></tr><tr><td data-label="Income">$460,927 to $768,213</td><td data-label="Rate">11.3%</td><td data-label="Tax">$39,951.95 plus 11.3% of the excess</td></tr><tr><td data-label="Income">$768,213 to $1,000,000</td><td data-label="Rate">12.3%</td><td data-label="Tax">$74,675.27 plus 12.3% of the excess</td></tr><tr><td data-label="Income">Over $1,000,000</td><td data-label="Rate">13.3%</td><td data-label="Tax">$103,185.07 plus 13.3% of the excess, which is the 12.3% band plus the 1% Mental Health Services Tax</td></tr></tbody></table></div>
-<p>The bands are narrow at the bottom and very wide at the top. A single filer reaches the 6% band at $48,761 of gross wages, the 8% band at $65,398, the 9.3% band at $81,097 and the 10.3% band at $390,009, and then stays at 10.3% until $466,827. The 11.3% rate and above are high-income territory in practice: they only apply to taxable income over $371,479.</p>
-<p>Married couples filing jointly get bands at double the widths: $22,158, $52,528, $82,904, $155,294, $789,918 and then $1,000,000. Heads of household get their own table, starting at $34,727 and reaching 10.3% at $534,185.</p>
-<p>The credit is the part people miss. California computes the tax first and then subtracts $158 for each allowance claimed on Form DE 4. An employee with two allowances and one child subtracts $807. That is why two people on the same salary can have different California withholding by a few hundred dollars a year.</p>
+<p>The bands are narrow at the bottom, where most salaries sit, and very wide at the top, so the rate you are quoted is rarely the rate you pay on the whole amount.</p>
+<p>A single filer reaches the 6% band at $48,761 of gross wages, the 8% band at $65,398, the 9.3% band at $81,097 and the 10.3% band at $390,009, which is where the curve finally flattens out.</p>
+<p>The 11.3% rate and above only touch very high taxable income.</p>
+<p>Those thresholds move every year, so check the current schedule before you plan around a band edge.</p>
+<p>Married couples filing jointly get bands at double the widths. Heads of household get their own table, starting lower and reaching 10.3% later. The same salary can land in a different band depending on the filing status you use. Filing status changes the table.</p>
+<p>The credit is where two people on the same salary part ways. California works out the tax first, then subtracts $158 for each allowance you claimed. Claim two allowances and a child and you take off more, which is a few hundred dollars a year against someone who claimed nothing. Check your Form DE 4.</p>
 
 <h2 id="the-arithmetic-on-60-000">The arithmetic on $60,000</h2>
-<p>Take a single filer on $60,000 with one allowance, no dependants, no pre-tax deductions and 26 paychecks.</p>
+<p>Here is the whole calculation on $60,000, in one table: a single filer with one allowance, no dependants, 26 checks.</p>
 <div class="tablewrap"><table class="statetable"><thead><tr><th>Line</th><th>Amount</th></tr></thead><tbody><tr><td data-label="Line">Gross pay</td><td data-label="Amount">$60,000</td></tr><tr><td data-label="Line">Federal income tax</td><td data-label="Amount">$5,020</td></tr><tr><td data-label="Line">Social Security and Medicare</td><td data-label="Amount">$4,590</td></tr><tr><td data-label="Line">California income tax: $1,056.74 plus 6% of $11,239, less the $158 credit</td><td data-label="Amount">$1,573.08</td></tr><tr><td data-label="Line">Take-home pay for the year, before SDI</td><td data-label="Amount">$48,817</td></tr><tr><td data-label="Line">Every two weeks, 26 checks, before SDI</td><td data-label="Amount">$1,877.58</td></tr><tr><td data-label="Line">SDI at 1.3%, taken separately</td><td data-label="Amount">$780.00</td></tr><tr><td data-label="Line">Every two weeks after SDI</td><td data-label="Amount">$1,847.58</td></tr></tbody></table></div>
-<p>By hand: $60,000 minus the $5,900 standard deduction is $54,100 of taxable income. That falls in the 6% band, so the tax is $1,056.74 plus 6% of $11,239, which is $1,731.08. Subtract the $158 single credit and the state income tax is $1,573.08.</p>
-<p>On $40,000 taxable income is $34,100 and the tax is $428.58 plus 4% of $6,943, which is $706.30, less the $158 credit, so $548.30. Take-home before SDI is $33,772 a year, or $1,298.92 every two weeks.</p>
-<p>On $90,000 taxable income is $84,100, which is in the 9.3% band: $3,310.88 plus 9.3% of $8,903, which is $4,138.86, less the credit, so $3,980.86. Take-home before SDI is $68,164 a year, or $2,621.69 every two weeks.</p>
-<p>On $120,000 taxable income is $114,100 and the tax is $6,770.86 after the credit. Take-home before SDI is $86,479 a year, or $3,326.12 every two weeks. SDI adds $1,560 a year at this salary, because it applies to the whole wage with no ceiling.</p>
+<p>Your taxable income is what is left after the $5,900 standard deduction, and the bands do the rest. The four salaries in the table above are the same engine’s output, so you can read the one nearest your own pay.</p>
+
+
+
 
 <h2 id="the-same-salary-in-five-states">The same salary in five states</h2>
-<p>The table below runs the same $60,000 through California and four states with very different systems. Federal income tax and FICA are identical in every row, so the whole difference is the state line.</p>
+<p>The table below puts the same $60,000 through California and four states with very different systems. Federal income tax and FICA are identical in every row, so the whole difference between the columns is the state line.</p>
 <div class="tablewrap"><table data-stack class="statetable"><thead><tr><th>State</th><th>State tax on $60,000</th><th>Take-home</th><th>Difference from California</th></tr></thead><tbody><tr><td data-label="State">California</td><td data-label="State tax">$1,573</td><td data-label="Take-home">$48,817</td><td data-label="Difference">&mdash;</td></tr><tr><td data-label="State">Texas</td><td data-label="State tax">$0</td><td data-label="Take-home">$50,390</td><td data-label="Difference">+$1,573</td></tr><tr><td data-label="State">Florida</td><td data-label="State tax">$0</td><td data-label="Take-home">$50,390</td><td data-label="Difference">+$1,573</td></tr><tr><td data-label="State">Washington</td><td data-label="State tax">$0</td><td data-label="Take-home">$50,390</td><td data-label="Difference">+$1,573</td></tr><tr><td data-label="State">Illinois</td><td data-label="State tax">$2,825</td><td data-label="Take-home">$47,565</td><td data-label="Difference">&minus;$1,252</td></tr></tbody></table></div>
-<p>California takes more than Illinois on this salary and much more than the three states with no income tax. On a $60,000 salary the California income tax is about 3% of pay; add SDI and the state takes about 4.3% before any federal tax. That is the number to compare against Texas or Florida, not the income tax alone.</p>
+<p>California takes more than Illinois on the same salary, and far more than the three states that charge no income tax at all. At this salary the state income tax is about 3% of your pay. Add SDI and the state takes about 4.3% before federal tax.</p>
+<p>That combined figure is what you compare against Texas or Florida, not the income tax on its own. The gap is the point.</p>
 
 <h2 id="what-this-estimate-leaves-out">What this estimate leaves out</h2>
-<p>The estimate leaves out California credits claimed on the return rather than in withholding, including the earned income tax credit, the young child tax credit and the renters credit. It leaves out 401(k), health savings account and dependent care contributions, which lower the wages that reach the tables.</p>
-<p>It also leaves out local taxes. San Francisco, for example, has its own payroll expense tax on employers, which does not appear on an employee stub, and a handful of cities have district taxes that are collected through sales tax rather than income tax.</p>
-<p>The federal side assumes the 2026 standard deduction and the 2026 rate schedules, one filer, no children and no itemised deductions. California does not follow the federal standard deduction: its own figure for 2026 is $5,900 for a single filer, far below the federal $16,100, which is why the California line is larger than the state rate alone would suggest.</p>
+<p>Credits you claim on the return are not here: the earned income tax credit, the young child tax credit and the renters credit, each of which turns on facts this calculator never asks you for. Neither are 401(k), health savings account or dependent care contributions, which lower the wages that reach the tables.</p>
+<p>Local taxes are out too. San Francisco, for one, charges employers a payroll expense tax that never shows on your stub. A few cities collect district taxes through sales tax. None of that touches the state income tax line on your stub. Your stub shows the real number.</p>
+<p>On the federal side the estimate assumes the standard deduction, no children and no itemised deductions, so if you itemise or claim children the federal line will not match your return.</p>
+<p>California does not follow the federal standard deduction. Its own figure is $5,900 against $16,100 federally, which is why the state line comes out bigger than the headline rate alone would suggest to anyone comparing the two.</p>
 
-<h2 id="what-to-do-with-the-number">What to do with the number</h2>
-<p>Use the biweekly figure to check a first paycheck or a raise, and remember to subtract SDI separately when you compare it to a real stub. If the California line looks wrong, check the allowances on Form DE 4 first, then whether the employer is using the 2026 schedule at all: a payroll system still running the 2025 tables will withhold too little, and the shortfall lands at filing time.</p>
-<p>To change the withholding, file a new Form DE 4 with your employer. The annual return, Form 540, reconciles the withholding against the actual tax.</p>
+
+
+
 
 
 <h2 id="frequently-asked-questions">Frequently asked questions</h2>
 <h3>How much California tax is owed on a $60,000 salary?</h3>
-<p>$1,573.08 for a single filer with one allowance in 2026. Taxable income is $60,000 minus the $5,900 standard deduction, so $54,100. The 6% band gives $1,731.08, and the $158 credit brings it to $1,573.08. SDI at 1.3% adds $780, which is not income tax.</p>
+<p>About $1,573 for a single filer with one allowance in 2026. Taxable income is what is left after the standard deduction, the 6% band does the rest, and the credit brings it down. SDI at 1.3% is separate and is not income tax.</p>
 <h3>What are the California income tax rates for 2026?</h3>
-<p>Nine bands: 1%, 2%, 4%, 6%, 8%, 9.3%, 10.3%, 11.3% and 12.3%. For a single filer the bands break at $11,456, $27,157, $42,861, $59,498, $75,197, $384,109, $460,927 and $768,213 of taxable income, and the 1% Mental Health Services Tax above $1,000,000 makes the top marginal rate 13.3%.</p>
+<p>Nine rates, from 1% up to 12.3%. The band breaks for a single filer are in the table above. Above $1,000,000 of taxable income the 1% Mental Health Services Tax lifts the top marginal rate to 13.3%.</p>
 <h3>What is the California standard deduction for 2026?</h3>
-<p>$5,900 for a single filer or a married person filing separately, and $11,800 for a married couple filing jointly or an unmarried head of household. It is far below the federal standard deduction of $16,100.</p>
+<p>The 2026 figure is $5,900 for a single filer or a married person filing separately, and double that for a joint return or a head of household.</p>
+<p>It is far below the federal standard deduction, and that gap is why your state line looks large: California starts taxing your pay from the first dollar, with none of the federal cushion underneath it.</p>
 <h3>How much is the California exemption credit worth?</h3>
-<p>$158 a year for each allowance claimed on Form DE 4, and $491 for each dependent. It is subtracted from the tax, not from the income.</p>
+<p>$158 a year for each allowance on Form DE 4, and $491 for each dependent. You subtract it from the tax, not from your income.</p>
 <h3>How much is SDI on a California paycheck?</h3>
-<p>1.3% of wages in 2026, with no wage ceiling, so $780 a year on a $60,000 salary. It is withheld from almost every employee and is not income tax.</p>
+<p>1.3% of wages in 2026, with no ceiling, so $780 a year on a $60,000 salary. Almost every employee pays it, and it is not income tax.</p>
 
 <div class="sources">
+<h2 id="what-to-do-next">What to do next</h2>
+<p>Check the biweekly figure against your first stub or your next raise. Subtract SDI separately when you compare the estimate to a real stub. If the California line looks wrong, check your allowances on Form DE 4 first.</p>
+<p>Then ask whether payroll is running the 2026 schedule at all. A system still on the 2025 tables withholds too little, and you settle up at filing.</p>
+<p>To change what is withheld, file a new Form DE 4 with your employer. Form 540 reconciles the year against the real tax.</p>
+<p class="reviewed">Correction, 10 December 2026: this page previously showed California’s earlier rate schedule. The figures now follow the 2026 EDD schedule in DE 44 Rev. 52.</p>
 <h2 id="sources">Sources</h2>
 <ul>
   <li>California Employment Development Department, 2026 California Employer’s Guide (DE 44 Rev. 52): the 2026 withholding schedules, the Method B standard deduction table, the exemption allowance table, the single, married and head of household rate tables, the estimated deduction table and the 1.3% SDI rate &mdash; <a href="https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de44.pdf" rel="nofollow" target="_blank">edd.ca.gov</a></li>
@@ -395,10 +408,9 @@
   <li>Social Security Administration, contribution and benefit base: $184,500 for 2026 &mdash; <a href="https://www.ssa.gov/oact/cola/cbb.html" rel="nofollow" target="_blank">ssa.gov</a></li>
 </ul>
 </div>
-<h2 id="methodology">How the numbers on this page are calculated</h2>
-<p><strong>Methodology.</strong> Gross pay is a full year at each salary shown. Federal income tax comes from the IRS 2026 brackets and standard deduction, with the child tax credit where a filer claims children. Social Security is 6.2% of pay up to the annual wage base and Medicare is 1.45% with no cap; the additional 0.9% Medicare surtax applies above the filing-status threshold. State income tax comes from the schedule the state itself publishes, and the exact document is named and linked in the Sources list below. The estimate leaves out pre-tax deductions such as a 401(k) or a health premium, credits other than the child tax credit, and local or city income taxes.</p>
-<p>Every figure and rule here has a source named in Sources, and the date the state rules were last checked appears with the update date at the top of the page.</p>
-<p class="reviewed">Correction, 10 December 2026: this page previously showed California’s earlier rate schedule and a $5,900 standard deduction. The figures now follow the 2026 EDD schedule in DE 44 Rev. 52. Reviewed 10 December 2026. Every figure is for tax year 2026 and is the site’s own calculator output for one salary, single filer, one allowance, no dependants, no pre-tax deductions and 26 paychecks. The bands, standard deduction, exemption credit and SDI rate are from the 2026 California Employer’s Guide. The federal figures, the federal standard deduction and the Social Security wage base are 2026. This is general information, not tax advice.</p>
+
+
+
     </div>
     <aside class="rail"><p class="railtitle">In this guide</p><a href="#work-out-your-own-take-home-in-california">Work out your take-home</a><a href="#how-california-withholding-is-worked-out">How the withholding works</a><a href="#the-arithmetic-on-60-000">The arithmetic on $60,000</a><a href="#the-same-salary-in-five-states">The same salary in five states</a><a href="#what-this-estimate-leaves-out">What it leaves out</a><a href="#what-to-do-with-the-number">What to do with the number</a><a href="#frequently-asked-questions">Questions</a><p class="railtitle rail-sep">Share</p><p class="railnote">Copy the address bar to share this guide.</p></aside>
     </div>
