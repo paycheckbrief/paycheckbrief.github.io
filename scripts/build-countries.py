@@ -106,11 +106,16 @@ for cc, groups in sorted(by_country.items()):
                  % (total, len(groups), name))
     for gid in [g["id"] for g in manifest["groups"] if g["id"] in groups]:
         items = groups[gid]
-        lis = "".join('<li><a href="%s">%s</a></li>' % (c["url"], c["title"]) for c in items)
+        # the US hub lists calculators as plain links rather than cards, so the
+        # shared filter needs the country and topic on the list item itself
+        lis = "".join('<li data-c="%s" data-cat="%s"><a href="%s">%s</a></li>'
+                      % (name, gid, c["url"], c["title"]) for c in items)
         parts.append('<h3 class="countrygroup">%s <span class="count">%d</span></h3><ul class="countrylist">%s</ul>'
                      % (GROUP_NAME[gid], len(items), lis))
     parts.append('<p class="onward-next">Not sure which one? <a href="%s/calculators/all/">All %d calculators</a>, '
                  'grouped by what they answer.</p>' % (BASE, manifest["total"]))
+    if cc == 'us':
+        parts.append('<script src="/assets/filter-panel.js" defer></script>')
     parts.append("</div></section>")
     parts.append(END)
     block = "\n".join(parts)
