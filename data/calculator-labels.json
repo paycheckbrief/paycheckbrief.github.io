@@ -433,5 +433,10 @@
     "title": "Commuter allowance (Austria)",
     "desc": "The small and large commuter allowance for 2026, the Pendlereuro at 6 euro per kilometre, the day rule, and what it saves in net pay.",
     "native": "Pendlerpauschale Österreich 2026"
+  },
+  "at/familienbonus-2026/": {
+    "title": "Family bonus (Austria)",
+    "desc": "The Familienbonus Plus for 2026: 2,000.16 a year per child under 18, 700.08 above, how parents split it, and the low-income alternative.",
+    "native": "Familienbonus Plus Österreich 2026"
   }
 }
