@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 237,
+ "total": 238,
  "groups": [
   {
    "id": "salary",
@@ -1723,7 +1723,7 @@
    "id": "retirement",
    "name": "Retirement & benefits",
    "path": "calculators/retirement-benefits/",
-   "count": 16,
+   "count": 17,
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/401k-calculator/",
@@ -1810,6 +1810,14 @@
      "url": "https://paycheckbrief.github.io/calculators/stock-options-calculator/",
      "title": "Stock options calculator",
      "desc": "Work out what exercising your stock options costs, what the tax is at exercise, and what is left if you sell, for incentive and non-qualified options, including the AMT exposure on an ISO you hold.",
+     "topics": [
+      "retirement"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/calculators/rsu-vesting-calculator/",
+     "title": "RSU vesting calculator",
+     "desc": "Work out what an RSU vest is worth, what the employer withholds at 22% plus FICA, how many shares sell to cover it, and the gap between that withholding and the tax your marginal rate says you owe.",
      "topics": [
       "retirement"
      ]

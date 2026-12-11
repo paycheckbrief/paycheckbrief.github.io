@@ -73,7 +73,7 @@ CALC = """
 """ % (FIELD_HTML, SELECT_HTML)
 
 COMPUTE = """
-  var WAGE_BASE=%d, SUPP_CAP=%d;
+  var WAGE_BASE=__WB__, SUPP_CAP=__SC__;
   function compute(v,s){
     if(v.count<=0){return {error:'Enter the number of shares vesting.'};}
     var value=v.count*v.price;
@@ -122,7 +122,7 @@ COMPUTE = """
     note.push('Sell-to-cover sells shares to pay the withholding, so the share count you keep is always lower than the share count that vested. Some plans withhold by taking cash from your pay instead, and some let you choose.');
     return {hero:hero,rows:rows,table:table,note:note};
   }
-""" % (WAGE_BASE, SUPP_CAP)
+""".replace("__WB__", str(WAGE_BASE)).replace("__SC__", str(SUPP_CAP))
 
 SCRIPT = """
 (function(){

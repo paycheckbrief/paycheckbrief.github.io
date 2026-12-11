@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSU Vesting Calculator 2026: Tax at Vest and Shares You Keep</title>
+<meta name="description" content="Work out what an RSU vest is worth, what the employer withholds at 22% plus FICA, how many shares sell to cover it, and the gap between that withholding and the tax your marginal rate says you owe.">
+<link rel="canonical" href="https://paycheckbrief.github.io/calculators/rsu-vesting-calculator/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Paycheck Brief">
+<meta property="og:title" content="RSU vesting: the value at vest, the shares you keep, the tax gap">
+<meta property="og:description" content="The vest value, the flat 22% withholding, the shares sold to cover it and the shortfall at filing.">
+<meta property="og:url" content="https://paycheckbrief.github.io/calculators/rsu-vesting-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://paycheckbrief.github.io/assets/icon-180.png">
+<meta property="og:image" content="https://paycheckbrief.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=83e10faa">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "RSU Vesting Calculator 2026", "url": "https://paycheckbrief.github.io/calculators/rsu-vesting-calculator/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
+<script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>(function(){try{var t=localStorage.getItem("pb-theme");if(t!=="dark"&&t!=="light"){t="dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://paycheckbrief.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Calculators", "item": "https://paycheckbrief.github.io/calculators/"}, {"@type": "ListItem", "position": 3, "name": "RSU vesting calculator", "item": "https://paycheckbrief.github.io/calculators/rsu-vesting-calculator/"}]}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap bar">
+    <a class="brand" href="https://paycheckbrief.github.io/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="6" y="10" width="52" height="46" rx="9" fill="none" stroke="currentColor" stroke-width="6"/><path d="M6 24h52" stroke="currentColor" stroke-width="6"/><circle cx="32" cy="41" r="8" fill="#a8792f"/></svg><b>Paycheck</b> <span>Brief</span></a><!-- search:start --><form class="masthead-search" action="/search/" method="get" role="search"><input type="search" name="q" aria-label="Search the site" placeholder="Search"><button type="submit">Search</button></form><!-- search:end -->
+    <button class="themebtn" id="themebtn" type="button" aria-pressed="true" aria-label="Switch to light mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1111.2 3a6.6 6.6 0 009.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <input type="checkbox" id="navtoggle" class="navtoggle">
+    <a class="msearchbtn" href="/search/" aria-label="Search Paycheck Brief" title="Search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></a>
+    <label class="navbtn" for="navtoggle">Menu <span aria-hidden="true">&#9776;</span></label>
+    <nav class="nav" aria-label="Sections">
+      <form class="msearchrow" action="/search/" method="get" role="search"><input type="search" name="q" aria-label="Search the site" placeholder="Search 238 calculators and guides"><button type="submit">Search</button></form>
+      <a href="https://paycheckbrief.github.io/calculators/all/"><svg class="navsec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 15h4"/></svg>All calculators</a>
+      <a href="https://paycheckbrief.github.io/calculators/salary/"><svg class="navsec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>Take-home pay</a>
+      <a href="https://paycheckbrief.github.io/calculators/taxes/"><svg class="navsec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>Taxes</a>
+      <div class="navdrop"><a href="https://paycheckbrief.github.io/countries/" aria-haspopup="true"><svg class="navsec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>More</a><ul class="navsub"><li><a href="https://paycheckbrief.github.io/calculators/hours-dates-time/"><svg class="navsec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hours, dates and time</a></li><li><a href="https://paycheckbrief.github.io/calculators/loans-mortgage/"><svg class="navsec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/></svg>Loans and mortgage</a></li><li><a href="https://paycheckbrief.github.io/calculators/retirement-benefits/"><svg class="navsec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21c4 0 6-2.4 6-5.5 0-3.6-3.6-5-6-9.5-2.4 4.5-6 5.9-6 9.5C6 18.6 8 21 12 21z"/></svg>Retirement and benefits</a></li><li><a href="https://paycheckbrief.github.io/calculators/interest-savings/"><svg class="navsec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 17l5-5 3 3 7-8"/><path d="M14 7h5v5"/></svg>Interest and savings</a></li><li><a href="https://paycheckbrief.github.io/calculators/fees-platform-costs/"><svg class="navsec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>Fees and platform costs</a></li><li><a href="https://paycheckbrief.github.io/calculators/health-pregnancy/"><svg class="navsec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.4-7-9a4 4 0 017-2.6A4 4 0 0119 11c0 4.6-7 9-7 9z"/></svg>Health and pregnancy</a></li><li class="navlbl">Countries</li>
+      <li><a class="navcard navcard-expats" href="https://paycheckbrief.github.io/expats/"><svg class="navicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>Expats in Europe</span><small>Which country taxes you, residence and treaties</small></a></li>
+      <li class="navgrid-wrap"><div class="navgrid">
+        <a class="navcard" href="https://paycheckbrief.github.io/us/"><img class="navflag" src="/assets/flags/us.svg" alt="" width="18" height="13"><span>United States</span></a>
+        <a class="navcard" href="https://paycheckbrief.github.io/de/"><img class="navflag" src="/assets/flags/de.svg" alt="" width="18" height="13"><span>Germany</span></a>
+        <a class="navcard" href="https://paycheckbrief.github.io/at/"><img class="navflag" src="/assets/flags/at.svg" alt="" width="18" height="13"><span>Austria</span></a>
+        <a class="navcard" href="https://paycheckbrief.github.io/nl/"><img class="navflag" src="/assets/flags/nl.svg" alt="" width="18" height="13"><span>Netherlands</span></a>
+        <a class="navcard" href="https://paycheckbrief.github.io/lu/"><img class="navflag" src="/assets/flags/lu.svg" alt="" width="18" height="13"><span>Luxembourg</span></a>
+        <a class="navcard" href="https://paycheckbrief.github.io/ie/"><img class="navflag" src="/assets/flags/ie.svg" alt="" width="18" height="13"><span>Ireland</span></a>
+        <a class="navcard" href="https://paycheckbrief.github.io/ch/"><img class="navflag" src="/assets/flags/ch.svg" alt="" width="18" height="13"><span>Switzerland</span></a>
+        <a class="navcard" href="https://paycheckbrief.github.io/uk/"><img class="navflag" src="/assets/flags/gb.svg" alt="" width="18" height="13"><span>United Kingdom</span></a>
+        <a class="navcard" href="https://paycheckbrief.github.io/be/"><img class="navflag" src="/assets/flags/be.svg" alt="" width="18" height="13"><span>Belgium</span></a>
+        <a class="navcard" href="https://paycheckbrief.github.io/fr/"><img class="navflag" src="/assets/flags/fr.svg" alt="" width="18" height="13"><span>France</span></a>
+        <a class="navcard" href="https://paycheckbrief.github.io/es/"><img class="navflag" src="/assets/flags/es.svg" alt="" width="18" height="13"><span>Spain</span></a>
+        <a class="navcard" href="https://paycheckbrief.github.io/it/"><img class="navflag" src="/assets/flags/it.svg" alt="" width="18" height="13"><span>Italy</span></a>
+        <a class="navcard" href="https://paycheckbrief.github.io/pl/"><img class="navflag" src="/assets/flags/pl.svg" alt="" width="18" height="13"><span>Poland</span></a>
+        <a class="navcard" href="https://paycheckbrief.github.io/sv/"><img class="navflag" src="/assets/flags/se.svg" alt="" width="18" height="13"><span>Sweden</span></a>
+        <a class="navcard" href="https://paycheckbrief.github.io/dk/"><img class="navflag" src="/assets/flags/dk.svg" alt="" width="18" height="13"><span>Denmark</span></a>
+        <a class="navcard" href="https://paycheckbrief.github.io/no/"><img class="navflag" src="/assets/flags/no.svg" alt="" width="18" height="13"><span>Norway</span></a>
+        <a class="navcard" href="https://paycheckbrief.github.io/fi/"><img class="navflag" src="/assets/flags/fi.svg" alt="" width="18" height="13"><span>Finland</span></a>
+        <a class="navcard" href="https://paycheckbrief.github.io/pt/"><img class="navflag" src="/assets/flags/pt.svg" alt="" width="18" height="13"><span>Portugal</span></a>
+        <a class="navcard" href="https://paycheckbrief.github.io/canada-paycheck-calculator/"><img class="navflag" src="/assets/flags/ca.svg" alt="" width="18" height="13"><span>Canada</span></a>
+        <a class="navcard" href="https://paycheckbrief.github.io/australia-paycheck-calculator/"><img class="navflag" src="/assets/flags/au.svg" alt="" width="18" height="13"><span>Australia</span></a>
+      </div></li>
+      <li><a class="navrow navrow-all" href="https://paycheckbrief.github.io/countries/">All countries</a></li></ul></div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page">
+  <div class="wrap">
+
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/calculators/">Calculators</a> <span>/</span> <span aria-current="page">RSU vesting</span></nav>
+  <h1>RSU vesting calculator: what the vest pays and what you actually keep</h1>
+  <div class="byline">
+      <span>By <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a></span>
+      <span>Last reviewed <time datetime="2026-12-11">11 December 2026</time></span>
+      <span>6 min read</span>
+    </div>
+  <p class="lede">Restricted stock units are taxed as pay on the day they vest, at the share price that day, whether or not you sell a single share. Your employer withholds at a flat rate that is usually lower than your real rate, and often sells some of your shares to cover it. Enter the vest and see the value, the withholding, the shares you keep and the gap you settle at filing.</p>
+
+<div class="calc" id="calc-widget">
+  <div class="calc-grid"><div><label for="r-count">Shares vesting</label><input id="r-count" type="number" inputmode="decimal" min="1" step="1" value="1000"><span class="calc-hint">The number on the vesting statement</span></div><div><label for="r-price">Share price on the vest date</label><input id="r-price" type="number" inputmode="decimal" min="0.01" step="any" value="50"><span class="calc-hint">The closing price on the day the shares vest</span></div><div><label for="r-marg">Your federal marginal rate (%)</label><input id="r-marg" type="number" inputmode="decimal" min="0" max="60" step="any" value="24"><span class="calc-hint">The rate your next dollar of pay faces, not your average rate</span></div><div><label for="r-state">State income tax rate (%)</label><input id="r-state" type="number" inputmode="decimal" min="0" max="20" step="any" value="0"><span class="calc-hint">Zero in the nine states with no wage tax</span></div><div><label for="r-ytd">Wages you have already been paid this year</label><input id="r-ytd" type="number" inputmode="decimal" min="0" step="any" value="100000"><span class="calc-hint">Before this vest, from your last pay stub</span></div><div><label for="r-status">Filing status</label><select id="r-status"><option value="single">Single</option><option value="joint">Married filing jointly</option></select></div></div>
+  <div class="calc-actions">
+    <button type="button" id="c-go" class="calc-go">Work out what the vest leaves</button>
+    <span class="calc-hint">Press the button to see the result.</span>
+  </div>
+  <p class="calc-warn" id="c-note" hidden></p>
+  <div id="c-out" hidden>
+    <div class="calc-hero"><small id="o-hero-l"></small><span class="calc-big" id="o-main">&mdash;</span></div>
+    <div class="calc-out" id="o-rows" style="margin-top:12px"></div>
+    <div id="o-table"></div>
+  </div>
+  <p class="calc-note">The figures in the boxes are an example, not your grant. Replace them with your own share count, price and rates. Nothing you type is stored or sent. It is an estimate for planning, not tax advice.</p>
+</div>
+
+<script>
+
+(function(){
+  var SPEC={"fields": [{"id": "r-count", "k": "count", "label": "Shares vesting", "min": 1}, {"id": "r-price", "k": "price", "label": "Share price on the vest date", "min": 0.01}, {"id": "r-marg", "k": "marg", "label": "Your federal marginal rate (%)", "min": 0, "max": 60}, {"id": "r-state", "k": "state", "label": "State income tax rate (%)", "min": 0, "max": 20}, {"id": "r-ytd", "k": "ytd", "label": "Wages you have already been paid this year", "min": 0}], "selects": [{"id": "r-status", "k": "status", "label": "Filing status", "options": [["single", "Single"], ["joint", "Married filing jointly"]]}]};
+  function g(id){return document.getElementById(id);}
+  function money(x){var n=Math.round(x*100)/100;return (n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:(Math.abs(n)%1?2:0),maximumFractionDigits:2});}
+  function pct(x){var n=Math.round(x*100)/100;return n.toLocaleString('en-US',{maximumFractionDigits:2})+'%';}
+  function hide(){g('c-out').hidden=true;}
+
+  var WAGE_BASE=184500, SUPP_CAP=1000000;
+  function compute(v,s){
+    if(v.count<=0){return {error:'Enter the number of shares vesting.'};}
+    var value=v.count*v.price;
+    var marg=(v.marg+v.state)/100;
+    var ssBase=Math.max(0,Math.min(value, WAGE_BASE-v.ytd));
+    var ss=ssBase*0.062;
+    var med=value*0.0145;
+    var addlThresh=(s.status==='joint')?250000:200000;
+    var addl=Math.max(0,(v.ytd+value)-addlThresh)*0.009;
+    var fedBelow=Math.min(value, Math.max(0, SUPP_CAP-v.ytd))*0.22;
+    var fedAbove=Math.max(0,(v.ytd+value)-SUPP_CAP)*0.37;
+    var fed=fedBelow+fedAbove;
+    var st=value*(v.state/100);
+    var withheld=fed+st+ss+med+addl;
+    var sold=withheld>0?Math.min(v.count, Math.ceil(withheld/v.price)):0;
+    var kept=v.count-sold;
+    var keptValue=kept*v.price;
+    var cashOut=withheld-sold*v.price;
+    var taxAtMarg=value*marg;
+    var gap=taxAtMarg-withheld;
+    var hero=['Value of the vest before tax', money(value)];
+    var rows=[];
+    rows.push(['Shares vesting', v.count.toLocaleString('en-US')]);
+    rows.push(['Price on the vest date', money(v.price)]);
+    rows.push(['Value that lands on your W-2 as pay', money(value)]);
+    rows.push(['Federal withholding at 22%', money(fed)]);
+    rows.push(['State withholding at '+pct(v.state), money(st)]);
+    rows.push(['Social Security at 6.2%', money(ss)]);
+    rows.push(['Medicare at 1.45%'+(addl>0?' plus 0.9% above the threshold':''), money(med+addl)]);
+    rows.push(['Total withheld', money(withheld)]);
+    rows.push(['Shares sold to cover the withholding', sold.toLocaleString('en-US')]);
+    rows.push(['Shares you keep', kept.toLocaleString('en-US')]);
+    rows.push(['Worth at the vest price', money(keptValue)]);
+    if(cashOut>0.005){rows.push(['Extra cash you have to add', money(cashOut)]);}
+    rows.push(['Tax your marginal rate says you owe', money(taxAtMarg)]);
+    rows.push([gap>=0?'Shortfall to plan for at filing':'Refund of over-withholding', money(Math.abs(gap))]);
+    var tr=[], mult=[0.5,0.75,1,1.25,1.5];
+    mult.forEach(function(m){
+      var p=v.price*m, val=kept*p, after=val-(gap>0?gap:0);
+      tr.push([money(p), money(val), money(after)]);
+    });
+    var table={title:'What the shares you keep are worth if the price moves',head:['Share price','Value of your shares','After the tax gap'],rows:tr};
+    var note=[];
+    note.push('Two different rates are at work here. The employer withholds at the flat 22% supplemental rate, which is a withholding rule, not your tax. The tax is your marginal rate on the whole value of the vest, plus FICA. When your marginal rate is above 22%, the difference is due at filing, and the boxes above show how much.');
+    note.push('FICA is withheld on RSUs at vest, unlike incentive stock options. Social Security stops at the '+money(WAGE_BASE)+' wage base for 2026, which is why the wages you have already been paid change the answer.');
+    note.push('Sell-to-cover sells shares to pay the withholding, so the share count you keep is always lower than the share count that vested. Some plans withhold by taking cash from your pay instead, and some let you choose.');
+    return {hero:hero,rows:rows,table:table,note:note};
+  }
+
+  g('c-go').addEventListener('click',function(){
+    var v={},s={},missing=[],bad=[],range=[];
+    SPEC.fields.forEach(function(f){
+      var raw=g(f.id).value.trim(), x=parseFloat(raw);
+      if(raw===''){missing.push(f.label);bad.push(f.id);return;}
+      if(!isFinite(x)||(f.min!==undefined&&x<f.min)||(f.max!==undefined&&x>f.max)){bad.push(f.id);range.push(f.label);}
+      v[f.k]=x;
+    });
+    SPEC.selects.forEach(function(f){s[f.k]=g(f.id).value;});
+    var warn=g('c-note');
+    if(bad.length){
+      bad.forEach(function(i){g(i).classList.add('pb-invalid');});
+      warn.textContent=(missing.length?'Fill in: '+missing.join(', ')+'. ':'')+(range.length?'Check the range for: '+range.join(', ')+'.':'');
+      warn.hidden=false; hide(); return;
+    }
+    var r=compute(v,s);
+    if(r.error){warn.textContent=r.error;warn.hidden=false;hide();return;}
+    warn.hidden=true;
+    g('o-hero-l').textContent=r.hero[0]; g('o-main').textContent=r.hero[1];
+    var rows=r.rows.map(function(x){return '<div class="calc-row"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>';});
+    if(r.note&&r.note.length){rows=rows.concat(r.note.map(function(t){return '<p class="calc-hint">'+t+'</p>';}));}
+    g('o-rows').innerHTML=rows.join('');
+    var t=g('o-table');
+    if(r.table){t.innerHTML='<h3 style="margin-top:20px">'+r.table.title+'</h3><div class="calc-out single-col"><table class="calc-table statetable"><thead><tr>'+r.table.head.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr></thead><tbody>'+r.table.rows.map(function(row){return '<tr>'+row.map(function(c,i){return '<td data-label="'+r.table.head[i]+'">'+c+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>';}else{t.innerHTML='';}
+    g('c-out').hidden=false;
+  });
+  SPEC.fields.concat(SPEC.selects).forEach(function(f){var e=g(f.id);e.addEventListener('input',hide);e.addEventListener('change',hide);});
+})();
+
+</script>
+
+  <h2>What actually happens on the vest date</h2>
+  <p>On the vest date the shares become yours, and the value of that vest becomes wages. The rule is in 26 CFR 1.83-1: property transferred for services is included in your gross income in the year it becomes substantially vested, at its fair market value on that date. There is no choice about it and no election to defer it, because an RSU is not stock until it vests.</p>
+  <p>From that moment the shares are ordinary shares with a cost basis equal to the vest price. If you sell later for more, the difference is a capital gain, long term if you have held the shares over a year from the vest. If you sell for less, it is a capital loss, and the tax already paid at vest does not come back.</p>
+
+  <h2>Why the number of shares goes down</h2>
+  <p>Most plans use sell-to-cover: the broker sells enough shares to pay the withholding and sends the rest to you. That is why a 1,000-share vest can leave you with 700. Nothing was lost; the shares were sold to pay tax you owed anyway. The boxes above show the sale and the share count that remains.</p>
+  <p>Some plans take the withholding out of your next paycheck instead, which keeps the share count whole but takes the cash from your pay. Some let you choose. Either way the withholding is the same money.</p>
+
+  <h2>22% is a withholding rate, not your tax</h2>
+  <p>RSU income is supplemental wages. Under IRS Publication 15 an employer withholds 22% on supplemental wages, and 37% on the part of supplemental wages above $1 million in a year. The tax you actually owe is your marginal rate on that income, plus Social Security and Medicare.</p>
+  <p>If you are in the 24% bracket, 2 points of every vested dollar were never withheld and arrive as a bill in April. In the 32% bracket it is 10 points, and on a $50,000 vest that is $5,000. In the 12% bracket the employer over-withheld and you get it back. The calculator shows the gap for the rate you enter.</p>
+  <p>FICA is different from an incentive stock option: RSUs are wages for Social Security and Medicare from the moment they vest, at 6.2% up to the wage base and 1.45% above it, plus the additional 0.9% Medicare tax on wages over $200,000 single or $250,000 joint. That is why the wages you have already been paid this year change the answer.</p>
+
+  <h2>A worked example</h2>
+  <p>1,000 shares vest at $50, so $50,000 of wages. Already paid this year: $100,000. Federal marginal rate 24%, no state tax, single.</p>
+  <p>Withholding: 22% federal, $11,000. Social Security 6.2% on the full $50,000, because the wage base is not reached, $3,100. Medicare 1.45%, $725. Total withheld $14,825, which is 296.5 shares sold to cover at $50, leaving 703 shares worth $35,175.</p>
+  <p>The tax your rate says you owe is 24% of $50,000 plus FICA, $15,825, so $1,000 is short at filing. Raise the marginal rate to 32% and the shortfall becomes $5,000 on the same vest. That is the whole point of the page: the flat rate is not your rate.</p>
+
+  <h2>Rules worth knowing before you plan around a vest</h2>
+  <p><strong>No 83(b) election.</strong> A section 83(b) election lets the recipient of restricted stock be taxed early on the value at grant. It does not apply to RSUs, because there is no property to elect on until the shares are issued. Anyone offering you an 83(b) on an RSU is describing something else.</p>
+  <p><strong>The vest price is your basis.</strong> Keep the statement. If the price falls after vest and you sell lower, you have a capital loss, and it can offset other gains, but only if you can show the basis.</p>
+  <p><strong>Holding after vest is an investment decision.</strong> The tax is already paid. Whether to keep the shares is now a question about one company's stock, not about tax.</p>
+  <p><strong>State rules differ.</strong> Some states use the 22% federal rate as their supplemental rate, some use a flat state rate, and a few require the aggregate method. The state box takes the rate that applies to you.</p>
+  <p><strong>The $1 million rule.</strong> Once supplemental wages to one employee pass $1 million in a year, the rate on the excess is 37%. If a large vest crosses that line, the calculator applies it.</p>
+
+  <h2>Questions people ask</h2>
+  <p><strong>Do I pay tax if I do not sell?</strong> Yes. The vest is wages on the vest date, sold or not.</p>
+  <p><strong>Why did I get fewer shares than vested?</strong> Sell-to-cover. The missing shares paid the withholding.</p>
+  <p><strong>Is the whole vest taxed at 22%?</strong> It is withheld at 22%. It is taxed at your marginal rate, plus FICA, and the difference lands at filing.</p>
+  <p><strong>What if the share price drops before I sell?</strong> You still owe tax on the vest-date value, and the fall becomes a capital loss. That is the risk in holding.</p>
+  <p><strong>Do RSUs count towards the Social Security wage base?</strong> Yes, as wages, which is why a vest late in the year can carry less Social Security than one in January.</p>
+  <p><strong>How is this different from stock options?</strong> An option is a right to buy at a strike, taxed on the gain when exercised. An RSU is shares given to you, taxed on their full value at vest. <a href="https://paycheckbrief.github.io/calculators/stock-options-calculator/">The stock options calculator</a> covers the option side.</p>
+
+  <h2>Where to go next</h2>
+  <p><a href="https://paycheckbrief.github.io/calculators/stock-options-calculator/">Stock options</a> for ISOs, NSOs and the AMT question. <a href="https://paycheckbrief.github.io/calculators/capital-gains-tax-calculator/">Capital gains tax</a> for the rate on the shares once you sell. <a href="https://paycheckbrief.github.io/paycheck-calculator/">Take-home pay</a> for what the extra W-2 income does to the rest of your withholding.</p>
+
+  <section id="sources" class="page">
+  <div class="wrap">
+    <h2>Sources and method</h2>
+    <ul>
+      <li><a href="https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/subject-group-ECFR6f8b3a2a1e0d0f4/section-1.83-1" rel="nofollow" target="_blank">26 CFR 1.83-1, Property transferred in connection with the performance of services</a>: the value of property transferred for services is included in gross income in the year it becomes substantially vested, at fair market value. Read 11 December 2026.</li>
+      <li><a href="https://www.irs.gov/publications/p15" rel="nofollow" target="_blank">IRS Publication 15 (Circular E)</a>: supplemental wages are withheld at 22%, and at 37% on the part of supplemental wages above $1 million in a year; Social Security at 6.2% and Medicare at 1.45%; the additional 0.9% Medicare tax above the threshold. Read 11 December 2026.</li>
+      <li><a href="https://www.ssa.gov/oact/COLA/cbb.html" rel="nofollow" target="_blank">Social Security Administration, contribution and benefit base</a>: $184,500 for 2026, where the 6.2% stops. Read 11 December 2026.</li>
+    </ul>
+    <p>The calculation is the vest value times the share price, withholding at the flat 22% and the state rate you enter, Social Security up to the remaining wage base, Medicare at 1.45% plus the 0.9% above the threshold, and the shares sold to cover the total. The tax at your marginal rate is the value times the federal and state rates you enter. Nothing on this page quotes a share price or a forecast, because neither is knowable.</p>
+    <p class="reviewed">Last reviewed 11 December 2026. This is an estimate for planning and not tax advice. Your plan documents and a tax adviser who can see your whole return are the authority on your own vest.</p>
+  </div>
+  </section>
+  </div>
+</section>
+<!-- countrylink:start --><p class="onward-next countryback">Country: <a href="https://paycheckbrief.github.io/us"><img class="flag" src="/assets/flags/us.svg" alt="" width="18" height="13" loading="lazy"> United States</a></p>
+<!-- onward:start -->
+<section class="related-onward"><h2>More retirement & benefits calculators</h2><div class="onward-list"><a href="https://paycheckbrief.github.io/401k-calculator/"><strong>401(k) balance at retirement</strong><span>Work out what a 401(k) is worth at retirement. 2026 contribution limits, employer match, growth and the balanc</span></a><a href="https://paycheckbrief.github.io/retirement-calculator/"><strong>Retirement</strong><span>Work out the balance you retire with, the income it can pay each month, and whether it lasts to the age you pl</span></a><a href="https://paycheckbrief.github.io/calculators/ira-calculator/"><strong>IRA contribution calculator</strong><span>Work out how much of a traditional IRA contribution you can deduct for 2026 or 2027, using your income, filing</span></a><a href="https://paycheckbrief.github.io/calculators/hsa-calculator/"><strong>HSA Calculator</strong><span>The 2026 HSA contribution limits with the catch-up, the income tax and FICA you save, and what the balance bec</span></a><a href="https://paycheckbrief.github.io/calculators/annuity-calculator/"><strong>Annuity</strong><span>See what regular contributions grow to by the time payouts start, then the monthly income that balance support</span></a><a href="https://paycheckbrief.github.io/calculators/health-plan-comparison-calculator/"><strong>Health plan comparison calculator</strong><span>Compare two health plans over a year: premiums, deductible, coinsurance, out-of-pocket maximum and employer HS</span></a></div><p class="onward-next">Next: <a href="https://paycheckbrief.github.io/calculators/retirement-benefits/"><svg class="navsec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21c4 0 6-2.4 6-5.5 0-3.6-3.6-5-6-9.5-2.4 4.5-6 5.9-6 9.5C6 18.6 8 21 12 21z"/></svg>all 17 retirement & benefits calculators</a>, with the rules each one runs on.</p></section>
+<!-- onward:end -->
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+        <p>Money systems that fit how you actually get paid. Practical guides for people paid weekly, every two weeks, or twice a month.</p>
+      </div>
+      <div>
+        <h3>Sections</h3>
+        <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+        <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+        <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+        <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+        <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+        <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+        <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+        <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      </div>
+      <div>
+        <h3>The site</h3>
+        <a href="https://paycheckbrief.github.io/calculators/">Calculators</a>
+        <a href="https://paycheckbrief.github.io/calculators/all/"><svg class="navsec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 15h4"/></svg>All calculators</a>
+        <a href="https://paycheckbrief.github.io/about/">About</a>
+        <a href="https://paycheckbrief.github.io/how-we-make-money/">How we make money</a>
+        <a href="https://paycheckbrief.github.io/editorial-policy/">Editorial policy</a>
+        <a href="https://paycheckbrief.github.io/privacy/">Privacy</a>
+        <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 Paycheck Brief</span>
+      <span>General information, not financial advice.</span>
+    </div>
+  </div>
+</footer>
+
+<style>.pb-invalid{border-color:var(--err) !important;box-shadow:0 0 0 3px rgba(179,38,30,.16) !important;outline:none !important}</style>
+<script>
+(function(){
+  function clearEl(el){ el.classList.remove('pb-invalid'); el.removeAttribute('aria-invalid'); }
+  function labelOf(el){
+    var l=el.id?document.querySelector('label[for="'+el.id+'"]'):null;
+    return ((l&&l.textContent)||el.getAttribute('aria-label')||'').toLowerCase();
+  }
+  document.addEventListener('input',function(e){ var el=e.target; if(el&&el.classList&&el.classList.contains('pb-invalid')&&String(el.value).trim()!=='') clearEl(el); },true);
+  document.addEventListener('change',function(e){ var el=e.target; if(el&&el.classList&&el.classList.contains('pb-invalid')&&String(el.value).trim()!=='') clearEl(el); },true);
+  window.addEventListener('click',function(e){
+    var t=e.target; if(!t||!t.closest) return;
+    var b=t.closest('#c-go,#calc-go'); if(!b) return;
+    var box=b.closest('.calc, .calcin, form')||document;
+    var nums=Array.prototype.slice.call(box.querySelectorAll('input[type=number]'));
+    function visible(el){ return !!(el.offsetWidth||el.offsetHeight||el.getClientRects().length); }
+    var payRe=/(rate|pay|wage|salary|amount|amt|balance|target|goal|gross|price|income)/i;
+    var pay=null;
+    for(var i=0;i<nums.length;i++){ if(payRe.test(nums[i].id+' '+labelOf(nums[i]))){ pay=nums[i]; break; } }
+    if(!pay) pay=nums[0]||null;
+    var bad=[];
+    if(pay && visible(pay)){ var pv=parseFloat(pay.value); if(!(pv>0)) bad.push(pay); }
+    if(bad.length){
+      e.preventDefault(); e.stopImmediatePropagation();
+      bad.forEach(function(el){ el.classList.add('pb-invalid'); el.setAttribute('aria-invalid','true'); });
+      var o=document.getElementById('c-out'); if(o){o.hidden=true; Array.prototype.forEach.call(o.querySelectorAll('.calc-row b'),function(x){x.textContent='\u2014';}); var _hb=o.querySelector('.calc-big'); if(_hb) _hb.textContent='\u2014';}
+      var n=document.getElementById('c-note');
+      if(!n){n=document.createElement('p');n.id='c-note';n.className='calc-warn';(b.closest('.calc')||document.body).appendChild(n);}
+      n.hidden=false; n.textContent='Fill the highlighted field'+(bad.length>1?'s':'')+', then press the button to see the result.';
+      if(bad[0].focus) bad[0].focus();
+    }
+  },true);
+})();
+</script>
+<script>/*hideHintAfterRun*/
+(function(){window.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var b=t.closest('#c-go,#calc-go');if(!b)return;
+setTimeout(function(){var o=document.getElementById('c-out')||document.getElementById('calc-out');if(o&&!o.hidden){var p=b.parentNode;if(p){Array.prototype.forEach.call(p.querySelectorAll('.calc-hint'),function(h){h.style.display='none';});}}},60);},true);})();
+</script>
+<script>(function(){
+  function paint(t){
+    document.documentElement.setAttribute('data-theme',t);
+    var b=document.getElementById('themebtn');
+    if(b){b.setAttribute('aria-pressed',t==='dark'?'true':'false');
+      b.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');
+      b.setAttribute('title',t==='dark'?'Light mode':'Dark mode');}
+  }
+  function init(){
+    var b=document.getElementById('themebtn');
+    if(!b) return;
+    paint(document.documentElement.getAttribute('data-theme')||'light');
+    b.addEventListener('click',function(){
+      var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+      try{localStorage.setItem('pb-theme',next);}catch(e){}
+      paint(next);
+    });
+  }
+  if(document.readyState!=='loading') init(); else document.addEventListener('DOMContentLoaded',init);
+})();</script>
+<script>/*pb-zero-note*/
+(function(){
+  var MSG='Enter a number greater than zero.';
+  function outEl(){return document.getElementById('c-out')||document.getElementById('calc-out')||document.getElementById('out');}
+  function blank(o){
+    if(!o) return false;
+    if(o.hidden) return true;
+    var t=(o.innerText||'');
+    if(!t.replace(/\s+/g,'')) return true;
+    var d=(t.match(/\u2014/g)||[]).length;
+    return d>=3;
+  }
+  function badField(){
+    var ins=document.querySelectorAll('.calc input[type=number]');
+    for(var i=0;i<ins.length;i++){
+      var el=ins[i];
+      if(el.offsetParent===null) continue;
+      var v=String(el.value).trim();
+      if(v==='') return true;
+      var n=parseFloat(v);
+      if(!isFinite(n)||n<0) return true;
+    }
+    return false;
+  }
+  function zeroField(){
+    var ins=document.querySelectorAll('.calc input[type=number]');
+    for(var i=0;i<ins.length;i++){
+      var el=ins[i];
+      if(el.offsetParent===null) continue;
+      if(parseFloat(String(el.value).trim())===0) return true;
+    }
+    return false;
+  }
+  function otherMsg(){
+    var els=document.querySelectorAll('#c-note,.calc-error,.calc-warn,.calc-err');
+    for(var i=0;i<els.length;i++){
+      var e=els[i];
+      if(e.id==='pb-zero') continue;
+      if(e.hidden) continue;
+      if(!(e.offsetParent||e.getClientRects().length)) continue;
+      if((e.innerText||'').trim()) return true;
+    }
+    return false;
+  }
+  function note(){
+    var o=outEl();
+    if(!o||!o.parentNode) return null;
+    var n=document.getElementById('pb-zero');
+    if(!n){
+      n=document.createElement('p');
+      n.id='pb-zero'; n.className='calc-warn'; n.setAttribute('role','alert'); n.hidden=true;
+      o.parentNode.insertBefore(n,o);
+    }
+    return n;
+  }
+  function check(){
+    var o=outEl(), n=note();
+    if(!o||!n) return;
+    if(!blank(o)||otherMsg()){ n.hidden=true; return; }
+    if(badField()||zeroField()){ n.textContent=MSG; n.hidden=false; }
+    else { n.hidden=true; }
+  }
+  function later(){ setTimeout(check,0); }
+  document.addEventListener('input',later,true);
+  document.addEventListener('change',later,true);
+  document.addEventListener('click',function(e){
+    var t=e.target; if(!t||!t.closest) return;
+    if(t.closest('.calc-go')||t.closest('button[type=submit]')) later();
+  },true);
+  if(document.readyState==='complete'){ setTimeout(check,300); }
+  else { window.addEventListener('load',function(){ setTimeout(check,300); }); }
+})();
+</script>
+<script>/*pb-max-guard*/
+(function(){
+  var MSG='That figure is far above any real amount. Enter a number under 100,000,000.';
+  function show(calc){
+    var w=calc.querySelector('#c-note,.calc-error,.calc-warn,.calc-err,.calc-state-warn');
+    if(!w){w=document.createElement('p');w.className='calc-warn';
+      var b=calc.querySelector('.calc-go');
+      if(b&&b.parentNode){b.parentNode.insertBefore(w,b.nextSibling);}else{calc.appendChild(w);}}
+    w.textContent=MSG;w.hidden=false;
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t||!t.closest)return;
+    var b=t.closest('#c-go,#calc-go,.calc-go');
+    if(!b)return;
+    var calc=b.closest('.calc');
+    if(!calc)return;
+    var bad=null;
+    [].slice.call(calc.querySelectorAll('input[type=number]')).forEach(function(el){
+      if(el.offsetParent===null)return;
+      var v=parseFloat(el.value);
+      if(!isFinite(v))return;
+      if(Math.abs(v)>100000000){bad=el;}
+    });
+    if(bad){
+      e.preventDefault();e.stopImmediatePropagation();
+      bad.classList.add('pb-invalid');bad.setAttribute('aria-invalid','true');
+      show(calc);
+    }
+  },true);
+})();</script>
+
+<!-- nav-overlay --><script>(function(){
+  var t=document.getElementById('navtoggle'); if(!t) return;
+  function sync(){
+    document.body.classList.toggle('nav-open',t.checked);
+    if(t.checked){ window.scrollTo(0,0); }
+  }
+  t.addEventListener('change',sync); sync();
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&t.checked){t.checked=false;sync();} });
+  document.addEventListener('click',function(e){
+    if(!t.checked) return;
+    var nav=document.querySelector('.nav'); var btn=document.querySelector('.navbtn');
+    if(nav&&nav.contains(e.target)) return;
+    if(btn&&btn.contains(e.target)) return;
+    t.checked=false; sync();
+  },true);
+})();</script>
+  <script src="/assets/header-search.js?v=080c933f" defer></script>
+  <script src="/assets/nav-toggle.js?v=9b8edc2b" defer></script>
+  <script src="/assets/num-input.js?v=3e2e240e" defer></script>
+</body>
+</html>
