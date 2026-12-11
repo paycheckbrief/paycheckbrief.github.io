@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 242,
+ "total": 243,
  "groups": [
   {
    "id": "salary",
@@ -1486,7 +1486,7 @@
    "id": "loans",
    "name": "Loans & mortgage",
    "path": "calculators/loans-mortgage/",
-   "count": 30,
+   "count": 31,
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/calculators/mortgage-calculator/",
@@ -1570,14 +1570,6 @@
      ]
     },
     {
-     "url": "https://paycheckbrief.github.io/calculators/cash-advance-calculator/",
-     "title": "Cash advance calculator",
-     "desc": "Work out what a credit card cash advance really costs: the fee, the ATM charge, the interest from day one, and the annual rate that adds up to.",
-     "topics": [
-      "loans"
-     ]
-    },
-    {
      "url": "https://paycheckbrief.github.io/calculators/credit-card-payoff-calculator/",
      "title": "Credit card payoff",
      "desc": "See how long a balance takes to clear at a fixed monthly payment, and how much of what you pay is interest rather than the balance.",
@@ -1613,6 +1605,22 @@
      "url": "https://paycheckbrief.github.io/calculators/car-lease-calculator/",
      "title": "Car lease calculator",
      "desc": "Work out a car lease payment from the price, residual, money factor and tax, then the total the lease costs over the term, the excess mileage bill and what negotiating the price is worth.",
+     "topics": [
+      "loans"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/calculators/cash-advance-calculator/",
+     "title": "Cash advance calculator",
+     "desc": "Work out what a credit card cash advance really costs: the fee, the ATM charge, the interest from day one, and the annual rate that adds up to.",
+     "topics": [
+      "loans"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/calculators/zero-apr-promo-calculator/",
+     "title": "0% promo calculator",
+     "desc": "Work out whether a 0% APR offer clears before it ends at the payment you can make, and what the go-to rate costs on whatever is left.",
      "topics": [
       "loans"
      ]
