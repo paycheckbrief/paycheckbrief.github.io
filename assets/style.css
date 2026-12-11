@@ -708,6 +708,10 @@ input[type=checkbox],input[type=radio],progress{accent-color:var(--green)}
 .wrap .wrap{padding-left:0;padding-right:0}
 /* group hub card grids */
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 6px}
+/* hub pages: the card grid uses the wrap width, the prose keeps its measure */
+.page .body:has(> .cards){max-width:100%}
+.page .body:has(> .cards)>p,.page .body:has(> .cards)>h2,.page .body:has(> .cards)>h3,.page .body:has(> .cards)>ul,.page .body:has(> .cards)>ol{max-width:70ch}
+@media (min-width:1400px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .cards .card{border-radius:12px}
 .cards .card h3{margin-top:0}
 @media (max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
