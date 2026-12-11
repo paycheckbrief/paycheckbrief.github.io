@@ -514,19 +514,19 @@
   <p class="calc-note">Die Betr&auml;ge stehen so auf der Seite des Finanzministeriums. Sie sind dort ohne Jahresangabe abgedruckt, und nichts Offizielles sagt, dass sie sich 2026 ge&auml;ndert haben; deshalb stehen sie hier als die ver&ouml;ffentlichten Betr&auml;ge und nicht als &bdquo;die Werte 2026&ldquo;.</p>
 
   <h2>Der Pendlereuro: die &Auml;nderung, die 2026 wirklich Geld bringt</h2>
-  <p>Der Pendlereuro ist kein Pauschale, sondern ein Absetzbetrag: {euro(P["pendlereuro"]["per_km_year"])} je Kilometer der einfachen Entfernung, und er senkt die Steuer direkt statt nur die Bemessungsgrundlage. Bis 2025 waren es {euro(P["pendlereuro"]["previous_year"])}, seit 2026 sind es {euro(P["pendlereuro"]["per_km_year"])}. Bei 30&nbsp;km sind das {euro(EX30["pendler"]["pendlereuro"])} im Jahr, bei 45&nbsp;km {euro(EX45["pendler"]["pendlereuro"])}.</p>
-  <p>Das ist der Punkt, an dem die meisten Rechner im Netz veraltet sind: Sie zeigen die Pauschale richtig und den Pendlereuro mit zwei Euro. Der Unterschied ist bei 30&nbsp;km genau {euro(D(EX30["pendler"]["pendlereuro"]) - D(EX30["pendler"]["km"]) * 2)} im Jahr, und den merkt man erst, wenn die Abrechnung kommt.</p>
+  <p>Der Pendlereuro ist kein Pauschale, sondern ein Absetzbetrag: 6,00&nbsp;&euro; je Kilometer der einfachen Entfernung, und er senkt die Steuer direkt statt nur die Bemessungsgrundlage. Bis 2025 waren es 2,00&nbsp;&euro;, seit 2026 sind es 6,00&nbsp;&euro;. Bei 30&nbsp;km sind das 180,00&nbsp;&euro; im Jahr, bei 45&nbsp;km 270,00&nbsp;&euro;.</p>
+  <p>Das ist der Punkt, an dem die meisten Rechner im Netz veraltet sind: Sie zeigen die Pauschale richtig und den Pendlereuro mit zwei Euro. Der Unterschied ist bei 30&nbsp;km genau 120,00&nbsp;&euro; im Jahr, und den merkt man erst, wenn die Abrechnung kommt.</p>
   <p>Der Pendlereuro h&auml;ngt an der Pauschale: Wer keine Pauschale bekommt, bekommt auch keinen Pendlereuro. Diese Bedingung steht in der amtlichen Kurzfassung nicht ausdr&uuml;cklich, sie folgt aber aus dem Aufbau der Norm; die Seite sagt es deshalb als Bedingung und nicht als Geschenk.</p>
 
   <h2>Die Tage-Regel: elf, acht, vier</h2>
-  <p>Die Pauschale steht nicht jedem zu, der weit f&auml;hrt. Sie steht dem zu, der regelm&auml;&szlig;ig f&auml;hrt: bei mindestens {P["days"]["full"]} Arbeitstagen im Monat voll, bei {P["days"]["two_thirds"]} bis {P["days"]["full"] - 1} Tagen zu zwei Dritteln, bei {P["days"]["one_third"]} bis {P["days"]["two_thirds"] - 1} Tagen zu einem Drittel. Wer weniger als vier Tage im Monat zur Arbeit f&auml;hrt, bekommt nichts.</p>
+  <p>Die Pauschale steht nicht jedem zu, der weit f&auml;hrt. Sie steht dem zu, der regelm&auml;&szlig;ig f&auml;hrt: bei mindestens 11 Arbeitstagen im Monat voll, bei 8 bis 10 Tagen zu zwei Dritteln, bei 4 bis 7 Tagen zu einem Drittel. Wer weniger als vier Tage im Monat zur Arbeit f&auml;hrt, bekommt nichts.</p>
   <p>Und ein Ausschluss, der oft &uuml;bersehen wird: Steht ein Firmenwagen zur Verf&uuml;gung, den Sie f&uuml;r den Arbeitsweg nutzen k&ouml;nnen, entf&auml;llt die Pauschale. Das gilt auch dann, wenn Sie ihn freiwillig stehen lassen.</p>
   <p>Verbindlich ist nicht diese Seite und nicht der Steuerberater, sondern der <strong>Pendlerrechner des Finanzministeriums</strong>. Er fragt die Zumutbarkeit, die Fahrzeiten und die Tage ab und gibt den Betrag aus, den das Finanzamt anerkennt. F&uuml;r den Lohnsteuerabzug melden Sie das Ergebnis dem Arbeitgeber; in der Arbeitnehmerveranlagung setzt das Finanzamt es durch.</p>
 
-  <h2>Ein Beispiel: 30 Kilometer, {de(3000, 0)} Euro brutto</h2>
-  <p>Bei &ouml;ffentlichen Verkehrsmitteln, die zumutbar sind, und 20 Arbeitstagen im Monat steht die kleine Pauschale zu: {euro(EX30["pendler"]["pauschale_month"])} im Monat, {euro(EX30["pendler"]["pauschale_year"])} im Jahr. Dazu kommt der Pendlereuro von {euro(EX30["pendler"]["pendlereuro"])}.</p>
-  <p>Die Pauschale senkt das zu versteuernde Einkommen um {euro(EX30["pendler"]["pauschale_year"])}. In dieser Gehaltsklasse liegt der Grenzsteuersatz bei {rate(MARGINAL, 0)}, also spart das {euro(D(EX30["pendler"]["pauschale_year"]) * D(MARGINAL))} Steuer. Mit dem Pendlereuro sind das zusammen {euro(GAIN30)} im Jahr, also {euro(cents(D(GAIN30) / 12))} im Monat.</p>
-  <p>Bei 45&nbsp;km sind es {euro(EX45["pendler"]["pauschale_month"])} im Monat und {euro(GAIN45)} Ersparnis im Jahr. Und bei 10&nbsp;km, wo die kleine Pauschale nicht greift, die gro&szlig;e aber schon: {euro(EX10G["pendler"]["pauschale_month"])} im Monat, {euro(EX10G["pendler"]["pendlereuro"])} Pendlereuro und {euro(GAIN10G)} im Jahr.</p>
+  <h2>Ein Beispiel: 30 Kilometer, 3.000 Euro brutto</h2>
+  <p>Bei &ouml;ffentlichen Verkehrsmitteln, die zumutbar sind, und 20 Arbeitstagen im Monat steht die kleine Pauschale zu: 58,00&nbsp;&euro; im Monat, 696,00&nbsp;&euro; im Jahr. Dazu kommt der Pendlereuro von 180,00&nbsp;&euro;.</p>
+  <p>Die Pauschale senkt das zu versteuernde Einkommen um 696,00&nbsp;&euro;. In dieser Gehaltsklasse liegt der Grenzsteuersatz bei 30&nbsp;%, also spart das 208,80&nbsp;&euro; Steuer. Mit dem Pendlereuro sind das zusammen 388,80&nbsp;&euro; im Jahr, also 32,40&nbsp;&euro; im Monat.</p>
+  <p>Bei 45&nbsp;km sind es 113,00&nbsp;&euro; im Monat und 676,80&nbsp;&euro; Ersparnis im Jahr. Und bei 10&nbsp;km, wo die kleine Pauschale nicht greift, die gro&szlig;e aber schon: 31,00&nbsp;&euro; im Monat, 60,00&nbsp;&euro; Pendlereuro und 171,60&nbsp;&euro; im Jahr.</p>
 
   <h2>Was die Pauschale nicht ist</h2>
   <p>Sie ist kein Zuschuss vom Arbeitgeber und kein Geld, das zus&auml;tzlich &uuml;berwiesen wird. Sie ist ein Betrag, der vom steuerpflichtigen Einkommen abgezogen wird, und deshalb ist die Ersparnis kleiner als die Pauschale selbst: Sie entspricht dem Grenzsteuersatz, nicht dem Betrag. Bei einem Spitzensteuersatz von 48&nbsp;Prozent bringt dieselbe Pauschale mehr als bei 30&nbsp;Prozent, und wer wenig verdient, spart wenig.</p>
@@ -534,13 +534,13 @@
 
   <h2>F&uuml;nf h&auml;ufige Fehler</h2>
   <p><strong>1. Die Pauschale als Zuschuss lesen.</strong> Sie senkt die Bemessungsgrundlage; die Ersparnis ist ein Teil davon, nicht der ganze Betrag.</p>
-  <p><strong>2. Den Pendlereuro mit zwei Euro rechnen.</strong> Seit 2026 sind es {euro(P["pendlereuro"]["per_km_year"])} je Kilometer. Bei 30&nbsp;km ist der Unterschied {euro(D(EX30["pendler"]["pendlereuro"]) - D(EX30["pendler"]["km"]) * 2)} im Jahr.</p>
+  <p><strong>2. Den Pendlereuro mit zwei Euro rechnen.</strong> Seit 2026 sind es 6,00&nbsp;&euro; je Kilometer. Bei 30&nbsp;km ist der Unterschied 120,00&nbsp;&euro; im Jahr.</p>
   <p><strong>3. Die Tage-Regel &uuml;bersehen.</strong> Wer im Monat nur an sieben Tagen f&auml;hrt, bekommt ein Drittel, nicht die volle Pauschale.</p>
   <p><strong>4. Den Firmenwagen vergessen.</strong> Steht er f&uuml;r den Arbeitsweg zur Verf&uuml;gung, entf&auml;llt die Pauschale.</p>
   <p><strong>5. Die Kilometer falsch z&auml;hlen.</strong> Gez&auml;hlt wird die einfache Entfernung, nicht Hin- und R&uuml;ckweg.</p>
 
   <h2>H&auml;ufige Fragen</h2>
-  <p><strong>Wie viel bringt die Pendlerpauschale bei 30 km?</strong> {euro(EX30["pendler"]["pauschale_month"])} im Monat und {euro(EX30["pendler"]["pauschale_year"])} im Jahr, dazu {euro(EX30["pendler"]["pendlereuro"])} Pendlereuro. Bei {de(3000, 0)}&nbsp;&euro; brutto sind das {euro(GAIN30)} mehr netto im Jahr.</p>
+  <p><strong>Wie viel bringt die Pendlerpauschale bei 30 km?</strong> 58,00&nbsp;&euro; im Monat und 696,00&nbsp;&euro; im Jahr, dazu 180,00&nbsp;&euro; Pendlereuro. Bei 3.000&nbsp;&euro; brutto sind das 388,80&nbsp;&euro; mehr netto im Jahr.</p>
   <p><strong>Ab wie vielen Kilometern gibt es eine Pauschale?</strong> Die gro&szlig;e ab 2&nbsp;km, die kleine ab 20&nbsp;km.</p>
   <p><strong>Was ist der Unterschied zwischen Pauschale und Pendlereuro?</strong> Die Pauschale senkt das zu versteuernde Einkommen, der Pendlereuro wird direkt von der Steuer abgezogen. Die Pauschale wirkt deshalb nur mit dem Grenzsteuersatz, der Pendlereuro voll.</p>
   <p><strong>Bekomme ich beides?</strong> Ja, wenn eine Pauschale zusteht. Ohne Pauschale gibt es keinen Pendlereuro.</p>
@@ -560,10 +560,6 @@
   </section>
   </div>
 </section>
-<!-- countrylink:start --><p class="onward-next countryback">Country: <a href="https://paycheckbrief.github.io/at"><img class="flag" src="/assets/flags/at.svg" alt="" width="18" height="13" loading="lazy"> Austria</a></p>
-<!-- onward:start -->
-<section class="related-onward"><h2>More taxes calculators</h2><div class="onward-list"><a href="https://paycheckbrief.github.io/income-tax-calculator/"><strong>Federal income tax calculator (US)</strong><span>Work out federal income tax on a salary for 2026: taxable income, the bracket you land in, the child tax credi</span></a><a href="https://paycheckbrief.github.io/w4-withholding-calculator/"><strong>W-4 withholding calculator</strong><span>Enter the pay, the filing status and the four W-4 steps to see the federal income tax your employer withholds </span></a><a href="https://paycheckbrief.github.io/self-employment-tax-calculator/"><strong>Self-employment tax calculator (1099)</strong><span>Work out self-employment tax on 1099 income for 2026: the 92.35% base, the Social Security cap, the half you d</span></a><a href="https://paycheckbrief.github.io/calculators/bonus-tax-calculator/"><strong>Bonus tax calculator</strong><span>A bonus is withheld at a flat 22%, but the real tax is your marginal rate. See the gap between what your emplo</span></a><a href="https://paycheckbrief.github.io/us/states/california/"><strong>California Income Tax Calculator 2026: Brackets, Standard</strong><span>Work out California income tax on your wages with the official 2026 FTB rate schedules, the 2026 standard dedu</span></a><a href="https://paycheckbrief.github.io/us/states/pennsylvania/"><strong>Pennsylvania Income Tax Calculator 2026: 3.07% State Plus Local</strong><span>Pennsylvania charges a flat 3.07% with no standard deduction, and most residents also pay a local earned incom</span></a></div><p class="onward-next">Next: <a href="https://paycheckbrief.github.io/calculators/taxes/">all 70 taxes calculators</a>, with the rules each one runs on.</p></section>
-<!-- onward:end -->
 </main>
 
 <footer class="footer">

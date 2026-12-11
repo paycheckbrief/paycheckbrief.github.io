@@ -11,6 +11,7 @@ is an assumption recorded in params-2026.json.
 """
 import io
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -273,13 +274,30 @@ HEAD = """<!doctype html>
 """
 
 
+
+def fill(text):
+    """BODY is a plain string, so the numbers inside it are written as expressions
+    like {euro(GAIN30)}. This evaluates them, leaving the template tokens for the
+    substitutions that follow."""
+    def rep(m):
+        expr = m.group(1)
+        if expr in ("CALC", "ENGINE", "UI", "KLEIN_ROWS", "GROSS_ROWS", "updated"):
+            return m.group(0)
+        try:
+            return str(eval(expr, globals()))
+        except Exception:
+            return m.group(0)
+    return re.sub(r"\{([^{}]+)\}", rep, text)
+
+
 def main():
     path = os.path.join(ROOT, PAGE)
     tpl = io.open(os.path.join(ROOT, "at/nettolohn-rechner/index.html"), encoding="utf-8").read()
     header = tpl[tpl.index('<a class="skip"'):tpl.index('<main id="main">')]
     footer = tpl[tpl.index('<footer class="footer">'):]
 
-    body = (BODY.replace("{CALC}", CALC).replace("{ENGINE}", ENGINE_JS)
+    body = fill(BODY)
+    body = (body.replace("{CALC}", CALC).replace("{ENGINE}", ENGINE_JS)
                 .replace("{UI}", UI_JS).replace("{KLEIN_ROWS}", KLEIN_ROWS)
                 .replace("{GROSS_ROWS}", GROSS_ROWS).replace("{updated}", UPDATED))
     new = HEAD + header + '<main id="main">\n<section class="page">\n  <div class="wrap">\n' + body + "  </div>\n</section>\n</main>\n\n" + footer
