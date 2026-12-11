@@ -724,7 +724,7 @@ input[type=checkbox],input[type=radio],progress{accent-color:var(--green)}
 }
 @media (max-width:959px){.calc-out{position:static!important}}
 /* result tables must fit the result panel at any width */
-.calc-out .calc-table{width:100%;table-layout:fixed}
+.calc-out .calc-table{width:100%;table-layout:fixed;min-width:0}
 .calc-out .calc-table th{width:60%;white-space:normal}
 .calc-out .calc-table td{white-space:normal;overflow-wrap:anywhere}
 /* state picker on the states hub */
