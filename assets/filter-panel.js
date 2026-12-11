@@ -97,7 +97,10 @@
       if (n) {
         status.textContent = n + ' of ' + items.length + ' calculators ' + parts.join(' ');
       } else {
-        status.textContent = 'No calculator here ' + parts.join(' ') + ' yet. ';
+        var miss = [];
+        if (topic !== 'all') miss.push((TNAME[topic] || topic) + ' calculator');
+        else miss.push('calculator');
+        status.textContent = 'No ' + miss.join(' ') + (country !== 'all' ? ' for ' + country : '') + ' yet. ';
         var rst = document.createElement('button');
         rst.type = 'button';
         rst.className = 'pf-reset';
