@@ -23,7 +23,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=20261213q">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=20261213r">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/", "description": "Practical money guides for people paid weekly, every two weeks, or twice a month."}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
@@ -76,21 +76,91 @@
   </div>
 </header>
 <main id="main">
-<section class="hero">
+<!-- hero:start -->
+<section class="hero hero-calc">
   <div class="wrap">
-    <h1>Paycheck and tax calculators for 20 countries</h1>
-    <p class="hero-line">Every calculator runs on the rules that country publishes: income tax brackets, social contributions and the 2026 rates, with the official source cited on the page.</p>
+    <h1>What does your paycheck leave you?</h1>
+    <p class="hero-line">Enter your pay, pick your state, press the button. Federal income tax, Social Security, Medicare and your state income tax on the 2026 rules.</p>
+    <div class="hero-calcbox">
+<div class="calc" id="paycheck-calculator-widget">
+  <div class="calc-grid">
+<div>
+      <label for="calc-amount" id="calc-amount-label">Amount per paycheck</label>
+      <input id="calc-amount" type="number" inputmode="decimal" min="0" step="0.01">
+      <span class="calc-hint" id="calc-amount-hint">Gross, before tax and deductions</span>
+    </div><div>
+      <label for="calc-freq">How often</label>
+      <select id="calc-freq">
+        <option value="hourly">per hour</option>
+        <option value="weekly">per week</option>
+        <option value="biweekly" selected>every two weeks</option>
+        <option value="semimonthly">twice a month</option>
+        <option value="monthly">per month</option>
+        <option value="annual">per year</option>
+      </select>
+    </div><div>
+      <label for="calc-state">State</label>
+      <select id="calc-state"><option value="" selected>Choose your state</option><option value="AL">Alabama</option><option value="AK">Alaska — no wage tax</option><option value="AZ">Arizona</option><option value="AR">Arkansas</option><option value="CA">California</option><option value="CO">Colorado</option><option value="DC">District of Columbia</option><option value="FL">Florida — no wage tax</option><option value="GA">Georgia</option><option value="ID">Idaho</option><option value="IL">Illinois</option><option value="IN">Indiana</option><option value="IA">Iowa</option><option value="KS">Kansas</option><option value="KY">Kentucky</option><option value="LA">Louisiana</option><option value="ME">Maine</option><option value="MA">Massachusetts</option><option value="MI">Michigan</option><option value="MS">Mississippi</option><option value="NV">Nevada — no wage tax</option><option value="NH">New Hampshire — no wage tax</option><option value="NJ">New Jersey</option><option value="NY">New York</option><option value="NC">North Carolina</option><option value="OH">Ohio</option><option value="PA">Pennsylvania</option><option value="RI">Rhode Island</option><option value="SD">South Dakota — no wage tax</option><option value="TN">Tennessee — no wage tax</option><option value="TX">Texas — no wage tax</option><option value="UT">Utah</option><option value="VA">Virginia</option><option value="WA">Washington — no wage tax until 2028</option><option value="WY">Wyoming — no wage tax</option><option value="CT">Connecticut</option><option value="DE">Delaware</option><option value="HI">Hawaii</option><option value="MD">Maryland</option><option value="MN">Minnesota</option><option value="MO">Missouri</option><option value="MT">Montana</option><option value="NE">Nebraska</option><option value="NM">New Mexico</option><option value="ND">North Dakota</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="SC">South Carolina</option><option value="VT">Vermont</option><option value="WV">West Virginia</option><option value="WI">Wisconsin</option></select>
+    </div></div>
+<details class="calc-more"><summary>More options: health premium, tax year, filing status, children</summary>
+<div class="calc-grid">
+<div>
+      <label for="calc-premium" id="calc-premium-label">Health premium taken before tax, per paycheck</label>
+      <input id="calc-premium" type="number" inputmode="decimal" min="0" step="0.01" value="0" placeholder="0">
+      <span class="calc-hint">Optional. A Section 125 medical premium. Leave 0 if you pay it after tax.</span>
+    </div><div id="calc-hours-wrap" style="display:none">
+      <label for="calc-hours">Hours per week</label>
+      <input id="calc-hours" type="number" inputmode="decimal" min="1" max="100" step="0.5" value="40">
+    </div><div>
+      <label for="calc-year">Tax year</label>
+      <select id="calc-year"><option value="2026">2026</option><option value="2027">2027</option></select>
+    </div><div>
+      <label for="calc-status">Filing status</label>
+      <select id="calc-status">
+        <option value="single" selected>Single</option>
+        <option value="mfj">Married, filing jointly</option>
+        <option value="mfs">Married, filing separately</option>
+        <option value="hoh">Head of household</option>
+      </select>
+    </div><div>
+      <label for="calc-kids">Qualifying children</label>
+      <select id="calc-kids">
+        <option value="0" selected>0</option><option value="1">1</option>
+        <option value="2">2</option><option value="3">3</option>
+        <option value="4">4</option><option value="5">5</option>
+      </select>
+    </div></div>
+</details>
+  <div class="calc-actions">
+    <button type="button" id="calc-go" class="calc-go">Calculate take-home pay</button>
+    <span class="calc-hint">Press Calculate to see your take-home pay.</span>
+  </div>
+  <div class="calc-out" id="calc-out" hidden>
+    <div class="calc-row"><span>Gross pay, a year</span><b id="o-gross">—</b></div>
+    <div class="calc-row" id="row-premium" hidden><span>Health premium, before tax</span><b id="o-premium">—</b></div>
+    <div class="calc-row"><span>Federal income tax</span><b id="o-fed">—</b></div>
+    <div class="calc-row"><span>Social Security (6.2%)</span><b id="o-ss">—</b></div>
+    <div class="calc-row"><span>Medicare (1.45%)</span><b id="o-med">—</b></div>
+    <div class="calc-row"><span>State income tax</span><b id="o-state">—</b></div>
+    <div class="calc-row"><span>Take-home, a year</span><b id="o-net">—</b></div>
+    <div class="calc-row total"><span>Take-home, each paycheck</span><b id="o-period">—</b></div>
+  </div>
+  <p class="calc-warn" id="calc-state-note" hidden></p>
+  <p class="calc-note">This is an estimate for <b id="calc-year-label">2026</b>, not tax advice. It does not know about your deductions, credits, pre-tax benefits other than the health premium box above, city or local taxes. How it is calculated, and every source, is on <a href="/paycheck-calculator/#how">the calculator page</a>.</p>
+</div>
+    </div>
     <form class="hero-search" action="https://paycheckbrief.github.io/calculators/" method="get" role="search">
       <label class="sr" for="heroq">Search calculators</label>
       <input id="heroq" name="q" type="search" placeholder="Search 203 calculators" autocomplete="off">
       <button type="submit">Search</button>
     </form>
-    <p class="hero-links">Try <a href="https://paycheckbrief.github.io/calculators/?q=mortgage">mortgage</a>,
-      <a href="https://paycheckbrief.github.io/calculators/?q=VAT">VAT</a>,
-      <a href="https://paycheckbrief.github.io/calculators/?q=net+pay">net pay</a> or
-      <a href="https://paycheckbrief.github.io/calculators/?q=raise">raise</a>.</p>
+    <p class="hero-links">Or start from <a href="https://paycheckbrief.github.io/calculators/all/">all 203 calculators</a>,
+      <a href="https://paycheckbrief.github.io/calculators/mortgage-calculator/">the mortgage payment</a>,
+      <a href="https://paycheckbrief.github.io/calculators/overtime-calculator/">overtime</a> or
+      <a href="https://paycheckbrief.github.io/calculators/bmi-calculator/">BMI</a>.</p>
   </div>
 </section>
+<!-- hero:end -->
 
 <section class="section" id="countries">
   <div class="wrap">
@@ -200,5 +270,268 @@
   }
   if(document.readyState!=='loading') init(); else document.addEventListener('DOMContentLoaded',init);
 })();</script>
+<!-- hero-engine:start -->
+<script src="/assets/states.js?v=20261211t"></script>
+<script>
+(function(){
+  
+  var Y = {
+    2026: {
+      b: {
+        single:[[0,.10,0],[12400,.12,1240],[50400,.22,5800],[105700,.24,17966],[201775,.32,41024],[256225,.35,58448],[640600,.37,192979.25]],
+        mfj:[[0,.10,0],[24800,.12,2480],[100800,.22,11600],[211400,.24,35932],[403550,.32,82048],[512450,.35,116896],[768700,.37,206583.5]],
+        mfs:[[0,.10,0],[12400,.12,1240],[50400,.22,5800],[105700,.24,17966],[201775,.32,41024],[256225,.35,58448],[384350,.37,103291.75]],
+        hoh:[[0,.10,0],[17700,.12,1770],[67450,.22,7740],[105700,.24,16155],[201750,.32,39207],[256200,.35,56631],[640600,.37,191171]]
+      },
+      std:{single:16100,mfj:32200,mfs:16100,hoh:24150}, ctc:2200, ssb:184500
+    },
+    2027: {
+      b: {
+        single:[[0,.10,0],[12800,.12,1280],[52025,.22,5987],[109125,.24,18549],[208325,.32,42357],[264550,.35,60349],[661375,.37,199237.75]],
+        mfj:[[0,.10,0],[25600,.12,2560],[104050,.22,11974],[218250,.24,37098],[416650,.32,84714],[529100,.35,120698],[793650,.37,213290.5]],
+        mfs:[[0,.10,0],[12800,.12,1280],[52025,.22,5987],[109125,.24,18549],[208325,.32,42357],[264550,.35,60349],[396825,.37,106645.25]],
+        hoh:[[0,.10,0],[18250,.12,1825],[69650,.22,7993],[109100,.24,16672],[208300,.32,40480],[264550,.35,58480],[661350,.37,197360]]
+      },
+      std:{single:16600,mfj:33200,mfs:16600,hoh:24925}, ctc:2300, ssb:192300
+    }
+  };
+  var AM={single:200000,mfj:250000,mfs:125000,hoh:200000};
+  var SSR=.062, MR=.0145, AMR=.009;
+  ;
+  function tax(ti,br){var out=0;for(var i=0;i<br.length;i++){if(ti>br[i][0]){out=br[i][2]+(ti-br[i][0])*br[i][1];}}return Math.max(0,out);}
+  function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+  function netCalc(gross, opt){
+    opt = opt || {};
+    var st = opt.status || 'single';
+    var kids = opt.kids || 0;
+    var state = opt.state || '';
+    var yr = String(opt.year || '2026');
+    var d = Y[yr] || Y[2027];
+    var ti = Math.max(0, gross - d.std[st]);
+    var fed = Math.max(0, tax(ti, d.b[st]) - Math.min(kids * d.ctc, tax(ti, d.b[st])));
+    var ss = Math.min(gross, d.ssb) * SSR;
+    var med = gross * MR;
+    var am = Math.max(0, gross - AM[st]) * AMR;
+    var medTotal = med + am;
+    var stateTax = null, sd = ST[state];
+    if (sd && yr === '2026') {
+      var stdv = function (sd, st, g) { if (sd.stdc) { var rows = sd.stdc[st] || sd.stdc.single; for (var i = 0; i < rows.length; i++) { if (g <= rows[i][0]) { return rows[i][1]; } } return rows[rows.length - 1][1]; } return sd.std ? sd.std[st] : 0; };
+      var exAmt = 0;
+      if (sd.ex) { exAmt = (typeof sd.ex === 'object') ? (sd.ex[st] !== undefined ? sd.ex[st] : sd.ex.single) : sd.ex * ((st === 'mfj') ? 2 : 1); if (sd.exp && gross > (st === 'mfj' ? sd.expj : sd.exp)) { exAmt = 0; } }
+      if (sd.t === 'none') { stateTax = 0; }
+      else if (sd.t === 'or') {
+        var po = (sd.po && (sd.po[st] || sd.po.single)) || [[50000, 8750]];
+        var cap = 8750;
+        for (var pi = 0; pi < po.length; pi++) { if (gross >= po[pi][0]) { cap = po[pi][1]; break; } }
+        var ob = Math.max(0, gross - Math.min(cap, fed) - (sd.std ? sd.std[st] : 0));
+        stateTax = tax(ob, Array.isArray(sd.b) ? sd.b : (sd.b[st] || sd.b.single || []));
+      }
+      else if (sd.t === 'ut') {
+        var ucr = ((sd.ub && (sd.ub[st] !== undefined ? sd.ub[st] : sd.ub.single)) || 0) + (sd.pe || 0) * kids;
+        var uov = Math.max(0, gross - ((sd.pb && (sd.pb[st] || sd.pb.single)) || 9348));
+        ucr = Math.max(0, ucr - 0.013 * uov);
+        stateTax = Math.max(0, gross * sd.r - ucr);
+      }
+      else if (sd.t === 'ct') {
+        var ctEx = Math.max(0, 12000 - Math.max(0, gross - 24000));
+        var ctB = tax(Math.max(0, gross - ctEx), sd.b);
+        var ctC = gross >= 50250 ? Math.min(250, 25 * (Math.floor((gross - 50250) / 2500) + 1)) : 0;
+        var ctD = 0;
+        if (sd.d) { for (var di = 0; di < sd.d.length; di++) { ctD = sd.d[di][1]; if (gross <= sd.d[di][0]) { break; } } }
+        var ctE = 0;
+        if (sd.e) { for (var ei = 0; ei < sd.e.length; ei++) { if (gross >= sd.e[ei][0] && gross < sd.e[ei][1]) { ctE = sd.e[ei][2]; break; } } }
+        stateTax = (ctB + ctC + ctD) * (1 - ctE);
+      }
+      else if (sd.t === 'scp') {
+        var scT = Math.max(0, gross - (sd.ex || 0) - Math.min(sd.pcap || 0, (sd.pr || 0) * gross));
+        stateTax = tax(scT, sd.b[st] || sd.b.single || []);
+      }
+      else if (sd.t === 'ar') {
+        var arT = Math.max(0, gross - (sd.std ? sd.std[st] : 0));
+        var arB = Array.isArray(sd.b) ? sd.b : (sd.b[st] || sd.b.single || []);
+        if (arT <= 94700) { stateTax = tax(arT, arB); }
+        else if (arT <= 97800) { stateTax = 0.039 * arT - Math.max(89.30, 399.30 - 10 * Math.floor((arT - 94701) / 100)); }
+        else { stateTax = 0.039 * arT - 89.30; }
+      }
+      else if (sd.t === 'flat') { var b1 = gross; if (sd.std || sd.stdc) { b1 = Math.max(0, gross - stdv(sd, st, gross)); } b1 = Math.max(0, b1 - exAmt); stateTax = b1 * sd.r; }
+      else if (sd.t === 'brk') { var br = Array.isArray(sd.b) ? sd.b : (sd.b[st] || sd.b.single || []); var b2 = gross; if (sd.std || sd.stdc) { b2 = Math.max(0, gross - stdv(sd, st, gross)); } b2 = Math.max(0, b2 - exAmt); stateTax = tax(b2, br); }
+      if (stateTax !== null && sd.c) { var cr = (sd.c[st] || 0) + kids * (sd.dc || 0); stateTax = Math.max(0, stateTax - cr); }
+    }
+    var net = gross - fed - ss - medTotal - (stateTax === null ? 0 : stateTax);
+    return { gross: gross, fed: fed, ss: ss, medTotal: medTotal, stateTax: stateTax, net: net,
+             bracket: d, stateData: sd || null };
+  }
+
+  function run(){
+    var amt=parseFloat(document.getElementById('calc-amount').value)||0;
+    var freq=document.getElementById('calc-freq').value;
+    var hrs=parseFloat(document.getElementById('calc-hours').value)||40;
+    var st=document.getElementById('calc-status').value;
+    var kids=parseInt(document.getElementById('calc-kids').value,10)||0;
+    var state=document.getElementById('calc-state').value;
+    var yr=document.getElementById('calc-year').value;
+    var d=Y[yr]||Y[2027];
+    document.getElementById('calc-hours-wrap').style.display = (freq==='hourly')?'':'none';
+    var lbl=document.getElementById('calc-amount-label');
+    if(lbl){lbl.textContent=(freq==='hourly')?'Hourly rate':(freq==='annual'?'Amount per year':'Amount per paycheck');}
+    var plab=document.getElementById('calc-premium-label');
+    if(plab){plab.textContent=(freq==='hourly')?'Health premium taken before tax, per week':(freq==='annual'?'Health premium taken before tax, per year':'Health premium taken before tax, per paycheck');}
+    var hint=document.getElementById('calc-amount-hint');
+    if(hint){hint.textContent=(freq==='hourly')?'Gross hourly rate, before tax':(freq==='annual'?'Gross yearly salary, before tax and deductions':'Gross, before tax and deductions');}
+    document.getElementById('calc-year-label').textContent=yr;
+    var gross, periods;
+    if(freq==='hourly'){gross=amt*hrs*52;periods=52;}
+    else if(freq==='weekly'){gross=amt*52;periods=52;}
+    else if(freq==='biweekly'){gross=amt*26;periods=26;}
+    else if(freq==='semimonthly'){gross=amt*24;periods=24;}
+    else if(freq==='monthly'){gross=amt*12;periods=12;}
+    else {gross=amt;periods=1;}
+    var premEl=document.getElementById('calc-premium');
+    var premPer=premEl?(parseFloat(premEl.value)||0):0;
+    if(premPer<0){premPer=0;}
+    var premAnnual=premPer*periods;
+    if(premAnnual>gross){premAnnual=gross;}
+    var wage=Math.max(0,gross-premAnnual);
+    var r=netCalc(wage,{status:st,kids:kids,state:state,year:yr});
+    var fed=r.fed, ss=r.ss, medTotal=r.medTotal, stateTax=r.stateTax, net=r.net, sd=r.stateData;
+    function ded(v){return v>0?('-'+money(v)):money(0);}
+    document.getElementById('o-gross').textContent=money(gross);
+    var pr=document.getElementById('row-premium');
+    if(pr){ if(premAnnual>0){pr.hidden=false;document.getElementById('o-premium').textContent='-'+money(premAnnual);} else {pr.hidden=true;} }
+    document.getElementById('o-fed').textContent=ded(fed);
+    document.getElementById('o-ss').textContent=ded(ss);
+    document.getElementById('o-med').textContent=ded(medTotal);
+    var sw=(sd&&sd.w)?sd.w:null;
+    document.getElementById('o-state').textContent=(stateTax===null)?'not included':(ded(stateTax)+(sw?' \u2020':''));
+    document.getElementById('o-net').textContent=money(net);
+    document.getElementById('o-period').textContent=money(net/periods)+(freq==='hourly'?' / week':'');
+    if(stateTax===null){
+      stateNote.hidden=false;
+      stateNote.textContent = (sd && yr!=='2026')
+        ? 'State figures on this site are for tax year 2026. For '+yr+' the state line is left out rather than carried over.'
+        : 'State income tax for '+document.getElementById('calc-state').selectedOptions[0].text.replace(' — not yet','')+' is not in the estimate yet, so the take-home figure is the federal-only number.';
+    } else if(sw){ stateNote.hidden=false; stateNote.textContent='\u2020 '+sw; }
+    else { stateNote.hidden=true; }
+  }
+  function syncHours(){ var w=document.getElementById('calc-hours-wrap'); if(w) w.style.display=(document.getElementById('calc-freq').value==='hourly')?'':'none'; }
+  var stateNote=document.getElementById('calc-state-note');
+  var outBox=document.getElementById('calc-out');
+  function hideResults(){
+    if(outBox) outBox.hidden=true;
+    var sn=document.getElementById('calc-state-note'); if(sn) sn.hidden=true;
+  }
+  var go=document.getElementById('calc-go');
+  if(go){go.addEventListener('click',function(e){
+    e.preventDefault(); run();
+    if(outBox) outBox.hidden=false;
+    if(outBox&&outBox.scrollIntoView) outBox.scrollIntoView({block:'nearest'});
+  });}
+  ['calc-amount','calc-premium','calc-freq','calc-hours','calc-status','calc-kids','calc-state','calc-year'].forEach(function(id){
+    var el=document.getElementById(id); if(el){el.addEventListener('input',hideResults);el.addEventListener('change',hideResults);}
+  });
+  var fq=document.getElementById('calc-freq'); if(fq) fq.addEventListener('change',syncHours);
+  (function(){
+    var now=new Date().getFullYear(), sel=document.getElementById('calc-year');
+    if(sel && Y[now]){sel.value=String(now);} else if(sel){sel.value='2027';}
+  })();
+  var q=new URLSearchParams(window.location.search);
+  var map={amount:'calc-amount',premium:'calc-premium',freq:'calc-freq',hours:'calc-hours',state:'calc-state',status:'calc-status',kids:'calc-kids',year:'calc-year'};
+  Object.keys(map).forEach(function(k){ var v=q.get(k); if(v!==null){var el=document.getElementById(map[k]); if(el) el.value=v;} });
+  syncHours();
+  hideResults();
+})();
+</script>
+<script>
+/*pb-validation*/
+(function(){
+  var REQ={fields:["calc-state"],btn:'#c-go,#calc-go'}, PAY=true;
+  function labelOf(el){
+    var l=el.id?document.querySelector('label[for="'+el.id+'"]'):null;
+    var t=(l&&l.textContent)||el.getAttribute('aria-label')||el.name||'';
+    return t.replace(/\s+/g,' ').trim().replace(/[:*]+$/,'');
+  }
+  function clearEl(el){ el.classList.remove('pb-invalid'); el.removeAttribute('aria-invalid'); }
+  function msgBox(btn){
+    var box=btn.closest('.calc, .calcin, form')||document.body;
+    var m=document.getElementById('pb-msg');
+    if(!m){ m=document.createElement('p'); m.id='pb-msg'; m.className='calc-err'; m.setAttribute('role','alert'); m.hidden=true; box.appendChild(m); }
+    else if(!box.contains(m)){ box.appendChild(m); }
+    return m;
+  }
+  function hideOut(){
+    var o=document.getElementById('c-out')||document.getElementById('calc-out');
+    if(o){
+      o.hidden=true;
+      Array.prototype.forEach.call(o.querySelectorAll('b, .calc-big, .big, strong'),function(x){ if(/[0-9]/.test(x.textContent)) x.textContent='\u2014'; });
+    }
+  }
+  document.addEventListener('input',function(e){ var el=e.target; if(el&&el.classList&&el.classList.contains('pb-invalid')&&String(el.value).trim()!=='') clearEl(el); },true);
+  document.addEventListener('change',function(e){ var el=e.target; if(el&&el.classList&&el.classList.contains('pb-invalid')&&String(el.value).trim()!=='') clearEl(el); },true);
+  window.addEventListener('click',function(e){
+    var t=e.target; if(!t||!t.closest) return;
+    var b=t.closest(REQ.btn); if(!b) return;
+    var box=b.closest('.calc, .calcin, form')||document;
+    var bad=[], names=[], isSelect=false;
+    REQ.fields.forEach(function(id){
+      var el=document.getElementById(id); if(!el) return;
+      var v=String(el.value).trim();
+      var empty=(el.tagName==='SELECT')? (v==='') : (v==='' || (el.type==='number' && !(parseFloat(v)>0)));
+      if(empty){ bad.push(el); names.push(labelOf(el)||id); if(el.tagName==='SELECT') isSelect=true; }
+    });
+    if(REQ.payfield){
+      var nums=Array.prototype.slice.call(box.querySelectorAll('input[type=number]'));
+      var payRe=/(rate|pay|wage|salary|amount|amt|balance|target|goal|gross|price|income)/i;
+      var pay=null;
+      for(var i=0;i<nums.length;i++){ if(payRe.test(nums[i].id+' '+labelOf(nums[i]))){ pay=nums[i]; break; } }
+      if(!pay) pay=nums[0]||null;
+      function visible(el){ return !!(el.offsetWidth||el.offsetHeight||el.getClientRects().length); }
+      if(pay && visible(pay) && bad.indexOf(pay)<0){ var pv=parseFloat(pay.value); if(!(pv>0)){ bad.push(pay); names.push(labelOf(pay)||pay.id); } }
+    }
+    if(!bad.length){ var m=document.getElementById('pb-msg'); if(m) m.hidden=true; return; }
+    e.preventDefault(); e.stopImmediatePropagation();
+    bad.forEach(function(el){ el.classList.add('pb-invalid'); el.setAttribute('aria-invalid','true'); });
+    hideOut();
+    var msg;
+    if(isSelect && bad.length===1){ msg='Choose your '+names[0].toLowerCase().replace(/^your /,'')+' to see the result.'; }
+    else if(bad.length===1){ msg='Enter '+names[0].toLowerCase()+' to see the result.'; }
+    else { msg='Enter '+names.slice(0,-1).map(function(n){return n.toLowerCase();}).join(', ')+' and '+names[names.length-1].toLowerCase()+' to see the result.'; }
+    var box2=msgBox(b);
+    box2.textContent=msg; box2.hidden=false;
+    if(bad[0].focus) bad[0].focus();
+  },true);
+})();
+</script>
+<script>/*pb-max-guard*/
+(function(){
+  var MSG='That figure is far above any real amount. Enter a number under 100,000,000.';
+  function show(calc){
+    var w=calc.querySelector('#c-note,.calc-error,.calc-warn,.calc-err,.calc-state-warn');
+    if(!w){w=document.createElement('p');w.className='calc-warn';
+      var b=calc.querySelector('.calc-go');
+      if(b&&b.parentNode){b.parentNode.insertBefore(w,b.nextSibling);}else{calc.appendChild(w);}}
+    w.textContent=MSG;w.hidden=false;
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t||!t.closest)return;
+    var b=t.closest('#c-go,#calc-go,.calc-go');
+    if(!b)return;
+    var calc=b.closest('.calc');
+    if(!calc)return;
+    var bad=null;
+    [].slice.call(calc.querySelectorAll('input[type=number]')).forEach(function(el){
+      if(el.offsetParent===null)return;
+      var v=parseFloat(el.value);
+      if(!isFinite(v))return;
+      if(Math.abs(v)>100000000){bad=el;}
+    });
+    if(bad){
+      e.preventDefault();e.stopImmediatePropagation();
+      bad.classList.add('pb-invalid');bad.setAttribute('aria-invalid','true');
+      show(calc);
+    }
+  },true);
+})();</script>
+<!-- hero-engine:end -->
 </body>
 </html>

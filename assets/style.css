@@ -770,3 +770,12 @@ html{scroll-padding-top:132px}
 .card-count{font-size:.62em;font-weight:400;opacity:.6;letter-spacing:0;text-transform:none;margin-left:.55em}
 .card-count::before{content:"\00b7";margin-right:.45em;opacity:.7}
 .sectionnote{max-width:70ch;margin:0 0 14px;font-size:.9rem;opacity:.75}
+
+/* home hero: the calculator is the first screen */
+.hero-calcbox{margin:22px 0 18px;max-width:900px}
+.hero-calcbox .calc{padding:20px}
+.calc-more{margin:0 0 16px}
+.calc-more summary{cursor:pointer;font-size:14px;color:var(--ink-2);padding:6px 0;min-height:32px}
+.calc-more summary:hover{color:var(--ink)}
+.calc-more .calc-grid{margin:14px 0 0}
+@media (max-width:560px){.hero-calcbox{margin:16px 0 14px}}
