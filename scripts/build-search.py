@@ -68,9 +68,11 @@ for p in sorted(glob.glob(os.path.join(ROOT, "**/index.html"), recursive=True)):
             keywords += [st, st + " tax", st + " paycheck"]
     if "paycheck" in path or "net-pay" in path or "take-home" in path:
         keywords += ["take home", "take-home", "net pay", "paycheck"]
+    main = re.search(r"<main.*?</main>", h, re.S)
+    text = clean(main.group(0) if main else h)[:6000].lower()
     entries.append({"u": url, "t": title.split(" — ")[0].split(" | ")[0][:90],
                     "h": head[:90], "d": meta(h, "description")[:180],
-                    "k": " ".join(keywords)})
+                    "k": " ".join(keywords), "x": text})
 
 io.open(os.path.join(ROOT, "assets/search-index.json"), "w", encoding="utf-8").write(
     json.dumps(entries, ensure_ascii=False, separators=(",", ":")))
@@ -98,9 +100,17 @@ body = """<section class="page">
     if(data) return Promise.resolve(data);
     return fetch('/assets/search-index.json').then(function(r){return r.json();}).then(function(j){data=j;return j;});
   }
+  function snippet(e,terms){
+    var x=(e.x||'');
+    for(var i=0;i<terms.length;i++){
+      var at=x.indexOf(terms[i]);
+      if(at>-1){ var a=Math.max(0,at-60); return (a>0?'\u2026':'')+x.slice(a,at+140).replace(/\s+/g,' ')+'\u2026'; }
+    }
+    return '';
+  }
   function score(e,q,terms){
-    var t=norm(e.t), h=norm(e.h), d=norm(e.d), k=norm(e.k);
-    var hay=t+' '+h+' '+d+' '+k;
+    var t=norm(e.t), h=norm(e.h), d=norm(e.d), k=norm(e.k), x=norm(e.x);
+    var hay=t+' '+h+' '+d+' '+k+' '+x;
     var s=0;
     if(!terms.length) return 0;
     for(var i=0;i<terms.length;i++){
@@ -110,6 +120,7 @@ body = """<section class="page">
       else if(h.indexOf(w)>-1) s+=25;
       else if(k.indexOf(w)>-1) s+=18;
       else if(d.indexOf(w)>-1) s+=10;
+      else if(x.indexOf(w)>-1) s+=5;
       else if(hay.indexOf(w)>-1) s+=6;
       else return 0;
     }
@@ -130,7 +141,8 @@ body = """<section class="page">
       count.textContent = hits.length ? (hits.length+' result'+(hits.length===1?'':'s')+' for \\u201c'+q+'\\u201d') : 'No page matches \\u201c'+q+'\\u201d. Try a shorter word, or a state name.';
       results.innerHTML = top.map(function(x){
         var e=x[1];
-        return '<a class="search-hit" href="'+e.u+'"><strong>'+e.t+'</strong><span>'+(e.d||e.h)+'</span></a>';
+        var sn=snippet(e,terms);
+        return '<a class="search-hit" href="'+e.u+'"><strong>'+e.t+'</strong><span>'+(e.d||e.h)+'</span>'+(sn?'<em class="search-where">'+sn+'</em>':'')+'</a>';
       }).join('');
     });
   }

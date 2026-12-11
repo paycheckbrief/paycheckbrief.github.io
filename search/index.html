@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=9a36f41b">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=cebf8e35">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Search Paycheck Brief: every calculator and guide", "url": "https://paycheckbrief.github.io/search/", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -75,7 +75,7 @@
     <p class="lede">Every calculator and every guide, searched together. Type a word, a state, or a phrase like take home.</p>
     <form class="hero-search" action="/search/" method="get" role="search">
       <label class="sr" for="q">Search</label>
-      <input id="q" name="q" type="search" placeholder="Search 624 pages" autocomplete="off" autofocus>
+      <input id="q" name="q" type="search" placeholder="Search 647 pages" autocomplete="off" autofocus>
       <button type="submit">Search</button>
     </form>
     <p class="calc-note" id="count" aria-live="polite"></p>
@@ -92,9 +92,17 @@
     if(data) return Promise.resolve(data);
     return fetch('/assets/search-index.json').then(function(r){return r.json();}).then(function(j){data=j;return j;});
   }
+  function snippet(e,terms){
+    var x=(e.x||'');
+    for(var i=0;i<terms.length;i++){
+      var at=x.indexOf(terms[i]);
+      if(at>-1){ var a=Math.max(0,at-60); return (a>0?'…':'')+x.slice(a,at+140).replace(/\s+/g,' ')+'…'; }
+    }
+    return '';
+  }
   function score(e,q,terms){
-    var t=norm(e.t), h=norm(e.h), d=norm(e.d), k=norm(e.k);
-    var hay=t+' '+h+' '+d+' '+k;
+    var t=norm(e.t), h=norm(e.h), d=norm(e.d), k=norm(e.k), x=norm(e.x);
+    var hay=t+' '+h+' '+d+' '+k+' '+x;
     var s=0;
     if(!terms.length) return 0;
     for(var i=0;i<terms.length;i++){
@@ -104,6 +112,7 @@
       else if(h.indexOf(w)>-1) s+=25;
       else if(k.indexOf(w)>-1) s+=18;
       else if(d.indexOf(w)>-1) s+=10;
+      else if(x.indexOf(w)>-1) s+=5;
       else if(hay.indexOf(w)>-1) s+=6;
       else return 0;
     }
@@ -124,7 +133,8 @@
       count.textContent = hits.length ? (hits.length+' result'+(hits.length===1?'':'s')+' for \u201c'+q+'\u201d') : 'No page matches \u201c'+q+'\u201d. Try a shorter word, or a state name.';
       results.innerHTML = top.map(function(x){
         var e=x[1];
-        return '<a class="search-hit" href="'+e.u+'"><strong>'+e.t+'</strong><span>'+(e.d||e.h)+'</span></a>';
+        var sn=snippet(e,terms);
+        return '<a class="search-hit" href="'+e.u+'"><strong>'+e.t+'</strong><span>'+(e.d||e.h)+'</span>'+(sn?'<em class="search-where">'+sn+'</em>':'')+'</a>';
       }).join('');
     });
   }

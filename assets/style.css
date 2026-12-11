@@ -857,3 +857,7 @@ main [id],main h2,main h3{scroll-margin-top:84px}
 .navsub .navcard-expats span{grid-column:2;grid-row:1;display:block}
 .navsub .navcard-expats small{grid-column:2;grid-row:2;display:block;line-height:1.25}
 .navtoggle:checked ~ .nav .navsub .navcard-expats{padding:10px 12px;display:grid}
+
+/* Search: show the sentence the words were found in, so a hit from deep in a
+   page is recognisable rather than a bare title. */
+.search-hit .search-where{display:block;margin-top:4px;font-style:normal;opacity:.72;font-size:.86rem;line-height:1.35}
