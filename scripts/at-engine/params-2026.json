@@ -118,7 +118,8 @@
         "employee": 0.005,
         "employer": 0.005,
         "special": false,
-        "vienna": 0.0075
+        "vienna": 0.0075,
+        "vienna_note": "OFFICIAL. Vienna is the 1,0 percent contribution plus a 0,50 percent surcharge, so 0,75 percent employee and 0,75 percent employer: OeGK, Erhoehung des Wohnbaufoerderungsbeitrages in Wien, 29 December 2025 (Z14 surcharge, DN 0,25 / DG 0,25), read 2026-12-11, https://www.oegk.at/cdscontent/?contentid=10007.908597&portal=oegkdgportal ; BMF Findok info 2025-1.063.873 of 29 December 2025, Wohnbaufoerderungsbeitrag 2026, table by Bundesland, Wien 0,75 / 0,75 under LGBl. Nr. 73/2025 and every other state 0,5 / 0,5, read 2026-12-11, https://findok.bmf.gv.at/findok/volltext?dokumentId=9ce4b76f-3af8-45f4-99bb-1bd9d85e8f3c&indexName=findok-bmf&segmentId=506756e8-4394-4973-90cc-9869050844cd"
       }
     ],
     "totals": {
