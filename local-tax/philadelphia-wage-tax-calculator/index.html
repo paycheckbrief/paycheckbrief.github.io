@@ -364,8 +364,10 @@ setTimeout(function(){var o=document.getElementById('c-out')||document.getElemen
   function blank(o){
     if(!o) return false;
     if(o.hidden) return true;
-    var t=(o.innerText||'').replace(/\s+/g,'').replace(/\u2014/g,'').replace(/-/g,'');
-    return t==='';
+    var t=(o.innerText||'');
+    if(!t.replace(/\s+/g,'')) return true;
+    var d=(t.match(/\u2014/g)||[]).length;
+    return d>=3;
   }
   function badField(){
     var ins=document.querySelectorAll('.calc input[type=number]');
