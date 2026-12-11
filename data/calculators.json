@@ -1194,14 +1194,6 @@
      ]
     },
     {
-     "url": "https://paycheckbrief.github.io/lu/classes-impot-et-frontaliers/",
-     "title": "Classes d'impôt Luxembourg : comparer classe 1 et classe 2",
-     "desc": "The three tax classes that move the Luxembourg net, how withholding works, what a class does not change, and how a cross-border worker is taxed where the salary is earned.",
-     "topics": [
-      "tax"
-     ]
-    },
-    {
      "url": "https://paycheckbrief.github.io/ch/quellensteuer-und-kantonale-steuern/",
      "title": "Cantonal, communal and withholding tax (Switzerland)",
      "desc": "Why there is no single Swiss net salary: the federal rate, the cantonal tariff, the communal multiplier, and what withholding tax does differently for foreign employees without a settlement permit.",
@@ -1241,6 +1233,14 @@
      "title": "VAT calculator (Switzerland)",
      "desc": "Swiss VAT at the 8.1% standard rate, 2.6% reduced rate and 3.8% special rate for accommodation.",
      "native": "Mehrwertsteuer-Rechner Schweiz 2026",
+     "topics": [
+      "tax"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/lu/classes-impot-et-frontaliers/",
+     "title": "Classes d'impôt Luxembourg : comparer classe 1 et classe 2",
+     "desc": "The three tax classes that move the Luxembourg net, how withholding works, what a class does not change, and how a cross-border worker is taxed where the salary is earned.",
      "topics": [
       "tax"
      ]
