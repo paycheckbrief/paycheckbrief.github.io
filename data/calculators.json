@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 214,
+ "total": 215,
  "groups": [
   {
    "id": "salary",
@@ -856,12 +856,12 @@
    "id": "loans",
    "name": "Loans & mortgage",
    "path": "calculators/loans-mortgage/",
-   "count": 27,
+   "count": 28,
    "calculators": [
     {
-     "url": "https://paycheckbrief.github.io/calculators/car-lease-calculator/",
-     "title": "Car lease calculator",
-     "desc": "Work out a car lease payment from the price, residual, money factor and tax, then the total the lease costs over the term, the excess mileage bill and what negotiating the price is worth."
+     "url": "https://paycheckbrief.github.io/calculators/student-loan-refinance-calculator/",
+     "title": "Student loan refinance calculator",
+     "desc": "Compare your current student loan with a refinance: the new payment, the interest saved or lost over the life of the loan, the months it takes to recover the fees, and what refinancing a federal loan gives up."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/mortgage-calculator/",
@@ -922,6 +922,11 @@
      "url": "https://paycheckbrief.github.io/calculators/debt-to-income-ratio-calculator/",
      "title": "Debt-to-income ratio",
      "desc": "Add up your monthly debt payments and divide by gross monthly income to get your debt-to-income ratio."
+    },
+    {
+     "url": "https://paycheckbrief.github.io/calculators/car-lease-calculator/",
+     "title": "Car lease calculator",
+     "desc": "Work out a car lease payment from the price, residual, money factor and tax, then the total the lease costs over the term, the excess mileage bill and what negotiating the price is worth."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/closing-costs-calculator/",
