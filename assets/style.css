@@ -747,3 +747,9 @@ input[type=checkbox],input[type=radio],progress{accent-color:var(--green)}
 .calc-empty .ce-links a{font-weight:600}
 /* group hub: the longer explainer sits under the cards */
 .group-note{margin:18px 0 0;color:var(--ink-2);font-size:16.5px;line-height:1.62}
+/* search and filters stay reachable while the list scrolls */
+@media (max-width:900px){
+  .calctools{position:sticky;top:0;z-index:20;background:var(--paper);padding:.5rem 0 .35rem;box-shadow:0 1px 0 var(--line)}
+  .calctools .filterbox{margin:.4rem 0 0}
+  .calctools .filterbox>summary{padding:.55rem .8rem}
+}
