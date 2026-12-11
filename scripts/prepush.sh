@@ -15,5 +15,8 @@ for s in build-calc-index.py build-topics.py build-country-sources.py build-coun
   [ -f "scripts/$s" ] || continue
   python3 "scripts/$s" >/dev/null
 done
+python3 scripts/fix-card-text.py --fix >/dev/null
 python3 scripts/check-counts.py
 python3 scripts/check-sources-links.py
+python3 scripts/check-card-text.py
+python3 scripts/check-controls.py
