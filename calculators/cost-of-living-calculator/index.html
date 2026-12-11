@@ -120,7 +120,11 @@
       <div class="calc-row"><span>Difference a month</span><b id="o-month">&mdash;</b></div>
       <div class="calc-row"><span id="o-lbl-fr">Price level where the salary is earned</span><b id="o-fr">&mdash;</b></div>
       <div class="calc-row"><span id="o-lbl-t">Price level where you are going</span><b id="o-t">&mdash;</b></div>
-      <div class="calc-row"><span>Housing price level, the two places</span><b id="o-house">&mdash;</b></div>
+      <div class="calc-row"><span>All items, the two places</span><b id="o-c-all">&mdash;</b></div>
+      <div class="calc-row"><span>Housing, rents</span><b id="o-c-h">&mdash;</b></div>
+      <div class="calc-row"><span>Goods</span><b id="o-c-g">&mdash;</b></div>
+      <div class="calc-row"><span>Utilities</span><b id="o-c-u">&mdash;</b></div>
+      <div class="calc-row"><span>Other services</span><b id="o-c-o">&mdash;</b></div>
     </div>
   </div>
   <p class="calc-warn" id="c-note" hidden></p>
@@ -168,7 +172,11 @@
     set('o-fr', f1(a.r));
     set('o-lbl-t','Price level, '+b.n);
     set('o-t', f1(b.r));
-    set('o-house', f1(a.h)+' \u2192 '+f1(b.h));
+    set('o-c-all', f1(a.r)+' \u2192 '+f1(b.r));
+    set('o-c-h', f1(a.h)+' \u2192 '+f1(b.h));
+    set('o-c-g', f1(a.g)+' \u2192 '+f1(b.g));
+    set('o-c-u', f1(a.u)+' \u2192 '+f1(b.u));
+    set('o-c-o', f1(a.o)+' \u2192 '+f1(b.o));
     out.hidden=false;
     if(out.scrollIntoView) out.scrollIntoView({block:'nearest'});
   }
@@ -205,7 +213,7 @@
 <p>The same arithmetic works in the other direction. $57,981 in Arkansas buys what $75,000 buys in California, so a move from Arkansas to California at the same nominal salary would leave you $17,019 a year worse off in what the money actually buys.</p>
 <h2>How the numbers are built</h2>
 <p>The Bureau of Economic Analysis publishes a regional price parity for every state and every metro area, with the national price level set at 100. The parity is built from price data for the goods and services households consume, weighted by national spending, and the housing line inside it comes from rents, including the rental value the agency imputes to owner-occupied homes.</p>
-<p>Each place on this page carries five of those lines: all items, goods, housing, utilities and other services. The calculator uses the all-items line for the conversion, and shows the housing line because it is the one that moves most between places.</p>
+<p>Each place on this page carries five of those lines: all items, goods, housing, utilities and other services. The calculator converts with the all-items line and shows the other four for the pair, because a place can be cheap overall and expensive on the one thing you actually spend on: housing is the line that moves most, and a move that looks neutral on the headline can be a rent cut or a rent rise.</p>
 <p>Nothing here is copied from another calculator site. The parities were read from the agency&rsquo;s own data file for the 2025 release, and the release date is on every place page linked below.</p>
 <h2>What it does not include</h2>
 <p><strong>Income tax.</strong> Two places with the same price level can leave very different take-home pay. That is a tax question, not a price question, and it is answered by the <a href="https://paycheckbrief.github.io/paycheck-calculator/">paycheck calculator</a> and the state income tax pages.</p>
