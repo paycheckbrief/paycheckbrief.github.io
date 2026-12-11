@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 241,
+ "total": 242,
  "groups": [
   {
    "id": "salary",
@@ -1486,7 +1486,7 @@
    "id": "loans",
    "name": "Loans & mortgage",
    "path": "calculators/loans-mortgage/",
-   "count": 29,
+   "count": 30,
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/calculators/mortgage-calculator/",
@@ -1562,17 +1562,25 @@
      ]
     },
     {
-     "url": "https://paycheckbrief.github.io/calculators/credit-card-payoff-calculator/",
-     "title": "Credit card payoff",
-     "desc": "See how long a balance takes to clear at a fixed monthly payment, and how much of what you pay is interest rather than the balance.",
+     "url": "https://paycheckbrief.github.io/calculators/credit-card-minimum-payment-calculator/",
+     "title": "Credit card minimum payment",
+     "desc": "Work out how long a credit card balance lasts at the minimum payment, what it costs in interest, and what an extra payment each month saves.",
      "topics": [
       "loans"
      ]
     },
     {
-     "url": "https://paycheckbrief.github.io/calculators/credit-card-minimum-payment-calculator/",
-     "title": "Credit card minimum payment",
-     "desc": "Work out how long a credit card balance lasts at the minimum payment, what it costs in interest, and what an extra payment each month saves.",
+     "url": "https://paycheckbrief.github.io/calculators/cash-advance-calculator/",
+     "title": "Cash advance calculator",
+     "desc": "Work out what a credit card cash advance really costs: the fee, the ATM charge, the interest from day one, and the annual rate that adds up to.",
+     "topics": [
+      "loans"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/calculators/credit-card-payoff-calculator/",
+     "title": "Credit card payoff",
+     "desc": "See how long a balance takes to clear at a fixed monthly payment, and how much of what you pay is interest rather than the balance.",
      "topics": [
       "loans"
      ]
