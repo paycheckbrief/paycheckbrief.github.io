@@ -84,7 +84,7 @@
 
   <form class="calcform" id="qstform">
   <label for="zve">Steuerbares Einkommen (CHF)</label>
-  <input id="zve" type="number" inputmode="decimal" min="0" step="1000" value="80000">
+  <input id="zve" type="text" inputmode="decimal" autocomplete="off" value="80000">
   <label for="kanton">Kanton</label>
   <select id="kanton"><option value="Zürich">Zürich</option><option value="Bern">Bern</option><option value="Luzern">Luzern</option><option value="Altdorf">Altdorf</option><option value="Schwyz">Schwyz</option><option value="Sarnen">Sarnen</option><option value="Stans">Stans</option><option value="Glarus">Glarus</option><option value="Zug">Zug</option><option value="Freiburg">Freiburg</option><option value="Solothurn">Solothurn</option><option value="Liestal">Liestal</option><option value="Schaffhausen">Schaffhausen</option><option value="Herisau">Herisau</option><option value="Appenzell">Appenzell</option><option value="St. Gallen">St. Gallen</option><option value="Chur">Chur</option><option value="Aarau">Aarau</option><option value="Frauenfeld">Frauenfeld</option><option value="Sitten">Sitten</option><option value="Delsberg">Delsberg</option></select>
   <button type="submit" id="qst-go">Steuerlast zeigen</button>
@@ -100,11 +100,12 @@
   var f=document.getElementById("qstform"),out=document.getElementById("qstout");
   function run(e){
     if(e) e.preventDefault();
-    var z=parseFloat(document.getElementById("zve").value);
+    var z=parseFloat(String(document.getElementById("zve").value).replace(/[\s\u00a0\u2019']/g,"").replace(",","."));
     var name=document.getElementById("kanton").value;
     var row=null; for(var i=0;i<C.length;i++){ if(C[i][0]===name){ row=C[i]; break; } }
     if(!isFinite(z)||z<=0||!row){ out.innerHTML='<p class="calc-error" role="alert">Geben Sie ein Einkommen über null ein.</p>'; return; }
     var bund=bst(z), kant=bund*row[1]/100, gem=bund*row[2]/100, tot=bund+kant+gem;
+    var zeroNote = (bund===0) ? '<p class="calc-hint"><strong>Keine direkte Bundessteuer.</strong> Der Bundestarif beginnt erst bei 18\u2019500 CHF steuerbarem Einkommen; darunter f\u00e4llt keine Bundessteuer an, und deshalb bleiben auch die Kantons- und Gemeindesteuer auf dieser Rechnung bei null. Sie steigen mit dem Einkommen \u00fcber dieser Schwelle.</p>' : '';
     out.innerHTML='<h2>Ergebnis</h2><div class="tablewrap"><table><tbody>'+
       '<tr><th>Steuerbares Einkommen</th><td>'+chf(z)+'</td></tr>'+
       '<tr><th>Direkte Bundessteuer</th><td>'+chf(bund)+'</td></tr>'+
@@ -113,7 +114,7 @@
       '<tr class="total"><th>Zusammen, '+name+'</th><td>'+chf(tot)+'</td></tr>'+
       '<tr><th>Durchschnittssatz auf das Einkommen</th><td>'+(tot/z*100).toFixed(2)+' %</td></tr>'+
       '</tbody></table></div>'+
-      '<p class="calc-note">Das ist die ordentliche Steuer auf einem steuerbaren Einkommen, nicht der Quellensteuertarif. Wer der Quellensteuer unterliegt, wird nach dem Tarif seines Kantons abgezogen, und dieser Tarif ist ein anderer; die Zahlen hier zeigen, was Kanton und Gemeinde auf den Bundesbetrag aufschlagen, und nicht den Abzug auf der Lohnabrechnung.</p>';
+      zeroNote+'<p class="calc-note">Das ist die ordentliche Steuer auf einem steuerbaren Einkommen, nicht der Quellensteuertarif. Wer der Quellensteuer unterliegt, wird nach dem Tarif seines Kantons abgezogen, und dieser Tarif ist ein anderer; die Zahlen hier zeigen, was Kanton und Gemeinde auf den Bundesbetrag aufschlagen, und nicht den Abzug auf der Lohnabrechnung.</p>';
   }
   f.addEventListener("submit",run);
   f.addEventListener("input",function(){ if(out.innerHTML) run(); });
