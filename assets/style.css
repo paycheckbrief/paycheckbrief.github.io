@@ -698,3 +698,7 @@ input[type=checkbox],input[type=radio],progress{accent-color:var(--green)}
 .chipbtn:hover{border-color:var(--ink-3)}
 .chipbtn:active{transform:translateY(1px)}
 .chipbtn.is-on{background:var(--gold);color:#0d1113;border-color:var(--gold)}
+/* light theme: anything using the olive accent as a background takes white text */
+[data-theme="light"] .calc-go{background:#4f6b00;color:#ffffff;border-color:#4f6b00}
+[data-theme="light"] .chipbtn.is-on{background:#4f6b00;color:#ffffff;border-color:#4f6b00}
+[data-theme="light"] .calc-go:hover{filter:brightness(1.12)}
