@@ -209,7 +209,7 @@ BODY = """
   <p><strong>How long should the term be?</strong> Long enough to cover the years you entered: until the youngest child is independent and the mortgage is paid, whichever is later.</p>
 
   <h2>Where to go next</h2>
-  <p><a href="https://paycheckbrief.github.io/calculators/health-plan-comparison-calculator/">Health plan comparison</a> for the other insurance decision at open enrollment. <a href="https://paycheckbrief.github.io/fees-and-banks/where-to-keep-an-emergency-fund/">Where to keep an emergency fund</a> for the cover you build yourself. <a href="https://paycheckbrief.github.io/calculators/mortgage-calculator/">Mortgage calculator</a> for the balance that drives the debt line.</p>
+  <p><a href="https://paycheckbrief.github.io/calculators/health-plan-comparison-calculator/">Health plan comparison</a> for the other insurance decision at open enrollment. <a href="https://paycheckbrief.github.io/calculators/emergency-fund-calculator/">Emergency fund calculator</a> for the cover you build yourself. <a href="https://paycheckbrief.github.io/calculators/mortgage-calculator/">Mortgage calculator</a> for the balance that drives the debt line.</p>
 
   <section id="sources" class="page">
   <div class="wrap">

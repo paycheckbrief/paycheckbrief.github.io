@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 215,
+ "total": 216,
  "groups": [
   {
    "id": "salary",
@@ -859,11 +859,6 @@
    "count": 28,
    "calculators": [
     {
-     "url": "https://paycheckbrief.github.io/calculators/student-loan-refinance-calculator/",
-     "title": "Student loan refinance calculator",
-     "desc": "Compare your current student loan with a refinance: the new payment, the interest saved or lost over the life of the loan, the months it takes to recover the fees, and what refinancing a federal loan gives up."
-    },
-    {
      "url": "https://paycheckbrief.github.io/calculators/mortgage-calculator/",
      "title": "Mortgage payment calculator (US)",
      "desc": "Estimate a monthly mortgage payment with principal, interest, property tax, insurance, HOA dues and mortgage insurance, plus a year-by-year payoff table."
@@ -922,6 +917,11 @@
      "url": "https://paycheckbrief.github.io/calculators/debt-to-income-ratio-calculator/",
      "title": "Debt-to-income ratio",
      "desc": "Add up your monthly debt payments and divide by gross monthly income to get your debt-to-income ratio."
+    },
+    {
+     "url": "https://paycheckbrief.github.io/calculators/student-loan-refinance-calculator/",
+     "title": "Student loan refinance calculator",
+     "desc": "Compare your current student loan with a refinance: the new payment, the interest saved or lost over the life of the loan, the months it takes to recover the fees, and what refinancing a federal loan gives up."
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/car-lease-calculator/",
@@ -1098,8 +1098,13 @@
    "id": "savings",
    "name": "Interest & savings",
    "path": "calculators/interest-savings/",
-   "count": 14,
+   "count": 15,
    "calculators": [
+    {
+     "url": "https://paycheckbrief.github.io/calculators/emergency-fund-calculator/",
+     "title": "Emergency fund calculator",
+     "desc": "Work out how much emergency fund you need from your own essential spending, how many months of cover you have today, and how long the gap takes to fill at what you can put aside."
+    },
     {
      "url": "https://paycheckbrief.github.io/calculators/compound-interest-calculator/",
      "title": "Compound interest calculator",
