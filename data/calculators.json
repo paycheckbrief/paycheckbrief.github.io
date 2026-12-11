@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 213,
+ "total": 214,
  "groups": [
   {
    "id": "salary",
@@ -856,8 +856,13 @@
    "id": "loans",
    "name": "Loans & mortgage",
    "path": "calculators/loans-mortgage/",
-   "count": 26,
+   "count": 27,
    "calculators": [
+    {
+     "url": "https://paycheckbrief.github.io/calculators/car-lease-calculator/",
+     "title": "Car lease calculator",
+     "desc": "Work out a car lease payment from the price, residual, money factor and tax, then the total the lease costs over the term, the excess mileage bill and what negotiating the price is worth."
+    },
     {
      "url": "https://paycheckbrief.github.io/calculators/mortgage-calculator/",
      "title": "Mortgage payment calculator (US)",
@@ -1001,11 +1006,6 @@
    "count": 16,
    "calculators": [
     {
-     "url": "https://paycheckbrief.github.io/calculators/stock-options-calculator/",
-     "title": "Stock options calculator",
-     "desc": "Work out what exercising your stock options costs, what the tax is at exercise, and what is left if you sell, for incentive and non-qualified options, including the AMT exposure on an ISO you hold."
-    },
-    {
      "url": "https://paycheckbrief.github.io/401k-calculator/",
      "title": "401(k) balance at retirement",
      "desc": "Work out what a 401(k) is worth at retirement. 2026 contribution limits, employer match, growth and the balance you can draw on."
@@ -1054,6 +1054,11 @@
      "url": "https://paycheckbrief.github.io/calculators/social-security-calculator/",
      "title": "Social Security benefit",
      "desc": "Estimate your Social Security retirement benefit from your average indexed monthly earnings and the age you claim."
+    },
+    {
+     "url": "https://paycheckbrief.github.io/calculators/stock-options-calculator/",
+     "title": "Stock options calculator",
+     "desc": "Work out what exercising your stock options costs, what the tax is at exercise, and what is left if you sell, for incentive and non-qualified options, including the AMT exposure on an ISO you hold."
     },
     {
      "url": "https://paycheckbrief.github.io/uk/state-pension-calculator/",
