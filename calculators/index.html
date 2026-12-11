@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=20261212h">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=20261212i">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Calculators", "url": "https://paycheckbrief.github.io/calculators/", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -95,6 +95,7 @@
 <details class="filterbox" id="filters">
 <summary><span class="fb-lbl">Filters</span><span class="fb-state" id="fbstate">All countries &middot; all topics</span></summary>
 <div class="fb-body">
+<span class="fb-rowlbl">Country</span>
 <div class="calcchips" role="group" aria-label="Filter by country">
     <button type="button" class="chipbtn is-on" data-c="all">All</button>
     <button type="button" class="chipbtn chipbtn-flag" data-c="Germany" aria-label="Germany" title="Germany"><img class="flag" src="/assets/flags/de.svg" alt="" width="20" height="14" loading="lazy" decoding="async"></button>
@@ -119,6 +120,7 @@
     <button type="button" class="chipbtn chipbtn-flag" data-c="Australia" aria-label="Australia" title="Australia"><img class="flag" src="/assets/flags/au.svg" alt="" width="20" height="14" loading="lazy" decoding="async"></button>
     <button type="button" class="chipbtn" data-c="General">Any</button>
   </div>
+<span class="fb-rowlbl">Topic</span>
 <div class="calcchips" role="group" aria-label="Filter by topic">
     <button type="button" class="chipbtn" data-t="salary">Salary &amp; net pay</button>
     <button type="button" class="chipbtn" data-t="tax">Taxes</button>
@@ -227,6 +229,7 @@
       </div>
       <div>
         <h3>The site</h3>
+        <a href="https://paycheckbrief.github.io/calculators/">Calculators</a>
         <a href="https://paycheckbrief.github.io/calculators/all/">All calculators</a>
         <a href="https://paycheckbrief.github.io/about/">About</a>
         <a href="https://paycheckbrief.github.io/how-we-make-money/">How we make money</a>
@@ -357,6 +360,7 @@
     state.textContent = cn + ' \u00b7 ' + tn;
     var active = (cn!=='All countries') || (tn!=='all topics') || (q && q.value.trim().length>0);
     document.body.classList.toggle('is-filtering', !!active);
+    document.body.classList.toggle('is-searching', !!(q && q.value.trim().length>0));
   }
   document.addEventListener('click', function(e){
     var b=e.target.closest?e.target.closest('.chipbtn'):null;
