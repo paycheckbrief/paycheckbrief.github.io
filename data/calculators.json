@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 243,
+ "total": 244,
  "groups": [
   {
    "id": "salary",
@@ -2081,12 +2081,20 @@
    "id": "health",
    "name": "Health & pregnancy",
    "path": "calculators/health-pregnancy/",
-   "count": 4,
+   "count": 5,
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/calculators/bmi-calculator/",
      "title": "BMI calculator",
      "desc": "Work out your body mass index from height and weight, see the CDC adult category, and the weight range that matches a BMI of 18.5 up to 25.",
+     "topics": [
+      "health"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/calculators/deductible-vs-premium-calculator/",
+     "title": "Deductible vs premium",
+     "desc": "Compare two health plans over a year: premiums, deductibles and out-of-pocket maximums, and the amount of care at which the cheaper plan changes.",
      "topics": [
       "health"
      ]
