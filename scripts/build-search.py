@@ -149,7 +149,7 @@ body = """<section class="page">
   function norm(s){ return (s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
   function load(){
     if(data) return Promise.resolve(data);
-    return fetch('/assets/search-index.json?v=%s' % INDEX_V).then(function(r){return r.json();}).then(function(j){data=j;return j;});
+    return fetch('/assets/search-index.json?v=__V__').then(function(r){return r.json();}).then(function(j){data=j;return j;});
   }
   function snippet(e,terms){
     var x=(e.x||'');
@@ -228,7 +228,7 @@ page = pb_shell.shell("Search Paycheck Brief: every calculator and guide",
                       "Search every calculator and every guide on Paycheck Brief by the words you would use.",
                       BASE + "/search/",
                       [("Home", BASE + "/"), ("Search", None)],
-                      body % len(entries))
+                      body.replace("__V__", INDEX_V) % len(entries))
 os.makedirs(os.path.join(ROOT, "search"), exist_ok=True)
 io.open(os.path.join(ROOT, "search/index.html"), "w", encoding="utf-8").write(page)
 
