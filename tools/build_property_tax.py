@@ -219,8 +219,9 @@ def hub_page():
 # ---------------------------------------------------------------- state pages
 def state_page(code):
     s = ST[code]
-    name = s['name']
-    url = SITE + '/property-tax/%s/' % slug(name)
+    label = s['name']
+    name = 'the District of Columbia' if code == '11' else label
+    url = SITE + '/property-tax/%s/' % slug(label)
     title = 'Property Tax in %s: %s Effective Rate and a %s Median Bill' % (name, pct(s['rate']), money(s['tax']))
     desc = ('What owners in %s pay: a median home value of %s, a median annual property tax of %s, an effective '
             'rate of %s, and what a bill looks like at other home values.' % (name, money(s['value']), money(s['tax']), pct(s['rate'])))
@@ -269,10 +270,10 @@ def state_page(code):
   </div>
 </section>
 ''') % dict(
-        nav='<nav class="crumbs" aria-label="Breadcrumb"><a href="%s/">Home</a> <span>/</span> <a href="%s/property-tax/">Property tax</a> <span>/</span> <span aria-current="page">%s</span></nav>' % (SITE, SITE, esc(name)),
+        nav='<nav class="crumbs" aria-label="Breadcrumb"><a href="%s/">Home</a> <span>/</span> <a href="%s/property-tax/">Property tax</a> <span>/</span> <span aria-current="page">%s</span></nav>' % (SITE, SITE, esc(label)),
         title=esc(title), name=esc(name), value=money(s['value']), tax=money(s['tax']), rate=pct(s['rate']),
         rank_word=rank_word, us_rate=pct(US['rate']),
-        glance=table(['Figure', 'Amount'], rows, '%s, American Community Survey 2020-2024 five-year estimates.' % name),
+        glance=table(['Figure', 'Amount'], rows, '%s, American Community Survey 2020-2024 five-year estimates.' % label),
         scale=table(['Home value', 'Annual tax at %s' % pct(s['rate']), 'A month'], scale,
                     'Illustration: the state average effective rate applied to a value, not an assessment.'),
         vs_text=('above the national rate' if vs_us > 0 else 'below the national rate') + ' by ' + ('%.2f' % (abs(vs_us) * 100)) + ' percentage points',
@@ -289,7 +290,7 @@ def state_page(code):
             ('Property tax calculator', SITE + '/calculators/property-tax-calculator/', 'Calculator'),
             ('Property tax by state', SITE + '/property-tax/', 'Hub'),
         ] + [('Property tax in %s' % ST[c]['name'], SITE + '/property-tax/%s/' % slug(ST[c]['name']), pct(ST[c]['rate'])) for c in near]))
-    return shell(title, desc, url, [('Home', SITE + '/'), ('Property tax', SITE + '/property-tax/'), (name, None)], body)
+    return shell(title, desc, url, [('Home', SITE + '/'), ('Property tax', SITE + '/property-tax/'), (label, None)], body)
 
 
 def main():
