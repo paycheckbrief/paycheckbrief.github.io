@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 219,
+ "total": 220,
  "groups": [
   {
    "id": "salary",
@@ -613,8 +613,16 @@
    "id": "tax",
    "name": "Taxes",
    "path": "calculators/taxes/",
-   "count": 73,
+   "count": 74,
    "calculators": [
+    {
+     "url": "https://paycheckbrief.github.io/ie/residence-and-split-year/",
+     "title": "Irish tax residence and split-year",
+     "desc": "Work out whether you are resident in Ireland for tax purposes from your days here, and whether split-year treatment applies in your year of arrival or departure.",
+     "topics": [
+      "tax"
+     ]
+    },
     {
      "url": "https://paycheckbrief.github.io/nl/30-procent-regeling/",
      "title": "30%-regeling (Nederland)",
