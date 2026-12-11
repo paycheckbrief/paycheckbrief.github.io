@@ -220,7 +220,10 @@
     var shown=0;
     cards.forEach(function(c){
       if(c.hasAttribute('data-seeall')){c.hidden=!!(term||country!=='all'||topic!=='all');return;}
-      var okC=(country==='all')||(c.getAttribute('data-c')===country);
+      // a calculator with no country of its own applies everywhere, so it has to
+      // survive every country filter: compound interest does not stop at a border
+      var cc=c.getAttribute('data-c')||'';
+      var okC=(country==='all')||(cc===country)||(cc==='')||(cc==='General');
       var cats=' '+(c.getAttribute('data-cat')||'')+' ';
       var okT=(topic==='all')||(cats.indexOf(' '+topic+' ')>-1);
       var k=norm(c.getAttribute('data-k'));
