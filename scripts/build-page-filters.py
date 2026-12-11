@@ -55,7 +55,7 @@ def main():
     for g in data["groups"]:
         for c in g["calculators"]:
             facts[c["url"].rstrip("/")] = (country_for(c["url"]), " ".join(c.get("topics") or [g["id"]]))
-    tag = '<script src="/assets/filter-panel.js?v=3" defer></script>'
+    tag = '<script src="/assets/filter-panel.js?v=4" defer></script>'
     touched = cards = 0
     for p in pages():
         s = io.open(p, encoding="utf-8").read()
@@ -73,6 +73,21 @@ def main():
             new = new.replace("</body>", "  " + tag + "\n</body>", 1)
         if new != s:
             io.open(p, "w", encoding="utf-8").write(new)
+            touched += 1
+    # /calculators/all/ is a plain list of every calculator, one <li> per link.
+    allp = os.path.join(ROOT, "calculators", "all", "index.html")
+    if os.path.isfile(allp):
+        s = io.open(allp, encoding="utf-8").read()
+        def addli(m):
+            nonlocal cards
+            f = facts.get(m.group(2).rstrip("/"))
+            if not f:
+                return m.group(0)
+            cards += 1
+            return '<li data-c="%s" data-cat="%s">%s' % (f[0], f[1], m.group(1))
+        new_all = re.sub(r'<li>(<a href="([^"]+)")', addli, s)
+        if new_all != s:
+            io.open(allp, "w", encoding="utf-8").write(new_all)
             touched += 1
     print("page filters: %d pages touched, %d cards tagged" % (touched, cards))
 

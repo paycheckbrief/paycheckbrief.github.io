@@ -1,21 +1,23 @@
-/* Country and kind filter for the country pages and the group pages.
-   Reads data-c / data-cat off the cards, which scripts/build-page-filters.py
-   writes from the manifest. Writes its choice into the URL. */
+/* Country and kind filter for the country pages, the group pages and
+   /calculators/all/.
+   Reads data-c / data-cat off the cards and list items, which
+   scripts/build-page-filters.py writes from the manifest, and writes the
+   reader's choice into the URL so a filtered view can be linked. */
 (function () {
   var scope = document.querySelector('main') || document.body;
-  var cards = [].slice.call(scope.querySelectorAll('a.card[data-c]')).filter(function (c) {
-    return !c.closest('.nav');
+  var ITEM = 'a.card[data-c], li[data-c]';
+  var items = [].slice.call(scope.querySelectorAll(ITEM)).filter(function (el) {
+    return !el.closest('.nav');
   });
-  if (cards.length < 3) return;
-  var counts = {};
-  cards.forEach(function (c) {
-    counts[c.getAttribute('data-c')] = (counts[c.getAttribute('data-c')] || 0) + 1;
+  if (items.length < 3) return;
+
+  var counts = {}, tset = {};
+  items.forEach(function (el) {
+    var c = el.getAttribute('data-c');
+    counts[c] = (counts[c] || 0) + 1;
+    (el.getAttribute('data-cat') || '').split(/\s+/).forEach(function (t) { if (t) tset[t] = 1; });
   });
   var countries = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
-  var tset = {};
-  cards.forEach(function (c) {
-    (c.getAttribute('data-cat') || '').split(/\s+/).forEach(function (t) { if (t) tset[t] = 1; });
-  });
   var topics = Object.keys(tset);
   var TNAME = {salary: 'Salary & net pay', tax: 'Taxes', time: 'Hours, dates & time', loans: 'Loans & mortgage',
     retirement: 'Retirement & benefits', savings: 'Interest & savings', fees: 'Fees & platform costs', health: 'Health & pregnancy'};
@@ -23,7 +25,7 @@
 
   var panel = document.createElement('div');
   panel.className = 'pagefilter';
-  var html = '<div class="pf-row"><input type="search" id="pfq" aria-label="Search this page" placeholder="Search these ' + cards.length + '"></div>';
+  var html = '<div class="pf-row"><input type="search" id="pfq" aria-label="Search this page" placeholder="Search these ' + items.length + '"></div>';
   if (countries.length > 1) {
     html += '<div class="pf-row pf-chips" role="group" aria-label="Country">' +
       '<button type="button" class="chipbtn is-on" data-c="all">All</button>' +
@@ -40,9 +42,10 @@
   }
   html += '<p class="pf-status" id="pfstatus" hidden></p>';
   panel.innerHTML = html;
-  var anchor = cards[0].parentElement;
+
+  var anchor = items[0].parentElement;
   while (anchor && anchor.parentElement && anchor.parentElement !== scope &&
-         anchor.parentElement.querySelectorAll('a.card').length === cards.length) {
+         anchor.parentElement.querySelectorAll(ITEM).length === items.length) {
     anchor = anchor.parentElement;
   }
   var host = (anchor && anchor.parentElement) || scope;
@@ -56,23 +59,33 @@
   function norm(x) {
     return (x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   }
+  function blocks() {
+    var seen = [], out = [];
+    items.forEach(function (el) {
+      var b = el.parentElement;
+      if (b && seen.indexOf(b) < 0) { seen.push(b); out.push(b); }
+    });
+    return out;
+  }
   function apply() {
     var n = 0;
-    cards.forEach(function (c) {
-      var okC = country === 'all' || c.getAttribute('data-c') === country;
-      var cats = ' ' + (c.getAttribute('data-cat') || '') + ' ';
+    items.forEach(function (el) {
+      var okC = country === 'all' || el.getAttribute('data-c') === country;
+      var cats = ' ' + (el.getAttribute('data-cat') || '') + ' ';
       var okT = topic === 'all' || cats.indexOf(' ' + topic + ' ') > -1;
-      var okQ = !term || norm(c.textContent).indexOf(term) > -1;
+      var okQ = !term || norm(el.textContent).indexOf(term) > -1;
       var vis = okC && okT && okQ;
-      c.hidden = !vis;
+      el.hidden = !vis;
       if (vis) n++;
     });
-    [].slice.call(panel.parentElement.querySelectorAll('.grid, ul')).forEach(function (box) {
-      if (!box.querySelector('a.card')) return;
-      var any = [].slice.call(box.querySelectorAll('a.card')).some(function (c) { return !c.hidden; });
+    blocks().forEach(function (box) {
+      var kids = [].slice.call(box.querySelectorAll(ITEM));
+      if (!kids.length) return;
+      var any = kids.some(function (el) { return !el.hidden; });
       box.hidden = !any;
       var prev = box.previousElementSibling;
-      if (prev && /^H[23]$/.test(prev.tagName)) prev.hidden = !any;
+      while (prev && /^(SCRIPT|STYLE|TEMPLATE)$/.test(prev.tagName)) prev = prev.previousElementSibling;
+      if (prev && /^H[1-4]$/.test(prev.tagName)) prev.hidden = !any;
     });
     var filtering = country !== 'all' || topic !== 'all' || !!term;
     status.hidden = !filtering;
@@ -81,11 +94,14 @@
       if (country !== 'all') parts.push('in ' + country);
       if (topic !== 'all') parts.push('for ' + (TNAME[topic] || topic));
       if (term) parts.push('matching \u201c' + q.value.trim() + '\u201d');
-      if (n) { status.textContent = n + ' of ' + cards.length + ' calculators ' + parts.join(' '); }
-      else {
-        status.textContent = 'Nothing here ' + parts.join(' ') + ' yet. ';
+      if (n) {
+        status.textContent = n + ' of ' + items.length + ' calculators ' + parts.join(' ');
+      } else {
+        status.textContent = 'No calculator here ' + parts.join(' ') + ' yet. ';
         var rst = document.createElement('button');
-        rst.type = 'button'; rst.className = 'pf-reset'; rst.textContent = 'Show all ' + cards.length;
+        rst.type = 'button';
+        rst.className = 'pf-reset';
+        rst.textContent = 'Show all ' + items.length;
         rst.addEventListener('click', function () {
           country = 'all'; topic = 'all'; q.value = ''; term = '';
           cbtns.forEach(function (x) { x.classList.toggle('is-on', x.getAttribute('data-c') === 'all'); });
@@ -118,8 +134,14 @@
 
   var sp = new URLSearchParams(location.search);
   var pc = sp.get('c'), pt = sp.get('t'), pq = sp.get('q');
-  if (pc) { var cb = cbtns.filter(function (b) { return b.getAttribute('data-c') === pc; })[0]; if (cb) { cbtns.forEach(function (x) { x.classList.remove('is-on'); }); cb.classList.add('is-on'); country = pc; } }
-  if (pt) { var tb = tbtns.filter(function (b) { return b.getAttribute('data-t') === pt; })[0]; if (tb) { tbtns.forEach(function (x) { x.classList.remove('is-on'); }); tb.classList.add('is-on'); topic = pt; } }
+  if (pc) {
+    var cb = cbtns.filter(function (b) { return b.getAttribute('data-c') === pc; })[0];
+    if (cb) { cbtns.forEach(function (x) { x.classList.remove('is-on'); }); cb.classList.add('is-on'); country = pc; }
+  }
+  if (pt) {
+    var tb = tbtns.filter(function (b) { return b.getAttribute('data-t') === pt; })[0];
+    if (tb) { tbtns.forEach(function (x) { x.classList.remove('is-on'); }); tb.classList.add('is-on'); topic = pt; }
+  }
   if (pq) { q.value = pq; term = norm(pq.trim()); }
   if (pc || pt || pq) apply();
 })();
