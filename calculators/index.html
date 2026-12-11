@@ -322,6 +322,17 @@
   }
   if(document.readyState!=='loading') init(); else document.addEventListener('DOMContentLoaded',init);
 })();</script>
+<script>(function(){
+  var rows=document.querySelectorAll('.calcchips');
+  rows.forEach(function(r){
+    r.addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('.chipbtn'):null;
+      if(b){setTimeout(function(){b.scrollIntoView({inline:'center',block:'nearest'});},0);}
+    },true);
+  });
+  var on=document.querySelector('.calcchips .chipbtn.is-on');
+  if(on){setTimeout(function(){on.scrollIntoView({inline:'center',block:'nearest'});},80);}
+})();</script>
 </body>
 </html>
 
