@@ -99,7 +99,7 @@ COMPUTE = """
     rows.push(['Gain before tax', money(gain)]);
     rows.push([s.hold==='qualify'?'Ordinary income (the smaller of discount and gain)':'Ordinary income (the whole discount)', money(ordinary)]);
     rows.push(['Tax on the ordinary part at '+pct(v.marg+v.state), money(ordTax)]);
-    rows.push(['Capital gain', money(Math.max(0,capital))]);
+    rows.push([capital<0?'Capital loss (not given tax relief on this page)':'Capital gain', money(capital)]);
     rows.push(['Tax on the capital gain at '+pct(v.cg+v.state), money(cgTax)]);
     rows.push(['Total tax', money(tax)]);
     rows.push(['Net after tax', money(net)]);
@@ -115,6 +115,7 @@ COMPUTE = """
     });
     var table={title:'If the share price is not what you hoped',head:['Sale price','Gain before tax','Net after tax'],rows:tr};
     note.push('Two limits shape what a plan can give you. The option price cannot be below 85% of the share price, and no employee may buy more than $25,000 of stock at the offering price in any calendar year. Both are in the statute, not in your employer\\'s discretion.');
+    note.push('A capital loss is shown as it stands and is not offset against anything here. In a real return it can offset other capital gains, and up to $3,000 of ordinary income a year.');
     note.push('This is the tax on the purchase and sale alone. It does not model the rest of your return, and it ignores the 3.8% net investment income tax on the capital gain.');
     return {hero:hero,rows:rows,table:table,note:note};
   }

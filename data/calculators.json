@@ -1767,6 +1767,14 @@
      ]
     },
     {
+     "url": "https://paycheckbrief.github.io/calculators/espp-calculator/",
+     "title": "ESPP calculator",
+     "desc": "Work out what an employee stock purchase plan leaves after tax: the 15% discount, the qualifying and disqualifying routes, the capital gain above it, and the difference between them.",
+     "topics": [
+      "retirement"
+     ]
+    },
+    {
      "url": "https://paycheckbrief.github.io/calculators/health-plan-comparison-calculator/",
      "title": "Health plan comparison calculator",
      "desc": "Compare two health plans over a year: premiums, deductible, coinsurance, out-of-pocket maximum and employer HSA money, plus the level of care where the cheaper plan changes.",
@@ -1802,14 +1810,6 @@
      "url": "https://paycheckbrief.github.io/calculators/rsu-vesting-calculator/",
      "title": "RSU vesting calculator",
      "desc": "Work out what an RSU vest is worth, what the employer withholds at 22% plus FICA, how many shares sell to cover it, and the gap between that withholding and the tax your marginal rate says you owe.",
-     "topics": [
-      "retirement"
-     ]
-    },
-    {
-     "url": "https://paycheckbrief.github.io/calculators/espp-calculator/",
-     "title": "ESPP calculator",
-     "desc": "Work out what an employee stock purchase plan leaves after tax: the 15% discount, the qualifying and disqualifying routes, the capital gain above it, and the difference between them.",
      "topics": [
       "retirement"
      ]
