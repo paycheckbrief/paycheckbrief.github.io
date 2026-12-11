@@ -790,3 +790,15 @@ html{scroll-padding-top:132px}
 .onward-list span{display:block;font-size:13px;color:var(--ink-2);line-height:1.4}
 .onward-next{margin:14px 0 0;font-size:14px;color:var(--ink-2)}
 @media (max-width:560px){.onward-list{grid-template-columns:1fr}}
+
+/* header search box and the search page */
+.masthead-search{display:flex;gap:6px;margin-left:auto;align-items:center}
+.masthead-search input{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit;font-size:13px;width:170px}
+.masthead-search input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.masthead-search button{padding:8px 12px;border:0;border-radius:8px;background:var(--green);color:var(--on-accent);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+@media (max-width:1100px){.masthead-search{display:none}}
+.search-results{display:grid;gap:10px;margin-top:18px}
+.search-hit{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:inherit;background:var(--card)}
+.search-hit strong{display:block;font-size:16px;margin-bottom:4px}
+.search-hit span{display:block;font-size:13.5px;color:var(--ink-2);line-height:1.45}
+.search-hit:hover{border-color:var(--ink-3)}

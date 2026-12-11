@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""Site-wide search: one index over every page, one search page, a box in every header.
+
+Run from the repository root:  python3 scripts/build-search.py
+
+Writes assets/search-index.json from the pages on disk, writes /search/, and
+puts the header search box into every page between the search:start and
+search:end markers. Re-running changes nothing.
+"""
+import glob
+import io
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import pb_shell  # noqa: E402
+
+BASE = "https://paycheckbrief.github.io"
+START = "<!-- search:start -->"
+END = "<!-- search:end -->"
+FORM = ('<form class="masthead-search" action="/search/" method="get" role="search">'
+        '<input type="search" name="q" aria-label="Search the site" placeholder="Search">'
+        '<button type="submit">Search</button></form>')
+
+STATES = ["Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut",
+          "Delaware", "District of Columbia", "Florida", "Georgia", "Hawaii", "Idaho", "Illinois",
+          "Indiana", "Iowa", "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland",
+          "Massachusetts", "Michigan", "Minnesota", "Mississippi", "Missouri", "Montana",
+          "Nebraska", "Nevada", "New Hampshire", "New Jersey", "New Mexico", "New York",
+          "North Carolina", "North Dakota", "Ohio", "Oklahoma", "Oregon", "Pennsylvania",
+          "Rhode Island", "South Carolina", "South Dakota", "Tennessee", "Texas", "Utah",
+          "Vermont", "Virginia", "Washington", "West Virginia", "Wisconsin", "Wyoming"]
+
+
+def clean(s):
+    s = re.sub(r"<script.*?</script>", " ", s, flags=re.S)
+    s = re.sub(r"<[^>]+>", " ", s)
+    s = s.replace("&amp;", "&").replace("&nbsp;", " ").replace("&#8217;", "'")
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def meta(h, name):
+    m = re.search(r'<meta name="%s" content="([^"]*)"' % name, h)
+    return clean(m.group(1)) if m else ""
+
+
+entries = []
+for p in sorted(glob.glob(os.path.join(ROOT, "**/index.html"), recursive=True)):
+    rel = os.path.relpath(p, ROOT).replace(os.sep, "/")
+    if rel.startswith("search/") or rel.startswith("assets/"):
+        continue
+    h = io.open(p, encoding="utf-8").read()
+    t = re.search(r"<title>(.*?)</title>", h, re.S)
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", h, re.S)
+    title = clean(t.group(1)) if t else ""
+    head = clean(h1.group(1)) if h1 else ""
+    url = BASE + "/" + (rel[:-len("index.html")] if rel != "index.html" else "")
+    if not url.endswith("/"):
+        url += "/"
+    keywords = []
+    path = rel.lower()
+    for st in STATES:
+        slug = st.lower().replace(" ", "-")
+        if slug in path:
+            keywords += [st, st + " tax", st + " paycheck"]
+    if "paycheck" in path or "net-pay" in path or "take-home" in path:
+        keywords += ["take home", "take-home", "net pay", "paycheck"]
+    entries.append({"u": url, "t": title.split(" — ")[0].split(" | ")[0][:90],
+                    "h": head[:90], "d": meta(h, "description")[:180],
+                    "k": " ".join(keywords)})
+
+io.open(os.path.join(ROOT, "assets/search-index.json"), "w", encoding="utf-8").write(
+    json.dumps(entries, ensure_ascii=False, separators=(",", ":")))
+
+body = """<section class="page">
+  <div class="wrap">
+    <h1>Search Paycheck Brief</h1>
+    <p class="lede">Every calculator and every guide, searched together. Type a word, a state, or a phrase like take home.</p>
+    <form class="hero-search" action="/search/" method="get" role="search">
+      <label class="sr" for="q">Search</label>
+      <input id="q" name="q" type="search" placeholder="Search %d pages" autocomplete="off" autofocus>
+      <button type="submit">Search</button>
+    </form>
+    <p class="calc-note" id="count" aria-live="polite"></p>
+    <div class="search-results" id="results"></div>
+  </div>
+</section>
+<script>
+(function(){
+  var results=document.getElementById('results'), count=document.getElementById('count');
+  var input=document.getElementById('q');
+  var data=null;
+  function norm(s){ return (s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
+  function load(){
+    if(data) return Promise.resolve(data);
+    return fetch('/assets/search-index.json').then(function(r){return r.json();}).then(function(j){data=j;return j;});
+  }
+  function score(e,q,terms){
+    var t=norm(e.t), h=norm(e.h), d=norm(e.d), k=norm(e.k);
+    var hay=t+' '+h+' '+d+' '+k;
+    var s=0;
+    if(!terms.length) return 0;
+    for(var i=0;i<terms.length;i++){
+      var w=terms[i];
+      if(t.indexOf(w)===0) s+=60;
+      else if(t.indexOf(w)>-1) s+=40;
+      else if(h.indexOf(w)>-1) s+=25;
+      else if(k.indexOf(w)>-1) s+=18;
+      else if(d.indexOf(w)>-1) s+=10;
+      else if(hay.indexOf(w)>-1) s+=6;
+      else return 0;
+    }
+    return s + (q.length>3?2:0);
+  }
+  function run(q){
+    var query=norm(q);
+    if(!query){ results.innerHTML=''; count.textContent=''; return; }
+    var terms=query.split(' ').filter(Boolean);
+    load().then(function(list){
+      var hits=[];
+      for(var i=0;i<list.length;i++){
+        var s=score(list[i],query,terms);
+        if(s>0) hits.push([s,list[i]]);
+      }
+      hits.sort(function(a,b){return b[0]-a[0];});
+      var top=hits.slice(0,20);
+      count.textContent = hits.length ? (hits.length+' result'+(hits.length===1?'':'s')+' for \\u201c'+q+'\\u201d') : 'No page matches \\u201c'+q+'\\u201d. Try a shorter word, or a state name.';
+      results.innerHTML = top.map(function(x){
+        var e=x[1];
+        return '<a class="search-hit" href="'+e.u+'"><strong>'+e.t+'</strong><span>'+(e.d||e.h)+'</span></a>';
+      }).join('');
+    });
+  }
+  input.addEventListener('input',function(){ run(input.value); });
+  var p=new URLSearchParams(location.search).get('q');
+  if(p){ input.value=p; run(p); }
+})();
+</script>"""
+
+page = pb_shell.shell("Search Paycheck Brief: every calculator and guide",
+                      "Search every calculator and every guide on Paycheck Brief by the words you would use.",
+                      BASE + "/search/",
+                      [("Home", BASE + "/"), ("Search", None)],
+                      body % len(entries))
+os.makedirs(os.path.join(ROOT, "search"), exist_ok=True)
+io.open(os.path.join(ROOT, "search/index.html"), "w", encoding="utf-8").write(page)
+
+added = 0
+for p in glob.glob(os.path.join(ROOT, "**/index.html"), recursive=True):
+    h = io.open(p, encoding="utf-8").read()
+    if START in h:
+        h = re.sub(re.escape(START) + r".*?" + re.escape(END), START + FORM + END, h, flags=re.S)
+    elif 'class="masthead"' in h:
+        h = re.sub(r'(<header class="masthead">.*?<a class="brand"[^>]*>.*?</a>)',
+                   lambda m: m.group(1) + START + FORM + END, h, count=1, flags=re.S)
+        added += 1
+    else:
+        continue
+    io.open(p, "w", encoding="utf-8").write(h)
+
+print("index entries: %d, search boxes added: %d" % (len(entries), added))
