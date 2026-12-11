@@ -802,3 +802,10 @@ html{scroll-padding-top:132px}
 .search-hit strong{display:block;font-size:16px;margin-bottom:4px}
 .search-hit span{display:block;font-size:13.5px;color:var(--ink-2);line-height:1.45}
 .search-hit:hover{border-color:var(--ink-3)}
+
+/* phone search: a button in the header, a field at the top of the menu */
+.msearchbtn{display:none;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;color:var(--ink);text-decoration:none;border:1px solid var(--line)}
+.msearchrow{display:none;gap:8px;padding:10px 0 14px;border-bottom:1px solid var(--line);margin:0 0 6px}
+.msearchrow input{flex:1 1 auto;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font:inherit;font-size:15px}
+.msearchrow button{padding:10px 14px;border:0;border-radius:9px;background:var(--green);color:var(--on-accent);font:inherit;font-weight:600;cursor:pointer}
+@media (max-width:1100px){.msearchbtn{display:inline-flex}.navtoggle:checked ~ .nav .msearchrow{display:flex}}
