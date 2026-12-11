@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = json.load(open(os.path.join(ROOT, 'assets/capital-gains.json')))
 REF = open(os.path.join(ROOT, 'calculators/overtime-calculator/index.html')).read()
 SITE = 'https://paycheckbrief.github.io'
-CSSV = '20261213p'
+CSSV = '20261213q'
 
 HEAD_REF = REF[:REF.index('</head>')]
 BODYTOP = REF[REF.index('<body>'):REF.index('<main id="main">') + len('<main id="main">')]

@@ -3,7 +3,7 @@ import html, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://paycheckbrief.github.io'
-CSSV = '20261213p'
+CSSV = '20261213q'
 REF = open(os.path.join(ROOT, 'calculators/overtime-calculator/index.html')).read()
 HEAD_REF = REF[:REF.index('</head>')]
 BODYTOP = REF[REF.index('<body>'):REF.index('<main id="main">') + len('<main id="main">')]
