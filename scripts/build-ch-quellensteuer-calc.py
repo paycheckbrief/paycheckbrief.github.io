@@ -17,12 +17,19 @@ KANT = os.path.join(ROOT, "ch/kantone/index.html")
 
 def cantons():
     s = io.open(KANT, encoding="utf-8").read()
-    rows = re.findall(
-        r'<tr><td data-label="Kanton">.*?>([^<]+)</a></td><td[^>]*>[^<]*</td>'
-        r'<td[^>]*>([0-9.,]+)&nbsp;%</td><td[^>]*>([0-9.,]+)&nbsp;%</td>', s)
     out = []
-    for name, k, g in rows:
-        out.append((name.strip(), float(k.replace(",", ".")), float(g.replace(",", "."))))
+    for row in re.findall(r'<tr><td data-label="Kanton">(.*?)</tr>', s, re.S):
+        cells = re.findall(r'<td[^>]*>(.*?)</td>', row, re.S)
+        if len(cells) < 4:
+            continue
+        name = re.sub(r'<[^>]+>', '', cells[0]).strip()
+        vals = []
+        for c in (cells[2], cells[3]):
+            m = re.search(r'([0-9]+(?:[.,][0-9]+)?)', re.sub(r'<[^>]+>', '', c))
+            vals.append(float(m.group(1).replace(",", ".")) if m else None)
+        # a canton with no documented Steuerfuss in either column is not offered
+        if name and vals[0] is not None and vals[1] is not None:
+            out.append((name, vals[0], vals[1]))
     return out
 
 
