@@ -31,7 +31,8 @@ NOTE = re.compile(r'<p class="calc-(note|warn)"[^>]*>.*?</p>', re.S)
 CHROME = re.compile(r'<section class="related".*?</section>|<a class="card".*?</a>|'
                     r'<div class="list">.*?</div>|<div class="cards">.*?</div>|'
                     r'<p class="onward-next.*?</p>|<nav\b.*?</nav>|'
-                    r'<table\b.*?</table>|<ul\b.*?</ul>|<ol\b.*?</ol>', re.S)
+                    r'<table\b.*?</table>|<ul\b.*?</ul>|<ol\b.*?</ol>|'
+                    r'<div class="author".*?</div>|<div class="share.*?</div>|<p class="share.*?</p>', re.S)
 BYLINE = re.compile(r'<div class="byline">.*?</div>', re.S)
 PARA = re.compile(r'<p[^>]*>(.*?)</p>', re.S)
 HEAD = re.compile(r'<h([1-6])[^>]*>(.*?)</h\1>', re.S)
