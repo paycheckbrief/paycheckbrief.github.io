@@ -115,8 +115,8 @@
     out.innerHTML='<p class="calc-error" role="alert" style="color:var(--err);font-weight:600;margin:8px 0">Enter wages above zero to see the result.</p>';
     out.hidden=false;
   }
-  var BR=[[11456,0.01,0],[27157,0.02,114.56],[42861,0.04,428.58],[59498,0.06,1056.74],[75197,0.08,2054.96],[384109,0.093,3310.88],[460927,0.103,32039.70],[768213,0.113,39951.95],[null,0.123,74675.27]];
-  var SD={'single':5900,'mfj':11800,'hoh':11800};
+  var BR=[[11456,0.01,0],[27157,0.02,114.56],[42861,0.04,428.58],[59498,0.06,1056.74],[75197,0.08,2054.96],[384109,0.093,3310.88],[460927,0.103,32039.70],[768213,0.113,39951.95],[1000000,0.123,74675.27],[null,0.133,103185.07]];
+  var SD={'single':5900,'mfj':11800,'hoh':11800},CR={'single':158,'mfj':316,'hoh':158};
   function tax(ti){
     ti=Math.max(0,ti);
     var prev=0;
@@ -134,11 +134,13 @@
     var st=document.getElementById('status').value;
     var sd=SD[st]||5900;
     var ti=Math.max(0,g-sd);
-    var t=tax(ti);
+    var gross=tax(ti), cr=(CR[st]||158), t=Math.max(0,gross-cr);
     var h='<h2>Result</h2><div class="tablewrap"><table><tbody>';
     h+=row('Wages',usd(g));
     h+=row('California standard deduction',usd(sd));
     h+=row('Taxable income for California',usd(ti));
+    h+=row('California income tax before the exemption credit',usd(gross));
+    h+=row('Personal exemption credit',usd(cr));
     h+=row('California income tax',usd(t));
     h+=row('Effective state rate',(t/g*100).toFixed(2)+'%');
     h+=row('Left after state tax only',usd(g-t));
@@ -175,7 +177,7 @@
     <li>The next $16,637 at 6 percent: $998.22.</li>
     <li>The next $15,699 at 8 percent: $1,255.92.</li>
     <li>The remaining $8,903 at 9.3 percent: $827.98.</li>
-    <li>California tax: $4,138.86, which is 4.60 percent of the $90,000.</li>
+    <li>California tax before the credit is $4,138.86; subtract the $158 single exemption credit and the tax is $3,980.86, which is 4.42 percent of the $90,000.</li>
   </ul>
   <p>The same income under a flat 5 percent state tax would cost $4,500, and under the 9.3 percent rate that people quote as "the California rate" it would look like $7,821. Neither is what this filer pays, which is the point: the marginal rate applies to the last dollars, not to all of them.</p>
   <h2>What is not in this number</h2>
