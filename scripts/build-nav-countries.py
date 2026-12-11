@@ -51,7 +51,7 @@ BLOCK = "\n      " + EXPATS + "\n      " + GRID + "\n      " + ALL + "\n      "
 
 LABEL = '<li class="navlbl">Countries</li>'
 # everything from the label to the end of the country list, in one go
-PATTERN = re.compile(r'<li class="navlbl">Paycheck calculators</li>.*?(?=</ul></div>)', re.S)
+PATTERN = re.compile(r'<li class="navlbl">(?:Countries|Paycheck calculators)</li>.*?(?=</ul></div>)', re.S)
 
 touched = 0
 for p in glob.glob(os.path.join(ROOT, "**/index.html"), recursive=True):
