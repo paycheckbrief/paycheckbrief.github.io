@@ -763,3 +763,10 @@ input[type=checkbox],input[type=radio],progress{accent-color:var(--green)}
 html{scroll-padding-top:132px}
 .calcgroup,.calc-sec,.section h2[id],h2[id],h3[id]{scroll-margin-top:132px}
 @media (max-width:900px){html{scroll-padding-top:150px}.calcgroup,.calc-sec,h2[id],h3[id]{scroll-margin-top:150px}}
+
+/* group hubs: US first, other countries in their own section */
+.card-native{display:block;font-size:.78em;font-weight:400;opacity:.62;margin-top:3px;line-height:1.25}
+.card-country{grid-column:1/-1;margin:22px 0 2px;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted,#8a8f98)}
+.card-count{font-size:.62em;font-weight:400;opacity:.6;letter-spacing:0;text-transform:none;margin-left:.55em}
+.card-count::before{content:"\00b7";margin-right:.45em;opacity:.7}
+.sectionnote{max-width:70ch;margin:0 0 14px;font-size:.9rem;opacity:.75}
