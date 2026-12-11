@@ -119,11 +119,20 @@ def groups():
     return out
 
 
+def page_exists(url):
+    """A crumb links only where a page is actually published."""
+    if not url:
+        return False
+    rel = url.replace('https://paycheckbrief.github.io/', '').strip('/')
+    target = os.path.join(ROOT, rel, 'index.html') if rel else os.path.join(ROOT, 'index.html')
+    return os.path.isfile(target)
+
+
 def render(crumbs):
     bits = []
     for i, (name, url) in enumerate(crumbs):
         last = (i == len(crumbs) - 1)
-        if last or not url:
+        if last or not page_exists(url):
             bits.append('<span aria-current="page">%s</span>' % name)
         else:
             bits.append('<a href="%s">%s</a>' % (url, name))
