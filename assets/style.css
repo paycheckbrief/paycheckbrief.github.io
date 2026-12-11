@@ -753,3 +753,7 @@ input[type=checkbox],input[type=radio],progress{accent-color:var(--green)}
   .calctools .filterbox{margin:.4rem 0 0}
   .calctools .filterbox>summary{padding:.55rem .8rem}
 }
+/* a sticky tools bar must not hide the target of an in-page link */
+html{scroll-padding-top:132px}
+.calcgroup,.calc-sec,.section h2[id],h2[id],h3[id]{scroll-margin-top:132px}
+@media (max-width:900px){html{scroll-padding-top:150px}.calcgroup,.calc-sec,h2[id],h3[id]{scroll-margin-top:150px}}
