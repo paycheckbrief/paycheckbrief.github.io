@@ -1823,14 +1823,6 @@
      ]
     },
     {
-     "url": "https://paycheckbrief.github.io/calculators/term-vs-whole-life-calculator/",
-     "title": "Term vs whole life",
-     "desc": "Compare term and whole life insurance: the premiums each costs, what the difference would be worth invested, and the quoted cash value at the end.",
-     "topics": [
-      "retirement"
-     ]
-    },
-    {
      "url": "https://paycheckbrief.github.io/calculators/rmd-calculator/",
      "title": "Required minimum distribution (RMD)",
      "desc": "Work out your 2026 required minimum distribution from an IRA or 401(k) with the IRS Uniform Lifetime Table, plus a table of the years ahead.",
@@ -1866,6 +1858,14 @@
      "url": "https://paycheckbrief.github.io/calculators/stock-options-calculator/",
      "title": "Stock options calculator",
      "desc": "Work out what exercising your stock options costs, what the tax is at exercise, and what is left if you sell, for incentive and non-qualified options, including the AMT exposure on an ISO you hold.",
+     "topics": [
+      "retirement"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/calculators/term-vs-whole-life-calculator/",
+     "title": "Term vs whole life",
+     "desc": "Compare term and whole life insurance: the premiums each costs, what the difference would be worth invested, and the quoted cash value at the end.",
      "topics": [
       "retirement"
      ]
