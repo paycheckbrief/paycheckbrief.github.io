@@ -55,7 +55,7 @@ def main():
     for g in data["groups"]:
         for c in g["calculators"]:
             facts[c["url"].rstrip("/")] = (country_for(c["url"]), " ".join(c.get("topics") or [g["id"]]))
-    tag = '<script src="/assets/filter-panel.js?v=5" defer></script>'
+    tag = '<script src="/assets/filter-panel.js?v=6" defer></script>'
     touched = cards = 0
     for p in pages():
         s = io.open(p, encoding="utf-8").read()

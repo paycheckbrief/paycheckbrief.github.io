@@ -43,8 +43,11 @@
   html += '<p class="pf-status" id="pfstatus" hidden></p>';
   panel.innerHTML = html;
 
+  // climb to the block that holds the whole list, but never past the page
+  // title: the filter belongs under the heading, not above it.
   var anchor = items[0].parentElement;
   while (anchor && anchor.parentElement && anchor.parentElement !== scope &&
+         !anchor.parentElement.querySelector('h1') &&
          anchor.parentElement.querySelectorAll(ITEM).length === items.length) {
     anchor = anchor.parentElement;
   }
