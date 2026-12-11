@@ -479,5 +479,77 @@ setTimeout(function(){var o=document.getElementById('c-out')||document.getElemen
   }
   if(document.readyState!=='loading') init(); else document.addEventListener('DOMContentLoaded',init);
 })();</script>
+<script>/*pb-zero-note*/
+(function(){
+  var MSG='Enter a number greater than zero.';
+  function outEl(){return document.getElementById('c-out')||document.getElementById('calc-out')||document.getElementById('out');}
+  function blank(o){
+    if(!o) return false;
+    if(o.hidden) return true;
+    var t=(o.innerText||'').replace(/\s+/g,'').replace(/\u2014/g,'').replace(/-/g,'');
+    return t==='';
+  }
+  function badField(){
+    var ins=document.querySelectorAll('.calc input[type=number]');
+    for(var i=0;i<ins.length;i++){
+      var el=ins[i];
+      if(el.offsetParent===null) continue;
+      var v=String(el.value).trim();
+      if(v==='') return true;
+      var n=parseFloat(v);
+      if(!isFinite(n)||n<0) return true;
+    }
+    return false;
+  }
+  function zeroField(){
+    var ins=document.querySelectorAll('.calc input[type=number]');
+    for(var i=0;i<ins.length;i++){
+      var el=ins[i];
+      if(el.offsetParent===null) continue;
+      if(parseFloat(String(el.value).trim())===0) return true;
+    }
+    return false;
+  }
+  function otherMsg(){
+    var els=document.querySelectorAll('#c-note,.calc-error,.calc-warn,.calc-err');
+    for(var i=0;i<els.length;i++){
+      var e=els[i];
+      if(e.id==='pb-zero') continue;
+      if(e.hidden) continue;
+      if(!(e.offsetParent||e.getClientRects().length)) continue;
+      if((e.innerText||'').trim()) return true;
+    }
+    return false;
+  }
+  function note(){
+    var o=outEl();
+    if(!o||!o.parentNode) return null;
+    var n=document.getElementById('pb-zero');
+    if(!n){
+      n=document.createElement('p');
+      n.id='pb-zero'; n.className='calc-warn'; n.setAttribute('role','alert'); n.hidden=true;
+      o.parentNode.insertBefore(n,o);
+    }
+    return n;
+  }
+  function check(){
+    var o=outEl(), n=note();
+    if(!o||!n) return;
+    if(!blank(o)||otherMsg()){ n.hidden=true; return; }
+    if(badField()||zeroField()){ n.textContent=MSG; n.hidden=false; }
+    else { n.hidden=true; }
+  }
+  function later(){ setTimeout(check,0); }
+  document.addEventListener('input',later,true);
+  document.addEventListener('change',later,true);
+  document.addEventListener('click',function(e){
+    var t=e.target; if(!t||!t.closest) return;
+    if(t.closest('.calc-go')||t.closest('button[type=submit]')) later();
+  },true);
+  if(document.readyState==='complete'){ setTimeout(check,300); }
+  else { window.addEventListener('load',function(){ setTimeout(check,300); }); }
+})();
+</script>
+
 </body>
 </html>
