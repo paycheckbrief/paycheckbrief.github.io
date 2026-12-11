@@ -22,6 +22,16 @@ TARGETS = {
 }
 MARK = "<!-- hub-sources:auto -->"
 
+# A link whose anchor text is just a domain tells the reader nothing, and a link that
+# cannot be opened tells them less. Both are fixed here, in the generator, so the next
+# rebuild cannot undo it.
+LABELS = {
+    "inhoud_van_de_regeling/inhoud_van_de_regeling": "Belastingdienst, inhoud van de expatregeling (30%-regeling)",
+    "voorwaarden_voor_de_30procentregeling1/deskundigheidsvereiste": "Belastingdienst, deskundigheidsvereiste: de salarisnorm",
+    "boxen_en_tarieven/overzicht_tarieven_en_schijven": "Belastingdienst, tarieven en schijven box 1",
+}
+EXCLUDE = ("usp.gv.at/themen/steuern-finanzen/einkommensteuer-ueberblick/weitere",)
+
 
 def collect(slug):
     seen = {}
@@ -32,6 +42,11 @@ def collect(slug):
             href, label = m.group(1), re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", m.group(2))).strip()
             if "paycheckbrief.github.io" in href or len(label) < 12:
                 continue
+            if any(x in href for x in EXCLUDE):
+                continue
+            for frag, better in LABELS.items():
+                if frag in href:
+                    label = better
             counts[href] += 1
             seen.setdefault(href, label[:180])
     top = [h for h, _ in counts.most_common(8)]
