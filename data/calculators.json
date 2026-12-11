@@ -1,13 +1,22 @@
 {
  "generated": "2026-12-11",
- "total": 216,
+ "total": 217,
  "groups": [
   {
    "id": "salary",
    "name": "Salary & net pay",
    "path": "calculators/salary/",
-   "count": 67,
+   "count": 68,
    "calculators": [
+    {
+     "url": "https://paycheckbrief.github.io/nl/loonheffing-2026/",
+     "title": "Loonheffing 2026 (Netherlands)",
+     "desc": "Schijven 35,75 / 37,56 / 49,50 procent, algemene heffingskorting en arbeidskorting 2026.",
+     "topics": [
+      "salary",
+      "tax"
+     ]
+    },
     {
      "url": "https://paycheckbrief.github.io/paycheck-calculator/",
      "title": "Take-home pay after tax (US)",
