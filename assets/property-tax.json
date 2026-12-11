@@ -1,0 +1,424 @@
+{
+ "asOf": "2026-12-11",
+ "states": {
+  "01": {
+   "name": "Alabama",
+   "rate": 0.0037541686517389232,
+   "tax": 788.0,
+   "taxMoe": 6.0,
+   "value": 209900.0,
+   "valueMoe": 1076.0
+  },
+  "02": {
+   "name": "Alaska",
+   "rate": 0.011054122981014452,
+   "tax": 3901.0,
+   "taxMoe": 70.0,
+   "value": 352900.0,
+   "valueMoe": 3735.0
+  },
+  "04": {
+   "name": "Arizona",
+   "rate": 0.004762991128010139,
+   "tax": 1879.0,
+   "taxMoe": 10.0,
+   "value": 394500.0,
+   "valueMoe": 1474.0
+  },
+  "05": {
+   "name": "Arkansas",
+   "rate": 0.005531914893617021,
+   "tax": 1040.0,
+   "taxMoe": 13.0,
+   "value": 188000.0,
+   "valueMoe": 1754.0
+  },
+  "06": {
+   "name": "California",
+   "rate": 0.006974275214373214,
+   "tax": 5124.0,
+   "taxMoe": 17.0,
+   "value": 734700.0,
+   "valueMoe": 1307.0
+  },
+  "08": {
+   "name": "Colorado",
+   "rate": 0.004823878383388951,
+   "tax": 2602.0,
+   "taxMoe": 10.0,
+   "value": 539400.0,
+   "valueMoe": 2069.0
+  },
+  "09": {
+   "name": "Connecticut",
+   "rate": 0.018105750885799944,
+   "tax": 6643.0,
+   "taxMoe": 25.0,
+   "value": 366900.0,
+   "valueMoe": 1621.0
+  },
+  "10": {
+   "name": "Delaware",
+   "rate": 0.0050227272727272725,
+   "tax": 1768.0,
+   "taxMoe": 20.0,
+   "value": 352000.0,
+   "valueMoe": 2842.0
+  },
+  "11": {
+   "name": "District of Columbia",
+   "rate": 0.0058499525166191835,
+   "tax": 4312.0,
+   "taxMoe": 97.0,
+   "value": 737100.0,
+   "valueMoe": 10625.0
+  },
+  "12": {
+   "name": "Florida",
+   "rate": 0.0076044568245125345,
+   "tax": 2730.0,
+   "taxMoe": 10.0,
+   "value": 359000.0,
+   "valueMoe": 930.0
+  },
+  "13": {
+   "name": "Georgia",
+   "rate": 0.007718430596768876,
+   "tax": 2341.0,
+   "taxMoe": 12.0,
+   "value": 303300.0,
+   "valueMoe": 1171.0
+  },
+  "15": {
+   "name": "Hawaii",
+   "rate": 0.0026683351209629367,
+   "tax": 2239.0,
+   "taxMoe": 31.0,
+   "value": 839100.0,
+   "valueMoe": 5924.0
+  },
+  "16": {
+   "name": "Idaho",
+   "rate": 0.004868609651218347,
+   "tax": 2038.0,
+   "taxMoe": 25.0,
+   "value": 418600.0,
+   "valueMoe": 2550.0
+  },
+  "17": {
+   "name": "Illinois",
+   "rate": 0.020121534371439424,
+   "tax": 5298.0,
+   "taxMoe": 22.0,
+   "value": 263300.0,
+   "valueMoe": 797.0
+  },
+  "18": {
+   "name": "Indiana",
+   "rate": 0.007396883593033914,
+   "tax": 1614.0,
+   "taxMoe": 9.0,
+   "value": 218200.0,
+   "valueMoe": 739.0
+  },
+  "19": {
+   "name": "Iowa",
+   "rate": 0.013927884615384615,
+   "tax": 2897.0,
+   "taxMoe": 13.0,
+   "value": 208000.0,
+   "valueMoe": 1141.0
+  },
+  "20": {
+   "name": "Kansas",
+   "rate": 0.012882136279926334,
+   "tax": 2798.0,
+   "taxMoe": 18.0,
+   "value": 217200.0,
+   "valueMoe": 1343.0
+  },
+  "21": {
+   "name": "Kentucky",
+   "rate": 0.007509727626459144,
+   "tax": 1544.0,
+   "taxMoe": 10.0,
+   "value": 205600.0,
+   "valueMoe": 1096.0
+  },
+  "22": {
+   "name": "Louisiana",
+   "rate": 0.005450346420323326,
+   "tax": 1180.0,
+   "taxMoe": 13.0,
+   "value": 216500.0,
+   "valueMoe": 1367.0
+  },
+  "23": {
+   "name": "Maine",
+   "rate": 0.010236008091706002,
+   "tax": 3036.0,
+   "taxMoe": 26.0,
+   "value": 296600.0,
+   "valueMoe": 2876.0
+  },
+  "24": {
+   "name": "Maryland",
+   "rate": 0.009747558942605383,
+   "tax": 4093.0,
+   "taxMoe": 21.0,
+   "value": 419900.0,
+   "valueMoe": 1385.0
+  },
+  "25": {
+   "name": "Massachusetts",
+   "rate": 0.010660024906600249,
+   "tax": 5992.0,
+   "taxMoe": 18.0,
+   "value": 562100.0,
+   "valueMoe": 2169.0
+  },
+  "26": {
+   "name": "Michigan",
+   "rate": 0.012538860103626943,
+   "tax": 2904.0,
+   "taxMoe": 9.0,
+   "value": 231600.0,
+   "valueMoe": 642.0
+  },
+  "27": {
+   "name": "Minnesota",
+   "rate": 0.010194351655025812,
+   "tax": 3357.0,
+   "taxMoe": 10.0,
+   "value": 329300.0,
+   "valueMoe": 903.0
+  },
+  "28": {
+   "name": "Mississippi",
+   "rate": 0.00715547703180212,
+   "tax": 1215.0,
+   "taxMoe": 12.0,
+   "value": 169800.0,
+   "valueMoe": 1198.0
+  },
+  "29": {
+   "name": "Missouri",
+   "rate": 0.008458532349109857,
+   "tax": 1948.0,
+   "taxMoe": 11.0,
+   "value": 230300.0,
+   "valueMoe": 880.0
+  },
+  "30": {
+   "name": "Montana",
+   "rate": 0.007166045769026077,
+   "tax": 2693.0,
+   "taxMoe": 19.0,
+   "value": 375800.0,
+   "valueMoe": 3433.0
+  },
+  "31": {
+   "name": "Nebraska",
+   "rate": 0.014874266554903605,
+   "tax": 3549.0,
+   "taxMoe": 22.0,
+   "value": 238600.0,
+   "valueMoe": 1365.0
+  },
+  "32": {
+   "name": "Nevada",
+   "rate": 0.004655489205328434,
+   "tax": 2027.0,
+   "taxMoe": 23.0,
+   "value": 435400.0,
+   "valueMoe": 1611.0
+  },
+  "33": {
+   "name": "New Hampshire",
+   "rate": 0.016563975155279503,
+   "tax": 6667.0,
+   "taxMoe": 35.0,
+   "value": 402500.0,
+   "valueMoe": 2808.0
+  },
+  "34": {
+   "name": "New Jersey",
+   "rate": 0.02110475352112676,
+   "tax": 9590.0,
+   "taxMoe": 25.0,
+   "value": 454400.0,
+   "valueMoe": 1150.0
+  },
+  "35": {
+   "name": "New Mexico",
+   "rate": 0.006977025392986699,
+   "tax": 1731.0,
+   "taxMoe": 19.0,
+   "value": 248100.0,
+   "valueMoe": 1957.0
+  },
+  "36": {
+   "name": "New York",
+   "rate": 0.015530910806984427,
+   "tax": 6582.0,
+   "taxMoe": 21.0,
+   "value": 423800.0,
+   "valueMoe": 1627.0
+  },
+  "37": {
+   "name": "North Carolina",
+   "rate": 0.00656282450674974,
+   "tax": 1896.0,
+   "taxMoe": 8.0,
+   "value": 288900.0,
+   "valueMoe": 1086.0
+  },
+  "38": {
+   "name": "North Dakota",
+   "rate": 0.00987595038015206,
+   "tax": 2468.0,
+   "taxMoe": 38.0,
+   "value": 249900.0,
+   "valueMoe": 2909.0
+  },
+  "39": {
+   "name": "Ohio",
+   "rate": 0.01313780260707635,
+   "tax": 2822.0,
+   "taxMoe": 10.0,
+   "value": 214800.0,
+   "valueMoe": 742.0
+  },
+  "40": {
+   "name": "Oklahoma",
+   "rate": 0.008003003003003002,
+   "tax": 1599.0,
+   "taxMoe": 11.0,
+   "value": 199800.0,
+   "valueMoe": 1121.0
+  },
+  "41": {
+   "name": "Oregon",
+   "rate": 0.008115577889447237,
+   "tax": 3876.0,
+   "taxMoe": 17.0,
+   "value": 477600.0,
+   "valueMoe": 1400.0
+  },
+  "42": {
+   "name": "Pennsylvania",
+   "rate": 0.013009823182711199,
+   "tax": 3311.0,
+   "taxMoe": 12.0,
+   "value": 254500.0,
+   "valueMoe": 767.0
+  },
+  "44": {
+   "name": "Rhode Island",
+   "rate": 0.012122711528946067,
+   "tax": 4900.0,
+   "taxMoe": 36.0,
+   "value": 404200.0,
+   "valueMoe": 4032.0
+  },
+  "45": {
+   "name": "South Carolina",
+   "rate": 0.0048301158301158305,
+   "tax": 1251.0,
+   "taxMoe": 7.0,
+   "value": 259000.0,
+   "valueMoe": 1421.0
+  },
+  "46": {
+   "name": "South Dakota",
+   "rate": 0.010582750582750582,
+   "tax": 2724.0,
+   "taxMoe": 28.0,
+   "value": 257400.0,
+   "valueMoe": 3051.0
+  },
+  "47": {
+   "name": "Tennessee",
+   "rate": 0.0050296477153819324,
+   "tax": 1442.0,
+   "taxMoe": 8.0,
+   "value": 286700.0,
+   "valueMoe": 1492.0
+  },
+  "48": {
+   "name": "Texas",
+   "rate": 0.014911909795630725,
+   "tax": 4232.0,
+   "taxMoe": 19.0,
+   "value": 283800.0,
+   "valueMoe": 738.0
+  },
+  "49": {
+   "name": "Utah",
+   "rate": 0.005159378831221905,
+   "tax": 2525.0,
+   "taxMoe": 10.0,
+   "value": 489400.0,
+   "valueMoe": 1629.0
+  },
+  "50": {
+   "name": "Vermont",
+   "rate": 0.0159159823120657,
+   "tax": 5039.0,
+   "taxMoe": 66.0,
+   "value": 316600.0,
+   "valueMoe": 3361.0
+  },
+  "51": {
+   "name": "Virginia",
+   "rate": 0.00727130570758405,
+   "tax": 2790.0,
+   "taxMoe": 10.0,
+   "value": 383700.0,
+   "valueMoe": 1024.0
+  },
+  "53": {
+   "name": "Washington",
+   "rate": 0.008069429684732555,
+   "tax": 4556.0,
+   "taxMoe": 16.0,
+   "value": 564600.0,
+   "valueMoe": 1940.0
+  },
+  "54": {
+   "name": "West Virginia",
+   "rate": 0.00531980319803198,
+   "tax": 865.0,
+   "taxMoe": 9.0,
+   "value": 162600.0,
+   "valueMoe": 1346.0
+  },
+  "55": {
+   "name": "Wisconsin",
+   "rate": 0.01422889305816135,
+   "tax": 3792.0,
+   "taxMoe": 12.0,
+   "value": 266500.0,
+   "valueMoe": 1051.0
+  },
+  "56": {
+   "name": "Wyoming",
+   "rate": 0.005705521472392638,
+   "tax": 1767.0,
+   "taxMoe": 19.0,
+   "value": 309700.0,
+   "valueMoe": 3824.0
+  }
+ },
+ "survey": "American Community Survey 2020-2024 five-year estimates",
+ "tables": {
+  "tax": "B25103, Median Real Estate Taxes Paid (dollars), owner-occupied housing units",
+  "value": "B25077, Median Value (dollars), owner-occupied housing units"
+ },
+ "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/",
+ "us": {
+  "rate": 0.009374812143071837,
+  "tax": 3119.0,
+  "value": 332700.0
+ }
+}
