@@ -85,7 +85,13 @@ def trail(rel, html):
         crumbs.append((name, BASE + '/%s/' % first))
     else:
         crumbs.append((first.replace('-', ' ').capitalize(), BASE + '/%s/' % first))
-    crumbs.append((label_for(rel, html), None))
+    label = label_for(rel, html)
+    # a hub page's title is its section's name, and Home > Calculators > Calculators
+    # is a trail that repeats itself
+    if len(crumbs) > 1 and label.strip().lower() == crumbs[-1][0].strip().lower():
+        crumbs[-1] = (crumbs[-1][0], None)
+        return crumbs
+    crumbs.append((label, None))
     return crumbs
 
 
