@@ -331,6 +331,8 @@
   } else {
     root.atNetto = netto;
     root.atTarif = tariff;
+    root.atSvMonth = svMonth;
+    root.atSzSv = szContributions;
     root.atPendlerPauschale = pendlerPauschale;
     root.atFamilienbonus = familienbonus;
   }
