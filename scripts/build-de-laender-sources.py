@@ -17,15 +17,22 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = os.path.join(ROOT, "de/bundeslaender")
 
 OWN = {
-    "bayern": ("Bayerisches Staatsministerium der Finanzen und fur Heimat", "https://www.stmfh.bayern.de/"),
-    "berlin": ("Senatsverwaltung fur Finanzen Berlin, Steuern", "https://www.berlin.de/sen/finanzen/steuern/"),
-    "brandenburg": ("Ministerium der Finanzen und fur Europa des Landes Brandenburg", "https://mdfe.brandenburg.de/"),
-    "bremen": ("Der Senator fur Finanzen Bremen", "https://www.finanzen.bremen.de/"),
-    "hamburg": ("Freie und Hansestadt Hamburg, Behordenservice Kirchensteuer", "https://www.hamburg.de/service/info/11364180/"),
-    "niedersachsen": ("Niedersachsisches Finanzministerium", "https://www.mf.niedersachsen.de/"),
+    "baden-wuerttemberg": ("Ministerium f&uuml;r Finanzen Baden-W&uuml;rttemberg, Finanz&auml;mter", "https://fm.baden-wuerttemberg.de/de/steuern/steuerverwaltung/finanzaemter"),
+    "bayern": ("Bayerisches Staatsministerium der Finanzen und f&uuml;r Heimat", "https://www.stmfh.bayern.de/"),
+    "berlin": ("Senatsverwaltung f&uuml;r Finanzen Berlin, Steuern", "https://www.berlin.de/sen/finanzen/steuern/"),
+    "brandenburg": ("Ministerium der Finanzen und f&uuml;r Europa des Landes Brandenburg", "https://mdfe.brandenburg.de/"),
+    "bremen": ("Der Senator f&uuml;r Finanzen Bremen", "https://www.finanzen.bremen.de/"),
+    "hamburg": ("Freie und Hansestadt Hamburg, Beh&ouml;rdenservice Kirchensteuer", "https://www.hamburg.de/service/info/11364180/"),
+    "hessen": ("Verwaltungsportal Hessen, Kirchensteuer Festsetzung", "https://verwaltungsportal.hessen.de/leistung?leistung_id=L100001_9018800"),
+    "mecklenburg-vorpommern": ("Finanzministerium Mecklenburg-Vorpommern", "https://www.regierung-mv.de/Landesregierung/fm/"),
+    "niedersachsen": ("Nieders&auml;chsisches Finanzministerium", "https://www.mf.niedersachsen.de/"),
     "nordrhein-westfalen": ("Finanzverwaltung des Landes Nordrhein-Westfalen", "https://www.finanzverwaltung.nrw.de/"),
     "rheinland-pfalz": ("Ministerium der Finanzen Rheinland-Pfalz", "https://fm.rlp.de/"),
+    "saarland": ("Serviceportal Saarland, Kirchensteuer Festsetzung", "https://service.saarland.de/detail?areaId=&pstCatId=100048524&pstGroupId=&pstId=100071915"),
+    "sachsen": ("Steuerverwaltung Sachsen, Kirchensteuer", "https://www.steuern.sachsen.de/kirchensteuer-4004.html"),
     "sachsen-anhalt": ("Ministerium der Finanzen des Landes Sachsen-Anhalt", "https://mf.sachsen-anhalt.de/"),
+    "schleswig-holstein": ("Finanz&auml;mter Schleswig-Holstein", "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/FinanzaemterSH"),
+    "thueringen": ("Th&uuml;ringer Finanz&auml;mter, Kirchensteuer", "https://finanzamt.thueringen.de/service/aktuell/kist"),
 }
 NAME = {
     "baden-wuerttemberg": "Baden-Wurttemberg", "bayern": "Bayern", "berlin": "Berlin",
