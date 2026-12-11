@@ -1,0 +1,18 @@
+#!/bin/sh
+# Everything that has to be true before a push, in the order it has to run.
+#
+#   sh scripts/prepush.sh
+#
+# It regenerates every derived file, sitemap included, and then fails on any
+# check. Never revert sitemap.xml by hand: it is an output, not an input, and
+# reverting it is how three new pages fell out of the map in one night.
+set -e
+cd "$(dirname "$0")/.."
+for s in build-calc-index.py build-topics.py build-country-sources.py build-countries.py \
+         build-onward.py build-hub-sources.py build-index-cards.py build-search.py \
+         build-state-indexes.py build-nav-expats.py build-nav-countries.py build-nav-icons.py \
+         build-assets.py build-sitemap.py; do
+  [ -f "scripts/$s" ] || continue
+  python3 "scripts/$s" >/dev/null
+done
+python3 scripts/check-counts.py
