@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 236,
+ "total": 237,
  "groups": [
   {
    "id": "salary",
@@ -604,7 +604,7 @@
    "id": "tax",
    "name": "Taxes",
    "path": "calculators/taxes/",
-   "count": 90,
+   "count": 91,
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/germany/",
@@ -1194,6 +1194,22 @@
      ]
     },
     {
+     "url": "https://paycheckbrief.github.io/lu/classes-impot-et-frontaliers/",
+     "title": "Classes d'impôt Luxembourg : comparer classe 1 et classe 2",
+     "desc": "The three tax classes that move the Luxembourg net, how withholding works, what a class does not change, and how a cross-border worker is taxed where the salary is earned.",
+     "topics": [
+      "tax"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/ch/quellensteuer-und-kantonale-steuern/",
+     "title": "Cantonal, communal and withholding tax (Switzerland)",
+     "desc": "Why there is no single Swiss net salary: the federal rate, the cantonal tariff, the communal multiplier, and what withholding tax does differently for foreign employees without a settlement permit.",
+     "topics": [
+      "tax"
+     ]
+    },
+    {
      "url": "https://paycheckbrief.github.io/ch/grenzgaenger-besteuerung/",
      "title": "Cross-border workers (Switzerland)",
      "desc": "Who counts as a frontier worker, why Switzerland withholds only 4.5%, and where the salary is finally taxed.",
@@ -1207,15 +1223,6 @@
      "title": "Federal income tax calculator (Switzerland)",
      "desc": "Swiss direct federal tax for 2026: the tariff for single filers, the average rate and the marginal rate.",
      "native": "Bundessteuer-Rechner 2026",
-     "topics": [
-      "tax"
-     ]
-    },
-    {
-     "url": "https://paycheckbrief.github.io/ch/quellensteuer-und-kantonale-steuern/",
-     "title": "Cantonal, communal and withholding tax (Switzerland)",
-     "desc": "Why there is no single Swiss net salary: the federal rate, the cantonal tariff, the communal multiplier, and what withholding tax does differently for foreign employees without a settlement permit.",
-     "native": "Quellensteuer und kantonale Steuern",
      "topics": [
       "tax"
      ]

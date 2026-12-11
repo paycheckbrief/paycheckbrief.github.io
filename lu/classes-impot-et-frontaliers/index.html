@@ -36,7 +36,7 @@
     <a class="msearchbtn" href="/search/" aria-label="Search Paycheck Brief" title="Search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></a>
     <label class="navbtn" for="navtoggle">Menu <span aria-hidden="true">&#9776;</span></label>
     <nav class="nav" aria-label="Sections">
-      <form class="msearchrow" action="/search/" method="get" role="search"><input type="search" name="q" aria-label="Search the site" placeholder="Search 236 calculators and guides"><button type="submit">Search</button></form>
+      <form class="msearchrow" action="/search/" method="get" role="search"><input type="search" name="q" aria-label="Search the site" placeholder="Search 237 calculators and guides"><button type="submit">Search</button></form>
       <a href="https://paycheckbrief.github.io/calculators/all/"><svg class="navsec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 15h4"/></svg>All calculators</a>
       <a href="https://paycheckbrief.github.io/calculators/salary/"><svg class="navsec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>Take-home pay</a>
       <a href="https://paycheckbrief.github.io/calculators/taxes/"><svg class="navsec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>Taxes</a>
@@ -79,6 +79,41 @@
       <span>6 min read</span>
     </div>
   <p class="lede">Your tax class moves the Luxembourg net more than most salary negotiations do, and it does not change the tax you owe on the year. For a cross-border worker there is a second question behind it: which country taxes the salary at all.</p>
+    <form class="calcform" id="calcform">
+      <label for="brut">Salaire brut annuel</label>
+      <input id="brut" name="brut" type="number" inputmode="decimal" min="0" step="100" placeholder="60000" value="60000">
+      <button type="submit" id="calc-go">Comparer les classes</button>
+      <p class="calc-hint">Même salaire brut, même barème officiel : ce que la classe 1 et la classe 2 laissent chacun.</p>
+    </form>
+    <div id="out" class="calc-out"></div>
+    <script>
+    (function(){
+      var BR=[[0,0],[13230,8],[15435,9],[17640,10],[19845,11],[22050,12],[24255,14],[26550,16],[28845,18],[31140,20],[33435,22],[35730,24],[38025,26],[40320,28],[42615,30],[44910,32],[47205,34],[49500,36],[51795,38],[54090,39],[117450,40],[176160,41],[234870,42]];
+      function tarif(x){x=Math.max(0,x);var t=0;for(var i=1;i<BR.length;i++){var a=BR[i-1][0],b=BR[i][0],r=BR[i-1][1];if(x>b){t+=(b-a)*r/100;}else{return t+(x-a)*r/100;}}return t+(x-BR[BR.length-1][0])*BR[BR.length-1][1]/100;}
+      function soli(imp,base,cl){var th=(cl==='2')?300000:150000;return imp*((base>th)?0.09:0.07);}
+      var COT=0.1295;
+      function eur(n){return Math.round(n).toLocaleString('fr-FR')+' €';}
+      var f=document.getElementById('calcform'), out=document.getElementById('out');
+      f.addEventListener('submit',function(e){
+        e.preventDefault();
+        var brut=parseFloat(String(document.getElementById('brut').value).replace(',','.'));
+        if(!isFinite(brut)||brut<=0){out.innerHTML='<p class="calc-error" role="alert">Saisissez un salaire supérieur à zéro.</p>';return;}
+        var cot=brut*COT, imposable=brut-cot;
+        var i1=tarif(imposable); i1=i1+soli(i1,imposable,'1');
+        var base2=2*tarif(imposable/2); var i2=base2+soli(base2,imposable,'2');
+        var n1=brut-cot-i1, n2=brut-cot-i2, ecart=n2-n1;
+        out.innerHTML='<h2>Résultat</h2><div class="tablewrap"><table><tbody>'+
+          '<tr><th>Salaire brut annuel</th><td>'+eur(brut)+'</td></tr>'+
+          '<tr><th>Cotisations sociales (12,95 %)</th><td>-'+eur(cot)+'</td></tr>'+
+          '<tr><th>Impôt, classe 1</th><td>-'+eur(i1)+'</td></tr>'+
+          '<tr><th>Net, classe 1</th><td><strong>'+eur(n1)+'</strong> par an, '+eur(n1/12)+' par mois</td></tr>'+
+          '<tr><th>Impôt, classe 2 (splitting)</th><td>-'+eur(i2)+'</td></tr>'+
+          '<tr><th>Net, classe 2</th><td><strong>'+eur(n2)+'</strong> par an, '+eur(n2/12)+' par mois</td></tr>'+
+          '<tr><th>Différence classe 2 moins classe 1</th><td>'+eur(ecart)+' par an, '+eur(ecart/12)+' par mois</td></tr>'+
+          '</tbody></table></div><p class="calc-note">Classe 1 : le barème s’applique au revenu imposable. Classe 2 : splitting, deux fois le barème appliqué à la moitié du revenu. La classe 1a n’est pas modélisée ici : elle demande l’abattement spécifique, qui n’est pas repris sur cette page.</p>';
+      });
+    })();
+    </script>
     <h2>The three classes that matter</h2>
   <div class="tablewrap"><table>
   <thead><tr><th>Class</th><th>Who it is for</th><th>Effect</th></tr></thead>
@@ -150,6 +185,10 @@
   </section>
   </div>
 </section>
+<!-- countrylink:start --><p class="onward-next countryback">Country: <a href="https://paycheckbrief.github.io/lu"><img class="flag" src="/assets/flags/lu.svg" alt="" width="18" height="13" loading="lazy"> Luxembourg</a></p>
+<!-- onward:start -->
+<section class="related-onward"><h2>More taxes calculators</h2><div class="onward-list"><a href="https://paycheckbrief.github.io/germany/"><strong>Income tax in Germany for expats 2026</strong><span>German income tax for foreigners in 2026: the bands, the social contributions and ceilings, tax residency, cro</span></a><a href="https://paycheckbrief.github.io/us/estimated-tax-calculator/"><strong>Estimated tax (US)</strong><span>Work out your 2026 quarterly estimated tax from the 90% and 100%/110% safe harbors in IRS Publication 505.</span></a><a href="https://paycheckbrief.github.io/local-tax/baltimore-city-income-tax-calculator/"><strong>Baltimore City Income Tax Calculator: 3.20% Local Rate</strong><span>See what Baltimore City&#x27;s 3.20% local income tax takes from a paycheck in 2026, split from Maryland&#x27;</span></a><a href="https://paycheckbrief.github.io/local-tax/birmingham-occupational-tax-calculator/"><strong>Birmingham Occupational Tax Calculator: The 1% City Fee</strong><span>Birmingham charges a 1% occupational license fee on compensation for anyone working in the city, on top of Ala</span></a><a href="https://paycheckbrief.github.io/local-tax/denver-occupational-privilege-tax-calculator/"><strong>Denver Occupational Privilege Tax Calculator: $5.75 a Month</strong><span>Denver&#x27;s OPT is a flat $5.75 a month withheld from employees who earn at least $500 a month in the city, </span></a><a href="https://paycheckbrief.github.io/local-tax/grand-rapids-income-tax-calculator/"><strong>Grand Rapids Income Tax Calculator: 1.5% and 0.75%</strong><span>Grand Rapids charges 1.5% of pay to residents and 0.75% to non-residents who work in the city, on top of Michi</span></a></div><p class="onward-next">Next: <a href="https://paycheckbrief.github.io/calculators/taxes/"><svg class="navsec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>all 91 taxes calculators</a>, with the rules each one runs on.</p></section>
+<!-- onward:end -->
 </main>
 <footer class="footer">
   <div class="wrap">
