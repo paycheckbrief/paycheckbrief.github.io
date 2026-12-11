@@ -225,7 +225,10 @@
 <section class="section" id="sources"><div class="wrap"><h2>Quellen</h2><p>Die Dokumente, aus denen die Beträge auf diesen Seiten stammen. Jeder Rechner nennt seine eigene Quelle mit dem Datum der Prüfung.</p><ul class="srclist"><li><a href="https://www.sozialversicherung.at/cdscontent/load?contentid=10008.806858" rel="nofollow" target="_blank">Beitragsrechtliche Werte in der Sozialversicherung 2026</a></li><li><a href="https://www.bmf.gv.at/brutto-netto-rechner" rel="nofollow" target="_blank">Brutto-Netto-Rechner des BMF</a></li><li><a href="https://www.bmf.gv.at/dam/jcr:436f8c01-38e0-41bf-b904-c0e62a862bf1/251117_Steuerbuch2026_DE_BF.pdf" rel="nofollow" target="_blank">BMF Steuerbuch 2026</a></li><li><a href="https://findok.bmf.gv.at/findok/volltext?dokumentId=9ce4b76f-3af8-45f4-99bb-1bd9d85e8f3c&amp;indexName=findok-bmf&amp;segmentId=506756e8-4394-4973-90cc-9869050844cd" rel="nofollow" target="_blank">BMF, Wohnbauf&ouml;rderungsbeitrag 2026</a></li><li><a href="https://ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274896/NOR40274896.html" rel="nofollow" target="_blank">RIS, konsolidierte Fassung</a></li><li><a href="https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/steuertarif-steuerabsetzbetraege.html" rel="nofollow" target="_blank">BMF, Steuertarif</a></li><li><a href="https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/pendlerfoerderung-das-pendlerpauschale/allgemeines-zum-pendlerpauschale.html" rel="nofollow" target="_blank">Allgemeines zum Pendlerpauschale</a></li><li><a href="https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/familienbonus-plus.html" rel="nofollow" target="_blank">BMF, Familienbonus Plus</a></li></ul></div></section>
 <!-- nav-overlay --><script>(function(){
   var t=document.getElementById('navtoggle'); if(!t) return;
-  function sync(){document.body.classList.toggle('nav-open',t.checked);}
+  function sync(){
+    document.body.classList.toggle('nav-open',t.checked);
+    if(t.checked){ window.scrollTo(0,0); }
+  }
   t.addEventListener('change',sync); sync();
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&t.checked){t.checked=false;sync();} });
   document.addEventListener('click',function(e){

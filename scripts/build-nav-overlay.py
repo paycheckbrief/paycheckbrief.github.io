@@ -6,6 +6,7 @@ Run from the repository root:  python3 scripts/build-nav-overlay.py
 import glob
 import io
 import os
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MARK = "<!-- nav-overlay -->"
@@ -27,10 +28,16 @@ SCRIPT = MARK + """<script>(function(){
 })();</script>"""
 
 touched = 0
+existing = re.compile(re.escape(MARK) + r".*?</script>", re.S)
 for p in glob.glob(os.path.join(ROOT, "**/index.html"), recursive=True):
     h = io.open(p, encoding="utf-8").read()
-    if 'id="navtoggle"' not in h or MARK in h:
+    if 'id="navtoggle"' not in h:
         continue
-    io.open(p, "w", encoding="utf-8").write(h.replace("</body>", SCRIPT + "\n</body>", 1))
-    touched += 1
+    if MARK in h:
+        new = existing.sub(lambda m: SCRIPT, h, count=1)
+    else:
+        new = h.replace("</body>", SCRIPT + "\n</body>", 1)
+    if new != h:
+        io.open(p, "w", encoding="utf-8").write(new)
+        touched += 1
 print("pages with the overlay script:", touched)
