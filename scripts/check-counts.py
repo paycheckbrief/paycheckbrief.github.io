@@ -43,7 +43,11 @@ def main():
         return 1
     print("every count on the site agrees with the manifest: %d calculators, %d pages checked"
           % (total, checked))
-    return check_sitemap()
+    rc = check_sitemap()
+    if rc:
+        return rc
+    import subprocess
+    return subprocess.run([sys.executable, os.path.join(ROOT, "scripts/check-links.py")]).returncode
 
 
 def check_sitemap():
