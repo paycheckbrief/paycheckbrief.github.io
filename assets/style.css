@@ -727,3 +727,9 @@ input[type=checkbox],input[type=radio],progress{accent-color:var(--green)}
 .calc-out .calc-table{width:100%;table-layout:fixed}
 .calc-out .calc-table th{width:60%;white-space:normal}
 .calc-out .calc-table td{white-space:normal;overflow-wrap:anywhere}
+/* state picker on the states hub */
+.statepick{max-width:440px;margin:6px 0 26px}
+.statepick label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+.statepick select{width:100%;padding:.7rem .9rem;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--card);color:var(--ink)}
+.statepick select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.statepick-hint{margin:8px 0 0;font-size:13px;color:var(--ink-3)}
