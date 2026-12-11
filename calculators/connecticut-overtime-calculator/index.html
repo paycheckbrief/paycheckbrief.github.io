@@ -44,7 +44,7 @@
             <li><a href="https://paycheckbrief.github.io/dk/">Denmark</a></li>
             <li><a href="https://paycheckbrief.github.io/no/">Norway</a></li>
             <li><a href="https://paycheckbrief.github.io/fi/">Finland</a></li>
-            <li><a href="https://paycheckbrief.github.io/pt/">Portugal</a></li><li><a href="https://paycheckbrief.github.io/us/">United States</a></li><li><a href="https://paycheckbrief.github.io/canada-paycheck-calculator/">Canada</a></li><li><a href="https://paycheckbrief.github.io/australia-paycheck-calculator/">Australia</a></li><li><a href="https://paycheckbrief.github.io/calculators/">General tools</a></li><li><a href="https://paycheckbrief.github.io/countries/">All countries</a></li></ul></div>
+            <li><a href="https://paycheckbrief.github.io/pt/">Portugal</a></li><li><a href="https://paycheckbrief.github.io/us/">United States</a></li><li><a href="https://paycheckbrief.github.io/canada-paycheck-calculator/">Canada</a></li><li><a href="https://paycheckbrief.github.io/australia-paycheck-calculator/">Australia</a></li><li><a href="https://paycheckbrief.github.io/calculators/">General tools</a></li><li><a href="https://paycheckbrief.github.io/expats/">Working in Europe</a></li><li><a href="https://paycheckbrief.github.io/countries/">All countries</a></li></ul></div>
       <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
       <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
       <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
@@ -215,5 +215,25 @@ return {hero:['Gross pay for the week',money(gross)],rows:rows};
 (function(){window.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var b=t.closest('#c-go,#calc-go');if(!b)return;
 setTimeout(function(){var o=document.getElementById('c-out')||document.getElementById('calc-out');if(o&&!o.hidden){var p=b.parentNode;if(p){Array.prototype.forEach.call(p.querySelectorAll('.calc-hint'),function(h){h.style.display='none';});}}},60);},true);})();
 </script>
+<script>(function(){
+  function paint(t){
+    document.documentElement.setAttribute('data-theme',t);
+    var b=document.getElementById('themebtn');
+    if(b){b.setAttribute('aria-pressed',t==='dark'?'true':'false');
+      b.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');
+      b.setAttribute('title',t==='dark'?'Light mode':'Dark mode');}
+  }
+  function init(){
+    var b=document.getElementById('themebtn');
+    if(!b) return;
+    paint(document.documentElement.getAttribute('data-theme')||'light');
+    b.addEventListener('click',function(){
+      var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+      try{localStorage.setItem('pb-theme',next);}catch(e){}
+      paint(next);
+    });
+  }
+  if(document.readyState!=='loading') init(); else document.addEventListener('DOMContentLoaded',init);
+})();</script>
 </body>
 </html>

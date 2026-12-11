@@ -11,387 +11,594 @@
     {
      "url": "https://paycheckbrief.github.io/paycheck-calculator/",
      "title": "Take-home pay after tax (US)",
-     "desc": "Work out what your paycheck leaves after federal income tax, Social Security and Medicare. 2026 rates, every figure sourced."
+     "desc": "Work out what your paycheck leaves after federal income tax, Social Security and Medicare. 2026 rates, every figure sourced.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/net-pay-by-state-calculator/",
      "title": "Net pay in all 50 states",
-     "desc": "See what the same salary leaves in every state. Enter a salary, a filing status and children, and compare take-home pay."
+     "desc": "See what the same salary leaves in every state. Enter a salary, a filing status and children, and compare take-home pay.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/cost-of-living-calculator/",
      "title": "Cost of living calculator",
-     "desc": "Pick two US places and a salary and see the equivalent salary and the difference, using the Bureau of Economic Analysis 2025 regional price parities for all 51 states and 25 metro areas."
+     "desc": "Pick two US places and a salary and see the equivalent salary and the difference, using the Bureau of Economic Analysis 2025 regional price parities for all 51 states and 25 metro areas.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/local-tax/new-york-city-paycheck-calculator/",
      "title": "New York City Paycheck Calculator: City, State and Federal Tax",
-     "desc": "Work out what a New York City paycheck leaves after federal tax, New York State tax, the New York City resident tax and Paid Family Leave."
+     "desc": "Work out what a New York City paycheck leaves after federal tax, New York State tax, the New York City resident tax and Paid Family Leave.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/local-tax/philadelphia-wage-tax-calculator/",
      "title": "Philadelphia Wage Tax Calculator: Resident and Non-Resident",
-     "desc": "See what the Philadelphia wage tax leaves of a paycheck: 3.735% for residents, 3.425% for non-residents, on top of Pennsylvania and federal tax."
+     "desc": "See what the Philadelphia wage tax leaves of a paycheck: 3.735% for residents, 3.425% for non-residents, on top of Pennsylvania and federal tax.",
+     "topics": [
+      "salary",
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/budget-calculator/",
      "title": "Monthly budget",
-     "desc": "Add your monthly take-home income and your main expenses to see what is left, the share spent on needs, wants and savings, and a 50/30/20 comparison."
+     "desc": "Add your monthly take-home income and your main expenses to see what is left, the share spent on needs, wants and savings, and a 50/30/20 comparison.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/commission-calculator/",
      "title": "Commission Calculator: What a Sale Pays After Tax",
-     "desc": "Turn a sale into take-home pay: the commission at your rate, the 22% supplemental withholding, FICA and an estimate of state tax, plus the effect on overtime."
+     "desc": "Turn a sale into take-home pay: the commission at your rate, the 22% supplemental withholding, FICA and an estimate of state tax, plus the effect on overtime.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/employer-payroll-cost-calculator/",
      "title": "Employer Payroll Cost Calculator",
-     "desc": "Gross wage plus employer Social Security, Medicare, FUTA, state unemployment tax and workers&#x27; compensation: the full cost of one employee for 2026."
+     "desc": "Gross wage plus employer Social Security, Medicare, FUTA, state unemployment tax and workers&#x27; compensation: the full cost of one employee for 2026.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/us/fica-medicare-calculator/",
      "title": "FICA Calculator 2026: Social Security and Medicare on Your Wages",
-     "desc": "Work out Social Security at 6.2% up to the $184,500 wage base, Medicare at 1.45% with no cap, and the 0.9% Additional Medicare Tax above $200,000."
+     "desc": "Work out Social Security at 6.2% up to the $184,500 wage base, Medicare at 1.45% with no cap, and the 0.9% Additional Medicare Tax above $200,000.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/income-percentile-calculator/",
      "title": "Income Percentile Calculator: Where a Household Income Ranks",
-     "desc": "See where a household income sits in the national distribution and inside a state, using the Census Bureau published quintile boundaries for 2020-2024."
+     "desc": "See where a household income sits in the national distribution and inside a state, using the Census Bureau published quintile boundaries for 2020-2024.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/job-offer-comparison-calculator/",
      "title": "Job Offer Comparison Calculator: Two Salaries After Tax",
-     "desc": "Compare two job offers on take-home pay rather than salary: state tax, 401(k) contributions and health premiums, side by side, per year and per paycheck."
+     "desc": "Compare two job offers on take-home pay rather than salary: state tax, 401(k) contributions and health premiums, side by side, per year and per paycheck.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/mileage-reimbursement-calculator/",
      "title": "Mileage Reimbursement Calculator: 2026 IRS Rates",
-     "desc": "Work out mileage pay at the 2026 IRS rate: 76 cents a mile from July 1 and 72.5 cents for January to June, plus the charity and medical rates."
+     "desc": "Work out mileage pay at the 2026 IRS rate: 76 cents a mile from July 1 and 72.5 cents for January to June, plus the charity and medical rates.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/net-to-gross-calculator/",
      "title": "Net to gross pay (the salary behind a take-home figure)",
-     "desc": "Work backwards from the take-home pay you need to the salary that produces it, after federal income tax, FICA and state tax."
+     "desc": "Work backwards from the take-home pay you need to the salary that produces it, after federal income tax, FICA and state tax.",
+     "topics": [
+      "salary",
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/",
      "title": "Paycheck Brief — money systems for weekly and biweekly pay",
-     "desc": "Practical, tested guides for budgeting on a weekly or biweekly paycheck: mapping bills to paydays, envelopes without…"
+     "desc": "Practical, tested guides for budgeting on a weekly or biweekly paycheck: mapping bills to paydays, envelopes without…",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/pto-payout-calculator/",
      "title": "PTO Payout Calculator: What Unused Time Off Is Worth",
-     "desc": "Work out what unused PTO is worth when you leave a job: gross payout, the 22% supplemental withholding, FICA and an estimate of your state tax."
+     "desc": "Work out what unused PTO is worth when you leave a job: gross payout, the 22% supplemental withholding, FICA and an estimate of your state tax.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/salary-calculator/",
      "title": "Salary calculator",
-     "desc": "Enter a gross salary and see federal income tax, Social Security, Medicare and state tax, the take-home figure, and what it is per month, per paycheck and per hour."
+     "desc": "Enter a gross salary and see federal income tax, Social Security, Medicare and state tax, the take-home figure, and what it is per month, per paycheck and per hour.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/shift-differential-pay-calculator/",
      "title": "Shift Differential and Holiday Pay Calculator",
-     "desc": "What a shift really pays with a differential, a holiday premium, or both, including how each one interacts with the overtime regular rate under the FLSA."
+     "desc": "What a shift really pays with a differential, a holiday premium, or both, including how each one interacts with the overtime regular rate under the FLSA.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/tips-tax-calculator/",
      "title": "Tips Tax Calculator: What Tipped Work Really Pays",
-     "desc": "Add wages and tips into a real hourly figure: federal and state tax, FICA on tips, and the 2025-2028 qualified tips deduction at its $25,000 cap."
+     "desc": "Add wages and tips into a real hourly figure: federal and state tax, FICA on tips, and the 2025-2028 qualified tips deduction at its $25,000 cap.",
+     "topics": [
+      "salary",
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/wage-garnishment-calculator/",
      "title": "Wage Garnishment Calculator: The Federal Cap on Your Pay",
-     "desc": "Work out the most a creditor can take from a paycheck under federal law: 25% of disposable earnings or the 30x minimum wage floor, whichever is lower."
+     "desc": "Work out the most a creditor can take from a paycheck under federal law: 25% of disposable earnings or the 30x minimum wage floor, whichever is lower.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/uk/",
      "title": "Take-home pay (UK)",
-     "desc": "What a UK salary leaves after PAYE income tax, National Insurance, student loan and pension, using HMRC 2026/27 rates."
+     "desc": "What a UK salary leaves after PAYE income tax, National Insurance, student loan and pension, using HMRC 2026/27 rates.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/uk/budget-planner/",
      "title": "UK budget planner",
-     "desc": "A monthly budget planner: money in, fixed costs, flexible spending, and what is actually left at the end of the month."
+     "desc": "A monthly budget planner: money in, fixed costs, flexible spending, and what is actually left at the end of the month.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/uk-paycheck-calculator/",
      "title": "UK Paycheck Calculator 2026/27: Income Tax and National",
-     "desc": "Work out take-home pay in the UK for 2026/27 from a salary: income tax by band, Class 1 National Insurance at 8% and 2%, the Scottish rates."
+     "desc": "Work out take-home pay in the UK for 2026/27 from a salary: income tax by band, Class 1 National Insurance at 8% and 2%, the Scottish rates.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/ie/net-pay-calculator/",
      "title": "Irish Net Pay Calculator 2026",
-     "desc": "Work out your 2026 take-home pay in Ireland: income tax at 20% and 40%, USC bands, PRSI and your tax credits."
+     "desc": "Work out your 2026 take-home pay in Ireland: income tax at 20% and 40%, USC bands, PRSI and your tax credits.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/ie/net-to-gross-calculator/",
      "title": "Net to Gross Calculator Ireland 2026",
-     "desc": "Find the gross salary you need in Ireland in 2026 to end up with a given net pay, using income tax, USC and PRSI."
+     "desc": "Find the gross salary you need in Ireland in 2026 to end up with a given net pay, using income tax, USC and PRSI.",
+     "topics": [
+      "salary",
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/de/firmenwagenrechner/",
      "title": "Company car calculator (Germany)",
-     "desc": "The taxable benefit of a company car: 1% of the list price plus 0.03% per commuting kilometre, with the electric vehicle discount."
+     "desc": "The taxable benefit of a company car: 1% of the list price plus 0.03% per commuting kilometre, with the electric vehicle discount.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/de/nettolohn-rechner/",
      "title": "Net pay calculator (Germany)",
      "desc": "Gross in, net out: German wage tax and social insurance for 2026.",
-     "native": "Nettolohn-Rechner 2026"
+     "native": "Nettolohn-Rechner 2026",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/de/",
      "title": "Take-home pay calculator (Germany)",
      "desc": "German gross-to-net for 2026: wage tax, social insurance and what is left of a gross salary.",
-     "native": "Netto vom Brutto in Deutschland"
+     "native": "Netto vom Brutto in Deutschland",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/fr/salaire-brut-net/",
      "title": "Gross to net salary calculator (France)",
      "desc": "French net salary for 2026: 20.84% contributions, CSG, CRDS and the 10% professional allowance.",
-     "native": "Calculateur salaire brut en net 2026"
+     "native": "Calculateur salaire brut en net 2026",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/fr/net-brut/",
      "title": "Net to gross calculator (France)",
-     "desc": "The gross salary to ask for in France to end up with a given net, with contributions, the 10% allowance, the scale and the decote."
+     "desc": "The gross salary to ask for in France to end up with a given net, with contributions, the 10% allowance, the scale and the decote.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/es/sueldo-bruto-neto/",
      "title": "Gross to net salary calculator (Spain)",
      "desc": "Spanish net salary for 2026: 6.50% contributions and income tax withholding with the personal and family minimums.",
-     "native": "Calculadora de sueldo bruto a neto 2026"
+     "native": "Calculadora de sueldo bruto a neto 2026",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/es/neto-bruto/",
      "title": "Net to gross calculator (Spain)",
      "desc": "The gross salary to ask for in Spain in 2026 to take home a given net, with contributions and withholding.",
-     "native": "Calculadora de neto a bruto 2026"
+     "native": "Calculadora de neto a bruto 2026",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/it/netto-lordo/",
      "title": "Net to gross calculator (Italy)",
-     "desc": "The gross salary needed in Italy for a given net, with 9.19% INPS contributions, the three IRPEF bands and the employee deductions."
+     "desc": "The gross salary needed in Italy for a given net, with 9.19% INPS contributions, the three IRPEF bands and the employee deductions.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/it/stipendio-lordo-netto/",
      "title": "Take-home pay calculator (Italy)",
-     "desc": "Net pay in Italy for 2026: 9.19% INPS contributions, the three IRPEF bands and the employee tax deductions."
+     "desc": "Net pay in Italy for 2026: 9.19% INPS contributions, the three IRPEF bands and the employee tax deductions.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/nl/vakantiegeld-berekenen/",
      "title": "Holiday pay calculator (Netherlands)",
-     "desc": "Holiday pay at 8% of salary and what is left of it after tax, with the 2026 brackets and credits."
+     "desc": "Holiday pay at 8% of salary and what is left of it after tax, with the 2026 brackets and credits.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/nl/loonheffing-2026/",
      "title": "Loonheffing 2026 (Netherlands)",
-     "desc": "Schijven 35,75 / 37,56 / 49,50 procent, algemene heffingskorting en arbeidskorting 2026."
+     "desc": "Schijven 35,75 / 37,56 / 49,50 procent, algemene heffingskorting en arbeidskorting 2026.",
+     "topics": [
+      "salary",
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/nl/netto-bruto-berekenen/",
      "title": "Net to gross calculator (Netherlands)",
-     "desc": "The gross salary that matches a given net in the Netherlands, with the 2026 brackets and tax credits."
+     "desc": "The gross salary that matches a given net in the Netherlands, with the 2026 brackets and tax credits.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/nl/nettoloon-berekenen/",
      "title": "Take-home pay calculator (Netherlands)",
-     "desc": "Gross to net in the Netherlands with the three 2026 brackets, the general tax credit and the employment tax credit."
+     "desc": "Gross to net in the Netherlands with the three 2026 brackets, the general tax credit and the employment tax credit.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/be/bruto-netto-calculator/",
      "title": "Gross to net calculator (Belgium)",
      "desc": "Belgian net pay for 2026: 13.07% social contributions, the work bonus, four tax bands and the tax-free allowance.",
-     "native": "Bruto naar netto calculator 2026"
+     "native": "Bruto naar netto calculator 2026",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/be/netto-bruto-calculator/",
      "title": "Net to gross calculator (Belgium)",
      "desc": "The gross salary needed in Belgium for a target net figure in 2026, with 13.07% contributions and the four bands.",
-     "native": "Netto naar bruto calculator 2026"
+     "native": "Netto naar bruto calculator 2026",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/at/sonderzahlungen-rechner/",
      "title": "13th and 14th salary (Austria)",
      "desc": "The two extra salaries in Austria: 17.07% contributions, 620 free of tax, and the threshold that decides whether any tax falls.",
-     "native": "Sonderzahlungen-Rechner Österreich 2026"
+     "native": "Sonderzahlungen-Rechner Österreich 2026",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/at/netto-brutto-rechner/",
      "title": "Gross needed for a net salary (Austria)",
      "desc": "Which gross salary is needed in Austria for a target net figure: the reverse calculation with 18.07% social insurance and the 2026 tariff.",
-     "native": "Netto zu Brutto Rechner Österreich 2026"
+     "native": "Netto zu Brutto Rechner Österreich 2026",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/at/nettolohn-rechner/",
      "title": "Net pay calculator (Austria)",
      "desc": "Gross to net in Austria: 18.07% social insurance, the 2026 tariff and the contribution ceiling.",
-     "native": "Nettolohn-Rechner Österreich 2026"
+     "native": "Nettolohn-Rechner Österreich 2026",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/at/svs-beitraege-2026/",
      "title": "Self-employed contributions (Austria)",
      "desc": "SVS contributions for 2026: pension 18.5%, health 6.8%, self-employed provision 1.53%, a fixed accident contribution, and the 160.80 minimum.",
-     "native": "SVS-Beiträge Österreich 2026"
+     "native": "SVS-Beiträge Österreich 2026",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/at/sozialversicherung-2026/",
      "title": "Social insurance rates (Austria)",
      "desc": "Health, pension, unemployment, chamber and housing contributions, with the 6,930 ceiling and the low-income unemployment taper.",
-     "native": "Sozialversicherung Österreich 2026"
+     "native": "Sozialversicherung Österreich 2026",
+     "topics": [
+      "salary",
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/ch/nettolohn-rechner/",
      "title": "Take-home pay calculator (Switzerland)",
-     "desc": "Swiss net pay for 2026: AHV/IV/EO, unemployment insurance, the pension fund, accident insurance and direct federal tax."
+     "desc": "Swiss net pay for 2026: AHV/IV/EO, unemployment insurance, the pension fund, accident insurance and direct federal tax.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/ch/",
      "title": "Take-home pay calculators (Switzerland)",
-     "desc": "What a Swiss gross salary leaves after AHV/IV/EO, unemployment insurance, the pension fund, accident insurance and federal tax."
+     "desc": "What a Swiss gross salary leaves after AHV/IV/EO, unemployment insurance, the pension fund, accident insurance and federal tax.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/lu/calculateur-salaire-couple/",
      "title": "Couple net pay calculator (Luxembourg)",
-     "desc": "A couple's net pay in Luxembourg: class 1 each against class 2 with splitting, 12.95% contributions, and a worked example."
+     "desc": "A couple's net pay in Luxembourg: class 1 each against class 2 with splitting, 12.95% contributions, and a worked example.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/lu/asrd-primes-assurance/",
      "title": "Deductible insurance premiums (Luxembourg)",
      "desc": "The 672 euro cap, the increase for a single ASRD premium and the non-deductible part: the official calculation of what insurance premiums save in tax.",
-     "native": "ASRD et primes d'assurance: ce qui est déductible"
+     "native": "ASRD et primes d'assurance: ce qui est déductible",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/lu/calculateur-impatries/",
      "title": "Impatriate regime (Luxembourg)",
      "desc": "Impatriates in Luxembourg: 50% of gross salary exempt up to 400,000 euros, and what the regime leaves net.",
-     "native": "Régime des impatriés au Luxembourg 2026"
+     "native": "Régime des impatriés au Luxembourg 2026",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/lu/calculateur-salaire-net/",
      "title": "Net salary calculator (Luxembourg)",
      "desc": "Luxembourg net salary: 12.95% social contributions and income tax on the official tariff.",
-     "native": "Calculateur de salaire net 2026"
+     "native": "Calculateur de salaire net 2026",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/lu/calculateur-net-vers-brut/",
      "title": "Net to gross calculator (Luxembourg)",
      "desc": "You want 3,500 euros a month net in Luxembourg: the gross annual salary needed, with the contributions and tax worked through.",
-     "native": "Net souhaité vers brut au Luxembourg 2026"
+     "native": "Net souhaité vers brut au Luxembourg 2026",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/lu/",
      "title": "Take-home pay calculator (Luxembourg)",
      "desc": "Luxembourg social contributions and income tax: what is left of a gross salary in 2026.",
-     "native": "Le salaire net au Luxembourg"
+     "native": "Le salaire net au Luxembourg",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/dk/am-bidrag/",
      "title": "Labour market contribution (Denmark)",
      "desc": "The 8% AM contribution for 2026: what it means for personal income and for the thresholds above it.",
-     "native": "Am-bidrag 2026"
+     "native": "Am-bidrag 2026",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/dk/netto-brutto/",
      "title": "Net to gross calculator (Denmark)",
      "desc": "The gross salary needed in Denmark for a given net in 2026, with the AM contribution, allowances and municipal tax.",
-     "native": "Netto til brutto 2026"
+     "native": "Netto til brutto 2026",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/dk/loen-efter-skat/",
      "title": "Salary after tax (Denmark)",
      "desc": "Net pay for 2026 with the 8% AM contribution, the employment allowance, the personal allowance, bottom-bracket and municipal tax.",
-     "native": "L&oslash;n efter skat 2026"
+     "native": "L&oslash;n efter skat 2026",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/fi/netto-brutto/",
      "title": "Net to gross calculator (Finland)",
-     "desc": "The gross salary needed in Finland for a given net in 2026: TyEL, health contributions, state income tax and municipal tax."
+     "desc": "The gross salary needed in Finland for a given net in 2026: TyEL, health contributions, state income tax and municipal tax.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/fi/palkka-verojen-jalkeen/",
      "title": "Salary after tax (Finland)",
      "desc": "Net pay for 2026: TyEL 7.30%, unemployment insurance 0.89%, the health care contribution and state income tax.",
-     "native": "Palkka verojen j&auml;lkeen 2026"
+     "native": "Palkka verojen j&auml;lkeen 2026",
+     "topics": [
+      "salary",
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/no/netto-brutto/",
      "title": "Net to gross calculator (Norway)",
      "desc": "The gross salary needed in Norway for a given net in 2026, with the standard allowance, bracket tax and national insurance.",
-     "native": "Netto til brutto 2026"
+     "native": "Netto til brutto 2026",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/no/lonn-etter-skatt/",
      "title": "Salary after tax (Norway)",
      "desc": "Net pay for 2026 with the standard allowance, personal allowance, 22% tax, bracket tax and national insurance.",
-     "native": "L&oslash;nn etter skatt 2026"
+     "native": "L&oslash;nn etter skatt 2026",
+     "topics": [
+      "salary",
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/no/minstefradrag/",
      "title": "Standard deduction calculator (Norway)",
-     "desc": "The 2026 Norwegian standard deduction of 46% of pay capped at 95,700 kr and the personal deduction of 114,540 kr, and what they are worth."
+     "desc": "The 2026 Norwegian standard deduction of 46% of pay capped at 95,700 kr and the personal deduction of 114,540 kr, and what they are worth.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/pl/netto-brutto/",
      "title": "Net to gross calculator (Poland)",
-     "desc": "The gross salary needed in Poland for a given net, with ZUS contributions, the health contribution and PIT."
+     "desc": "The gross salary needed in Poland for a given net, with ZUS contributions, the health contribution and PIT.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/pl/brutto-netto/",
      "title": "Take-home pay calculator (Poland)",
-     "desc": "Net pay in Poland for 2026: 13.71% ZUS contributions, the 9% health contribution and PIT at 12% and 32% with the tax-free amount."
+     "desc": "Net pay in Poland for 2026: 13.71% ZUS contributions, the 9% health contribution and PIT at 12% and 32% with the tax-free amount.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/pt/salario-liquido/",
      "title": "Net salary calculator (Portugal)",
      "desc": "Portuguese net salary for 2026: 11% Social Security, the specific deduction and the IRS bands.",
-     "native": "Sal&aacute;rio l&iacute;quido 2026"
+     "native": "Sal&aacute;rio l&iacute;quido 2026",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/pt/liquido-bruto/",
      "title": "Net to gross calculator (Portugal)",
      "desc": "The gross salary needed in Portugal for a given net in 2026, with Social Security, the specific deduction and the IRS bands.",
-     "native": "L&iacute;quido para bruto 2026"
+     "native": "L&iacute;quido para bruto 2026",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/pt/seguranca-social/",
      "title": "Social Security contributions (Portugal)",
      "desc": "Portuguese Social Security in 2026: 11% from the employee and 23.75% from the employer, and what each covers.",
-     "native": "Seguran&ccedil;a Social 2026"
+     "native": "Seguran&ccedil;a Social 2026",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/sv/netto-brutto/",
      "title": "Net to gross calculator (Sweden)",
      "desc": "The gross salary needed in Sweden for a given net in 2026, with the basic allowance, municipal tax and state tax.",
-     "native": "Netto till brutto 2026"
+     "native": "Netto till brutto 2026",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/sv/lon-efter-skatt/",
      "title": "Salary after tax (Sweden)",
      "desc": "Net pay for 2026 with the basic allowance, municipal tax, state tax and the job tax credit.",
-     "native": "L&ouml;n efter skatt 2026"
+     "native": "L&ouml;n efter skatt 2026",
+     "topics": [
+      "salary",
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/canada-paycheck-calculator/",
      "title": "Take-home pay after tax (US)",
-     "desc": "Work out Canadian take-home pay for 2026 from a salary: federal tax with the basic personal amount, provincial tax in 12 provinces and territories, CPP."
+     "desc": "Work out Canadian take-home pay for 2026 from a salary: federal tax with the basic personal amount, provincial tax in 12 provinces and territories, CPP.",
+     "topics": [
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/australia-paycheck-calculator/",
      "title": "Take-home pay after tax (US)",
-     "desc": "Work out Australian take-home pay for 2026-27: resident income tax by bracket at 15%, 30%, 37% and 45%, the 2% Medicare levy, and the net weekly."
+     "desc": "Work out Australian take-home pay for 2026-27: resident income tax by bracket at 15%, 30%, 37% and 45%, the 2% Medicare levy, and the net weekly.",
+     "topics": [
+      "salary"
+     ]
     }
    ],
-   "guides": [
-    {
-     "url": "https://paycheckbrief.github.io/paycheck/",
-     "title": "Paycheck and cash flow: the guides"
-    },
-    {
-     "url": "https://paycheckbrief.github.io/budgeting-systems/",
-     "title": "Budgeting systems: the guides"
-    }
-   ]
+   "guides": []
   },
   {
    "id": "tax",
@@ -402,488 +609,760 @@
     {
      "url": "https://paycheckbrief.github.io/germany/",
      "title": "Income tax in Germany for expats 2026",
-     "desc": "German income tax for foreigners in 2026: the bands, the social contributions and ceilings, tax residency, cross-border work and what a double taxation treaty does, with a calculator."
+     "desc": "German income tax for foreigners in 2026: the bands, the social contributions and ceilings, tax residency, cross-border work and what a double taxation treaty does, with a calculator.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/us/estimated-tax-calculator/",
      "title": "Estimated tax (US)",
-     "desc": "Work out your 2026 quarterly estimated tax from the 90% and 100%/110% safe harbors in IRS Publication 505."
+     "desc": "Work out your 2026 quarterly estimated tax from the 90% and 100%/110% safe harbors in IRS Publication 505.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/local-tax/baltimore-city-income-tax-calculator/",
      "title": "Baltimore City Income Tax Calculator: 3.20% Local Rate",
-     "desc": "See what Baltimore City&#x27;s 3.20% local income tax takes from a paycheck in 2026, split from Maryland&#x27;s 4.75% state rate, with federal tax and FICA."
+     "desc": "See what Baltimore City&#x27;s 3.20% local income tax takes from a paycheck in 2026, split from Maryland&#x27;s 4.75% state rate, with federal tax and FICA.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/local-tax/birmingham-occupational-tax-calculator/",
      "title": "Birmingham Occupational Tax Calculator: The 1% City Fee",
-     "desc": "Birmingham charges a 1% occupational license fee on compensation for anyone working in the city, on top of Alabama&#x27;s income tax."
+     "desc": "Birmingham charges a 1% occupational license fee on compensation for anyone working in the city, on top of Alabama&#x27;s income tax.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/local-tax/denver-occupational-privilege-tax-calculator/",
      "title": "Denver Occupational Privilege Tax Calculator: $5.75 a Month",
-     "desc": "Denver&#x27;s OPT is a flat $5.75 a month withheld from employees who earn at least $500 a month in the city, not a percentage of pay. See what it costs a year."
+     "desc": "Denver&#x27;s OPT is a flat $5.75 a month withheld from employees who earn at least $500 a month in the city, not a percentage of pay. See what it costs a year.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/local-tax/grand-rapids-income-tax-calculator/",
      "title": "Grand Rapids Income Tax Calculator: 1.5% and 0.75%",
-     "desc": "Grand Rapids charges 1.5% of pay to residents and 0.75% to non-residents who work in the city, on top of Michigan&#x27;s 4.25% flat tax."
+     "desc": "Grand Rapids charges 1.5% of pay to residents and 0.75% to non-residents who work in the city, on top of Michigan&#x27;s 4.25% flat tax.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/local-tax/kansas-city-earnings-tax-calculator/",
      "title": "Kansas City Earnings Tax Calculator: The 1% E-Tax",
-     "desc": "Kansas City&#x27;s 1% earnings tax on wages, commissions and tips, for residents and for people who work in the city, on top of Missouri&#x27;s income tax."
+     "desc": "Kansas City&#x27;s 1% earnings tax on wages, commissions and tips, for residents and for people who work in the city, on top of Missouri&#x27;s income tax.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/local-tax/lexington-occupational-tax-calculator/",
      "title": "Lexington Occupational Tax Calculator: The 2.25% Fee",
-     "desc": "Lexington-Fayette&#x27;s 2.25% occupational license fee on pay, on top of Kentucky&#x27;s 3.5% income tax. See what the fee takes from a paycheck."
+     "desc": "Lexington-Fayette&#x27;s 2.25% occupational license fee on pay, on top of Kentucky&#x27;s 3.5% income tax. See what the fee takes from a paycheck.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/local-tax/louisville-occupational-tax-calculator/",
      "title": "Louisville Occupational Tax Calculator: 2.2% and 1.45%",
-     "desc": "Louisville Metro&#x27;s occupational license tax: 2.2% for residents and 1.45% for non-residents, on top of Kentucky&#x27;s 3.5% income tax."
+     "desc": "Louisville Metro&#x27;s occupational license tax: 2.2% for residents and 1.45% for non-residents, on top of Kentucky&#x27;s 3.5% income tax.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/local-tax/montgomery-county-income-tax-calculator/",
      "title": "Montgomery County Income Tax Calculator: 3.20% Local Rate",
-     "desc": "Montgomery County&#x27;s 3.20% local income tax on top of Maryland&#x27;s state rate: what it takes from a paycheck in 2026 and what the county line costs you."
+     "desc": "Montgomery County&#x27;s 3.20% local income tax on top of Maryland&#x27;s state rate: what it takes from a paycheck in 2026 and what the county line costs you.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/local-tax/portland-preschool-and-supportive-housing-tax-calculator/",
      "title": "Portland Metro and Multnomah Tax Calculator: 1% and 1.5%",
-     "desc": "Two local income taxes hit Portland-area earners above $125,000: Metro&#x27;s 1% supportive housing tax and Multnomah County&#x27;s 1.5% preschool tax."
+     "desc": "Two local income taxes hit Portland-area earners above $125,000: Metro&#x27;s 1% supportive housing tax and Multnomah County&#x27;s 1.5% preschool tax.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/local-tax/st-louis-earnings-tax-calculator/",
      "title": "St. Louis Earnings Tax Calculator: The 1% City Tax",
-     "desc": "St. Louis takes 1% of earned income from residents and from people who work in the city. See the city line next to Missouri tax, federal tax and FICA."
+     "desc": "St. Louis takes 1% of earned income from residents and from people who work in the city. See the city line next to Missouri tax, federal tax and FICA.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/local-tax/wilmington-wage-tax-calculator/",
      "title": "Wilmington Wage Tax Calculator: The 1.25% City Tax",
-     "desc": "Wilmington&#x27;s 1.25% wage tax on gross pay, collected through New Castle County, on top of Delaware&#x27;s graduated income tax."
+     "desc": "Wilmington&#x27;s 1.25% wage tax on gross pay, collected through New Castle County, on top of Delaware&#x27;s graduated income tax.",
+     "topics": [
+      "tax",
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/local-tax/yonkers-income-tax-calculator/",
      "title": "Yonkers Tax Calculator: 0.5% Non-Resident and the 16.75% Surcharge",
-     "desc": "Yonkers adds a 16.75% surcharge to the New York State tax for residents, and a 0.5% earnings tax for people who work in the city but live elsewhere."
+     "desc": "Yonkers adds a 16.75% surcharge to the New York State tax for residents, and a 0.5% earnings tax for people who work in the city but live elsewhere.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/us/states/new-york/",
      "title": "New York Income Tax Calculator 2026 (NYS + NYC)",
-     "desc": "Work out New York State income tax and the New York City resident tax on your 2026 wages, using the official NYS-50-T-NYS and NYS-50-T-NYC schedules."
+     "desc": "Work out New York State income tax and the New York City resident tax on your 2026 wages, using the official NYS-50-T-NYS and NYS-50-T-NYC schedules.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/ie/residence-and-split-year/",
      "title": "Irish tax residence and split-year",
-     "desc": "Work out whether you are resident in Ireland for tax purposes from your days here, and whether split-year treatment applies in your year of arrival or departure."
+     "desc": "Work out whether you are resident in Ireland for tax purposes from your days here, and whether split-year treatment applies in your year of arrival or departure.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/nl/30-procent-regeling/",
      "title": "30%-regeling (Nederland)",
-     "desc": "Bereken wat de 30%-regeling in 2026 oplevert: vrijgestelde vergoeding, belastbaar loon, inkomstenbelasting met en zonder de regeling, en of u aan de salarisnorm voldoet."
+     "desc": "Bereken wat de 30%-regeling in 2026 oplevert: vrijgestelde vergoeding, belastbaar loon, inkomstenbelasting met en zonder de regeling, en of u aan de salarisnorm voldoet.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/at/kapitalertragsteuer-2026/",
      "title": "Capital gains tax (Austria)",
      "desc": "The 27.5% on shares, funds and bonds, the 25% on savings and current account interest, no allowance, and what is left of the interest.",
-     "native": "Kapitalertragsteuer Österreich 2026"
+     "native": "Kapitalertragsteuer Österreich 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/at/pendlerpauschale-2026/",
      "title": "Commuter allowance (Austria)",
      "desc": "The small and large commuter allowance for 2026, the Pendlereuro at 6 euro per kilometre, the day rule, and what it saves in net pay.",
-     "native": "Pendlerpauschale Österreich 2026"
+     "native": "Pendlerpauschale Österreich 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/at/familienbonus-2026/",
      "title": "Family bonus (Austria)",
      "desc": "The Familienbonus Plus for 2026: 2,000.16 a year per child under 18, 700.08 above, how parents split it, and the low-income alternative.",
-     "native": "Familienbonus Plus Österreich 2026"
+     "native": "Familienbonus Plus Österreich 2026",
+     "topics": [
+      "tax",
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/income-tax-calculator/",
      "title": "Federal income tax calculator (US)",
-     "desc": "Work out federal income tax on a salary for 2026: taxable income, the bracket you land in, the child tax credit, the effective rate and what is left."
+     "desc": "Work out federal income tax on a salary for 2026: taxable income, the bracket you land in, the child tax credit, the effective rate and what is left.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/w4-withholding-calculator/",
      "title": "W-4 withholding calculator",
-     "desc": "Enter the pay, the filing status and the four W-4 steps to see the federal income tax your employer withholds each paycheck."
+     "desc": "Enter the pay, the filing status and the four W-4 steps to see the federal income tax your employer withholds each paycheck.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/self-employment-tax-calculator/",
      "title": "Self-employment tax calculator (1099)",
-     "desc": "Work out self-employment tax on 1099 income for 2026: the 92.35% base, the Social Security cap, the half you deduct."
+     "desc": "Work out self-employment tax on 1099 income for 2026: the 92.35% base, the Social Security cap, the half you deduct.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/bonus-tax-calculator/",
      "title": "Bonus tax calculator",
-     "desc": "A bonus is withheld at a flat 22%, but the real tax is your marginal rate. See the gap between what your employer sends the IRS and what the bonus actually."
+     "desc": "A bonus is withheld at a flat 22%, but the real tax is your marginal rate. See the gap between what your employer sends the IRS and what the bonus actually.",
+     "topics": [
+      "tax",
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/us/states/california/",
      "title": "California Income Tax Calculator 2026: Brackets, Standard",
-     "desc": "Work out California income tax on your wages with the official 2026 FTB rate schedules, the 2026 standard deduction and your effective rate."
+     "desc": "Work out California income tax on your wages with the official 2026 FTB rate schedules, the 2026 standard deduction and your effective rate.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/us/states/pennsylvania/",
      "title": "Pennsylvania Income Tax Calculator 2026: 3.07% State Plus Local",
-     "desc": "Pennsylvania charges a flat 3.07% with no standard deduction, and most residents also pay a local earned income tax. Work out both on your wages."
+     "desc": "Pennsylvania charges a flat 3.07% with no standard deduction, and most residents also pay a local earned income tax. Work out both on your wages.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/us/states/illinois/",
      "title": "Illinois Income Tax Calculator 2026: the 4.95% Flat Rate",
-     "desc": "Illinois charges one flat 4.95% rate on individual income. Work out the state tax on your wages, the effective rate and what is left."
+     "desc": "Illinois charges one flat 4.95% rate on individual income. Work out the state tax on your wages, the effective rate and what is left.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/local-tax/detroit-city-income-tax-calculator/",
      "title": "Detroit City Income Tax Calculator: 2.4% Residents, 1.2%",
-     "desc": "Work out a Detroit paycheck after the city income tax, Michigan income tax, federal tax and FICA, for residents and for people who work in the city."
+     "desc": "Work out a Detroit paycheck after the city income tax, Michigan income tax, federal tax and FICA, for residents and for people who work in the city.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/local-tax/",
      "title": "Local tax: NYC, Philadelphia, Detroit, Ohio",
-     "desc": "City, county and school district income tax calculators for New York City, Philadelphia, Detroit, Ohio cities."
+     "desc": "City, county and school district income tax calculators for New York City, Philadelphia, Detroit, Ohio cities.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/local-tax/ohio-city-income-tax-calculator/",
      "title": "Ohio City Income Tax Calculator: Municipal Tax on Top of State",
-     "desc": "Ohio cities charge their own income tax, from under 1% to 3%. Pick your city and see what it takes from a paycheck on top of Ohio and federal tax."
+     "desc": "Ohio cities charge their own income tax, from under 1% to 3%. Pick your city and see what it takes from a paycheck on top of Ohio and federal tax.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/local-tax/ohio-school-district-income-tax-calculator/",
      "title": "Ohio School District Income Tax Calculator: District Rates for",
-     "desc": "About a third of Ohio school districts levy their own income tax. Pick your district and see the district rate on top of Ohio income tax, federal tax and FICA."
+     "desc": "About a third of Ohio school districts levy their own income tax. Pick your district and see the district rate on top of Ohio income tax, federal tax and FICA.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/local-tax/pennsylvania-local-earned-income-tax-calculator/",
      "title": "Pennsylvania Local Earned Income Tax Calculator: EIT and School",
-     "desc": "Pennsylvania charges local earned income tax on top of the 3.07% state rate. Enter your municipality and school district rates and see the paycheck that is."
+     "desc": "Pennsylvania charges local earned income tax on top of the 3.07% state rate. Enter your municipality and school district rates and see the paycheck that is.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/sales-tax-calculator/",
      "title": "Sales tax",
-     "desc": "Add sales tax to a price, or take it out of a total, from the tax rate and the number of items. Shows the tax, the pre-tax price and the total."
+     "desc": "Add sales tax to a price, or take it out of a total, from the tax rate and the number of items. Shows the tax, the pre-tax price and the total.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/raise-calculator/",
      "title": "Raise after tax",
-     "desc": "See what a raise is worth after federal income tax, Social Security, Medicare and state tax: the extra take-home a year, per paycheck."
+     "desc": "See what a raise is worth after federal income tax, Social Security, Medicare and state tax: the extra take-home a year, per paycheck.",
+     "topics": [
+      "tax",
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/capital-gains-tax-calculator/",
      "title": "Capital Gains Tax Calculator: Short-Term vs Long-Term",
-     "desc": "Federal tax on a sale: a short-term gain at your ordinary rate, a long-term gain at 0%, 15% or 20%, plus the 3.8% net investment income tax. 2026 and 2027 IRS figures."
+     "desc": "Federal tax on a sale: a short-term gain at your ordinary rate, a long-term gain at 0%, 15% or 20%, plus the 3.8% net investment income tax. 2026 and 2027 IRS figures.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/effective-tax-rate-calculator/",
      "title": "Effective tax rate",
-     "desc": "Your effective rate is total tax divided by gross pay, not your bracket. See the federal, Social Security, Medicare and state pieces and the share each takes."
+     "desc": "Your effective rate is total tax divided by gross pay, not your bracket. See the federal, Social Security, Medicare and state pieces and the share each takes.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/marriage-penalty-calculator/",
      "title": "Marriage Penalty Calculator",
-     "desc": "Two salaries as two single filers against one joint return: the combined federal and state tax, and whether the couple gets a marriage penalty or a bonus."
+     "desc": "Two salaries as two single filers against one joint return: the combined federal and state tax, and whether the couple gets a marriage penalty or a bonus.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/property-tax-calculator/",
      "title": "Property Tax Calculator: What a Home Costs You a Year",
-     "desc": "Estimate the yearly property tax on a home from the statewide average rate, with the median bill and median home value for all 51 states, from the Census Bureau American Community Survey."
+     "desc": "Estimate the yearly property tax on a home from the statewide average rate, with the median bill and median home value for all 51 states, from the Census Bureau American Community Survey.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/refund-estimator/",
      "title": "Refund estimator",
-     "desc": "Compare the tax withheld from your paychecks with the tax you actually owe for the year, and see whether the difference is a refund or a bill."
+     "desc": "Compare the tax withheld from your paychecks with the tax you actually owe for the year, and see whether the difference is a refund or a bill.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/reverse-tax-calculator/",
      "title": "Reverse tax",
-     "desc": "Work back from the take-home pay you want to the gross salary that produces it, using the real 2026 and 2027 brackets, FICA and state tax."
+     "desc": "Work back from the take-home pay you want to the gross salary that produces it, using the real 2026 and 2027 brackets, FICA and state tax.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/severance-pay-calculator/",
      "title": "Severance pay",
-     "desc": "How severance is calculated, what 22% flat withholding leaves, the real tax, and the difference between severance, final wages and unused leave."
+     "desc": "How severance is calculated, what 22% flat withholding leaves, the real tax, and the difference between severance, final wages and unused leave.",
+     "topics": [
+      "tax",
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/uk/nations/",
      "title": "England, Scotland, Wales, Northern Ireland",
-     "desc": "England, Scotland, Wales and Northern Ireland: who sets income tax, the rates for 2026/27, and why only Scotland differs."
+     "desc": "England, Scotland, Wales and Northern Ireland: who sets income tax, the rates for 2026/27, and why only Scotland differs.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/uk/income-tax-calculator/",
      "title": "Income tax (UK)",
-     "desc": "Work out UK income tax by band and National Insurance for 2026/27, with the effective and marginal rate."
+     "desc": "Work out UK income tax by band and National Insurance for 2026/27, with the effective and marginal rate.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/uk/nations/england/",
      "title": "Income tax in England 2026/27",
-     "desc": "Income tax bands and rates for England in 2026/27, with a take-home calculator and the official source."
+     "desc": "Income tax bands and rates for England in 2026/27, with a take-home calculator and the official source.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/uk/nations/northern-ireland/",
      "title": "Income tax in Northern Ireland 2026/27",
-     "desc": "Income tax bands and rates for Northern Ireland in 2026/27, with a take-home calculator and the official source."
+     "desc": "Income tax bands and rates for Northern Ireland in 2026/27, with a take-home calculator and the official source.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/uk/nations/scotland/",
      "title": "Income tax in Scotland 2026/27",
-     "desc": "Scottish income tax 2026/27: seven bands from 19 % to 48 %, a take-home calculator, and the comparison with England."
+     "desc": "Scottish income tax 2026/27: seven bands from 19 % to 48 %, a take-home calculator, and the comparison with England.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/uk/nations/wales/",
      "title": "Income tax in Wales 2026/27",
-     "desc": "Income tax bands and rates for Wales in 2026/27, with a take-home calculator and the official source."
+     "desc": "Income tax bands and rates for Wales in 2026/27, with a take-home calculator and the official source.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/uk/vat-calculator/",
      "title": "VAT (UK)",
-     "desc": "Add or remove UK VAT at 20 %, 5 % or 0 %, with the net, VAT and gross shown separately."
+     "desc": "Add or remove UK VAT at 20 %, 5 % or 0 %, with the net, VAT and gross shown separately.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/ie/prsi-calculator/",
      "title": "PRSI Calculator Ireland 2026",
-     "desc": "Class A PRSI for 2026 at 4.2% until 30 September and 4.35% from 1 October, with the weekly threshold and the tapered credit."
+     "desc": "Class A PRSI for 2026 at 4.2% until 30 September and 4.35% from 1 October, with the weekly threshold and the tapered credit.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/ie/self-employed-tax-calculator/",
      "title": "Self-Employed Tax Calculator Ireland 2026",
-     "desc": "Income tax, USC and Class S PRSI on self-employed profit in Ireland in 2026, with the earned income credit and the blended PRSI rate."
+     "desc": "Income tax, USC and Class S PRSI on self-employed profit in Ireland in 2026, with the earned income credit and the blended PRSI rate.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/ie/usc-calculator/",
      "title": "USC Calculator Ireland 2026",
-     "desc": "Universal Social Charge for 2026: 0.5%, 2%, 3% and 8% bands with a calculator that shows what each band costs you."
+     "desc": "Universal Social Charge for 2026: 0.5%, 2%, 3% and 8% bands with a calculator that shows what each band costs you.",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/de/abgeltungsteuer-rechner/",
      "title": "Capital gains tax calculator (Germany)",
      "desc": "German capital gains tax on investments: 25% plus the solidarity surcharge and church tax, and what is left after the saver allowance.",
-     "native": "Abgeltungsteuer-Rechner"
+     "native": "Abgeltungsteuer-Rechner",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/de/kfz-steuer-rechner/",
      "title": "Car tax calculator (Germany)",
      "desc": "German vehicle tax for cars first registered from 2021: the engine-size component plus the CO2 component by emission band.",
-     "native": "Kfz-Steuer-Rechner"
+     "native": "Kfz-Steuer-Rechner",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/de/einkommensteuer-rechner/",
      "title": "Income tax calculator (Germany)",
      "desc": "German income tax for 2026 under the § 32a EStG tariff: the tax owed, the average rate and the marginal rate on the last euro earned.",
-     "native": "Einkommensteuer-Rechner 2026"
+     "native": "Einkommensteuer-Rechner 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/de/erbschaftsteuer-rechner/",
      "title": "Inheritance tax calculator (Germany)",
      "desc": "German inheritance and gift tax: the allowances under § 16 ErbStG, the tax classes and rates under § 19, and the tax on what is left above the allowance.",
-     "native": "Erbschaftsteuer- und Schenkungsteuer-Rechner"
+     "native": "Erbschaftsteuer- und Schenkungsteuer-Rechner",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/de/bundeslaender/",
      "title": "The 16 German states compared",
      "desc": "Church tax at 8% or 9%, care insurance at 1.8% or 2.3%, and what each of the 16 states takes on top of the federal rates.",
-     "native": "Kirchensteuer und Pflegeversicherung nach Bundesland 2026"
+     "native": "Kirchensteuer und Pflegeversicherung nach Bundesland 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/de/gewerbesteuer-rechner/",
      "title": "Trade tax calculator (Germany)",
      "desc": "German trade tax (Gewerbesteuer): the allowance, the 3.5% assessment rate and the multiplier set by the municipality.",
-     "native": "Gewerbesteuer-Rechner"
+     "native": "Gewerbesteuer-Rechner",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/de/mehrwertsteuer-rechner/",
      "title": "VAT calculator (Germany)",
      "desc": "German VAT for 2026 at the 19% standard rate and 7% reduced rate, converting net to gross and gross to net.",
-     "native": "Mehrwertsteuer-Rechner 2026"
+     "native": "Mehrwertsteuer-Rechner 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/fr/cotisations-salariales/",
      "title": "Employee contributions calculator (France)",
      "desc": "The detail of French employee contributions in 2026: old age, Agirc-Arrco, CEG, CET, APEC, CSG and CRDS, with the amounts.",
-     "native": "Cotisations salariales 2026"
+     "native": "Cotisations salariales 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/fr/impot-revenu/",
      "title": "Income tax calculator (France)",
      "desc": "French income tax for 2026 with the five-band scale, the family quotient and the decote.",
-     "native": "Calculateur d'imp&ocirc;t sur le revenu 2026"
+     "native": "Calculateur d'imp&ocirc;t sur le revenu 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/es/irpf-calculadora/",
      "title": "Income tax calculator (Spain)",
      "desc": "Spanish income tax withholding for 2026 on the 19% to 47% scale, the personal minimum of 5,550 euros and the family minimum.",
-     "native": "Calculadora de IRPF 2026"
+     "native": "Calculadora de IRPF 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/es/cotizaciones-sociales/",
      "title": "Social contributions calculator (Spain)",
      "desc": "The employee contributions in Spain for 2026: 4.70% for common contingencies, 1.55% unemployment, 0.10% training and the rest.",
-     "native": "Cotizaciones sociales 2026"
+     "native": "Cotizaciones sociales 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/it/irpef-calculator/",
      "title": "Income tax calculator (Italy)",
      "desc": "Italian income tax (IRPEF) for 2026: the 23%, 33% and 43% bands, the employee deduction and the additional deduction of 1,000 euros.",
-     "native": "Calcolatrice IRPEF 2026"
+     "native": "Calcolatrice IRPEF 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/it/contributi-inps/",
      "title": "Social contributions calculator (Italy)",
      "desc": "The employee contributions in Italy for 2026: 9.19%, the 122,295 euro ceiling and the extra rate above it.",
-     "native": "Contributi INPS 2026"
+     "native": "Contributi INPS 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/nl/btw-berekenen/",
      "title": "VAT calculator (Netherlands)",
      "desc": "Dutch VAT (btw) at 21% and 9%: converting a price excluding VAT to including it and back.",
-     "native": "Btw berekenen 2026"
+     "native": "Btw berekenen 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/be/belastingen-calculator/",
      "title": "Income tax calculator (Belgium)",
      "desc": "Belgian personal income tax for 2026 on a taxable income: four bands, the tax-free allowance of 11,550 euros and the municipal surcharges.",
-     "native": "Belastingen berekenen 2026"
+     "native": "Belastingen berekenen 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/be/zelfstandigen-calculator/",
      "title": "Self-employed calculator (Belgium)",
      "desc": "What a self-employed person in Belgium keeps in 2026: social contributions of 20.50% with the minimum income, and the tax on top.",
-     "native": "Zelfstandigen calculator 2026"
+     "native": "Zelfstandigen calculator 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/be/rsz-calculator/",
      "title": "Social contributions calculator (Belgium)",
      "desc": "The employee contribution in Belgium for 2026: 13.07% of gross pay, with the work bonus for low salaries shown by pay period.",
-     "native": "RSZ-calculator 2026"
+     "native": "RSZ-calculator 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/at/einkommensteuer-tarif-2026/",
      "title": "Income tax calculator (Austria)",
      "desc": "The seven Austrian income tax bands for 2026, from 0% to 55%, with the thresholds and a calculator.",
-     "native": "Einkommensteuertarif Österreich 2026"
+     "native": "Einkommensteuertarif Österreich 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/at/mehrwertsteuer-rechner/",
      "title": "VAT calculator (Austria)",
      "desc": "Austrian VAT at 20%, 13%, 10% and 4.9%: net to gross and gross to net.",
-     "native": "Mehrwertsteuer-Rechner Österreich 2026"
+     "native": "Mehrwertsteuer-Rechner Österreich 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/ch/grenzgaenger-besteuerung/",
      "title": "Cross-border workers (Switzerland)",
      "desc": "Who counts as a frontier worker, why Switzerland withholds only 4.5%, and where the salary is finally taxed.",
-     "native": "Grenzg&auml;nger: wo der Lohn besteuert wird"
+     "native": "Grenzg&auml;nger: wo der Lohn besteuert wird",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/ch/bundessteuer-rechner/",
      "title": "Federal income tax calculator (Switzerland)",
      "desc": "Swiss direct federal tax for 2026: the tariff for single filers, the average rate and the marginal rate.",
-     "native": "Bundessteuer-Rechner 2026"
+     "native": "Bundessteuer-Rechner 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/ch/kantone/",
      "title": "The 26 Swiss cantons compared",
      "desc": "All 26 cantons: the cantonal multiplier, the municipal multiplier in the capital and the 2026 church tax rates.",
-     "native": "Steuerf&uuml;sse der Kantone 2026"
+     "native": "Steuerf&uuml;sse der Kantone 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/ch/mehrwertsteuer-rechner/",
      "title": "VAT calculator (Switzerland)",
      "desc": "Swiss VAT at the 8.1% standard rate, 2.6% reduced rate and 3.8% special rate for accommodation.",
-     "native": "Mehrwertsteuer-Rechner Schweiz 2026"
+     "native": "Mehrwertsteuer-Rechner Schweiz 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/lu/frontaliers/",
      "title": "Cross-border workers (Luxembourg)",
      "desc": "What a frontier worker pays in Luxembourg: contributions and tax, the 34-day teleworking threshold, and where the salary is taxed.",
-     "native": "Travailler au Luxembourg en habitant &agrave; l&rsquo;&eacute;tranger"
+     "native": "Travailler au Luxembourg en habitant &agrave; l&rsquo;&eacute;tranger",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/lu/calculateur-impot-revenu/",
      "title": "Income tax calculator (Luxembourg)",
      "desc": "Luxembourg income tax: the base tariff, tax classes 1 and 2, and the average and marginal rates.",
-     "native": "Calculateur d'imp&ocirc;t sur le revenu 2026"
+     "native": "Calculateur d'imp&ocirc;t sur le revenu 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/lu/droits-succession-calculateur/",
      "title": "Inheritance tax calculator (Luxembourg)",
      "desc": "Luxembourg inheritance duty: the base rate by relationship to the deceased and the increase scale that applies on top.",
-     "native": "Calculateur de droits de succession au Luxembourg"
+     "native": "Calculateur de droits de succession au Luxembourg",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/lu/calculateur-independants/",
      "title": "Social contributions for the self-employed (Luxembourg)",
      "desc": "24.5% of professional income with a minimum contribution set at the social minimum wage: what a self-employed person in Luxembourg pays.",
-     "native": "Cotisations sociales des indépendants au Luxembourg"
+     "native": "Cotisations sociales des indépendants au Luxembourg",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/lu/deductions-declaration-calculateur/",
      "title": "Tax deductions calculator (Luxembourg)",
      "desc": "Professional expenses, special expenses and the joint allowance, with the real tax saved calculated on the official tariff.",
-     "native": "Déductions de la déclaration d'impôt au Luxembourg"
+     "native": "Déductions de la déclaration d'impôt au Luxembourg",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/lu/calculateur-tva/",
      "title": "VAT calculator (Luxembourg)",
      "desc": "Luxembourg VAT at 17%, 14%, 8% and 3%: the net amount, the VAT and the gross amount.",
-     "native": "Calculateur de TVA Luxembourg"
+     "native": "Calculateur de TVA Luxembourg",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/dk/skattesatser/",
      "title": "Tax rates in Denmark 2026",
      "desc": "Danish tax rates for 2026: 12.01% bottom-bracket tax, 25.049% municipal tax, the middle-bracket and top-bracket taxes and the top-top rate.",
-     "native": "Skattesatser i Danmark 2026"
+     "native": "Skattesatser i Danmark 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/fi/tyel-maksut/",
      "title": "Employee contributions calculator (Finland)",
      "desc": "Finnish employee contributions for 2026: TyEL 7.30%, unemployment insurance 0.89%, the health care contribution 1.10% and the daily allowance contribution.",
-     "native": "TyEL ja muut maksut 2026"
+     "native": "TyEL ja muut maksut 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/fi/valtion-tulovero-ja-kunnallisvero/",
      "title": "State and municipal tax (Finland)",
      "desc": "The Finnish state income tax scale for 2026 (12.64% to 37.50%) and municipal tax at an average of 7.57%.",
-     "native": "Valtion tulovero ja kunnallisvero 2026"
+     "native": "Valtion tulovero ja kunnallisvero 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/no/trinnskatt-og-trygdeavgift/",
      "title": "Bracket tax and national insurance (Norway)",
      "desc": "Norwegian bracket tax for 2026 in five steps and the 7.6% national insurance contribution: the rates, the thresholds and how they are worked out.",
-     "native": "Trinnskatt og trygdeavgift 2026"
+     "native": "Trinnskatt og trygdeavgift 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/pl/pit-calculator/",
      "title": "Income tax calculator (Poland)",
      "desc": "Polish income tax for 2026: the 12% and 32% scale, the 120,000 zloty threshold, the 30,000 zloty tax-free amount and the reducing amount.",
-     "native": "Kalkulator PIT 2026"
+     "native": "Kalkulator PIT 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/pl/skladki-zus/",
      "title": "Social contributions calculator (Poland)",
      "desc": "Polish employee contributions for 2026: 9.76% pension, 1.5% disability, 2.45% sickness and the 282,600 zloty annual limit.",
-     "native": "Sk&lstrok;adki ZUS 2026"
+     "native": "Sk&lstrok;adki ZUS 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/pt/escaloes-irs/",
      "title": "Income tax brackets (Portugal)",
      "desc": "Portuguese income tax brackets for 2026: nine bands from 12.5% to 48%, the taxable income, the effective rate and the solidarity surcharge.",
-     "native": "Escal&otilde;es do IRS 2026"
+     "native": "Escal&otilde;es do IRS 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/sv/arbetsgivaravgift/",
      "title": "Employer contributions calculator (Sweden)",
      "desc": "Swedish employer contributions for 2026 at 31.42% of gross pay, and what an employee costs the employer per month and per year.",
-     "native": "Arbetsgivaravgift 2026"
+     "native": "Arbetsgivaravgift 2026",
+     "topics": [
+      "tax"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/sv/skattesatser/",
      "title": "Tax rates in Sweden 2026",
      "desc": "Municipal tax at an average of 32.38%, the 20% state tax above 643,000 kronor, the job tax credit and the marginal rate.",
-     "native": "Skattesatser i Sverige 2026"
+     "native": "Skattesatser i Sverige 2026",
+     "topics": [
+      "tax"
+     ]
     }
    ],
    "guides": []
@@ -897,52 +1376,92 @@
     {
      "url": "https://paycheckbrief.github.io/calculators/hourly-to-salary-calculator/",
      "title": "Hourly to salary",
-     "desc": "Turn an hourly wage into a yearly salary, a monthly figure and a per-paycheck amount, using the hours and weeks you actually work."
+     "desc": "Turn an hourly wage into a yearly salary, a monthly figure and a per-paycheck amount, using the hours and weeks you actually work.",
+     "topics": [
+      "time",
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/salary-to-hourly-calculator/",
      "title": "Salary to hourly",
-     "desc": "Convert salary to hourly and hourly to salary in one calculator, with the 2,080-hour year explained and the take-home after federal, FICA and state tax."
+     "desc": "Convert salary to hourly and hourly to salary in one calculator, with the 2,080-hour year explained and the take-home after federal, FICA and state tax.",
+     "topics": [
+      "time",
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/overtime-calculator/",
      "title": "Overtime",
-     "desc": "Overtime pay at 1.5 times your regular rate, the take-home after tax, and the 2026 deduction for qualified overtime explained with the IRS rules."
+     "desc": "Overtime pay at 1.5 times your regular rate, the take-home after tax, and the 2026 deduction for qualified overtime explained with the IRS rules.",
+     "topics": [
+      "time",
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/time-card-calculator/",
      "title": "Time card",
-     "desc": "A seven-day time card calculator: clock in and out, unpaid breaks, daily and weekly hours, overtime after 40 hours, and the gross pay for the week."
+     "desc": "A seven-day time card calculator: clock in and out, unpaid breaks, daily and weekly hours, overtime after 40 hours, and the gross pay for the week.",
+     "topics": [
+      "time",
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/time-card-calculators/",
      "title": "Time card and overtime",
-     "desc": "Six time card and overtime calculators that handle unpaid breaks, daily overtime rules by state, the California seventh day and shifts that cross midnight."
+     "desc": "Six time card and overtime calculators that handle unpaid breaks, daily overtime rules by state, the California seventh day and shifts that cross midnight.",
+     "topics": [
+      "time",
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/alaska-overtime-calculator/",
      "title": "Alaska overtime",
-     "desc": "Alaska overtime under the Wage and Hour Act: 1.5 times after 8 hours in a day or 40 in a week, the four-employee threshold, no comp time, and the weekly split."
+     "desc": "Alaska overtime under the Wage and Hour Act: 1.5 times after 8 hours in a day or 40 in a week, the four-employee threshold, no comp time, and the weekly split.",
+     "topics": [
+      "time",
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/california-overtime-calculator/",
      "title": "California overtime",
-     "desc": "California overtime under Labor Code 510: 1.5 times over 8 hours a day, double time over 12, the seventh consecutive day rule, and the weekly 40-hour test."
+     "desc": "California overtime under Labor Code 510: 1.5 times over 8 hours a day, double time over 12, the seventh consecutive day rule, and the weekly 40-hour test.",
+     "topics": [
+      "time",
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/colorado-overtime-calculator/",
      "title": "Colorado overtime",
-     "desc": "Colorado overtime under the 2026 COMPS Order: 1.5 times after 12 hours in a day, 12 consecutive hours or 40 in a week, with the daily split and take-home pay."
+     "desc": "Colorado overtime under the 2026 COMPS Order: 1.5 times after 12 hours in a day, 12 consecutive hours or 40 in a week, with the daily split and take-home pay.",
+     "topics": [
+      "time",
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/daily-overtime-calculator/",
      "title": "Daily overtime",
-     "desc": "Enter daily hours and pick the rule: federal 40-hour week, California 8 and 12, Alaska 8, Colorado 12 or Nevada 8. See regular, overtime and double-time pay."
+     "desc": "Enter daily hours and pick the rule: federal 40-hour week, California 8 and 12, Alaska 8, Colorado 12 or Nevada 8. See regular, overtime and double-time pay.",
+     "topics": [
+      "time",
+      "salary"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/overnight-shift-calculator/",
      "title": "Overnight shift",
-     "desc": "Add up a night shift that runs past midnight: paid hours after breaks, the split at midnight for daily overtime states, and the weekly 40-hour test."
+     "desc": "Add up a night shift that runs past midnight: paid hours after breaks, the split at midnight for daily overtime states, and the weekly 40-hour test.",
+     "topics": [
+      "time",
+      "salary"
+     ]
     }
    ],
    "guides": []
@@ -956,145 +1475,230 @@
     {
      "url": "https://paycheckbrief.github.io/calculators/mortgage-calculator/",
      "title": "Mortgage payment calculator (US)",
-     "desc": "Estimate a monthly mortgage payment with principal, interest, property tax, insurance, HOA dues and mortgage insurance, plus a year-by-year payoff table."
+     "desc": "Estimate a monthly mortgage payment with principal, interest, property tax, insurance, HOA dues and mortgage insurance, plus a year-by-year payoff table.",
+     "topics": [
+      "loans"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/down-payment-calculator/",
      "title": "Down payment",
-     "desc": "See the cash you need for a down payment at any percentage, the mortgage that leaves, the monthly payment, and what putting 20% down would change."
+     "desc": "See the cash you need for a down payment at any percentage, the mortgage that leaves, the monthly payment, and what putting 20% down would change.",
+     "topics": [
+      "loans"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/credit-card-interest-calculator/",
      "title": "Credit card interest",
-     "desc": "Work out the interest a card balance earns each day at its APR, what one billing cycle costs, and how much of a payment is left to touch the balance."
+     "desc": "Work out the interest a card balance earns each day at its APR, what one billing cycle costs, and how much of a payment is left to touch the balance.",
+     "topics": [
+      "loans",
+      "savings"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/balance-transfer-calculator/",
      "title": "Balance transfer",
-     "desc": "Compare a balance transfer against staying on the card: the transfer fee, the interest during the promotional period, the interest after it ends, and the total cost of each route."
+     "desc": "Compare a balance transfer against staying on the card: the transfer fee, the interest during the promotional period, the interest after it ends, and the total cost of each route.",
+     "topics": [
+      "loans"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/car-payment-calculator/",
      "title": "Car payment",
-     "desc": "Work out the monthly payment on a car loan from the price, your down payment, the trade-in, sales tax, the term and the APR."
+     "desc": "Work out the monthly payment on a car loan from the price, your down payment, the trade-in, sales tax, the term and the APR.",
+     "topics": [
+      "loans"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/student-loan-calculator/",
      "title": "Student loan",
-     "desc": "Work out the monthly payment on a student loan, the interest over the life of it, and how much an extra payment a month saves in interest and time."
+     "desc": "Work out the monthly payment on a student loan, the interest over the life of it, and how much an extra payment a month saves in interest and time.",
+     "topics": [
+      "loans"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/amortization-schedule-calculator/",
      "title": "Amortization schedule",
-     "desc": "Build a full amortization schedule for any fixed-rate loan: the monthly payment, the interest and principal in each payment."
+     "desc": "Build a full amortization schedule for any fixed-rate loan: the monthly payment, the interest and principal in each payment.",
+     "topics": [
+      "loans"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/debt-payoff-calculator/",
      "title": "Debt payoff",
-     "desc": "Work out how long a balance takes to clear at a fixed monthly payment, what the interest costs, and what happens if you pay $25, $50 or $100 more."
+     "desc": "Work out how long a balance takes to clear at a fixed monthly payment, what the interest costs, and what happens if you pay $25, $50 or $100 more.",
+     "topics": [
+      "loans"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/loan-calculator/",
      "title": "Loan (US)",
-     "desc": "Work out the monthly payment on any fixed-rate loan, the total interest over the term, and what an extra payment each month saves."
+     "desc": "Work out the monthly payment on any fixed-rate loan, the total interest over the term, and what an extra payment each month saves.",
+     "topics": [
+      "loans"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/credit-card-payoff-calculator/",
      "title": "Credit card payoff",
-     "desc": "See how long a balance takes to clear at a fixed monthly payment, and how much of what you pay is interest rather than the balance."
+     "desc": "See how long a balance takes to clear at a fixed monthly payment, and how much of what you pay is interest rather than the balance.",
+     "topics": [
+      "loans"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/debt-consolidation-calculator/",
      "title": "Debt consolidation",
-     "desc": "Compare what you pay now on a balance with what a consolidation loan at a lower rate would cost, in monthly payment, months to clear and total interest."
+     "desc": "Compare what you pay now on a balance with what a consolidation loan at a lower rate would cost, in monthly payment, months to clear and total interest.",
+     "topics": [
+      "loans"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/debt-to-income-ratio-calculator/",
      "title": "Debt-to-income ratio",
-     "desc": "Add up your monthly debt payments and divide by gross monthly income to get your debt-to-income ratio."
+     "desc": "Add up your monthly debt payments and divide by gross monthly income to get your debt-to-income ratio.",
+     "topics": [
+      "loans"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/student-loan-refinance-calculator/",
      "title": "Student loan refinance calculator",
-     "desc": "Compare your current student loan with a refinance: the new payment, the interest saved or lost over the life of the loan, the months it takes to recover the fees, and what refinancing a federal loan gives up."
+     "desc": "Compare your current student loan with a refinance: the new payment, the interest saved or lost over the life of the loan, the months it takes to recover the fees, and what refinancing a federal loan gives up.",
+     "topics": [
+      "loans"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/car-lease-calculator/",
      "title": "Car lease calculator",
-     "desc": "Work out a car lease payment from the price, residual, money factor and tax, then the total the lease costs over the term, the excess mileage bill and what negotiating the price is worth."
+     "desc": "Work out a car lease payment from the price, residual, money factor and tax, then the total the lease costs over the term, the excess mileage bill and what negotiating the price is worth.",
+     "topics": [
+      "loans"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/closing-costs-calculator/",
      "title": "Closing costs calculator",
-     "desc": "Add up the lines on your Loan Estimate with the down payment: lender fees, third-party fees, prepaid interest and escrow, and the cash you need on closing day."
+     "desc": "Add up the lines on your Loan Estimate with the down payment: lender fees, third-party fees, prepaid interest and escrow, and the cash you need on closing day.",
+     "topics": [
+      "loans"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/heloc-calculator/",
      "title": "HELOC",
-     "desc": "Work out the equity line available against your home at a given loan-to-value limit, the interest-only payment during the draw."
+     "desc": "Work out the equity line available against your home at a given loan-to-value limit, the interest-only payment during the draw.",
+     "topics": [
+      "loans"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/home-equity-loan-calculator/",
      "title": "Home equity loan",
-     "desc": "See the monthly payment and total interest on a fixed-rate home equity loan, the equity you have, and the loan-to-value after borrowing."
+     "desc": "See the monthly payment and total interest on a fixed-rate home equity loan, the equity you have, and the loan-to-value after borrowing.",
+     "topics": [
+      "loans"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/house-affordability-calculator/",
      "title": "House affordability",
-     "desc": "Work out the home price that fits your income and debts, using the front-end and back-end ratios, your down payment and the rate."
+     "desc": "Work out the home price that fits your income and debts, using the front-end and back-end ratios, your down payment and the rate.",
+     "topics": [
+      "loans"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/loan-apr-calculator/",
      "title": "Loan APR",
-     "desc": "Compare two loan offers by APR, not by rate: enter the amount, the rate, the term and the fees, and see which loan actually costs less in rate and in dollars."
+     "desc": "Compare two loan offers by APR, not by rate: enter the amount, the rate, the term and the fees, and see which loan actually costs less in rate and in dollars.",
+     "topics": [
+      "loans"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/personal-loan-calculator/",
      "title": "Personal loan",
-     "desc": "Work out the monthly payment on a personal loan, the total interest, and the cost of an origination fee, with a year-by-year balance table."
+     "desc": "Work out the monthly payment on a personal loan, the total interest, and the cost of an origination fee, with a year-by-year balance table.",
+     "topics": [
+      "loans"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/refinance-calculator/",
      "title": "Refinance calculator",
-     "desc": "Compare your current mortgage with a refinance: the new payment, the monthly saving, how many months of saving pay back the closing costs, and the interest over the life of each loan."
+     "desc": "Compare your current mortgage with a refinance: the new payment, the monthly saving, how many months of saving pay back the closing costs, and the interest over the life of each loan.",
+     "topics": [
+      "loans"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/rent-vs-buy-calculator/",
      "title": "Rent or buy calculator",
-     "desc": "Compare renting and buying with the same starting cash: what each costs a month, what the house is worth when you sell, and which leaves you with more after the years you actually stay."
+     "desc": "Compare renting and buying with the same starting cash: what each costs a month, what the house is worth when you sell, and which leaves you with more after the years you actually stay.",
+     "topics": [
+      "loans"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/uk/mortgage-calculator/",
      "title": "Mortgage (UK)",
-     "desc": "Work out the monthly payment on a repayment mortgage, the total interest over the term, the loan to value and what a bigger deposit saves."
+     "desc": "Work out the monthly payment on a repayment mortgage, the total interest over the term, the loan to value and what a bigger deposit saves.",
+     "topics": [
+      "loans"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/uk/student-loan-repayment-calculator/",
      "title": "Student loan repayment",
-     "desc": "Work out student loan repayments for Plan 1, 2, 4, 5 and Postgraduate loans: 9 % or 6 % of income above the threshold."
+     "desc": "Work out student loan repayments for Plan 1, 2, 4, 5 and Postgraduate loans: 9 % or 6 % of income above the threshold.",
+     "topics": [
+      "loans"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/de/kreditrechner/",
      "title": "Loan calculator (Germany)",
      "desc": "A German annuity loan: the monthly payment, the interest share in the first year and the initial repayment rate.",
-     "native": "Kreditrechner: Rate, Zinsen und Restschuld"
+     "native": "Kreditrechner: Rate, Zinsen und Restschuld",
+     "topics": [
+      "loans"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/ch/hypothekarrechner/",
      "title": "Mortgage calculator (Switzerland)",
-     "desc": "The monthly cost of a Swiss mortgage and the affordability test, with the imputed interest rate, maintenance and amortisation."
+     "desc": "The monthly cost of a Swiss mortgage and the affordability test, with the imputed interest rate, maintenance and amortisation.",
+     "topics": [
+      "loans"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/lu/calculateur-pret-immobilier/",
      "title": "Mortgage calculator (Luxembourg)",
      "desc": "The monthly payment, total interest and full cost of a fixed-rate mortgage in Luxembourg.",
-     "native": "Calculateur de pr&ecirc;t immobilier"
+     "native": "Calculateur de pr&ecirc;t immobilier",
+     "topics": [
+      "loans"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/lu/achat-immobilier-calculateur/",
      "title": "Property purchase calculator (Luxembourg)",
      "desc": "The 7% registration duty, the Beellegen Akt credit, the monthly payment and the debt-to-income ratio for a purchase in Luxembourg.",
-     "native": "Calculateur d'achat immobilier au Luxembourg"
+     "native": "Calculateur d'achat immobilier au Luxembourg",
+     "topics": [
+      "loans"
+     ]
     }
    ],
    "guides": []
@@ -1108,83 +1712,132 @@
     {
      "url": "https://paycheckbrief.github.io/401k-calculator/",
      "title": "401(k) balance at retirement",
-     "desc": "Work out what a 401(k) is worth at retirement. 2026 contribution limits, employer match, growth and the balance you can draw on."
+     "desc": "Work out what a 401(k) is worth at retirement. 2026 contribution limits, employer match, growth and the balance you can draw on.",
+     "topics": [
+      "retirement"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/retirement-calculator/",
      "title": "Retirement",
-     "desc": "Work out the balance you retire with, the income it can pay each month, and whether it lasts to the age you plan for."
+     "desc": "Work out the balance you retire with, the income it can pay each month, and whether it lasts to the age you plan for.",
+     "topics": [
+      "retirement"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/ira-calculator/",
      "title": "IRA contribution calculator",
-     "desc": "Work out how much of a traditional IRA contribution you can deduct for 2026 or 2027, using your income, filing status and workplace plan coverage."
+     "desc": "Work out how much of a traditional IRA contribution you can deduct for 2026 or 2027, using your income, filing status and workplace plan coverage.",
+     "topics": [
+      "retirement"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/hsa-calculator/",
      "title": "HSA Calculator",
-     "desc": "The 2026 HSA contribution limits with the catch-up, the income tax and FICA you save, and what the balance becomes if the money is invested."
+     "desc": "The 2026 HSA contribution limits with the catch-up, the income tax and FICA you save, and what the balance becomes if the money is invested.",
+     "topics": [
+      "retirement"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/annuity-calculator/",
      "title": "Annuity",
-     "desc": "See what regular contributions grow to by the time payouts start, then the monthly income that balance supports over a set number of years."
+     "desc": "See what regular contributions grow to by the time payouts start, then the monthly income that balance supports over a set number of years.",
+     "topics": [
+      "retirement",
+      "savings"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/health-plan-comparison-calculator/",
      "title": "Health plan comparison calculator",
-     "desc": "Compare two health plans over a year: premiums, deductible, coinsurance, out-of-pocket maximum and employer HSA money, plus the level of care where the cheaper plan changes."
+     "desc": "Compare two health plans over a year: premiums, deductible, coinsurance, out-of-pocket maximum and employer HSA money, plus the level of care where the cheaper plan changes.",
+     "topics": [
+      "retirement"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/life-insurance-needs-calculator/",
      "title": "Life insurance needs calculator",
-     "desc": "Work out how much life insurance your family would need from your income, mortgage, debts, education plans and the cover you already have, and see what the gap is worth as a multiple of your pay."
+     "desc": "Work out how much life insurance your family would need from your income, mortgage, debts, education plans and the cover you already have, and see what the gap is worth as a multiple of your pay.",
+     "topics": [
+      "retirement"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/rmd-calculator/",
      "title": "Required minimum distribution (RMD)",
-     "desc": "Work out your 2026 required minimum distribution from an IRA or 401(k) with the IRS Uniform Lifetime Table, plus a table of the years ahead."
+     "desc": "Work out your 2026 required minimum distribution from an IRA or 401(k) with the IRS Uniform Lifetime Table, plus a table of the years ahead.",
+     "topics": [
+      "retirement"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/roth-ira-calculator/",
      "title": "Roth IRA contribution calculator",
-     "desc": "Find out how much you can put into a Roth IRA for 2026 or 2027 from your income, filing status and age, using the IRS limit and phase-out ranges."
+     "desc": "Find out how much you can put into a Roth IRA for 2026 or 2027 from your income, filing status and age, using the IRS limit and phase-out ranges.",
+     "topics": [
+      "retirement"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/social-security-calculator/",
      "title": "Social Security benefit",
-     "desc": "Estimate your Social Security retirement benefit from your average indexed monthly earnings and the age you claim."
+     "desc": "Estimate your Social Security retirement benefit from your average indexed monthly earnings and the age you claim.",
+     "topics": [
+      "retirement"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/stock-options-calculator/",
      "title": "Stock options calculator",
-     "desc": "Work out what exercising your stock options costs, what the tax is at exercise, and what is left if you sell, for incentive and non-qualified options, including the AMT exposure on an ISO you hold."
+     "desc": "Work out what exercising your stock options costs, what the tax is at exercise, and what is left if you sell, for incentive and non-qualified options, including the AMT exposure on an ISO you hold.",
+     "topics": [
+      "retirement"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/uk/state-pension-calculator/",
      "title": "State pension",
-     "desc": "Work out the State Pension from your qualifying years, and what a workplace pension at the 8 % minimum builds up by retirement."
+     "desc": "Work out the State Pension from your qualifying years, and what a workplace pension at the 8 % minimum builds up by retirement.",
+     "topics": [
+      "retirement"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/de/rentenrechner/",
      "title": "State pension calculator (Germany)",
-     "desc": "The statutory pension from a gross salary: earnings points, the 2026 pension value of 42.52 euros and the average earnings figure."
+     "desc": "The statutory pension from a gross salary: earnings points, the 2026 pension value of 42.52 euros and the average earnings figure.",
+     "topics": [
+      "retirement"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/ch/ahv-renten-rechner/",
      "title": "AHV pension calculator (Switzerland)",
-     "desc": "The AHV old-age pension from the official scale 44 table, with the 13th monthly pension and the share from your contribution years."
+     "desc": "The AHV old-age pension from the official scale 44 table, with the 13th monthly pension and the share from your contribution years.",
+     "topics": [
+      "retirement"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/ch/saeule-3a-rechner/",
      "title": "Pillar 3a calculator (Switzerland)",
      "desc": "Swiss pillar 3a: the maximum contribution, the tax saved in the year of payment, and the capital at retirement.",
-     "native": "S&auml;ule-3a-Rechner: Einzahlung, Steuerersparnis und Kapital"
+     "native": "S&auml;ule-3a-Rechner: Einzahlung, Steuerersparnis und Kapital",
+     "topics": [
+      "retirement"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/lu/pension-de-vieillesse/",
      "title": "Old-age pension calculator (Luxembourg)",
-     "desc": "How the CNAP works out a Luxembourg old-age pension: the flat and proportional increases, and the reference amount."
+     "desc": "How the CNAP works out a Luxembourg old-age pension: the flat and proportional increases, and the reference amount.",
+     "topics": [
+      "retirement"
+     ]
     }
    ],
    "guides": []
@@ -1198,78 +1851,123 @@
     {
      "url": "https://paycheckbrief.github.io/calculators/compound-interest-calculator/",
      "title": "Compound interest calculator",
-     "desc": "See what a starting amount and a monthly contribution grow to, with the interest earned, the effective yearly rate and a year-by-year table. No sign-up."
+     "desc": "See what a starting amount and a monthly contribution grow to, with the interest earned, the effective yearly rate and a year-by-year table. No sign-up.",
+     "topics": [
+      "savings"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/savings-goal-calculator/",
      "title": "Savings goal",
-     "desc": "Work out how many months of saving it takes to reach a target, with or without growth, and see how much of the total comes from interest."
+     "desc": "Work out how many months of saving it takes to reach a target, with or without growth, and see how much of the total comes from interest.",
+     "topics": [
+      "savings"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/cd-calculator/",
      "title": "CD earnings calculator",
-     "desc": "See what a certificate of deposit earns at maturity from the deposit, the APY and the term, with interest after tax and a balance table."
+     "desc": "See what a certificate of deposit earns at maturity from the deposit, the APY and the term, with interest after tax and a balance table.",
+     "topics": [
+      "savings"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/bond-calculator/",
      "title": "Bond price calculator",
-     "desc": "Work out what a bond is worth today from its face value, coupon rate, years to maturity and the yield the market demands, with the current yield."
+     "desc": "Work out what a bond is worth today from its face value, coupon rate, years to maturity and the yield the market demands, with the current yield.",
+     "topics": [
+      "savings"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/interest-calculator/",
      "title": "Interest, simple and compound",
-     "desc": "Find the interest on a sum of money at a given rate, as simple interest or compounded yearly, monthly or daily, with a year-by-year table."
+     "desc": "Find the interest on a sum of money at a given rate, as simple interest or compounded yearly, monthly or daily, with a year-by-year table.",
+     "topics": [
+      "savings"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/inflation-calculator/",
      "title": "Inflation",
-     "desc": "Convert any amount between 1913 and the latest published month using the CPI-U, and see total inflation."
+     "desc": "Convert any amount between 1913 and the latest published month using the CPI-U, and see total inflation.",
+     "topics": [
+      "savings"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/depreciation-calculator/",
      "title": "Depreciation",
-     "desc": "Work out yearly depreciation on an asset from its cost, salvage value and useful life, by straight line or double declining balance, with a year-by-year table."
+     "desc": "Work out yearly depreciation on an asset from its cost, salvage value and useful life, by straight line or double declining balance, with a year-by-year table.",
+     "topics": [
+      "savings"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/emergency-fund-calculator/",
      "title": "Emergency fund calculator",
-     "desc": "Work out how much emergency fund you need from your own essential spending, how many months of cover you have today, and how long the gap takes to fill at what you can put aside."
+     "desc": "Work out how much emergency fund you need from your own essential spending, how many months of cover you have today, and how long the gap takes to fill at what you can put aside.",
+     "topics": [
+      "savings"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/future-value-calculator/",
      "title": "Future value",
-     "desc": "See what a lump sum and a monthly contribution grow to over time at a given rate, with the amount you put in, the growth, and a year-by-year table."
+     "desc": "See what a lump sum and a monthly contribution grow to over time at a given rate, with the amount you put in, the growth, and a year-by-year table.",
+     "topics": [
+      "savings"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/net-worth-calculator/",
      "title": "Net worth calculator",
-     "desc": "Work out your net worth from your own figures, with the two numbers that matter alongside the total: how much of it is home equity, and whether your debts are bigger than your liquid assets."
+     "desc": "Work out your net worth from your own figures, with the two numbers that matter alongside the total: how much of it is home equity, and whether your debts are bigger than your liquid assets.",
+     "topics": [
+      "savings"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/present-value-calculator/",
      "title": "Present value",
-     "desc": "Find what a sum of money you will receive later is worth today at a given rate, with the discount and the effect of a higher or lower rate."
+     "desc": "Find what a sum of money you will receive later is worth today at a given rate, with the discount and the effect of a higher or lower rate.",
+     "topics": [
+      "savings"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/uk/savings-interest-calculator/",
      "title": "Savings interest (UK)",
-     "desc": "Work out what a savings pot grows to with monthly deposits, and how much tax is due after the Personal Savings Allowance."
+     "desc": "Work out what a savings pot grows to with monthly deposits, and how much tax is due after the Personal Savings Allowance.",
+     "topics": [
+      "savings"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/de/tagesgeld-zinsrechner/",
      "title": "Savings interest calculator (Germany)",
-     "desc": "What a savings balance grows to with monthly deposits and compound interest, and how much the 25% withholding tax takes after the saver allowance."
+     "desc": "What a savings balance grows to with monthly deposits and compound interest, and how much the 25% withholding tax takes after the saver allowance.",
+     "topics": [
+      "savings"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/ch/sparzinsen-rechner/",
      "title": "Savings interest calculator (Switzerland)",
-     "desc": "What a savings balance grows to with monthly deposits and compound interest, and what the 35% withholding tax takes."
+     "desc": "What a savings balance grows to with monthly deposits and compound interest, and what the 35% withholding tax takes.",
+     "topics": [
+      "savings"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/lu/calculateur-interets-epargne/",
      "title": "Savings interest calculator (Luxembourg)",
      "desc": "How savings grow with monthly payments and compound interest, and what the return comes to after tax.",
-     "native": "Calculateur d&rsquo;int&eacute;r&ecirc;ts d&rsquo;&eacute;pargne"
+     "native": "Calculateur d&rsquo;int&eacute;r&ecirc;ts d&rsquo;&eacute;pargne",
+     "topics": [
+      "savings"
+     ]
     }
    ],
    "guides": []
@@ -1283,30 +1981,37 @@
     {
      "url": "https://paycheckbrief.github.io/calculators/etsy-fee-calculator/",
      "title": "Etsy fee",
-     "desc": "Stack every Etsy fee on one sale, transaction, payment processing, listing and Offsite Ads, and see the profit left after your cost of goods."
+     "desc": "Stack every Etsy fee on one sale, transaction, payment processing, listing and Offsite Ads, and see the profit left after your cost of goods.",
+     "topics": [
+      "fees"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/paypal-fee-calculator/",
      "title": "PayPal fee",
-     "desc": "See the PayPal fee on any payment, what actually lands in your account, and the price to charge so a set amount arrives."
+     "desc": "See the PayPal fee on any payment, what actually lands in your account, and the price to charge so a set amount arrives.",
+     "topics": [
+      "fees"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/stripe-fee-calculator/",
      "title": "Stripe fee",
-     "desc": "Work out the Stripe fee on a card, ACH or Affirm payment, what lands in your account, the effective rate, and the price that nets a set amount."
+     "desc": "Work out the Stripe fee on a card, ACH or Affirm payment, what lands in your account, the effective rate, and the price that nets a set amount.",
+     "topics": [
+      "fees"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/platform-fee-comparison/",
      "title": "Platform fee comparison",
-     "desc": "Put one sale amount against PayPal, Stripe, Etsy and Square, see the fee, what you keep and the effective rate on each, and the monthly gap at your volume."
+     "desc": "Put one sale amount against PayPal, Stripe, Etsy and Square, see the fee, what you keep and the effective rate on each, and the monthly gap at your volume.",
+     "topics": [
+      "fees"
+     ]
     }
    ],
-   "guides": [
-    {
-     "url": "https://paycheckbrief.github.io/fees-and-banks/",
-     "title": "Fees and banks: the guides"
-    }
-   ]
+   "guides": []
   },
   {
    "id": "health",
@@ -1317,22 +2022,35 @@
     {
      "url": "https://paycheckbrief.github.io/calculators/bmi-calculator/",
      "title": "BMI calculator",
-     "desc": "Work out your body mass index from height and weight, see the CDC adult category, and the weight range that matches a BMI of 18.5 up to 25."
+     "desc": "Work out your body mass index from height and weight, see the CDC adult category, and the weight range that matches a BMI of 18.5 up to 25.",
+     "topics": [
+      "health"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/calorie-calculator/",
      "title": "Daily calorie needs",
-     "desc": "Estimate the calories you burn each day from age, sex, height, weight and activity with the Mifflin-St Jeor equation, plus a daily target for a weight goal."
+     "desc": "Estimate the calories you burn each day from age, sex, height, weight and activity with the Mifflin-St Jeor equation, plus a daily target for a weight goal.",
+     "topics": [
+      "health"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/pregnancy-calculator/",
      "title": "Pregnancy weeks",
-     "desc": "Enter your due date to see how many weeks and days pregnant you are today, which trimester you are in, and the dates ahead, worked out on the 40-week count."
+     "desc": "Enter your due date to see how many weeks and days pregnant you are today, which trimester you are in, and the dates ahead, worked out on the 40-week count.",
+     "topics": [
+      "health"
+     ]
     },
     {
      "url": "https://paycheckbrief.github.io/calculators/due-date-calculator/",
      "title": "Pregnancy due date calculator",
-     "desc": "Estimate your due date from the first day of your last menstrual period and your cycle length, with your gestational age today and the trimester dates."
+     "desc": "Estimate your due date from the first day of your last menstrual period and your cycle length, with your gestational age today and the trimester dates.",
+     "topics": [
+      "health",
+      "time"
+     ]
     }
    ],
    "guides": []

@@ -86,7 +86,9 @@ def main():
             cards.append(card(c["url"], c["title"], c.get("desc", ""),
                               c.get("topics", [cat]),
                               oldcountry.get(c["url"].rstrip("/"), country_for(c["url"]))))
-        cards.extend(extras.get(cat, []))
+        # a section link is not a calculator: the hub lists calculators only, so the
+        # number above a group is exactly the number of cards under it.
+        pass
         count = len(cards)
         head = re.sub(r'(<span class="count">)\d+(</span>)', r'\g<1>%d\g<2>' % count, head)
         return '<section class="calcgroup" data-cat="%s">%s%s</section>' % (cat, head, "".join(cards))
