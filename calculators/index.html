@@ -393,15 +393,12 @@
   <h2>One set of numbers per country, not six</h2>
 <p>Inside a country, every page reads from the same rate table: the country hub, the salary calculator and the articles that explain them. Each rate carries the month it was checked, so a page never quietly disagrees with the calculator next to it. If a figure changes, it changes in one place. The US federal and state sources are listed below; every other country lists its own on its country page, with the same rule: the document the number comes from, not a summary of it.</p>
 
-<section class="section" id="sources" data-src-country="US">
-  <div class="wrap">
-    <h2>Sources</h2>
-    <p class="sub" id="src-sub">The US federal figures behind the US calculators. Each link is the document the number comes from, not a summary of it. The German, Austrian, Dutch, Luxembourg, Irish, Swiss, UK, Belgian, French, Spanish, Italian, Polish, Swedish, Danish, Norwegian, Finnish, Portuguese, Canadian and Australian pages each carry their own source list with the date it was checked.</p>
+<section class="section" id="sources"><div class="wrap"><h2>Sources</h2><div id="src-body"></div></div></section>
+<template id="src-us"><p class="sub" id="src-sub">The US federal figures behind the US calculators. Each link is the document the number comes from, not a summary of it. The German, Austrian, Dutch, Luxembourg, Irish, Swiss, UK, Belgian, French, Spanish, Italian, Polish, Swedish, Danish, Norwegian, Finnish, Portuguese, Canadian and Australian pages each carry their own source list with the date it was checked.</p>
     <p class="sub" id="src-country" hidden></p>
     <ul class="srclist"><li><a href="https://www.irs.gov/irb/2025-45_IRB" target="_blank" rel="noopener noreferrer">IRS Revenue Procedure 2025-32: 2026 tax brackets, standard deduction and child tax credit</a></li><li><a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" target="_blank" rel="noopener noreferrer">IRS Revenue Procedure 2026-35: 2027 tax brackets, standard deduction and child tax credit</a></li><li><a href="https://www.ssa.gov/oact/COLA/cbb.html" target="_blank" rel="noopener noreferrer">SSA: contribution and benefit base, the Social Security wage base for 2026 and 2027</a></li><li><a href="https://www.irs.gov/taxtopics/tc560" target="_blank" rel="noopener noreferrer">IRS Topic no. 560: additional Medicare tax</a></li><li><a href="https://www.irs.gov/publications/p15" target="_blank" rel="noopener noreferrer">IRS Publication 15 (2026), Circular E: withholding, supplemental wages, severance</a></li><li><a href="https://www.irs.gov/publications/p15a" target="_blank" rel="noopener noreferrer">IRS Publication 15-A (2026): employer supplemental tax guide</a></li><li><a href="https://www.irs.gov/pub/taxpros/fs-2026-13.pdf" target="_blank" rel="noopener noreferrer">IRS: questions and answers on the deduction for qualified overtime compensation</a></li><li><a href="https://www.dol.gov/agencies/whd/fact-sheets/23-flsa-overtime-pay" target="_blank" rel="noopener noreferrer">DOL Wage and Hour, Fact Sheet #23: overtime pay requirements of the FLSA</a></li><li><a href="https://www.opm.gov/policy-data-oversight/pay-leave/pay-administration/fact-sheets/computing-hourly-rates-of-pay-using-the-2087-hour-divisor" target="_blank" rel="noopener noreferrer">OPM: computing hourly rates of pay using the 2,087-hour divisor</a></li></ul>
-    <p>The state rates, with the month each one was checked, are listed one by one on the <a href="https://paycheckbrief.github.io/paycheck-calculator/#how">paycheck calculator page</a>.</p>
-  </div>
-</section>
+    <p>The state rates, with the month each one was checked, are listed one by one on the <a href="https://paycheckbrief.github.io/paycheck-calculator/#how">paycheck calculator page</a>.</p></template>
+
 <p class="reviewed-tag">Reviewed December 2026.</p></div>
   </div>
 </section>
@@ -489,32 +486,20 @@
       g.hidden=!any;
     });
     var filtering=!!(term||country!=='all'||topic!=='all');
-    var srcSec=document.getElementById('sources');
-    var srcSub=document.getElementById('src-sub');
-    var srcList=srcSec?srcSec.querySelector('.srclist'):null;
-    var srcCountry=document.getElementById('src-country');
+    var srcBody=document.getElementById('src-body');
+    var tpl=document.getElementById('src-us');
     var HUBS={DE:'de',AT:'at',NL:'nl',LU:'lu',IE:'ie',CH:'ch',UK:'uk',BE:'be',FR:'fr',ES:'es',IT:'it',PL:'pl',SE:'sv',DK:'dk',NO:'no',FI:'fi',PT:'pt',CA:'canada-paycheck-calculator',AU:'australia-paycheck-calculator'};
-    if(srcSec&&srcList&&srcCountry){
+    if(srcBody&&tpl){
       var nonUS=(country!=='all'&&country!=='US'&&country!=='General');
       if(nonUS){
         var chip=document.querySelector('.chipbtn[data-c="'+country+'"]');
         var nm=chip?chip.textContent.trim():country;
         var hub=HUBS[country];
-        srcSub.hidden=true; srcList.hidden=true;
-        srcCountry.hidden=false;
-        srcCountry.innerHTML='The figures behind the '+nm+' calculators come from that country\u2019s own published rates, and each calculator carries its own source list with the date it was checked.'+(hub?' The <a href="https://paycheckbrief.github.io/'+hub+'/">'+nm+' page</a> lists them.':'');
+        srcBody.innerHTML='<p class="sub">The figures behind the '+nm+' calculators come from that country\u2019s own published rates. Each calculator carries its own source list with the date it was checked'+(hub?', and the <a href="https://paycheckbrief.github.io/'+hub+'/">'+nm+' page</a> lists them':''+'.')+'</p>';
       } else {
-        srcSub.hidden=false; srcList.hidden=false; srcCountry.hidden=true;
+        srcBody.innerHTML='';
+        srcBody.appendChild(tpl.content.cloneNode(true));
       }
-    }
-    document.body.classList.toggle('is-filtering', filtering);
-    var sb=document.getElementById('starthere');
-    if(sb){ sb.hidden=filtering; if(sb.nextElementSibling) sb.nextElementSibling.hidden=filtering; }
-    var empty=document.getElementById('calcempty');
-    if(empty){
-      var none=filtering&&shown===0;
-      empty.hidden=!none;
-      if(none){var qq=document.getElementById('ceq'); if(qq) qq.textContent=(q.value||'').trim();}
     }
     if(filtering){
       status.hidden=false;
