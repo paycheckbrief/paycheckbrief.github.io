@@ -681,3 +681,6 @@ input[type=checkbox],input[type=radio],progress{accent-color:var(--green)}
 .calc-table th{color:var(--ink-3)}
 .btn,.calc-go,.calcform button,.hero-search button,.chipbtn.is-on{color:var(--on-accent)}
 [data-theme="light"] .calc-row.total b{color:var(--on-accent)}
+[data-theme="light"] .calc-row.total{background:#0e4d3a;border-color:#0e4d3a}
+[data-theme="light"] .calc-row.total span{color:#dfe9df}
+[data-theme="light"] .calc-row.total b{color:#ffffff}
