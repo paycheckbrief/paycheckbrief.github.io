@@ -312,4 +312,48 @@ if missing:
     for u in missing:
         print("   ", u)
 
+# ---------------------------------------------------------------- home page
+# The home page carries the same counts as the index: the hero search box, the
+# countries heading, one number on each country card, and the two section
+# headings. All of them come from the same manifest, so they cannot drift.
+country_counts = {}
+for g in manifest["groups"]:
+    for c in g["calculators"]:
+        cc, _ = split_country(c["url"])
+        country_counts[cc] = country_counts.get(cc, 0) + 1
+n_countries = len(country_counts)
+other_total = sum(n for cc, n in country_counts.items() if cc != "us")
+
+homerel = "index.html"
+home = read(homerel)
+home = re.sub(r"Paycheck and tax calculators for \d+ countries",
+              "Paycheck and tax calculators for %d countries" % n_countries, home)
+home = re.sub(r'placeholder="Search \d+ calculators"',
+              'placeholder="Search %d calculators"' % total, home)
+home = re.sub(r'<span class="count">\d+ countries &middot; \d+ country calculators</span>',
+              '<span class="count">%d countries &middot; %d country calculators</span>'
+              % (n_countries, other_total), home)
+
+
+def fix_country_card(m):
+    cc, _ = split_country(m.group(1))
+    n = country_counts.get(cc, 0)
+    return m.group(0).replace('<span class="ccount">%s</span>' % m.group(2),
+                              '<span class="ccount">%d</span>' % n, 1)
+
+
+home = re.sub(r'<a class="countrycard" href="([^"]+)">.*?<span class="ccount">(\d+)</span></a>',
+              fix_country_card, home, flags=re.S)
+
+popular = re.search(r'<section class="section" id="popular">.*?</section>', home, re.S)
+if popular:
+    n = len(re.findall(r'<a class="calc-card"', popular.group(0)))
+    block = re.sub(r'Most used <span class="count">\d+ calculators</span>',
+                   'Most used <span class="count">%d calculators</span>' % n, popular.group(0))
+    home = home[:popular.start()] + block + home[popular.end():]
+home = re.sub(r'Browse by topic <span class="count">\d+ groups</span>',
+              'Browse by topic <span class="count">%d groups</span>' % len(GROUPS), home)
+write(homerel, home)
+print("home page: %d countries, %d country calculators, %d total" % (n_countries, other_total, total))
+
 print("wrote data/calculators.json and updated the index pages")
