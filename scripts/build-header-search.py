@@ -15,6 +15,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TAG = '<script src="/assets/header-search.js?v=0" defer></script>'
 NAV = '<script src="/assets/nav-toggle.js?v=0" defer></script>'
+NUM = '<script src="/assets/num-input.js?v=0" defer></script>'
 
 touched = 0
 for p in glob.glob(os.path.join(ROOT, "**/index.html"), recursive=True):
@@ -29,6 +30,9 @@ for p in glob.glob(os.path.join(ROOT, "**/index.html"), recursive=True):
         new = new.replace("</body>", "  " + TAG + "\n</body>", 1)
     if NAV not in new:
         new = new.replace("</body>", "  " + NAV + "\n</body>", 1)
+    new = re.sub(r'<script src="/assets/num-input\.js[^"]*" defer></script>', NUM, new)
+    if NUM not in new and 'type="number"' in new:
+        new = new.replace("</body>", "  " + NUM + "\n</body>", 1)
     if new != h:
         io.open(p, "w", encoding="utf-8").write(new)
         touched += 1
