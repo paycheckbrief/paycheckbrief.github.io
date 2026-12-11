@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sozialversicherung Österreich 2026 | Paycheck Brief</title>
-<meta name="description" content="KV 3,87 %, PV 10,25 %, WBF 0,50 %, AK 0,50 %: Beitragssätze 2026 und Höchstbeitragsgrundlage 6.930 Euro.">
+<meta name="description" content="Sozialversicherung Österreich 2026: 18,07 % Dienstnehmerbeitrag, 20,98 % Dienstgeber, 6.930 € Höchstbeitragsgrundlage. Beiträge Zweig für Zweig berechnen.">
 <link rel="canonical" href="https://paycheckbrief.github.io/at/sozialversicherung-2026/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Paycheck Brief">
 <meta property="og:title" content="Sozialversicherung Österreich 2026 | Paycheck Brief">
-<meta property="og:description" content="KV 3,87 %, PV 10,25 %, WBF 0,50 %, AK 0,50 %: Beitragssätze 2026 und Höchstbeitragsgrundlage 6.930 Euro.">
+<meta property="og:description" content="Sozialversicherung Österreich 2026: 18,07 % Dienstnehmerbeitrag, 20,98 % Dienstgeber, 6.930 € Höchstbeitragsgrundlage. Beiträge Zweig für Zweig berechnen.">
 <meta property="og:url" content="https://paycheckbrief.github.io/at/sozialversicherung-2026/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="https://paycheckbrief.github.io/assets/icon-32.png" sizes="32x32" type="image/png">
@@ -68,71 +68,465 @@
 <main id="main">
 <section class="page">
   <div class="wrap">
-<nav class="crumbs" aria-label="Brotkrümelnavigation"><a href="https://paycheckbrief.github.io/">Startseite</a> <span>/</span> <a href="https://paycheckbrief.github.io/at/">Österreich</a> <span>/</span> <span aria-current="page">Sozialversicherung Österreich 2026</span></nav>
-  <h1>Sozialversicherung Österreich 2026</h1>
+<nav class="crumbs" aria-label="Brotkr&uuml;melnavigation"><a href="https://paycheckbrief.github.io/">Startseite</a> <span>/</span> <a href="https://paycheckbrief.github.io/at/">&Ouml;sterreich</a> <span>/</span> <span aria-current="page">Sozialversicherung &Ouml;sterreich 2026</span></nav>
+  <h1>Sozialversicherung &Ouml;sterreich 2026</h1>
   <div class="byline">
       <span>Von <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a></span>
-      <span>Aktualisiert <time datetime="2026-12-10">10. Dezember 2026</time></span>
-      <span>5 Min. Lesezeit</span>
+      <span>Aktualisiert <time datetime="2026-12-11">11. Dezember 2026</time></span>
+      <span>8 Min. Lesezeit</span>
     </div>
-  <p class="lede">18,07 Prozent Dienstnehmerbeitrag, 6.930 Euro Höchstbeitragsgrundlage und eine Geringfügigkeitsgrenze von 551,10 Euro: die amtlichen Werte für 2026.</p>
-  <div class="tablewrap"><table><tbody>
-  <tr><th>Krankenversicherung (KV)</th><td>3,87 %</td></tr>
-  <tr><th>Pensionsversicherung (PV)</th><td>10,25 %</td></tr>
-  <tr><th>Wohnbauf&ouml;rderung (WBF)</th><td>0,50 %</td></tr>
-  <tr><th>Kammerumlage (AK)</th><td>0,50 %</td></tr>
-  <tr><th>Summe Dienstnehmer, laufende Bez&uuml;ge</th><td>18,07 %</td></tr>
-  <tr><th>H&ouml;chstbeitragsgrundlage monatlich</th><td>6.930 &euro;</td></tr>
-  <tr><th>H&ouml;chstbeitragsgrundlage t&auml;glich</th><td>231 &euro;</td></tr>
-  <tr><th>Geringf&uuml;gigkeitsgrenze monatlich</th><td>551,10 &euro;</td></tr>
-  </tbody></table></div>
+  <p class="lede">18,07&nbsp;Prozent Dienstnehmerbeitrag, 6.930&nbsp;&euro; H&ouml;chstbeitragsgrundlage und 551,10&nbsp;&euro; Geringf&uuml;gigkeitsgrenze: was in &Ouml;sterreich 2026 von jedem Bruttogehalt abgeht, Zweig f&uuml;r Zweig.</p>
 
-  <h2>Was diese Beiträge abdecken</h2>
-  <p>Die Krankenversicherung trägt Arztbesuche, Spitalsaufenthalte, Medikamente und das Krankengeld. Die Pensionsversicherung ist mit 10,25 Prozent der grösste Einzelposten und finanziert die Alterspension sowie die Erwerbsunfähigkeits- und Hinterbliebenenleistungen. Die Wohnbauförderung ist ein zweckgebundener Beitrag zum Wohnbau, die Kammerumlage finanziert die gesetzliche Interessenvertretung.</p>
-  <p>Die Unfallversicherung zahlen ausschliesslich die Arbeitgeber. Sie erscheint auf keinem Lohnzettel als Abzug, gehört aber zu den Lohnnebenkosten und damit zu den echten Kosten einer Stelle.</p>
+  <div class="calc" id="calc">
+  <form id="calcform" autocomplete="off">
+    <div class="calc-grid">
+      <label>Bruttogehalt pro Monat (&euro;)
+        <input type="number" id="brutto" inputmode="decimal" min="0" step="50" value="3000">
+      </label>
+    </div>
+    <button type="submit" class="calc-go">Beitr&auml;ge berechnen</button>
+    <div class="calc-steps">
+      <strong>Wie die Beitr&auml;ge laufen</strong>
+      <ol>
+        <li>Jeder Zweig wird einzeln gerechnet und auf den Cent gerundet</li>
+        <li>Bemessungsgrundlage ist h&ouml;chstens 6.930&nbsp;&euro; im Monat</li>
+        <li>Unter 2.630&nbsp;&euro; sinkt der Arbeitslosenbeitrag des Dienstnehmers</li>
+        <li>Das 13. und 14.&nbsp;Gehalt hat eigene S&auml;tze und einen eigenen Rahmen</li>
+      </ol>
+    </div>
+  </form>
+  <div id="out" class="calc-out" hidden></div>
+  <p class="calc-hint">Angestellter oder Arbeiter ohne Sonderf&auml;lle, ohne betriebliche Vorsorge, ohne Schlechtwetter- oder Nachtschwerarbeitsbeitrag. Die Werte sind gegen die Tabellen der &bdquo;Beitragsrechtlichen Werte 2026&ldquo; gepr&uuml;ft.</p>
+</div>
+<style>
+#out td{white-space:nowrap}
+</style>
 
-  <h2>Warum die Höchstbeitragsgrundlage so wichtig ist</h2>
-  <p>Beiträge werden nur bis 6.930 Euro brutto im Monat entrichtet. Wer mehr verdient, zahlt auf den übersteigenden Teil keine Sozialversicherung, sehr wohl aber Steuer. Bei einem Monatsgehalt von 9.000 Euro sind also 2.070 Euro beitragsfrei, während sie im Tarif vollständig mitgezählt werden.</p>
-  <p>Daraus folgt eine Besonderheit am oberen Ende der Gehaltsskala: Der Unterschied zwischen brutto und netto wächst dort stärker durch die Steuer als durch die Beiträge. Wer zwei Gehälter vergleicht, sollte deshalb beide Effekte getrennt betrachten.</p>
+<script>
+/* Austria 2026 gross to net, in cents.
+ *
+ * The same rules as scripts/at-engine/at_netto_2026.py, and tested against the
+ * same published figures by test_at_engine.js. Every amount is an integer number
+ * of cents so that a half cent rounds the way the official tables round it:
+ * 6.930 x 10,25 % = 710,325 appears as 710,33.
+ *
+ * Sources and read dates are in at/nettolohn-rechner/ and in the page's Quellen
+ * block. Nothing here is a guess; each constant is marked where it is set.
+ */
+(function (root) {
+  'use strict';
 
-  <h2>Was in den Beiträgen nicht enthalten ist</h2>
-  <p>Die Werte oben gelten für laufende Bezüge. Für Sonderzahlungen gelten eigene Beitragssätze, und für Selbständige sowie für Beamte gelten andere Regeln. Auch Zusatzversicherungen, die freiwillige Höherversicherung und private Vorsorgeprodukte sind nicht Teil dieser 18,07 Prozent.</p>
-  <p>Die Beiträge sind steuerlich abzugsfähig, aber nicht in dem Sinn, dass man sie zurückbekommt: Sie senken die Bemessungsgrundlage für die Lohnsteuer, nicht die Steuer selbst um ihren Betrag.</p>
+  /* ROUND_HALF_UP on positive integers: n / d, rounded to the nearest whole. */
+  function div(n, d) {
+    return Math.floor((n + Math.floor(d / 2)) / d);
+  }
 
-  <h2>Was der Arbeitgeber zusätzlich zahlt</h2>
-  <p>Der Dienstnehmerbeitrag ist nur die Hälfte des Bildes. Der Arbeitgeber zahlt einen eigenen Anteil an Kranken-, Pensions- und Arbeitslosenversicherung, dazu die Unfallversicherung, den Dienstgeberbeitrag zum Familienlastenausgleichsfonds und kommunale Zuschläge. In Summe entstehen Lohnkosten, die deutlich über dem Bruttogehalt liegen.</p>
-  <p>Für Arbeitnehmer ist dieser Teil unsichtbar, für Verhandlungen trotzdem relevant: Wer weiss, dass ein Bruttoplus den Arbeitgeber mehr als das Bruttoplus kostet, versteht, warum manche Angebote über Zusatzleistungen statt über das Gehalt laufen.</p>
-  <p>Die Beiträge werden bis zum 15. des Folgemonats an den Krankenversicherungsträger überwiesen, der sie an die anderen Träger weiterleitet. Für den Lohnzettel spielt das keine Rolle, für die Prüfung der Beitragszeiten im Pensionskonto schon.</p>
+  /* cents x basis points, rounded to the cent. 387 bp = 3,87 %. */
+  function pct(cents, bp) {
+    return div(cents * bp, 10000);
+  }
 
-  <h2>Fünf häufige Fehler</h2>
-  <p><strong>1. Beiträge auf das ganze Gehalt rechnen.</strong> Oberhalb der Höchstbeitragsgrundlage fällt kein Beitrag mehr an.</p>
-  <p><strong>2. Arbeitgeberanteil und Dienstnehmeranteil verwechseln.</strong> Nur der Dienstnehmeranteil ist ein Abzug auf dem Lohnzettel.</p>
-  <p><strong>3. Sonderzahlungen mit den laufenden Sätzen rechnen.</strong> Für sie gelten eigene Beitragssätze.</p>
-  <p><strong>4. Die Geringfügigkeitsgrenze übersehen.</strong> Unter 551,10 Euro monatlich besteht eine eingeschränkte Versicherungspflicht, mit anderen Regeln.</p>
-  <p><strong>5. Beiträge als Steuer zählen.</strong> Es sind zwei verschiedene Abzüge mit unterschiedlicher Wirkung.</p>
+  var TARIFF = [
+    /* BMF Steuertarif 2026, confirmed by usp.gv.at Tarifstufen, both updated 2026-01-01 */
+    { upTo: 1353900, bp: 0 },
+    { upTo: 2199200, bp: 2000 },
+    { upTo: 3645800, bp: 3000 },
+    { upTo: 7036500, bp: 4000 },
+    { upTo: 10485900, bp: 4800 },
+    { upTo: 100000000, bp: 5000 },
+    { upTo: Infinity, bp: 5500 }
+  ];
 
-  <h2>Sonderzahlungen und ihre eigenen Sätze</h2>
-  <p>Das dreizehnte und das vierzehnte Gehalt werden nicht mit denselben Sätzen belastet wie das laufende Gehalt. Für Sonderzahlungen gelten eigene Beitragssätze je Versicherungszweig, und sie haben eine eigene Höchstbeitragsgrundlage. Deshalb ist es falsch, das Jahresbrutto einfach mit 18,07 Prozent zu multiplizieren, wenn Sonderzahlungen enthalten sind.</p>
-  <p>Steuerlich sind Sonderzahlungen begünstigt: Sie werden mit einem festen Satz belastet, der unter dem Grenzsteuersatz des laufenden Gehalts liegt. Für Arbeitnehmer ist das ein Vorteil, der bei der Gehaltsverhandlung oft übersehen wird, weil viele Angebote nur das Monatsgehalt nennen.</p>
-  <p>Wer sein Netto genau wissen will, sollte deshalb drei Zahlen vergleichen: das laufende Monatsgehalt, die Sonderzahlungen und das Jahresbrutto. Erst dann ist ein Angebot mit einem anderen Verhältnis von laufendem Gehalt zu Sonderzahlungen wirklich vergleichbar.</p>
+  var SV = {
+    /* Beitragsrechtliche Werte in der Sozialversicherung 2026, tables 1, 3 and 8d */
+    ceilingMonth: 693000,
+    ceilingSpecialYear: 1386000,
+    kvEmployee: 387,
+    kvEmployer: 378,
+    uvEmployer: 110,
+    pvEmployee: 1025,
+    pvEmployer: 1255,
+    avEmployee: 295,
+    avEmployer: 295,
+    iesgEmployer: 10,
+    akEmployee: 50,
+    wfEmployee: 50,
+    wfEmployer: 50,
+    wfVienna: 75,
+    /* section 2a AMPFG, employee unemployment share on low pay */
+    avTaper: [
+      { upTo: 222500, bp: 0 },
+      { upTo: 242700, bp: 100 },
+      { upTo: 263000, bp: 200 }
+    ]
+  };
 
-  <h2>Häufige Fragen</h2>
-  <p><strong>Wie hoch ist der Beitragssatz insgesamt?</strong> 18,07 Prozent für laufende Bezüge beim Dienstnehmer.</p>
-  <p><strong>Gibt es regionale Unterschiede?</strong> Nein, die Beiträge sind bundesweit einheitlich.</p>
-  <p><strong>Was passiert über der Höchstbeitragsgrundlage?</strong> Der übersteigende Teil bleibt beitragsfrei, wird aber besteuert.</p>
-  <p><strong>Zahlen Pensionisten weiter Beiträge?</strong> Ja, für die Krankenversicherung, mit einem eigenen Satz.</p>
-  <p><strong>Was ist die Geringfügigkeitsgrenze?</strong> 551,10 Euro monatlich im Jahr 2026.</p>
-  <p><strong>Wo finde ich die amtlichen Werte?</strong> In der Übersicht der WKO zum Beitragswesen Dienstnehmer 2026 und in den USP-Lexikonseiten, beide unten verlinkt.</p>
+  var SZ = {
+    /* section 67 EStG 1988, BMF Steuerbuch 2026 pp. 66-67 */
+    free: 62000,
+    freigrenze: 261500,
+    brackets: [
+      { width: 2438000, bp: 600 },
+      { width: 2500000, bp: 2700 },
+      { width: 3333300, bp: 3575 }
+    ]
+  };
+
+  var VAB = 49600;      /* usp.gv.at Steuerabsetzbetraege 2026 */
+  var WK = 13200;       /* section 16 Abs 3 EStG, 132 a year */
+
+  function avRate(basis) {
+    for (var i = 0; i < SV.avTaper.length; i++) {
+      if (basis <= SV.avTaper[i].upTo) return SV.avTaper[i].bp;
+    }
+    return SV.avEmployee;
+  }
+
+  function tariff(cents) {
+    var tax = 0;
+    var lower = 0;
+    for (var i = 0; i < TARIFF.length; i++) {
+      var top = Math.min(cents, TARIFF[i].upTo);
+      if (top > lower) tax += pct(top - lower, TARIFF[i].bp);
+      lower = TARIFF[i].upTo;
+      if (cents <= TARIFF[i].upTo) break;
+    }
+    return tax;
+  }
+
+  function svMonth(grossCents, wien) {
+    var basis = Math.min(grossCents, SV.ceilingMonth);
+    var lines = {
+      kv: pct(basis, SV.kvEmployee),
+      pv: pct(basis, SV.pvEmployee),
+      av: pct(basis, avRate(basis)),
+      ak: pct(basis, SV.akEmployee),
+      wf: pct(basis, SV.wfEmployee)
+    };
+    var er = {
+      kv: pct(basis, SV.kvEmployer),
+      uv: pct(basis, SV.uvEmployer),
+      pv: pct(basis, SV.pvEmployer),
+      av: pct(basis, SV.avEmployer),
+      iesg: pct(basis, SV.iesgEmployer),
+      wf: pct(basis, SV.wfEmployer)
+    };
+    if (wien) {
+      /* Vienna's 1,5 % housing contribution has no published per-branch table,
+       * so the branch total is rounded once and the housing line takes the
+       * remainder, the way the ministry's calculator rounds it. */
+      var nominal = SV.kvEmployee + SV.pvEmployee + avRate(basis) + SV.akEmployee + SV.wfVienna;
+      var total = pct(basis, nominal);
+      lines.wf = total - (lines.kv + lines.pv + lines.av + lines.ak);
+      er.wf = total - (er.kv + er.uv + er.pv + er.av + er.iesg);
+    }
+    lines.total = lines.kv + lines.pv + lines.av + lines.ak + lines.wf;
+    er.total = er.kv + er.uv + er.pv + er.av + er.iesg + er.wf;
+    return { basis: basis, employee: lines, employer: er };
+  }
+
+  function szContributions(payments) {
+    var pool = SV.ceilingSpecialYear;
+    var out = [];
+    var basisTotal = 0;
+    var total = 0;
+    for (var i = 0; i < payments.length; i++) {
+      var pay = payments[i];
+      var basis = Math.min(pay, pool);
+      pool -= basis;
+      var bp = SV.kvEmployee + SV.pvEmployee + avRate(pay);
+      var amount = pct(basis, bp);
+      basisTotal += basis;
+      total += amount;
+      out.push({ basis: basis, bp: bp, amount: amount });
+    }
+    return { parts: out, basis: basisTotal, employee: total };
+  }
+
+  /* The bracket schedule, which keeps its place from one payment to the next:
+   * the 620 is used once, the bracket widths carry over, and each payment is
+   * rounded on its own, as payroll does. */
+  function bracketWalker() {
+    var free = SZ.free;
+    var index = 0;
+    var left = SZ.brackets[0].width;
+    return function (base) {
+      var rest = Math.max(0, base);
+      var tax = 0;
+      var above = 0;
+      if (free > 0) {
+        var take = Math.min(rest, free);
+        free -= take;
+        rest -= take;
+      }
+      while (rest > 0 && index < SZ.brackets.length) {
+        var bracket = SZ.brackets[index];
+        var part = Math.min(rest, left);
+        tax += div(part * bracket.bp, 10000);
+        left -= part;
+        rest -= part;
+        if (left <= 0) {
+          index += 1;
+          if (index < SZ.brackets.length) left = SZ.brackets[index].width;
+        }
+      }
+      if (rest > 0) above = rest;
+      return { tax: tax, above: above };
+    };
+  }
+
+  function netto(options) {
+    var opts = options || {};
+    var grossMonth = Math.round((opts.brutto || 0) * 100);
+    var months = opts.monate || 12;
+    var count = opts.sonderzahlungen === undefined ? 2 : opts.sonderzahlungen;
+    var wien = !!opts.wien;
+
+    var runningGross = grossMonth * months;
+    var svOne = svMonth(grossMonth, wien);
+    var svRunning = svOne.employee.total * months;
+
+    var payments = [];
+    for (var i = 0; i < count; i++) payments.push(grossMonth);
+    var szGross = grossMonth * count;
+
+    var jahressechstel = div(runningGross * 2, months);
+    var within = Math.min(szGross, jahressechstel);
+    var excess = szGross - within;
+
+    var szSv = szContributions(payments);
+    var remaining = within;
+    var withinParts = [];
+    var svParts = [];
+    for (var j = 0; j < payments.length; j++) {
+      var w = Math.min(payments[j], remaining);
+      remaining -= w;
+      withinParts.push(w);
+      svParts.push(szSv.parts[j].amount);
+    }
+
+    var bases = [];
+    var svWithin = 0;
+    var svExcess = 0;
+    for (var k = 0; k < payments.length; k++) {
+      if (payments[k] <= 0) { bases.push(0); continue; }
+      var share = withinParts[k] / payments[k];
+      var svW = Math.round(svParts[k] * share);
+      svWithin += svW;
+      svExcess += svParts[k] - svW;
+      bases.push(withinParts[k] - svW);
+    }
+
+    var taxParts = [];
+    var szTax = 0;
+    var unbracketed = 0;
+    if (within > 0 && within <= SZ.freigrenze) {
+      for (var m = 0; m < payments.length; m++) taxParts.push(0);
+    } else if (within > 0) {
+      var walk = bracketWalker();
+      for (var n = 0; n < bases.length; n++) {
+        var step = walk(bases[n]);
+        taxParts.push(step.tax);
+        szTax += step.tax;
+        unbracketed += step.above;
+      }
+    } else {
+      for (var q = 0; q < payments.length; q++) taxParts.push(0);
+    }
+
+    var wk = div(WK * months, 12);
+    var taxable = runningGross - svRunning - wk + (excess - svExcess) + unbracketed;
+    if (taxable < 0) taxable = 0;
+
+    var taxYear = tariff(taxable);
+    var afterVab = Math.max(0, taxYear - VAB);
+    var taxMonth = div(afterVab, 12);
+    var taxPayroll = taxMonth * months + szTax;
+
+    var totalGross = runningGross + szGross;
+    var totalSv = svRunning + szSv.employee;
+    var netYear = totalGross - totalSv - taxPayroll;
+
+    var perPayment = [];
+    for (var r = 0; r < payments.length; r++) {
+      perPayment.push({
+        gross: payments[r],
+        sv: svParts[r],
+        tax: taxParts[r],
+        net: payments[r] - svParts[r] - taxParts[r]
+      });
+    }
+
+    return {
+      bruttoJahr: totalGross,
+      bruttoMonat: grossMonth,
+      sonderzahlungen: count,
+      svJahr: totalSv,
+      svMonat: svOne.employee.total,
+      svDetail: svOne.employee,
+      svBasis: svOne.basis,
+      lohnsteuerJahr: taxPayroll,
+      lohnsteuerMonat: taxMonth,
+      steuerAufSonderzahlungen: szTax,
+      bemessungsgrundlage: taxable,
+      nettoJahr: netYear,
+      nettoMonat: months === 12 ? netYear / 12 : netYear / months,
+      nettoLaufendMonat: grossMonth - svOne.employee.total - taxMonth,
+      sonderzahlung: perPayment,
+      jahressechstel: jahressechstel,
+      freigrenze: SZ.freigrenze,
+      abgabenquote: totalGross > 0 ? (totalSv + taxPayroll) / totalGross : 0,
+      wien: wien
+    };
+  }
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { netto: netto, tariff: tariff, svMonth: svMonth };
+  } else {
+    root.atNetto = netto;
+    root.atTarif = tariff;
+    root.atSvMonth = svMonth;
+    root.atSzSv = szContributions;
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+
+(function(){
+  function eur(cents){
+    var s=(cents/100).toFixed(2).split('.');
+    s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+    return s[0]+','+s[1]+'\u00a0\u20ac';
+  }
+  function pct(x){return (x*100).toFixed(2).replace('.',',')+'\u00a0%';}
+  function row(k,v,cls){return '<tr'+(cls?' class="'+cls+'"':'')+'><th>'+k+'</th><td>'+v+'</td></tr>';}
+  var f=document.getElementById('calcform'),out=document.getElementById('out');
+  function run(ev){
+    if(ev)ev.preventDefault();
+    var raw=parseFloat(String(document.getElementById('brutto').value).replace(',','.'));
+    var inp=document.getElementById('brutto');
+    if(!isFinite(raw)||raw<=0){
+      inp.classList.add('pb-invalid');inp.setAttribute('aria-invalid','true');
+      out.innerHTML='<p class="calc-error" role="alert" style="color:var(--err);font-weight:600;margin:8px 0">Geben Sie ein Bruttogehalt gr\u00f6\u00dfer als null ein.</p>';
+      out.hidden=false;return;
+    }
+    inp.classList.remove('pb-invalid');inp.removeAttribute('aria-invalid');
+    var cents=Math.round(raw*100);
+    var r=atSvMonth(cents,false);
+    var h='<h2>Ergebnis</h2><div class="tablewrap"><table><tbody>';
+    h+=row('Beitragsgrundlage',eur(r.basis));
+    h+=row('Krankenversicherung','-'+eur(r.employee.kv));
+    h+=row('Pensionsversicherung','-'+eur(r.employee.pv));
+    h+=row('Arbeitslosenversicherung','-'+eur(r.employee.av));
+    h+=row('Arbeiterkammerumlage','-'+eur(r.employee.ak));
+    h+=row('Wohnbauf\u00f6rderung','-'+eur(r.employee.wf));
+    h+=row('Dienstnehmerbeitrag pro Monat',eur(r.employee.total),'total');
+    h+=row('Dienstgeberbeitrag pro Monat',eur(r.employer.total));
+    h+=row('Gesamt pro Monat',eur(r.employee.total+r.employer.total));
+    h+='</tbody></table></div>';
+    if(cents>r.basis){
+      h+='<p class="calc-hint">'+eur(cents-r.basis)+' liegen \u00fcber der H\u00f6chstbeitragsgrundlage und sind beitragsfrei. Der Beitrag w\u00e4chst ab hier nicht mehr mit dem Gehalt.</p>';
+    }
+    var sz=atSzSv([cents,cents]);
+    h+='<h3>13. und 14. Gehalt</h3><div class="tablewrap"><table><tbody>';
+    h+=row('Beitragsgrundlage der Sonderzahlungen',eur(sz.basis));
+    h+=row('Dienstnehmerbeitrag auf 13. und 14.',eur(sz.employee));
+    h+='</tbody></table></div>';
+    out.innerHTML=h;out.hidden=false;
+  }
+  f.addEventListener('submit',run);
+  f.addEventListener('input',function(){if(!out.hidden)run();});
+  run();
+})();
+
+</script>
+
+  <h2>Die S&auml;tze 2026</h2>
+  <p>Die Beitr&auml;ge werden je Zweig getrennt gerechnet und getrennt auf den Cent gerundet. Das ist keine Formsache: 6.930,00&nbsp;&euro; mal 10,25&nbsp;Prozent ergibt 710,325&nbsp;&euro; und steht in der amtlichen Tabelle als 710,33&nbsp;&euro;. Wer erst die Summe rundet, landet einen Cent daneben.</p>
+  <div class="tablewrap"><table data-stack><thead><tr><th>Zweig</th><th>Dienstnehmer</th><th>Dienstgeber</th><th>Gesamt</th></tr></thead><tbody>
+<tr><td data-label="Zweig">Krankenversicherung</td><td data-label="Dienstnehmer">3,87&nbsp;%</td><td data-label="Dienstgeber">3,78&nbsp;%</td><td data-label="Gesamt">7,65&nbsp;%</td></tr>
+<tr><td data-label="Zweig">Unfallversicherung</td><td data-label="Dienstnehmer">0&nbsp;%</td><td data-label="Dienstgeber">1,1&nbsp;%</td><td data-label="Gesamt">1,1&nbsp;%</td></tr>
+<tr><td data-label="Zweig">Pensionsversicherung</td><td data-label="Dienstnehmer">10,25&nbsp;%</td><td data-label="Dienstgeber">12,55&nbsp;%</td><td data-label="Gesamt">22,8&nbsp;%</td></tr>
+<tr><td data-label="Zweig">Arbeitslosenversicherung</td><td data-label="Dienstnehmer">2,95&nbsp;%</td><td data-label="Dienstgeber">2,95&nbsp;%</td><td data-label="Gesamt">5,9&nbsp;%</td></tr>
+<tr><td data-label="Zweig">Zuschlag nach dem IESG</td><td data-label="Dienstnehmer">0&nbsp;%</td><td data-label="Dienstgeber">0,1&nbsp;%</td><td data-label="Gesamt">0,1&nbsp;%</td></tr>
+<tr><td data-label="Zweig">Arbeiterkammerumlage</td><td data-label="Dienstnehmer">0,5&nbsp;%</td><td data-label="Dienstgeber">0&nbsp;%</td><td data-label="Gesamt">0,5&nbsp;%</td></tr>
+<tr><td data-label="Zweig">Wohnbauf&ouml;rderung</td><td data-label="Dienstnehmer">0,5&nbsp;%</td><td data-label="Dienstgeber">0,5&nbsp;%</td><td data-label="Gesamt">1&nbsp;%</td></tr>
+<tr class="total"><td data-label="Zweig"><strong>Summe, laufende Bez&uuml;ge</strong></td><td data-label="Dienstnehmer"><strong>18,07&nbsp;%</strong></td><td data-label="Dienstgeber"><strong>20,98&nbsp;%</strong></td><td data-label="Gesamt"><strong>39,05&nbsp;%</strong></td></tr>
+</tbody></table></div>
+  <p>Die 39,05&nbsp;Prozent sind der Regelfall f&uuml;r Angestellte. Nicht enthalten sind die betriebliche Vorsorge von 1,53&nbsp;Prozent auf der Dienstgeberseite, die Sonderbeitr&auml;ge f&uuml;r &uuml;berlassene Arbeitskr&auml;fte und die Beitr&auml;ge, die nur einzelne Branchen treffen.</p>
+
+  <h2>Die H&ouml;chstbeitragsgrundlage</h2>
+  <p>Beitr&auml;ge werden nur bis zu einer Obergrenze gerechnet. Sie liegt 2026 bei 6.930,00&nbsp;&euro; im Monat und 231,00&nbsp;&euro; am Tag. F&uuml;r das laufende Gehalt ergibt das 83.160,00&nbsp;&euro; im Jahr; f&uuml;r das 13. und 14.&nbsp;Gehalt gilt ein eigener Rahmen von 13.860,00&nbsp;&euro;. Zusammen sind das 97.020,00&nbsp;&euro; Jahresbeitragsgrundlage.</p>
+  <p>Bei 6.930,00&nbsp;&euro; im Monat zahlt der Dienstnehmer 1.252,26&nbsp;&euro; und der Dienstgeber 1.453,92&nbsp;&euro;, zusammen 2.706,18&nbsp;&euro;. Dar&uuml;ber w&auml;chst nichts mehr nach, auch nicht bei doppeltem Gehalt.</p>
+  <div class="tablewrap"><table data-stack><thead><tr><th>Zweig</th><th>Dienstnehmer bei 6.930 &euro;</th><th>Dienstgeber bei 6.930 &euro;</th></tr></thead><tbody>
+<tr><td data-label="Zweig">Krankenversicherung</td><td data-label="Dienstnehmer">268,19 &euro;</td><td data-label="Dienstgeber">261,95 &euro;</td></tr>
+<tr><td data-label="Zweig">Unfallversicherung</td><td data-label="Dienstnehmer">0,00 &euro;</td><td data-label="Dienstgeber">76,23 &euro;</td></tr>
+<tr><td data-label="Zweig">Pensionsversicherung</td><td data-label="Dienstnehmer">710,33 &euro;</td><td data-label="Dienstgeber">869,72 &euro;</td></tr>
+<tr><td data-label="Zweig">Arbeitslosenversicherung</td><td data-label="Dienstnehmer">204,44 &euro;</td><td data-label="Dienstgeber">204,44 &euro;</td></tr>
+<tr><td data-label="Zweig">Zuschlag nach dem IESG</td><td data-label="Dienstnehmer">0,00 &euro;</td><td data-label="Dienstgeber">6,93 &euro;</td></tr>
+<tr><td data-label="Zweig">Arbeiterkammerumlage</td><td data-label="Dienstnehmer">34,65 &euro;</td><td data-label="Dienstgeber">0,00 &euro;</td></tr>
+<tr><td data-label="Zweig">Wohnbauf&ouml;rderung</td><td data-label="Dienstnehmer">34,65 &euro;</td><td data-label="Dienstgeber">34,65 &euro;</td></tr>
+<tr class="total"><td data-label="Zweig"><strong>Summe</strong></td><td data-label="Dienstnehmer"><strong>1.252,26 &euro;</strong></td><td data-label="Dienstgeber"><strong>1.453,92 &euro;</strong></td></tr>
+</tbody></table></div>
+  <p>Am unteren Ende steht die Geringf&uuml;gigkeitsgrenze von 551,10&nbsp;&euro;. Wer darunter bleibt, ist nicht voll versichert; f&uuml;r die Abrechnung dieses Falls gibt es einen eigenen Beitrag von 14,12&nbsp;Prozent, den der Dienstgeber tr&auml;gt. Die Aufwertung dieser Grenze ist f&uuml;r 2026 ausgesetzt, sie bleibt deshalb bei 551,10&nbsp;&euro; wie 2025.</p>
+  <div class="tablewrap"><table data-stack><thead><tr><th>Zweig</th><th>Dienstnehmer bei 551,10 &euro;</th><th>Dienstgeber bei 551,10 &euro;</th></tr></thead><tbody>
+<tr><td data-label="Zweig">Krankenversicherung</td><td data-label="Dienstnehmer">21,33 &euro;</td><td data-label="Dienstgeber">20,83 &euro;</td></tr>
+<tr><td data-label="Zweig">Unfallversicherung</td><td data-label="Dienstnehmer">0,00 &euro;</td><td data-label="Dienstgeber">6,06 &euro;</td></tr>
+<tr><td data-label="Zweig">Pensionsversicherung</td><td data-label="Dienstnehmer">56,49 &euro;</td><td data-label="Dienstgeber">69,16 &euro;</td></tr>
+<tr><td data-label="Zweig">Arbeitslosenversicherung</td><td data-label="Dienstnehmer">0,00 &euro;</td><td data-label="Dienstgeber">16,26 &euro;</td></tr>
+<tr><td data-label="Zweig">Zuschlag nach dem IESG</td><td data-label="Dienstnehmer">0,00 &euro;</td><td data-label="Dienstgeber">0,55 &euro;</td></tr>
+<tr><td data-label="Zweig">Arbeiterkammerumlage</td><td data-label="Dienstnehmer">2,76 &euro;</td><td data-label="Dienstgeber">0,00 &euro;</td></tr>
+<tr><td data-label="Zweig">Wohnbauf&ouml;rderung</td><td data-label="Dienstnehmer">2,76 &euro;</td><td data-label="Dienstgeber">2,76 &euro;</td></tr>
+<tr class="total"><td data-label="Zweig"><strong>Summe</strong></td><td data-label="Dienstnehmer"><strong>83,34 &euro;</strong></td><td data-label="Dienstgeber"><strong>115,62 &euro;</strong></td></tr>
+</tbody></table></div>
+
+  <h2>Der niedrige Arbeitslosenbeitrag</h2>
+  <p>Eine Besonderheit des Jahres 2026: Bei geringem Einkommen zahlt der Dienstnehmer weniger Arbeitslosenversicherung. Bis 2.225,00&nbsp;&euro; Beitragsgrundlage sind es null Prozent, bis 2.427,00&nbsp;&euro; ein Prozent, bis 2.630,00&nbsp;&euro; zwei Prozent, dar&uuml;ber die regul&auml;ren 2,95&nbsp;Prozent. Der Dienstgeberanteil bleibt davon unber&uuml;hrt.</p>
+  <p>Das erkl&auml;rt, warum in der amtlichen Tabelle bei 551,10&nbsp;&euro; ein Dienstnehmerbeitrag von null steht, obwohl der Satz 2,95&nbsp;Prozent lautet. Bei 3.000,00&nbsp;&euro; im Monat liegt der Beitrag wieder bei den vollen 2,95&nbsp;Prozent, also 88,50&nbsp;&euro; im Monat.</p>
+  <p>Die Staffelung l&auml;uft mit 31.&nbsp;Dezember 2026 aus. F&uuml;r bestehende Dienstverh&auml;ltnisse steigt der Satz danach schrittweise, f&uuml;r neue gilt sofort ein h&ouml;herer. Wer heute knapp &uuml;ber der Geringf&uuml;gigkeitsgrenze verdient, zahlt ab 2027 mehr als dieser Rechner zeigt.</p>
+
+  <h2>Sonderzahlungen mit eigenen S&auml;tzen</h2>
+  <p>Das 13. und 14.&nbsp;Gehalt ist sozialversicherungsrechtlich kein laufendes Gehalt. Darauf fallen 17,07&nbsp;% statt 18,07&nbsp;% an: Krankenversicherung, Pensionsversicherung und Arbeitslosenversicherung, aber keine Kammerumlage und keine Wohnbauf&ouml;rderung. Bei zwei Geh&auml;ltern zu 3.000,00&nbsp;&euro; sind das 1.024,20&nbsp;&euro; im Jahr.</p>
+  <p>Der Rahmen daf&uuml;r ist ein Jahrespflock von 13.860,00&nbsp;&euro;, kein Deckel pro Zahlung. Bei sehr hohen Geh&auml;ltern wird zuerst das 13.&nbsp;Gehalt voll verbeitragt und das 14. nur noch mit dem Rest. Zusammen mit den 83.160,00&nbsp;&euro; f&uuml;r das laufende Gehalt ergibt das die 97.020,00&nbsp;&euro;, die in der Literatur als Jahresbeitragsgrundlage stehen.</p>
+
+  <h2>Was in den Beitr&auml;gen nicht enthalten ist</h2>
+  <ul>
+    <li><strong>Betriebliche Vorsorge (BV).</strong> 1,53&nbsp;Prozent, die der Dienstgeber zus&auml;tzlich zahlt. Sie steht in keiner Dienstnehmerabrechnung als Abzug.</li>
+    <li><strong>Schlechtwetterentsch&auml;digung.</strong> 1,40&nbsp;Prozent, je zur H&auml;lfte, aber nur f&uuml;r Arbeiter im Baugewerbe.</li>
+    <li><strong>Nachtschwerarbeit.</strong> 3,80&nbsp;Prozent auf den Dienstgeber, nur f&uuml;r Betriebe, die das Gesetz trifft.</li>
+    <li><strong>Sozial- und Weiterbildungsfonds (SO).</strong> 0,35&nbsp;Prozent auf den Dienstgeber, nur bei &uuml;berlassenen Arbeitskr&auml;ften.</li>
+    <li><strong>Dienstgeberabgabe.</strong> 19,40&nbsp;Prozent auf geringf&uuml;gig Besch&auml;ftigte, sobald die Lohnsumme 826,65&nbsp;&euro; im Monat &uuml;bersteigt.</li>
+    <li><strong>Bergbau und Landwirtschaft.</strong> F&uuml;r Bergarbeiter gilt ein Pensionsbeitrag von 28,30&nbsp;Prozent, f&uuml;r Landarbeiter eine h&ouml;here Kammerumlage von 0,75&nbsp;Prozent.</li>
+  </ul>
+
+  <h2>F&uuml;nf h&auml;ufige Fehler</h2>
+  <p><strong>1. Den Dienstgeberanteil als Abzug z&auml;hlen.</strong> Er steht nicht auf der Abrechnung des Dienstnehmers. Die 39,05&nbsp;Prozent sind die Summe beider Seiten, nicht der Abzug vom Brutto.</p>
+  <p><strong>2. Die H&ouml;chstbeitragsgrundlage auf das Jahr statt auf den Monat anwenden.</strong> Sie gilt monatlich, und f&uuml;r Sonderzahlungen gilt ein eigener Jahresrahmen. Wer beides vermischt, rechnet bei hohen Geh&auml;ltern zu niedrig.</p>
+  <p><strong>3. Nur die 18,07&nbsp;Prozent sehen.</strong> Auf das 13. und 14.&nbsp;Gehalt fallen 17,07&nbsp;Prozent, und unter 2.630&nbsp;&euro; weniger Arbeitslosenbeitrag. Die Abweichungen sind klein, aber sie sind der Grund, warum der Lohnzettel selten glatt aufgeht.</p>
+  <p><strong>4. Wien mit dem Bundessatz rechnen.</strong> Der Wohnbauf&ouml;rderungsbeitrag betr&auml;gt in Wien 0,75&nbsp;Prozent je Seite statt 0,50&nbsp;Prozent.</p>
+  <p><strong>5. Annehmen, die Beitr&auml;ge stiegen mit dem Gehalt immer weiter.</strong> &Uuml;ber der H&ouml;chstbeitragsgrundlage steigen sie nicht mehr, die Steuer dagegen schon.</p>
+
+  <h2>H&auml;ufige Fragen</h2>
+  <p><strong>Wie viel Sozialversicherung zahlt man bei 3.000 Euro brutto?</strong> 542,10&nbsp;&euro; im Monat als Dienstnehmer, 629,40&nbsp;&euro; als Dienstgeber. Auf das Jahr mit zwei Sonderzahlungen kommt der Dienstnehmer auf 7.529,40&nbsp;&euro;.</p>
+  <p><strong>Wie hoch ist die H&ouml;chstbeitragsgrundlage 2026?</strong> 6.930,00&nbsp;&euro; im Monat und 231,00&nbsp;&euro; am Tag, dazu 13.860,00&nbsp;&euro; im Jahr f&uuml;r Sonderzahlungen.</p>
+  <p><strong>Was ist die Geringf&uuml;gigkeitsgrenze?</strong> 551,10&nbsp;&euro; im Monat. Sie wurde f&uuml;r 2026 nicht aufgewertet.</p>
+  <p><strong>Zahlt man in Wien mehr Sozialversicherung?</strong> Ja, 0,25&nbsp;% mehr beim Wohnbauf&ouml;rderungsbeitrag, je zur H&auml;lfte von beiden Seiten.</p>
+  <p><strong>Gilt das f&uuml;r Arbeiter und Angestellte gleich?</strong> Ja, die S&auml;tze sind identisch. Unterschiede gibt es bei Landarbeitern, Bergarbeitern und einigen Branchenzuschl&auml;gen.</p>
+  <p><strong>Warum ist der Dienstnehmerbeitrag auf dem Lohnzettel h&ouml;her als 18,07 Prozent?</strong> Weil dort auch die Sonderzahlungen und die Kammerumlage stehen und weil die 18,07&nbsp;Prozent nur f&uuml;r laufende Bez&uuml;ge bis zur H&ouml;chstbeitragsgrundlage gelten.</p>
 
   <h2>Weiterrechnen</h2>
-  <p>Vom Brutto zum Netto: <a href="https://paycheckbrief.github.io/at/nettolohn-rechner/">Nettolohn-Rechner Österreich 2026</a>. Der Tarif: <a href="https://paycheckbrief.github.io/at/einkommensteuer-tarif-2026/">Einkommensteuertarif 2026</a>. Zum Vergleich: <a href="https://paycheckbrief.github.io/de/sozialversicherungsbeitraege-2026/">Sozialversicherung Deutschland 2026</a>.</p>
+  <p>Vom Brutto zum Netto: <a href="https://paycheckbrief.github.io/at/nettolohn-rechner/">Nettolohn-Rechner &Ouml;sterreich</a>. Die Steuer darauf: <a href="https://paycheckbrief.github.io/at/einkommensteuer-tarif-2026/">Einkommensteuertarif 2026</a>. Der Vergleich mit Deutschland: <a href="https://paycheckbrief.github.io/de/nettolohn-rechner/">Nettolohn-Rechner Deutschland</a>.</p>
+  </div>
 </section>
 <section id="sources" class="page">
   <div class="wrap">
     <h2>Quellen</h2>
-    <p>Beitragssätze und Summe 18,07 Prozent: <a href="https://www.wko.at/entlohnung/beitragswesen-dienstnehmer-2026" rel="nofollow noopener" target="_blank">WKO, Beitragswesen Dienstnehmer 2026</a>. Höchstbeitragsgrundlage 6.930 Euro monatlich und 231 Euro täglich, Geringfügigkeitsgrenze 551,10 Euro: <a href="https://www.usp.gv.at/services/suchen-und-finden/lexikon/hoechstbeitragsgrundlage.html" rel="nofollow noopener" target="_blank">USP, Höchstbeitragsgrundlage</a>, Stand 1. Januar 2026. Geprüft am 10. Dezember 2026.</p>
+    <p>Beitragss&auml;tze, H&ouml;chstbeitragsgrundlagen und die Tabellen der h&ouml;chsten und niedrigsten Beitr&auml;ge f&uuml;r Angestellte: <a href="https://www.sozialversicherung.at/cdscontent/load?contentid=10008.806858" rel="nofollow noopener" target="_blank">Beitragsrechtliche Werte in der Sozialversicherung 2026</a>, Rechtsgrundlage BGBl.&nbsp;II Nr.&nbsp;263/2025, Fassung vom 19.&nbsp;Mai 2026. Die Werte im &Uuml;berblick: <a href="https://www.sozialversicherung.gv.at/cdscontent/?contentid=10007.907722" rel="nofollow noopener" target="_blank">Sozialversicherungswerte f&uuml;r 2026</a>. Der gestaffelte Arbeitslosenbeitrag bei geringem Einkommen: &sect;&nbsp;2a AMPFG, <a href="https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008903&Paragraf=2a" rel="nofollow noopener" target="_blank">RIS</a>, samt der &Uuml;bergangsregelung f&uuml;r die Jahre danach. Der Wohnbauf&ouml;rderungsbeitrag in Wien: <a href="https://www.oegk.at/cdscontent/?contentid=10007.908597&amp;portal=oegkdgportal" rel="nofollow noopener" target="_blank">&Ouml;GK</a> und <a href="https://findok.bmf.gv.at/findok/volltext?dokumentId=9ce4b76f-3af8-45f4-99bb-1bd9d85e8f3c&amp;indexName=findok-bmf&amp;segmentId=506756e8-4394-4973-90cc-9869050844cd" rel="nofollow noopener" target="_blank">BMF, Wohnbauf&ouml;rderungsbeitrag 2026</a>. Alle Seiten gelesen am 11. Dezember 2026; die Rechenwege sind gegen die amtlichen Beitragstabellen und den <a href="https://www.bmf.gv.at/brutto-netto-rechner" rel="nofollow noopener" target="_blank">Brutto-Netto-Rechner des BMF</a> gepr&uuml;ft.</p>
+    <p class="reviewed">Gepr&uuml;ft im Dezember 2026. Alle Werte gelten f&uuml;r das Kalenderjahr 2026. Die 2027er &Auml;nderungen beim Arbeitslosenbeitrag sind als Hinweis genannt, nicht eingerechnet. Das ist eine allgemeine Information und keine Rechtsberatung.</p>
   </div>
 </section>
+
 </main>
 
 <footer class="footer">
