@@ -779,3 +779,14 @@ html{scroll-padding-top:132px}
 .calc-more summary:hover{color:var(--ink)}
 .calc-more .calc-grid{margin:14px 0 0}
 @media (max-width:560px){.hero-calcbox{margin:16px 0 14px}}
+
+/* onward block on every calculator page */
+.related-onward{margin:34px 0 0;padding:22px 0 0;border-top:1px solid var(--line)}
+.related-onward h2{font-size:20px;margin:0 0 14px}
+.onward-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.onward-list a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:inherit;background:var(--card)}
+.onward-list a:hover{border-color:var(--ink-3)}
+.onward-list strong{display:block;font-size:15px;margin-bottom:3px}
+.onward-list span{display:block;font-size:13px;color:var(--ink-2);line-height:1.4}
+.onward-next{margin:14px 0 0;font-size:14px;color:var(--ink-2)}
+@media (max-width:560px){.onward-list{grid-template-columns:1fr}}
