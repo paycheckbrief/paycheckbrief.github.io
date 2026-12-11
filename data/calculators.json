@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 239,
+ "total": 240,
  "groups": [
   {
    "id": "salary",
@@ -1723,7 +1723,7 @@
    "id": "retirement",
    "name": "Retirement & benefits",
    "path": "calculators/retirement-benefits/",
-   "count": 18,
+   "count": 19,
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/401k-calculator/",
@@ -1770,6 +1770,14 @@
      "url": "https://paycheckbrief.github.io/calculators/espp-calculator/",
      "title": "ESPP calculator",
      "desc": "Work out what an employee stock purchase plan leaves after tax: the 15% discount, the qualifying and disqualifying routes, the capital gain above it, and the difference between them.",
+     "topics": [
+      "retirement"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/calculators/iso-vs-nso-calculator/",
+     "title": "ISO vs NSO calculator",
+     "desc": "Compare an incentive stock option held to qualify against a non-qualified option on the same grant: the ordinary income, the AMT exposure, the capital gain and what is left after tax.",
      "topics": [
       "retirement"
      ]
