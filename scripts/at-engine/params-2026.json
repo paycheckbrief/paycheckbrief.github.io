@@ -1,0 +1,410 @@
+{
+  "year": 2026,
+  "read_date": "2026-12-11",
+  "currency": "EUR",
+  "notes": "Every figure below is transcribed from /downloads/austria-2026-facts-c69aca6e.md (read 2026-12-11) unless the source string says otherwise. Figures marked OFFICIAL are published as such by the named authority; DERIVED figures are arithmetic on official figures and say how.",
+  "tariff": {
+    "source": "BMF Steuertarif (updated 2026-01-01) https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/steuertarif-steuerabsetzbetraege.html ; confirmed identically by usp.gv.at Tarifstufen (updated 2026-01-01) https://www.usp.gv.at/themen/steuern-finanzen/einkommensteuer-ueberblick/weitere-informationen-est/tarifstufen.html",
+    "status": "OFFICIAL",
+    "indexation": {
+      "inflation_used": 0.026,
+      "two_thirds": 0.017333,
+      "source": "BMF Steuertarif / usp Tarifstufen, both state 2.6 percent with thresholds raised by two thirds = 1.7333 percent"
+    },
+    "bands": [
+      {
+        "from": 0,
+        "to": 13539,
+        "rate": 0.0
+      },
+      {
+        "from": 13539,
+        "to": 21992,
+        "rate": 0.2
+      },
+      {
+        "from": 21992,
+        "to": 36458,
+        "rate": 0.3
+      },
+      {
+        "from": 36458,
+        "to": 70365,
+        "rate": 0.4
+      },
+      {
+        "from": 70365,
+        "to": 104859,
+        "rate": 0.48
+      },
+      {
+        "from": 104859,
+        "to": 1000000,
+        "rate": 0.5
+      },
+      {
+        "from": 1000000,
+        "to": null,
+        "rate": 0.55,
+        "note": "temporary until 2029, then 50 percent (OFFICIAL)"
+      }
+    ]
+  },
+  "sv": {
+    "source": "Beitragsrechtliche Werte in der Sozialversicherung 2026 (sozialversicherung.at, version 2026-05-19) https://www.sozialversicherung.at/cdscontent/load?contentid=10008.806858 ; legal basis BGBl. II Nr. 263/2025 ; Sozialversicherungswerte fuer 2026 https://www.sozialversicherung.gv.at/cdscontent/?contentid=10007.907722",
+    "status": "OFFICIAL",
+    "ceiling": {
+      "monthly": 6930.0,
+      "monthly_source": "table 1, monatliche Hoechstbeitragsgrundlage in KV/UV/PV/AV/IESG, 2026",
+      "special_payments_yearly": 13860.0,
+      "special_payments_source": "table 1, Sonderzahlungen jaehrlich, 2026",
+      "annual_running": 83160.0,
+      "annual_running_status": "DERIVED 6930 x 12",
+      "annual_with_special": 97020.0,
+      "annual_with_special_status": "DERIVED 83160 + 13860",
+      "daily": 231.0
+    },
+    "minor_employment": {
+      "threshold_monthly": 551.1,
+      "status": "OFFICIAL",
+      "note": "Aufwertung fuer 2026 suspended by section 810 Abs 3 ASVG, so unchanged from 2025"
+    },
+    "branches": [
+      {
+        "key": "kv",
+        "name": "Krankenversicherung",
+        "employee": 0.0387,
+        "employer": 0.0378,
+        "special": true
+      },
+      {
+        "key": "uv",
+        "name": "Unfallversicherung",
+        "employee": 0.0,
+        "employer": 0.011,
+        "special": true
+      },
+      {
+        "key": "pv",
+        "name": "Pensionsversicherung",
+        "employee": 0.1025,
+        "employer": 0.1255,
+        "special": true
+      },
+      {
+        "key": "av",
+        "name": "Arbeitslosenversicherung",
+        "employee": 0.0295,
+        "employer": 0.0295,
+        "special": true
+      },
+      {
+        "key": "iesg",
+        "name": "Zuschlag nach dem IESG",
+        "employee": 0.0,
+        "employer": 0.001,
+        "special": true
+      },
+      {
+        "key": "ak",
+        "name": "Arbeiterkammerumlage",
+        "employee": 0.005,
+        "employer": 0.0,
+        "special": false
+      },
+      {
+        "key": "wf",
+        "name": "Wohnbaufoerderungsbeitrag",
+        "employee": 0.005,
+        "employer": 0.005,
+        "special": false,
+        "vienna": 0.0075
+      }
+    ],
+    "totals": {
+      "employee_rate": 0.1807,
+      "employer_rate": 0.2098,
+      "total_rate": 0.3905,
+      "status": "OFFICIAL",
+      "note": "Angestellte, excluding BV 1.53 percent employer and excluding special contributions (NB, SO). Vienna housing differs: see vienna keys."
+    },
+    "av_low_income_taper": {
+      "status": "OFFICIAL",
+      "source": "footnote 3 of the 2026 Beitragsrechtliche Werte booklet, section 2a AMPFG",
+      "rule": "employee AV share is 0 percent up to a contribution base of 2225.00, 1 percent above 2225.00 up to 2427.00, 2 percent above 2427.00 up to 2630.00, otherwise 2.95 percent",
+      "bands": [
+        {
+          "up_to": 2225.0,
+          "employee_rate": 0.0
+        },
+        {
+          "up_to": 2427.0,
+          "employee_rate": 0.01
+        },
+        {
+          "up_to": 2630.0,
+          "employee_rate": 0.02
+        }
+      ],
+      "above_rate": 0.0295
+    },
+    "special_payment_rates": {
+      "employee_branches": [
+        "kv",
+        "pv",
+        "av"
+      ],
+      "employee_rate_at_full_taper": 0.1707,
+      "employee_status": "OFFICIAL by cross-check",
+      "employee_note": "KV 3,87 + PV 10,25 + AV. The unemployment share follows the same low-income taper as running pay: the BMF Brutto-Netto-Rechner charges 14,12 percent on the 13th salary at 2.000 a month (AV 0), 16,12 percent at 2.500 (AV 2) and 17,07 percent from 2.630 up. No chamber and no housing contribution fall on the special payments.",
+      "employer_rate": 0.2098,
+      "employer_status": "UNCONFIRMED",
+      "employer_note": "KV 3,78 + UV 1,10 + PV 12,55 + AV 2,95 + IESG 0,10 + WF 0,50 = 20,98 percent. Whether the housing contribution applies to the 13th/14th is not settled by the sources I read: the official ceiling table gives the housing contribution no Sonderzahlungen column. Does not touch the employee net figure."
+    },
+    "official_max_monthly_contributions": {
+      "status": "OFFICIAL",
+      "source": "section 8d, table 'Angestellte', hoechster Beitrag, 2026 booklet",
+      "employee": {
+        "kv": 268.19,
+        "uv": 0.0,
+        "pv": 710.33,
+        "av": 204.44,
+        "iesg": 0.0,
+        "ak": 34.65,
+        "wf": 34.65,
+        "total": 1252.26
+      },
+      "employer": {
+        "kv": 261.95,
+        "uv": 76.23,
+        "pv": 869.72,
+        "av": 204.44,
+        "iesg": 6.93,
+        "ak": 0.0,
+        "wf": 34.65,
+        "total": 1453.92
+      },
+      "overall": 2706.18
+    },
+    "official_min_monthly_contributions": {
+      "status": "OFFICIAL",
+      "source": "section 8d, table 'Angestellte', niedrigster Beitrag (at the 551.10 threshold), 2026 booklet",
+      "employee": {
+        "kv": 21.33,
+        "uv": 0.0,
+        "pv": 56.49,
+        "av": 0.0,
+        "iesg": 0.0,
+        "ak": 2.76,
+        "wf": 2.76,
+        "total": 83.34
+      },
+      "employer": {
+        "kv": 20.83,
+        "uv": 6.06,
+        "pv": 69.16,
+        "av": 16.26,
+        "iesg": 0.55,
+        "ak": 0.0,
+        "wf": 2.76,
+        "total": 115.62
+      },
+      "overall": 198.96
+    }
+  },
+  "sonderzahlungen": {
+    "source": "section 67 EStG 1988 (RIS, in force from 2026-01-01) https://ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274896/NOR40274896.html ; BMF Steuerbuch 2026 pp. 66-67",
+    "status": "OFFICIAL",
+    "tax_free_first": 620.0,
+    "brackets": [
+      {
+        "width": 24380.0,
+        "rate": 0.06
+      },
+      {
+        "width": 25000.0,
+        "rate": 0.27
+      },
+      {
+        "width": 33333.0,
+        "rate": 0.3575
+      }
+    ],
+    "above_brackets": "the tariff rate applies",
+    "freigrenze": 2615.0,
+    "freigrenze_note": "OFFICIAL. If the special payments within the Jahressechstel do not exceed 2615.00 they are entirely free of wage tax. BMF Steuerbuch 2026: up to a monthly gross of about 1307.50 no wage tax falls on the 13th/14th salary, which is 2615.00 for two special payments.",
+    "jahressechstel": "OFFICIAL. running gross paid in the calendar year divided by the number of months elapsed, times two. With constant pay this equals two monthly salaries.",
+    "sv_deducted_before_rate": "OFFICIAL, BMF Steuerbuch 2026 p. 67: the social insurance contributions falling on the special payments are deducted before the fixed rate is applied",
+    "cap_on_preferential_base": 83333.0,
+    "high_income_switch": {
+      "running_income_threshold": 500000.0,
+      "note": "OFFICIAL, BMF Steuerbuch 2026: from running annual income of 500000 the special payments are taxed at the tariff marginal rate"
+    },
+    "fixed_in_law": "620, 24380, 25000 and 33333 are fixed figures in the statute, not indexed (OFFICIAL)",
+    "ceiling_shape": "OFFICIAL by cross-check: the 13.860 is an annual pool, not a per-payment cap. At 10.000 a month the BMF Brutto-Netto-Rechner charges 17,07 percent on the whole 10.000 of the 13th salary and only 3.860 of the 14th, so the pool is used up in payment order."
+  },
+  "werbungskostenpauschale": {
+    "amount": 132.0,
+    "status": "OFFICIAL",
+    "source": "section 16 Abs 3 EStG 1988, the flat advertising-cost allowance every employee gets; printed in the BMF Steuerbuch 2026 worked example on p. 36 as Werbungskostenpauschale 132,00",
+    "note": "It comes off the tax base in the monthly wage tax, not only in the annual assessment. Confirmed against the BMF Brutto-Netto-Rechner: at 3.000 a month the year's wage tax is 3.378,84 before the 496 allowance, which is the tariff on 29.272,80, and 36.000 - 6.595,20 - 132,00 = 29.272,80."
+  },
+  "absetzbetraege": {
+    "source": "usp.gv.at Steuerabsetzbetraege (updated 2026-01-01) https://www.usp.gv.at/themen/steuern-finanzen/einkommensteuer-ueberblick/weitere-informationen-est/steuerabsetzbetraege.html ; BMF Steuertarif page",
+    "verkehrsabsetzbetrag": {
+      "amount": 496.0,
+      "status": "OFFICIAL",
+      "previous_year": 487.0
+    },
+    "verkehrsabsetzbetrag_raised": {
+      "amount": 853.0,
+      "status": "OFFICIAL",
+      "from_income": 15069.0,
+      "taper_to_income": 16056.0,
+      "note": "raised amount for taxable income up to 15069.00, tapering back to the standard amount by 16056.00",
+      "condition": "OFFICIAL: the 853 needs an entitlement to a Pendlerpauschale as well as the income limit. A plain employee with no commuter allowance gets 496 at every income.",
+      "taper_target": 496.0,
+      "taper_status": "DERIVED from the two published income limits"
+    },
+    "zuschlag_zum_vab": {
+      "amount": 804.0,
+      "status": "OFFICIAL",
+      "from_income": 19761.0,
+      "taper_to_income": 30259.0,
+      "note": "full amount up to 19761.00 taxable income, tapering linearly to zero at 30259.00",
+      "payroll_note": "OFFICIAL: usp.gv.at Steuerabsetzbetraege footnote 1 grants the 804 in der Veranlagung 2026 and adds Beruecksichtigung nur im Rahmen der Veranlagung. It is therefore not in the monthly payroll, which is why the BMF Brutto-Netto-Rechner shows no trace of it at 1.600 or 2.000 a month. The engine applies it only with --veranlagung.",
+      "taper_status": "DERIVED from the two published income limits"
+    }
+  },
+  "cross_check_bmf_calculator": {
+    "source": "BMF Brutto-Netto-Rechner, bmf.gv.at/brutto-netto-rechner, read 2026-12-11, year 2026, Beitragsgruppe Angestellter, Bundesland Wien (its default), no children, no commuter allowance, no Sachbezug, 14 payments",
+    "status": "OFFICIAL",
+    "note": "The ministry's own outputs, used to test the whole chain rather than the parts. Vienna because that is the calculator's default, so the comparison runs with --wien.",
+    "rows": [
+      {
+        "gross_month": 1600,
+        "sv_month": 245.92,
+        "sv_13": 225.92,
+        "sv_14": 225.92,
+        "sv_year": 3402.88,
+        "tax_month": 1.63,
+        "tax_13": 45.24,
+        "tax_14": 82.44,
+        "tax_year": 147.24,
+        "net_year": 18849.88,
+        "net_13": 1328.84,
+        "net_14": 1291.64
+      },
+      {
+        "gross_month": 1900,
+        "sv_month": 292.03,
+        "sv_13": 268.28,
+        "sv_14": 268.28,
+        "sv_year": 4040.92,
+        "tax_month": 52.41,
+        "tax_13": 60.7,
+        "tax_14": 97.9,
+        "tax_year": 787.52,
+        "net_year": 21771.56,
+        "net_13": 1571.02,
+        "net_14": 1533.82
+      },
+      {
+        "gross_month": 2000,
+        "sv_month": 307.4,
+        "sv_13": 282.4,
+        "sv_14": 282.4,
+        "sv_year": 4253.6,
+        "tax_month": 69.34,
+        "tax_13": 65.86,
+        "tax_14": 103.06,
+        "tax_year": 1001.0,
+        "net_year": 22745.4,
+        "net_13": 1651.74,
+        "net_14": 1614.54
+      },
+      {
+        "gross_month": 2500,
+        "sv_month": 434.25,
+        "sv_13": 403.0,
+        "sv_14": 403.0,
+        "sv_year": 6017.0,
+        "tax_month": 166.18,
+        "tax_13": 88.62,
+        "tax_14": 125.82,
+        "tax_year": 2208.6,
+        "net_year": 26774.4,
+        "net_13": 2008.38,
+        "net_14": 1971.18
+      },
+      {
+        "gross_month": 3000,
+        "sv_month": 549.6,
+        "sv_13": 512.1,
+        "sv_14": 512.1,
+        "sv_year": 7619.4,
+        "tax_month": 281.57,
+        "tax_13": 112.07,
+        "tax_14": 149.27,
+        "tax_year": 3640.18,
+        "net_year": 30740.42,
+        "net_13": 2375.83,
+        "net_14": 2338.63
+      },
+      {
+        "gross_month": 4500,
+        "sv_month": 824.4,
+        "sv_13": 768.15,
+        "sv_14": 768.15,
+        "sv_year": 11429.1,
+        "tax_month": 711.77,
+        "tax_13": 186.71,
+        "tax_14": 223.91,
+        "tax_year": 8951.86,
+        "net_year": 42619.04,
+        "net_13": 3545.14,
+        "net_14": 3507.94
+      },
+      {
+        "gross_month": 6000,
+        "sv_month": 1099.2,
+        "sv_13": 1024.2,
+        "sv_14": 1024.2,
+        "sv_year": 15238.8,
+        "tax_month": 1201.85,
+        "tax_13": 261.35,
+        "tax_14": 298.55,
+        "tax_year": 14982.1,
+        "net_year": 53779.1,
+        "net_13": 4714.45,
+        "net_14": 4677.25
+      },
+      {
+        "gross_month": 10000,
+        "sv_month": 1269.58,
+        "sv_13": 1707.0,
+        "sv_14": 658.9,
+        "sv_year": 17600.86,
+        "tax_month": 2962.16,
+        "tax_13": 460.38,
+        "tax_14": 560.47,
+        "tax_year": 36566.77,
+        "net_year": 85832.37,
+        "net_13": 7832.62,
+        "net_14": 8780.63
+      }
+    ]
+  },
+  "not_modelled": [
+    "Familienbonus Plus and child credits (facts file section 4: 2000.16 per child under 18, 700.08 above 18, not indexed for 2026 or 2027)",
+    "Alleinverdiener- und Alleinerzieherabsetzbetrag (612 / 828 in 2026)",
+    "Pendlerpauschale and Pendlereuro (6 per km from 2026) beyond the raised VAB switch",
+    "Sachbezuege, Dienstwagen, home office amounts",
+    "Betriebliche Vorsorge (BV 1.53 percent employer) and special employer contributions (NB, SO)",
+    "Negativsteuer and SV-Rueckerstattung at very low incomes",
+    "The 804 Zuschlag zum Verkehrsabsetzbetrag in the payroll path: it is granted only in the annual assessment, so it sits behind --veranlagung",
+    "Vienna housing contribution (1.5 percent instead of 1.0) unless --wien is passed",
+    "Part-year employment: the Jahressechstel formula handles it and the 132 allowance is prorated, but nothing else is",
+    "The high-income switch that taxes special payments at the tariff marginal rate once running income reaches 500000 a year (facts file section 3). Below that the brackets apply; above it this engine still applies the brackets, so its figures are wrong there"
+  ]
+}

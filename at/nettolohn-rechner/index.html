@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nettolohn-Rechner Österreich 2026 | Paycheck Brief</title>
-<meta name="description" content="Brutto zu Netto in Österreich: 18,07 % Sozialversicherung, Tarif 2026 und Höchstbeitragsgrundlage.">
+<meta name="description" content="Brutto zu Netto in Österreich 2026: 18,07 % Sozialversicherung, Tarif ab 13.539 €, 13. und 14. Gehalt begünstigt. Ergebnis wie beim BMF-Rechner.">
 <link rel="canonical" href="https://paycheckbrief.github.io/at/nettolohn-rechner/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Paycheck Brief">
 <meta property="og:title" content="Nettolohn-Rechner Österreich 2026 | Paycheck Brief">
-<meta property="og:description" content="Brutto zu Netto in Österreich: 18,07 % Sozialversicherung, Tarif 2026 und Höchstbeitragsgrundlage.">
+<meta property="og:description" content="Brutto zu Netto in Österreich 2026: 18,07 % Sozialversicherung, Tarif ab 13.539 €, 13. und 14. Gehalt begünstigt. Ergebnis wie beim BMF-Rechner.">
 <meta property="og:url" content="https://paycheckbrief.github.io/at/nettolohn-rechner/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="https://paycheckbrief.github.io/assets/icon-32.png" sizes="32x32" type="image/png">
@@ -22,7 +22,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
 <link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=20261214e">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Nettolohn-Rechner 2026", "url": "https://paycheckbrief.github.io/de/nettolohn-rechner", "inLanguage": "de", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Nettolohn-Rechner 2026", "url": "https://paycheckbrief.github.io/at/nettolohn-rechner/", "inLanguage": "de", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>(function(){try{var t=localStorage.getItem("pb-theme");if(t!=="dark"&&t!=="light"){t="dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
@@ -69,144 +69,484 @@
 <main id="main">
 <section class="page">
   <div class="wrap">
-<nav class="crumbs" aria-label="Brotkrümelnavigation"><a href="https://paycheckbrief.github.io/">Startseite</a> <span>/</span> <a href="https://paycheckbrief.github.io/at/">Österreich</a> <span>/</span> <span aria-current="page">Nettolohn-Rechner Österreich 2026</span></nav>
-  <h1>Nettolohn-Rechner Österreich 2026</h1>
+<nav class="crumbs" aria-label="Brotkr&uuml;melnavigation"><a href="https://paycheckbrief.github.io/">Startseite</a> <span>/</span> <a href="https://paycheckbrief.github.io/at/">&Ouml;sterreich</a> <span>/</span> <span aria-current="page">Nettolohn-Rechner &Ouml;sterreich 2026</span></nav>
+  <h1>Nettolohn-Rechner &Ouml;sterreich 2026</h1>
   <div class="byline">
       <span>Von <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a></span>
-      <span>Aktualisiert <time datetime="2026-12-10">10. Dezember 2026</time></span>
-      <span>6 Min. Lesezeit</span>
+      <span>Aktualisiert <time datetime="2026-12-11">11. Dezember 2026</time></span>
+      <span>9 Min. Lesezeit</span>
     </div>
-  <p class="lede">Sozialversicherung 18,07 Prozent, dann der Tarif 2026: was vom Bruttogehalt in Österreich übrig bleibt, Schritt für Schritt.</p>
+  <p class="lede">Sozialversicherung, dann der Tarif 2026, dann das 13. und 14.&nbsp;Gehalt mit eigenen S&auml;tzen: was vom Bruttogehalt in &Ouml;sterreich &uuml;brig bleibt, mit allen Werten des Jahres 2026.</p>
+
   <div class="calc" id="calc">
   <form id="calcform" autocomplete="off">
     <div class="calc-grid">
-      <label>Bruttogehalt pro Jahr, inklusive Sonderzahlungen (&euro;)
-        <input type="number" id="brutto" inputmode="decimal" min="0" step="500" value="45000">
+      <label>Bruttogehalt (&euro;)
+        <input type="number" id="brutto" inputmode="decimal" min="0" step="50" value="3000">
+      </label>
+      <label>Zeitraum
+        <select id="zeitraum">
+          <option value="monat" selected>pro Monat</option>
+          <option value="jahr">pro Jahr, inklusive 13. und 14. Gehalt</option>
+        </select>
       </label>
     </div>
+    <details class="calc-more"><summary>Mehr Optionen: Sonderzahlungen, Wien</summary>
+      <div class="calc-grid">
+        <label>Sonderzahlungen
+          <select id="sz">
+            <option value="2" selected>13. und 14. Gehalt</option>
+            <option value="1">nur 13. Gehalt</option>
+            <option value="0">keine</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="wien"> Wien: Wohnbauf&ouml;rderungsbeitrag 1,5&nbsp;%</label>
+      </div>
+    </details>
     <button type="submit" class="calc-go">Netto berechnen</button>
+    <div class="calc-steps">
+      <strong>So rechnet es, in dieser Reihenfolge</strong>
+      <ol>
+        <li>Sozialversicherung 18,07&nbsp;%, nur bis 6.930&nbsp;&euro; im Monat</li>        <li>Werbungskostenpauschale 132&nbsp;&euro; im Jahr von der Bemessungsgrundlage</li>
+        <li>Tarif ab 13.539&nbsp;&euro; zu versteuerndem Einkommen</li>
+        <li>Verkehrsabsetzbetrag 496&nbsp;&euro; von der fertigen Steuer</li>
+      </ol>
+    </div>
   </form>
-  <div id="out" class="calc-out single-col" hidden></div>
-  <p class="calc-hint">Dienstnehmerbeitrag 18,07 Prozent, Höchstbeitragsgrundlage 6.930 Euro monatlich. Ohne Absetzbeträge: das Ergebnis liegt deshalb etwas unter dem echten Netto.</p>
+  <div id="out" class="calc-out" hidden></div>
+  <p class="calc-hint">Angestellter oder Arbeiter, keine Kinder, keine Pendlerpauschale, kein Sachbezug. Die S&auml;tze sind f&uuml;r beide Gruppen gleich; was der Rechner nicht kennt, steht unter &bdquo;Was der Rechner nicht rechnet&ldquo;.</p>
 </div>
+<style>
+.calc-steps{margin:18px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.calc-steps ol{margin:6px 0 0;padding-left:20px}
+.calc-steps li{margin:0 0 5px}
+#out td{white-space:nowrap}
+</style>
+
 <script>
-var RES='Ergebnis';
-(function(){
-  function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return p[0]+','+p[1]+' \u20AC';}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
-  var UP=[13539,21992,36458,70365,104859,1000000,Infinity];
-  var RT=[0,20,30,40,48,50,55];
-  function tax(x){var t=0,lo=0;for(var i=0;i<UP.length;i++){var hi=UP[i];if(x>lo){t+=(Math.min(x,hi)-lo)*RT[i]/100;}lo=hi;if(x<=hi)break;}return t;}
-  var f=document.getElementById('calcform'),out=document.getElementById('out');
-  function showErr(){
-    if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
-      if(inp){inp.classList.add('pb-invalid');inp.setAttribute('aria-invalid','true');}}
-    out.innerHTML='<p class="calc-error" role="alert" style="color:var(--err);font-weight:600;margin:8px 0">Geben Sie eine Zahl größer als null ein, um das Ergebnis zu sehen.</p>';
-    out.hidden=false;
-  }
-  function clearErr(){
-    if(document.querySelectorAll){var inps=document.querySelectorAll('#calcform input');
-      for(var i=0;i<inps.length;i++){inps[i].classList.remove('pb-invalid');inps[i].removeAttribute('aria-invalid');}}
+/* Austria 2026 gross to net, in cents.
+ *
+ * The same rules as scripts/at-engine/at_netto_2026.py, and tested against the
+ * same published figures by test_at_engine.js. Every amount is an integer number
+ * of cents so that a half cent rounds the way the official tables round it:
+ * 6.930 x 10,25 % = 710,325 appears as 710,33.
+ *
+ * Sources and read dates are in at/nettolohn-rechner/ and in the page's Quellen
+ * block. Nothing here is a guess; each constant is marked where it is set.
+ */
+(function (root) {
+  'use strict';
+
+  /* ROUND_HALF_UP on positive integers: n / d, rounded to the nearest whole. */
+  function div(n, d) {
+    return Math.floor((n + Math.floor(d / 2)) / d);
   }
 
+  /* cents x basis points, rounded to the cent. 387 bp = 3,87 %. */
+  function pct(cents, bp) {
+    return div(cents * bp, 10000);
+  }
+
+  var TARIFF = [
+    /* BMF Steuertarif 2026, confirmed by usp.gv.at Tarifstufen, both updated 2026-01-01 */
+    { upTo: 1353900, bp: 0 },
+    { upTo: 2199200, bp: 2000 },
+    { upTo: 3645800, bp: 3000 },
+    { upTo: 7036500, bp: 4000 },
+    { upTo: 10485900, bp: 4800 },
+    { upTo: 100000000, bp: 5000 },
+    { upTo: Infinity, bp: 5500 }
+  ];
+
+  var SV = {
+    /* Beitragsrechtliche Werte in der Sozialversicherung 2026, tables 1, 3 and 8d */
+    ceilingMonth: 693000,
+    ceilingSpecialYear: 1386000,
+    kvEmployee: 387,
+    kvEmployer: 378,
+    uvEmployer: 110,
+    pvEmployee: 1025,
+    pvEmployer: 1255,
+    avEmployee: 295,
+    avEmployer: 295,
+    iesgEmployer: 10,
+    akEmployee: 50,
+    wfEmployee: 50,
+    wfEmployer: 50,
+    wfVienna: 75,
+    /* section 2a AMPFG, employee unemployment share on low pay */
+    avTaper: [
+      { upTo: 222500, bp: 0 },
+      { upTo: 242700, bp: 100 },
+      { upTo: 263000, bp: 200 }
+    ]
+  };
+
+  var SZ = {
+    /* section 67 EStG 1988, BMF Steuerbuch 2026 pp. 66-67 */
+    free: 62000,
+    freigrenze: 261500,
+    brackets: [
+      { width: 2438000, bp: 600 },
+      { width: 2500000, bp: 2700 },
+      { width: 3333300, bp: 3575 }
+    ]
+  };
+
+  var VAB = 49600;      /* usp.gv.at Steuerabsetzbetraege 2026 */
+  var WK = 13200;       /* section 16 Abs 3 EStG, 132 a year */
+
+  function avRate(basis) {
+    for (var i = 0; i < SV.avTaper.length; i++) {
+      if (basis <= SV.avTaper[i].upTo) return SV.avTaper[i].bp;
+    }
+    return SV.avEmployee;
+  }
+
+  function tariff(cents) {
+    var tax = 0;
+    var lower = 0;
+    for (var i = 0; i < TARIFF.length; i++) {
+      var top = Math.min(cents, TARIFF[i].upTo);
+      if (top > lower) tax += pct(top - lower, TARIFF[i].bp);
+      lower = TARIFF[i].upTo;
+      if (cents <= TARIFF[i].upTo) break;
+    }
+    return tax;
+  }
+
+  function svMonth(grossCents, wien) {
+    var basis = Math.min(grossCents, SV.ceilingMonth);
+    var lines = {
+      kv: pct(basis, SV.kvEmployee),
+      pv: pct(basis, SV.pvEmployee),
+      av: pct(basis, avRate(basis)),
+      ak: pct(basis, SV.akEmployee),
+      wf: pct(basis, SV.wfEmployee)
+    };
+    var er = {
+      kv: pct(basis, SV.kvEmployer),
+      uv: pct(basis, SV.uvEmployer),
+      pv: pct(basis, SV.pvEmployer),
+      av: pct(basis, SV.avEmployer),
+      iesg: pct(basis, SV.iesgEmployer),
+      wf: pct(basis, SV.wfEmployer)
+    };
+    if (wien) {
+      /* Vienna's 1,5 % housing contribution has no published per-branch table,
+       * so the branch total is rounded once and the housing line takes the
+       * remainder, the way the ministry's calculator rounds it. */
+      var nominal = SV.kvEmployee + SV.pvEmployee + avRate(basis) + SV.akEmployee + SV.wfVienna;
+      var total = pct(basis, nominal);
+      lines.wf = total - (lines.kv + lines.pv + lines.av + lines.ak);
+      er.wf = total - (er.kv + er.uv + er.pv + er.av + er.iesg);
+    }
+    lines.total = lines.kv + lines.pv + lines.av + lines.ak + lines.wf;
+    er.total = er.kv + er.uv + er.pv + er.av + er.iesg + er.wf;
+    return { basis: basis, employee: lines, employer: er };
+  }
+
+  function szContributions(payments) {
+    var pool = SV.ceilingSpecialYear;
+    var out = [];
+    var basisTotal = 0;
+    var total = 0;
+    for (var i = 0; i < payments.length; i++) {
+      var pay = payments[i];
+      var basis = Math.min(pay, pool);
+      pool -= basis;
+      var bp = SV.kvEmployee + SV.pvEmployee + avRate(pay);
+      var amount = pct(basis, bp);
+      basisTotal += basis;
+      total += amount;
+      out.push({ basis: basis, bp: bp, amount: amount });
+    }
+    return { parts: out, basis: basisTotal, employee: total };
+  }
+
+  /* The bracket schedule, which keeps its place from one payment to the next:
+   * the 620 is used once, the bracket widths carry over, and each payment is
+   * rounded on its own, as payroll does. */
+  function bracketWalker() {
+    var free = SZ.free;
+    var index = 0;
+    var left = SZ.brackets[0].width;
+    return function (base) {
+      var rest = Math.max(0, base);
+      var tax = 0;
+      var above = 0;
+      if (free > 0) {
+        var take = Math.min(rest, free);
+        free -= take;
+        rest -= take;
+      }
+      while (rest > 0 && index < SZ.brackets.length) {
+        var bracket = SZ.brackets[index];
+        var part = Math.min(rest, left);
+        tax += div(part * bracket.bp, 10000);
+        left -= part;
+        rest -= part;
+        if (left <= 0) {
+          index += 1;
+          if (index < SZ.brackets.length) left = SZ.brackets[index].width;
+        }
+      }
+      if (rest > 0) above = rest;
+      return { tax: tax, above: above };
+    };
+  }
+
+  function netto(options) {
+    var opts = options || {};
+    var grossMonth = Math.round((opts.brutto || 0) * 100);
+    var months = opts.monate || 12;
+    var count = opts.sonderzahlungen === undefined ? 2 : opts.sonderzahlungen;
+    var wien = !!opts.wien;
+
+    var runningGross = grossMonth * months;
+    var svOne = svMonth(grossMonth, wien);
+    var svRunning = svOne.employee.total * months;
+
+    var payments = [];
+    for (var i = 0; i < count; i++) payments.push(grossMonth);
+    var szGross = grossMonth * count;
+
+    var jahressechstel = div(runningGross * 2, months);
+    var within = Math.min(szGross, jahressechstel);
+    var excess = szGross - within;
+
+    var szSv = szContributions(payments);
+    var remaining = within;
+    var withinParts = [];
+    var svParts = [];
+    for (var j = 0; j < payments.length; j++) {
+      var w = Math.min(payments[j], remaining);
+      remaining -= w;
+      withinParts.push(w);
+      svParts.push(szSv.parts[j].amount);
+    }
+
+    var bases = [];
+    var svWithin = 0;
+    var svExcess = 0;
+    for (var k = 0; k < payments.length; k++) {
+      if (payments[k] <= 0) { bases.push(0); continue; }
+      var share = withinParts[k] / payments[k];
+      var svW = Math.round(svParts[k] * share);
+      svWithin += svW;
+      svExcess += svParts[k] - svW;
+      bases.push(withinParts[k] - svW);
+    }
+
+    var taxParts = [];
+    var szTax = 0;
+    var unbracketed = 0;
+    if (within > 0 && within <= SZ.freigrenze) {
+      for (var m = 0; m < payments.length; m++) taxParts.push(0);
+    } else if (within > 0) {
+      var walk = bracketWalker();
+      for (var n = 0; n < bases.length; n++) {
+        var step = walk(bases[n]);
+        taxParts.push(step.tax);
+        szTax += step.tax;
+        unbracketed += step.above;
+      }
+    } else {
+      for (var q = 0; q < payments.length; q++) taxParts.push(0);
+    }
+
+    var wk = div(WK * months, 12);
+    var taxable = runningGross - svRunning - wk + (excess - svExcess) + unbracketed;
+    if (taxable < 0) taxable = 0;
+
+    var taxYear = tariff(taxable);
+    var afterVab = Math.max(0, taxYear - VAB);
+    var taxMonth = div(afterVab, 12);
+    var taxPayroll = taxMonth * months + szTax;
+
+    var totalGross = runningGross + szGross;
+    var totalSv = svRunning + szSv.employee;
+    var netYear = totalGross - totalSv - taxPayroll;
+
+    var perPayment = [];
+    for (var r = 0; r < payments.length; r++) {
+      perPayment.push({
+        gross: payments[r],
+        sv: svParts[r],
+        tax: taxParts[r],
+        net: payments[r] - svParts[r] - taxParts[r]
+      });
+    }
+
+    return {
+      bruttoJahr: totalGross,
+      bruttoMonat: grossMonth,
+      sonderzahlungen: count,
+      svJahr: totalSv,
+      svMonat: svOne.employee.total,
+      svDetail: svOne.employee,
+      svBasis: svOne.basis,
+      lohnsteuerJahr: taxPayroll,
+      lohnsteuerMonat: taxMonth,
+      steuerAufSonderzahlungen: szTax,
+      bemessungsgrundlage: taxable,
+      nettoJahr: netYear,
+      nettoMonat: months === 12 ? netYear / 12 : netYear / months,
+      nettoLaufendMonat: grossMonth - svOne.employee.total - taxMonth,
+      sonderzahlung: perPayment,
+      jahressechstel: jahressechstel,
+      freigrenze: SZ.freigrenze,
+      abgabenquote: totalGross > 0 ? (totalSv + taxPayroll) / totalGross : 0,
+      wien: wien
+    };
+  }
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { netto: netto, tariff: tariff, svMonth: svMonth };
+  } else {
+    root.atNetto = netto;
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+
+(function(){
+  var RES='Ergebnis';
+  function eur(cents){
+    var s=(cents/100).toFixed(2).split('.');
+    s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+    return s[0]+','+s[1]+'\u00a0\u20ac';
+  }
+  function pct1(x){return (x*100).toFixed(1).replace('.',',')+'\u00a0%';}
+  function row(k,v,cls){return '<tr'+(cls?' class="'+cls+'"':'')+'><th>'+k+'</th><td>'+v+'</td></tr>';}
+  var f=document.getElementById('calcform'),out=document.getElementById('out');
+  function clearErr(){
+    var inps=document.querySelectorAll('#calcform input[type=number]');
+    for(var i=0;i<inps.length;i++){inps[i].classList.remove('pb-invalid');inps[i].removeAttribute('aria-invalid');}
+  }
+  function showErr(){
+    var inp=document.getElementById('brutto');
+    inp.classList.add('pb-invalid');inp.setAttribute('aria-invalid','true');
+    out.innerHTML='<p class="calc-error" role="alert" style="color:var(--err);font-weight:600;margin:8px 0">Geben Sie ein Bruttogehalt größer als null ein.</p>';
+    out.hidden=false;
+  }
   function run(ev){
-    if(ev) ev.preventDefault();
-    var b=parseFloat(document.getElementById('brutto').value);
-    if(!isFinite(b)||b<=0){showErr();return;}
-    var hbgl=6930*12;
-    var base=Math.min(b,hbgl);
-    var sv=base*0.1807;
-    var svAbove=b>hbgl?(b-hbgl):0;
-    var taxable=Math.max(b-sv,0);
-    var t=tax(taxable);
-    var net=b-sv-t;
+    if(ev)ev.preventDefault();
+    var raw=parseFloat(String(document.getElementById('brutto').value).replace(',','.'));
+    if(!isFinite(raw)||raw<=0){showErr();return;}
+    var per=document.getElementById('zeitraum').value;
+    var month = per==='jahr' ? raw/12 : raw;
+    var sz=parseInt(document.getElementById('sz').value,10);
+    var wien=document.getElementById('wien').checked;
+    var r=atNetto({brutto:month,monate:12,sonderzahlungen:sz,wien:wien});
     var h='<h2>'+RES+'</h2><div class="tablewrap"><table><tbody>';
-    h+=row('Bruttogehalt pro Jahr',eur(b));
-    h+=row('Sozialversicherung (18,07 %)','&minus;'+eur(sv));
-    if(svAbove>0) h+=row('Über der Höchstbeitragsgrundlage, beitragsfrei',eur(svAbove));
-    h+=row('Steuerbemessungsgrundlage',eur(taxable));
-    h+=row('Lohnsteuer nach Tarif','&minus;'+eur(t));
-    h+='<tr class="total"><th>Netto pro Jahr</th><td>'+eur(net)+'</td></tr>';
-    h+=row('Netto pro Monat (14 Gehälter)',eur(net/14));
-    h+=row('Netto pro Monat (12 Gehälter)',eur(net/12));
-    h+=row('Abgabenquote',(100*(sv+t)/b).toFixed(1).replace('.',',')+' %');
+    h+=row('Bruttogehalt pro Jahr',eur(r.bruttoJahr));
+    h+=row('Sozialversicherung (Dienstnehmer)','&minus;'+eur(r.svJahr));
+    h+=row('Lohnsteuer','&minus;'+eur(r.lohnsteuerJahr));
+    h+=row('Netto pro Jahr',eur(r.nettoJahr),'total');
+    h+=row('Netto pro Monat, laufendes Gehalt',eur(r.nettoLaufendMonat));
+    for(var i=0;i<r.sonderzahlung.length;i++){
+      h+=row((i===0?'13.':'14.')+' Gehalt netto',eur(r.sonderzahlung[i].net));
+    }
+    if(sz===2)h+=row('Netto im Schnitt auf 14 Geh&auml;lter',eur(r.nettoJahr/14));
+    h+=row('Abgabenquote',pct1(r.abgabenquote));
     h+='</tbody></table></div>';
+    h+='<h3>Sozialversicherung im Detail, pro Monat</h3><div class="tablewrap"><table><tbody>';
+    h+=row('Krankenversicherung 3,87&nbsp;%',eur(r.svDetail.kv));
+    h+=row('Pensionsversicherung 10,25&nbsp;%',eur(r.svDetail.pv));
+    h+=row('Arbeitslosenversicherung',eur(r.svDetail.av));
+    h+=row('Arbeiterkammerumlage 0,50&nbsp;%',eur(r.svDetail.ak));
+    h+=row('Wohnbauf&ouml;rderung '+(r.wien?'0,75':'0,50')+'&nbsp;%',eur(r.svDetail.wf));
+    h+=row('Summe pro Monat',eur(r.svMonat),'total');
+    if(r.bruttoMonat>r.svBasis){
+      h+='</tbody></table></div><p class="calc-hint">Beitr&auml;ge werden nur bis zur H&ouml;chstbeitragsgrundlage von 6.930&nbsp;&euro; im Monat gerechnet. Dar&uuml;ber sind '+eur(r.bruttoMonat-r.svBasis)+' beitragsfrei.</p><div class="tablewrap"><table><tbody>';
+    }
+    h+='</tbody></table></div>';
+    h+='<p class="calc-hint">Nicht enthalten: Kinder und Familienbonus, Pendlerpauschale und Pendlereuro, der erh&ouml;hte Verkehrsabsetzbetrag, Sachbez&uuml;ge, der 500.000-Wechsel und, ohne H&auml;kchen, Wiens h&ouml;herer Wohnbauf&ouml;rderungsbeitrag.</p>';
     out.innerHTML=h;clearErr();out.hidden=false;
   }
   f.addEventListener('submit',run);
   f.addEventListener('input',function(){if(!out.hidden)run();});
+  f.addEventListener('change',function(){if(!out.hidden)run();});
+  run();
 })();
+
 </script>
 
-  <h2>Was der Rechner macht und was nicht</h2>
-  <p>Er zieht zuerst den Dienstnehmerbeitrag zur Sozialversicherung ab, hier 18,07 Prozent der Beitragsgrundlage, und legt danach den Tarif 2026 auf das verbleibende Einkommen. Beides zusammen ergibt das Netto.</p>
-  <p>Er rechnet keine Absetzbeträge ein. In Österreich mindern der Verkehrsabsetzbetrag, der Zuschlag zum Verkehrsabsetzbetrag und weitere Absetzbeträge die Lohnsteuer direkt, dazu kommen die SV-Rückerstattung und die Berücksichtigung von Sonderzahlungen mit eigenen Beitragssätzen. Das echte Netto liegt deshalb etwas höher als der hier ausgewiesene Betrag. Wer eine Gehaltsverhandlung führt, sollte den Unterschied kennen und den Rechner des Finanzministeriums als Gegenprobe verwenden.</p>
+  <h2>So rechnet der Rechner</h2>
+  <p>Das Brutto wird in vier Schritten zum Netto, und die Reihenfolge ist wichtig. Erstens der Dienstnehmerbeitrag zur Sozialversicherung, 18,07&nbsp;% der Beitragsgrundlage, aber nur bis zur H&ouml;chstbeitragsgrundlage von 6.930,00&nbsp;&euro; im Monat. Zweitens die 132,00&nbsp;&euro; Werbungskostenpauschale, die jedem Dienstnehmer von der Steuerbemessungsgrundlage abgezogen wird, ohne dass er etwas beantragen muss. Drittens der Tarif auf das, was danach &uuml;brig bleibt. Viertens der Verkehrsabsetzbetrag von 496,00&nbsp;&euro;, der von der fertigen Steuer abgezogen wird, nicht vom Einkommen.</p>
+  <p>Das 13. und 14.&nbsp;Gehalt laufen getrennt. Sie zahlen einen eigenen Beitragssatz von 17,07&nbsp;% statt 18,07&nbsp;%, weil Kammerumlage und Wohnbauf&ouml;rderung dort nicht anfallen, und sie werden mit festen S&auml;tzen besteuert statt mit dem Tarif. Deshalb ist das 13.&nbsp;Gehalt netto h&ouml;her als ein laufendes Monatsgehalt, und deshalb ist ein Monatsnetto ohne Angabe, ob es auf zw&ouml;lf oder auf vierzehn Geh&auml;lter gerechnet ist, wenig wert.</p>
+  <p>Der Rechner folgt dabei der Lohnverrechnung und nicht der Jahresveranlagung. Die Lohnsteuer pro Monat ist die Jahressteuer geteilt durch zw&ouml;lf, auf den Cent gerundet. Der Zuschlag zum Verkehrsabsetzbetrag von 804,00&nbsp;&euro; taucht deshalb nicht auf: Das USP schreibt ausdr&uuml;cklich, dass er nur im Rahmen der Veranlagung ber&uuml;cksichtigt wird, also erst beim Steuerausgleich und nicht auf der monatlichen Abrechnung.</p>
 
-  <h2>Ein Beispiel, Schritt für Schritt</h2>
-  <p><strong>Schritt 1, Brutto.</strong> 45.000 Euro pro Jahr, inklusive Sonderzahlungen.</p>
-  <p><strong>Schritt 2, Sozialversicherung.</strong> 18,07 Prozent von 45.000 Euro sind 8.131,50 Euro. Die Höchstbeitragsgrundlage von 6.930 Euro monatlich, also 83.160 Euro im Jahr, wird hier nicht erreicht.</p>
-  <p><strong>Schritt 3, Steuerbemessung.</strong> 45.000 minus 8.131,50 ergeben 36.868,50 Euro.</p>
-  <p><strong>Schritt 4, Tarif.</strong> Bis 13.539 Euro null Prozent, bis 21.992 Euro zwanzig Prozent, bis 36.458 Euro dreißig Prozent, der Rest mit vierzig Prozent. Das ergibt 6.194,60 Euro Lohnsteuer.</p>
-  <p><strong>Schritt 5, Netto.</strong> 45.000 minus 8.131,50 minus 6.194,60 ergibt 30.673,90 Euro pro Jahr, also 2.190,99 Euro pro Monat auf vierzehn Gehälter und 2.556,16 Euro auf zwölf.</p>
+  <h2>Ein Beispiel: 3.000 Euro brutto im Monat</h2>
+  <p>Vierzehn Geh&auml;lter, also 42.000,00&nbsp;&euro; im Jahr. Die Beitragsgrundlage liegt mit 3.000&nbsp;&euro; unter der H&ouml;chstbeitragsgrundlage, es wird also alles voll verbeitragt.</p>
+  <p><strong>Sozialversicherung, laufendes Gehalt.</strong> 116,10&nbsp;&euro; Krankenversicherung, 307,50&nbsp;&euro; Pensionsversicherung, 88,50&nbsp;&euro; Arbeitslosenversicherung, 15,00&nbsp;&euro; Arbeiterkammerumlage und 15,00&nbsp;&euro; Wohnbauf&ouml;rderung ergeben 542,10&nbsp;&euro; im Monat, auf zw&ouml;lf Monate 6.505,20&nbsp;&euro;.</p>
+  <p><strong>Sozialversicherung, Sonderzahlungen.</strong> Zwei Geh&auml;lter zu je 3.000&nbsp;&euro;, davon 17,07&nbsp;%: 512,10 je Gehalt, zusammen 1.024,20&nbsp;&euro;. Beide liegen innerhalb des Jahresrahmens von 13.860,00&nbsp;&euro; f&uuml;r Sonderzahlungen, deshalb bleibt es dabei.</p>
+  <p><strong>Steuerbemessung.</strong> 36.000,00&nbsp;&euro; minus 6.505,20&nbsp;&euro; minus 132,00&nbsp;&euro; ergibt 29.362,80&nbsp;&euro;.</p>
+  <p><strong>Tarif.</strong> Bis 13.539,00&nbsp;&euro; null Prozent, bis 21.992,00&nbsp;&euro; zwanzig Prozent, bis 36.458,00&nbsp;&euro; drei&szlig;ig Prozent. Auf 29.362,80&nbsp;&euro; sind das 3.901,84&nbsp;&euro;, abz&uuml;glich 496,00&nbsp;&euro; Verkehrsabsetzbetrag, also 3.405,84&nbsp;&euro; Lohnsteuer im Jahr oder 283,82&nbsp;&euro; im Monat.</p>
+  <p><strong>Sonderzahlungen versteuert.</strong> Die 4.975,80&nbsp;&euro; nach Sozialversicherung liegen &uuml;ber der Freigrenze von 2.615,00&nbsp;&euro;, also greifen die festen S&auml;tze: die ersten 620,00&nbsp;&euro; steuerfrei, der Rest mit sechs Prozent. Das sind 261,34&nbsp;&euro;, aufgeteilt auf die beiden Geh&auml;lter.</p>
+  <p><strong>Netto.</strong> 42.000,00&nbsp;&euro; minus 7.529,40&nbsp;&euro; Sozialversicherung minus 3.667,18&nbsp;&euro; Lohnsteuer ergibt <strong>30.803,42&nbsp;&euro;</strong> im Jahr. Das sind 2.200,24&nbsp;&euro; im Schnitt auf vierzehn Geh&auml;lter, 2.375,83&nbsp;&euro; f&uuml;r das 13.&nbsp;Gehalt und 2.338,63&nbsp;&euro; f&uuml;r das 14.</p>
 
-  <h2>Warum vierzehn Gehälter den Vergleich verzerren</h2>
-  <p>In Österreich sind zwei Sonderzahlungen üblich, das dreizehnte und das vierzehnte Gehalt. Sie werden sozialversicherungsrechtlich und steuerlich anders behandelt als das laufende Gehalt, unter anderem weil für sie eigene Beitragssätze gelten und weil sie bei der Lohnsteuer begünstigt sind. Deshalb ist ein Monatsnetto ohne Angabe, ob es sich um ein zwölftel oder ein vierzehntel des Jahresnettos handelt, wenig aussagekräftig.</p>
-  <p>Für den Vergleich zweier Angebote gilt dieselbe Regel wie überall: Jahresbrutto gegen Jahresnetto, nicht Monat gegen Monat.</p>
+  <h2>Das 13. und 14. Gehalt</h2>
+  <p>Sonderzahlungen sind keine Belohnung, die das Finanzamt &uuml;bersieht, sondern ein eigener Steuertatbestand im Paragraph&nbsp;67 des Einkommensteuergesetzes. Drei Regeln entscheiden &uuml;ber das Netto.</p>
+  <p><strong>Der Jahressechstel begrenzt den Vorteil.</strong> Beg&uuml;nstigt besteuert wird nur ein Sechstel der laufenden Bez&uuml;ge des Jahres, bei gleichbleibendem Gehalt also genau zwei Monatsgeh&auml;lter. Alles dar&uuml;ber, etwa eine Pr&auml;mie oder ein drittes Gehalt, wird mit dem laufenden Gehalt zusammen nach Tarif versteuert.</p>
+  <p><strong>Die festen S&auml;tze staffeln sich.</strong> Die ersten 620,00&nbsp;&euro; bleiben steuerfrei, die n&auml;chsten 24.380,00&nbsp;&euro; zahlen sechs Prozent, die n&auml;chsten 25.000,00&nbsp;&euro; siebenundzwanzig Prozent, die n&auml;chsten 33.333,00&nbsp;&euro; f&uuml;nfunddrei&szlig;ig Komma sieben f&uuml;nf Prozent, und was dar&uuml;ber liegt, f&auml;llt in den Tarif. Diese Betr&auml;ge sind im Gesetz festgeschrieben und werden nicht j&auml;hrlich angepasst.</p>
+  <p><strong>Die Freigrenze schl&auml;gt alles oder nichts.</strong> Bleiben die Sonderzahlungen innerhalb des Jahressechstels unter 2.615,00&nbsp;&euro;, sind sie zur G&auml;nze steuerfrei. Wird die Grenze um einen Euro &uuml;berschritten, unterliegt der ganze Betrag den festen S&auml;tzen. Bei zwei Sonderzahlungen liegt die Grenze bei einem Monatsbruttogehalt von 1.307,50&nbsp;&euro;; darunter f&auml;llt auf das 13. und 14.&nbsp;Gehalt keine Lohnsteuer an.</p>
+  <p>Vorher werden die Sozialversicherungsbeitr&auml;ge abgezogen: Die festen S&auml;tze gelten auf den Betrag nach Abzug der 17,07&nbsp;%, nicht auf das Brutto. Und die Beitr&auml;ge selbst sind bei 13.860,00&nbsp;&euro; im Jahr gedeckelt, was zusammen mit den 83.160,00&nbsp;&euro; f&uuml;r das laufende Gehalt die Jahresbeitragsgrundlage von 97.020,00&nbsp;&euro; ergibt.</p>
 
-  <h2>Was der Rechner nicht weiss</h2>
-  <p>Die persönliche Situation entscheidet über einen Teil des Nettos. Der Verkehrsabsetzbetrag steht den meisten Arbeitnehmern zu und senkt die Lohnsteuer direkt, nicht das Einkommen. Der Zuschlag zum Verkehrsabsetzbetrag greift bei niedrigen Einkommen. Der Familienbonus Plus wirkt pro Kind als Steuerabsetzbetrag, der Alleinverdiener- und der Alleinerzieherabsetzbetrag hängen vom Haushaltseinkommen und der Kinderzahl ab.</p>
-  <p>Dazu kommen die Pendlerpauschale für den Weg zur Arbeit, die Sachbezüge, die pauschal versteuert werden, und die SV-Rückerstattung für Geringverdiener. Alle diese Posten verändern das Netto, ohne dass sich am Bruttogehalt etwas ändert. Der Rechner zeigt deshalb die Rechnung ohne diese Posten, und das echte Netto liegt in der Regel darüber.</p>
-  <p>Wer den Unterschied kennt, kann ihn in einer Gehaltsverhandlung nutzen: Ein Angebot mit Firmenwagen, Essenszuschuss oder Pendlerpauschale ist mehr wert als der reine Bruttobetrag vermuten lässt.</p>
+  <h2>Was der Rechner nicht rechnet</h2>
+  <p>Ein Nettorechner, der diese Posten stillschweigend wegl&auml;sst, liegt bei manchen Geh&auml;ltern weit daneben. Deshalb stehen sie hier, und der Rechner nennt sie auch unter dem Ergebnis.</p>
+  <ul>
+    <li><strong>Kinder und Familienbonus Plus.</strong> Pro Kind werden bis zum 18.&nbsp;Geburtstag 2.000,16&nbsp;&euro; im Jahr direkt von der Steuer abgezogen, danach 700,08&nbsp;&euro;, solange die Familienbeihilfe l&auml;uft. Bei einem Kind und einem Brutto von 3.000&nbsp;&euro; sinkt die Lohnsteuer um bis zu 2.000,16&nbsp;&euro; im Jahr. Wer Kinder hat, sollte den Betrag nicht als bare M&uuml;nze erwarten: Der Bonus senkt die Steuer, er wird nicht ausbezahlt, und er bringt nur so viel, wie an Steuer da ist.</li>
+    <li><strong>Pendlerpauschale und Pendlereuro.</strong> Wer regelm&auml;&szlig;ig zur Arbeit f&auml;hrt, bekommt je nach Distanz und Zumutbarkeit der &ouml;ffentlichen Verkehrsmittel zwischen 372,00&nbsp;&euro; und 3.672,00&nbsp;&euro; im Jahr als Absetzbetrag, dazu seit 2026 den Pendlereuro von 6,00&nbsp;&euro; pro Kilometer der einfachen Wegstrecke. Der Pendlereuro wurde 2026 von zwei auf sechs Euro verdreifacht, das ist die gr&ouml;&szlig;te &Auml;nderung des Jahres f&uuml;r Pendler.</li>
+    <li><strong>Der erh&ouml;hte Verkehrsabsetzbetrag.</strong> Er steigt von 496,00&nbsp;&euro; auf 853,00&nbsp;&euro;, wenn ein Anspruch auf Pendlerpauschale besteht und das Einkommen 15.069,00&nbsp;&euro; nicht &uuml;bersteigt. Ohne Pendleranspruch bleibt es bei 496,00&nbsp;&euro;, auch bei niedrigem Einkommen.</li>
+    <li><strong>Alleinverdiener- und Alleinerzieherabsetzbetrag.</strong> 612,00&nbsp;&euro; beziehungsweise 828,00&nbsp;&euro; im Jahr, abh&auml;ngig von der Kinderzahl und vom Haushaltseinkommen.</li>
+    <li><strong>Der 500.000-Euro-Wechsel.</strong> Ab laufenden Jahreseink&uuml;nften von 500.000,00&nbsp;&euro; werden die Sonderzahlungen nicht mehr mit den festen S&auml;tzen besteuert, sondern mit dem Grenzsteuersatz des Tarifs.</li>
+    <li><strong>Wiens Wohnbauf&ouml;rderungsbeitrag.</strong> In Wien betr&auml;gt er 1,5&nbsp;Prozent statt 1,0&nbsp;Prozent. Der Rechner nimmt ihn nur, wenn Sie das K&auml;stchen setzen; sonst rechnet er mit dem bundesweiten Satz.</li>
+    <li><strong>Sachbez&uuml;ge, Firmenwagen, Essenszusch&uuml;sse, Negativsteuer und SV-R&uuml;ckerstattung.</strong> Alles Posten, die das Netto ver&auml;ndern, ohne dass sich am Bruttogehalt etwas &auml;ndert.</li>
+  </ul>
+  <p>Den Arbeitgeberanteil auf dem 13. und 14.&nbsp;Gehalt zeigt der Rechner nicht. Die offiziellen Tabellen weisen f&uuml;r Sonderzahlungen zwar die Beitragsgrundlage aus, aber nicht f&uuml;r jeden Zweig einen eigenen Satz, und eine Zahl, die ich nicht belegen kann, geh&ouml;rt nicht auf die Seite. Der Arbeitgeberanteil auf dem laufenden Gehalt betr&auml;gt 20,98&nbsp;%.</p>
 
-  <h2>Fünf häufige Fehler</h2>
-  <p><strong>1. Netto pro Monat mit zwölf und mit vierzehn Gehältern vergleichen.</strong> Der Unterschied beträgt fast sechzehn Prozent, ohne dass sich am Jahresnetto etwas ändert.</p>
-  <p><strong>2. Die Höchstbeitragsgrundlage ignorieren.</strong> Oberhalb von 6.930 Euro monatlich wachsen die Beiträge nicht mehr mit, der Grenzsteuersatz steigt dagegen weiter.</p>
-  <p><strong>3. Absetzbeträge mitrechnen, die es nicht gibt.</strong> Der Alleinverdienerabsetzbetrag setzt eine bestimmte familiäre Situation voraus, der Verkehrsabsetzbetrag steht dagegen den meisten Arbeitnehmern zu.</p>
-  <p><strong>4. Sonderzahlungen wie laufendes Gehalt behandeln.</strong> Für sie gelten eigene Beitragssätze, und sie sind steuerlich begünstigt.</p>
-  <p><strong>5. Den Arbeitgeberanteil als Abzug zählen.</strong> Er erhöht die Lohnkosten, nicht die Abzüge auf dem Lohnzettel.</p>
+  <h2>Was sich 2027 &auml;ndert</h2>
+  <p>Der gestaffelte Arbeitslosenversicherungsbeitrag f&uuml;r geringe Einkommen l&auml;uft mit 31.&nbsp;Dezember 2026 aus. Bis dahin zahlt ein Dienstnehmer mit einer Beitragsgrundlage bis 2.225,00&nbsp;&euro; keine Arbeitslosenversicherung, zwischen 2.225,00&nbsp;&euro; und 2.427,00&nbsp;&euro; ein Prozent und bis 2.630,00&nbsp;&euro; zwei Prozent statt 2,95&nbsp;Prozent. Ab 2027 steigt der Satz f&uuml;r bestehende Dienstverh&auml;ltnisse schrittweise, f&uuml;r neue gilt sofort ein h&ouml;herer Satz. Wer heute knapp &uuml;ber der Geringf&uuml;gigkeitsgrenze verdient, zahlt ab 2027 mehr. Der Rechner bildet das Jahr 2026 ab; die 2027er S&auml;tze sind hier bewusst nicht eingerechnet.</p>
 
-  <h2>Häufige Fragen</h2>
-  <p><strong>Wie hoch ist der Dienstnehmerbeitrag 2026?</strong> 18,07 Prozent der Beitragsgrundlage für laufende Bezüge.</p>
-  <p><strong>Wie hoch ist die Höchstbeitragsgrundlage?</strong> 6.930 Euro monatlich im Jahr 2026, das sind 231 Euro täglich.</p>
-  <p><strong>Ab welchem Einkommen bin ich versichert?</strong> Die Geringfügigkeitsgrenze liegt 2026 bei 551,10 Euro monatlich.</p>
-  <p><strong>Warum weicht mein Netto ab?</strong> Absetzbeträge, Familienstand, Kinder, Sonderzahlungen und die Wahl der Krankenkasse verändern das Ergebnis.</p>
-  <p><strong>Zahlt man in allen Bundesländern gleich viel?</strong> Ja, es gibt keine regionalen Zuschläge wie in der Schweiz. Die Beiträge sind bundesweit einheitlich.</p>
-  <p><strong>Wo prüfe ich das Ergebnis?</strong> Mit dem Brutto-Netto-Rechner des Finanzministeriums, der Absetzbeträge und Sonderzahlungen berücksichtigt.</p>
+  <h2>F&uuml;nf Fehler, die das Netto verzerren</h2>
+  <p><strong>1. Zw&ouml;lf und vierzehn Geh&auml;lter verwechseln.</strong> Der Unterschied zwischen den beiden Monatswerten betr&auml;gt fast sechzehn Prozent, ohne dass sich am Jahresnetto etwas &auml;ndert. Beim Vergleich zweier Angebote z&auml;hlt das Jahresbrutto gegen das Jahresnetto.</p>
+  <p><strong>2. Die H&ouml;chstbeitragsgrundlage ignorieren.</strong> &Uuml;ber 6.930,00&nbsp;&euro; im Monat wachsen die Beitr&auml;ge nicht mehr mit, die Steuer schon. Bei hohen Geh&auml;ltern sinkt die Abgabenquote deshalb wieder.</p>
+  <p><strong>3. Den Arbeitgeberanteil als Abzug z&auml;hlen.</strong> Er erh&ouml;ht die Lohnkosten, er steht nicht auf der Abrechnung des Dienstnehmers.</p>
+  <p><strong>4. Absetzbetr&auml;ge einrechnen, die es nicht gibt.</strong> Der erh&ouml;hte Verkehrsabsetzbetrag setzt einen Pendleranspruch voraus, der Alleinverdienerabsetzbetrag einen Haushalt mit einem Hauptverdiener. Beides ist keine Selbstverst&auml;ndlichkeit.</p>
+  <p><strong>5. Die Freigrenze als Freibetrag lesen.</strong> Die 2.615,00&nbsp;&euro; sind eine Grenze, kein Abzug. Wer sie &uuml;berschreitet, versteuert den ganzen Betrag, nicht nur den Teil dar&uuml;ber.</p>
 
-  <h2>Weiterrechnen</h2>
-  <p>Der Tarif im Detail: <a href="https://paycheckbrief.github.io/at/einkommensteuer-tarif-2026/">Einkommensteuertarif 2026</a>. Die Beiträge: <a href="https://paycheckbrief.github.io/at/sozialversicherung-2026/">Sozialversicherung 2026</a>. Der Vergleich mit Deutschland: <a href="https://paycheckbrief.github.io/de/nettolohn-rechner/">Nettolohn-Rechner Deutschland</a>.</p>
-</section>
-<h2>Netto bei anderen Bruttogeh&auml;ltern</h2>
-<p>F&uuml;nf Bruttogeh&auml;lter, gerechnet mit dem Rechner oben (keine Kinder, keine Pendlerpauschale, keine Kirchensteuer). &Ouml;sterreich zahlt 14 Geh&auml;lter, deshalb beide Monatswerte:</p>
-<div class="tablewrap"><table data-stack><thead><tr><th>Brutto pro Jahr</th><th>Netto pro Jahr</th><th>pro Monat auf 14</th><th>pro Monat auf 12</th></tr></thead><tbody>
-<tr><td data-label="Brutto pro Jahr">30.000 &euro;</td><td data-label="Netto pro Jahr">22.112,30 &euro;</td><td data-label="pro Monat auf 14">1.579,45 &euro;</td><td data-label="pro Monat auf 12">1.842,69 &euro;</td></tr>
-<tr><td data-label="Brutto pro Jahr">45.000 &euro;</td><td data-label="Netto pro Jahr">30.673,90 &euro;</td><td data-label="pro Monat auf 14">2.190,99 &euro;</td><td data-label="pro Monat auf 12">2.556,16 &euro;</td></tr>
-<tr><td data-label="Brutto pro Jahr">60.000 &euro;</td><td data-label="Netto pro Jahr">38.047,60 &euro;</td><td data-label="pro Monat auf 14">2.717,69 &euro;</td><td data-label="pro Monat auf 12">3.170,63 &euro;</td></tr>
-<tr><td data-label="Brutto pro Jahr">80.000 &euro;</td><td data-label="Netto pro Jahr">47.879,20 &euro;</td><td data-label="pro Monat auf 14">3.419,94 &euro;</td><td data-label="pro Monat auf 12">3.989,93 &euro;</td></tr>
-<tr><td data-label="Brutto pro Jahr">100.000 &euro;</td><td data-label="Netto pro Jahr">58.367,95 &euro;</td><td data-label="pro Monat auf 14">4.169,14 &euro;</td><td data-label="pro Monat auf 12">4.864,00 &euro;</td></tr>
+  <h2>H&auml;ufige Fragen</h2>
+  <p><strong>Wie viel netto bleibt von 3.000 Euro brutto?</strong> 30.803,42&nbsp;&euro; im Jahr bei vierzehn Geh&auml;ltern, also 2.200,24&nbsp;&euro; im Schnitt pro Gehalt. Das laufende Monatsgehalt bringt 2.174,08&nbsp;&euro; netto, das 13.&nbsp;Gehalt 2.375,83&nbsp;&euro;.</p>
+  <p><strong>Wie viel netto bleibt von 2.500 Euro brutto?</strong> 26.826,96&nbsp;&euro; im Jahr, 1.916,21&nbsp;&euro; im Schnitt auf vierzehn Geh&auml;lter.</p>
+  <p><strong>Ab welchem Gehalt zahlt man Lohnsteuer?</strong> Auf das 13. und 14.&nbsp;Gehalt ab einem Monatsbrutto von 1.307,50&nbsp;&euro;, weil darunter die Freigrenze von 2.615,00&nbsp;&euro; greift. Auf das laufende Gehalt erst ab etwa 1.586&nbsp;&euro; im Monat; darunter ist der Tarif kleiner als der Verkehrsabsetzbetrag von 496,00&nbsp;&euro; und die Lohnsteuer bleibt null.</p>
+  <p><strong>Wie hoch ist die Lohnsteuer 2026?</strong> Sie folgt dem Tarif: null Prozent bis 13.539,00&nbsp;&euro; zu versteuerndem Einkommen, dann zwanzig, drei&szlig;ig, vierzig, achtundvierzig, f&uuml;nfzig und ab einer Million f&uuml;nfundf&uuml;nfzig Prozent, befristet bis 2029. Die Grenzen wurden 2026 um 1,733&nbsp;Prozent angehoben, das sind zwei Drittel der errechneten Inflationsrate von 2,6&nbsp;Prozent.</p>
+  <p><strong>Warum ist das 13. Gehalt netto h&ouml;her als ein Monatsgehalt?</strong> Weil darauf 17,07&nbsp;% statt 18,07&nbsp;% Sozialversicherung fallen und weil es mit sechs Prozent statt mit dem Grenzsteuersatz besteuert wird. Bei 3.000&nbsp;&euro; brutto sind das 201,75&nbsp;&euro; mehr als ein laufender Monat.</p>
+  <p><strong>Zahlt man in Wien mehr?</strong> Ja, aber nur beim Wohnbauf&ouml;rderungsbeitrag: 1,5&nbsp;Prozent statt 1,0&nbsp;Prozent, je zur H&auml;lfte von Dienstnehmer und Dienstgeber. Bei 3.000&nbsp;&euro; brutto sind das 7,50&nbsp;&euro; im Monat mehr.</p>
+  <p><strong>Gilt der Rechner f&uuml;r Arbeiter und Angestellte gleich?</strong> Ja. Die Beitragss&auml;tze sind f&uuml;r beide Gruppen identisch; Unterschiede gibt es nur bei Landarbeitern, Bergleuten und einigen Sonderf&auml;llen wie dem Schlechtwettergeld im Bau.</p>
+  <p><strong>Ist der Familienbonus im Ergebnis enthalten?</strong> Nein. Der Rechner zeigt die Steuer ohne Kinder. Der Bonus von 2.000,16&nbsp;&euro; pro Kind und Jahr wird von der fertigen Steuer abgezogen und senkt sie h&ouml;chstens auf null.</p>
+  <p><strong>Warum weicht mein Lohnzettel ab?</strong> Jeder Absetzbetrag, jeder Sachbezug und jeder eingetragene Freibetrag ver&auml;ndert den Abzug. Der Rechner bildet den Fall ohne diese Posten ab.</p>
+
+  <h2>Netto bei anderen Bruttogeh&auml;ltern</h2>
+  <p>F&uuml;nf Bruttogeh&auml;lter, gerechnet mit dem Rechner oben: keine Kinder, keine Pendlerpauschale, kein Sachbezug, kein Wien-Zuschlag, vierzehn Geh&auml;lter.</p>
+  <div class="tablewrap"><table data-stack><thead><tr><th>Brutto pro Monat</th><th>Brutto pro Jahr</th><th>Netto pro Jahr</th><th>13. Gehalt netto</th><th>14. Gehalt netto</th><th>Netto im Schnitt auf 14</th></tr></thead><tbody>
+<tr><td data-label="Brutto pro Monat">2.000 &euro;</td><td data-label="Brutto pro Jahr">28.000,00 &euro;</td><td data-label="Netto pro Jahr">22.793,40 &euro;</td><td data-label="13. Gehalt netto">1.651,74 &euro;</td><td data-label="14. Gehalt netto">1.614,54 &euro;</td><td data-label="Netto im Schnitt auf 14">1.628,10 &euro;</td></tr>
+<tr><td data-label="Brutto pro Monat">2.500 &euro;</td><td data-label="Brutto pro Jahr">35.000,00 &euro;</td><td data-label="Netto pro Jahr">26.826,96 &euro;</td><td data-label="13. Gehalt netto">2.008,38 &euro;</td><td data-label="14. Gehalt netto">1.971,18 &euro;</td><td data-label="Netto im Schnitt auf 14">1.916,21 &euro;</td></tr>
+<tr><td data-label="Brutto pro Monat">3.000 &euro;</td><td data-label="Brutto pro Jahr">42.000,00 &euro;</td><td data-label="Netto pro Jahr">30.803,42 &euro;</td><td data-label="13. Gehalt netto">2.375,83 &euro;</td><td data-label="14. Gehalt netto">2.338,63 &euro;</td><td data-label="Netto im Schnitt auf 14">2.200,24 &euro;</td></tr>
+<tr><td data-label="Brutto pro Monat">4.500 &euro;</td><td data-label="Brutto pro Jahr">63.000,00 &euro;</td><td data-label="Netto pro Jahr">42.700,04 &euro;</td><td data-label="13. Gehalt netto">3.545,14 &euro;</td><td data-label="14. Gehalt netto">3.507,94 &euro;</td><td data-label="Netto im Schnitt auf 14">3.050,00 &euro;</td></tr>
+<tr><td data-label="Brutto pro Monat">6.000 &euro;</td><td data-label="Brutto pro Jahr">84.000,00 &euro;</td><td data-label="Netto pro Jahr">53.887,10 &euro;</td><td data-label="13. Gehalt netto">4.714,45 &euro;</td><td data-label="14. Gehalt netto">4.677,25 &euro;</td><td data-label="Netto im Schnitt auf 14">3.849,08 &euro;</td></tr>
 </tbody></table></div>
-<p>Der Unterschied zwischen 14 und 12 Monatswerten ist kein Rechenfehler, sondern die Sonderzahlung: Urlaubs- und Weihnachtsgeld werden beg&uuml;nstigt besteuert, deshalb ist der Monatswert auf 14 Geh&auml;lter niedriger als der auf 12. Wer sein Budget auf den 12er-Wert baut, plant mit dem Geld, das in den Sonderzahlungsmonaten doppelt ankommt.</p>
-
-<h2>Warum die Abrechnung abweicht</h2>
-<ul>
-<li><strong>Pendlerpauschale und Pendlereuro.</strong> Wer mehr als 20 Kilometer pendelt, bekommt einen Absetzbetrag, den dieser Rechner nicht kennt.</li>
-<li><strong>Familienbonus Plus.</strong> Pro Kind und Jahr wird die Steuer direkt reduziert, nicht nur das zu versteuernde Einkommen.</li>
-<li><strong>Alleinverdiener- oder Alleinerzieherabsetzbetrag.</strong> Beide h&auml;ngen am Haushalt, nicht am Gehalt.</li>
-<li><strong>Lohnsteuerklasse und Freibetragsbescheid.</strong> Ein eingetragener Freibetrag auf der Lohnkarte senkt den monatlichen Abzug sofort.</li>
-</ul>
-
-<h2>Was mehr Netto bringt</h2>
-<ul>
-<li><strong>Arbeitnehmerveranlagung machen.</strong> Werbungskosten, Fortbildung und Fachliteratur &uuml;ber dem Pauschbetrag holen Geld zur&uuml;ck.</li>
-<li><strong>Pendlerpauschale geltend machen.</strong> Sie ist der h&auml;ufigste Posten, der beim Finanzamt etwas bewegt.</li>
-<li><strong>Zukunftsvorsorge.</strong> Ein Teil der Beitr&auml;ge l&auml;sst sich als Sonderausgabe absetzen.</li>
-</ul>
-<p>Was nichts bringt: auf die Sonderzahlung zu verzichten, um Steuer zu sparen. Sie ist beg&uuml;nstigt besteuert, ein Verzicht kostet mehr als er bringt.</p>
-
+  <p>Der Sprung zwischen den Zeilen ist nicht gleichm&auml;&szlig;ig, und das ist der Punkt: Von 2.000 auf 2.500&nbsp;&euro; brutto bleiben 4.033,56&nbsp;&euro; mehr netto, von 4.500 auf 6.000&nbsp;&euro; sind es 11.187,06&nbsp;&euro;. Der Tarif steigt mit dem Einkommen, die Sozialversicherung bleibt bis zur H&ouml;chstbeitragsgrundlage proportional.</p>
+  <p>Wer sein Budget auf den Zw&ouml;lftel-Wert baut, plant mit Geld, das in den Sonderzahlungsmonaten doppelt ankommt. Wer auf den Vierzehntel-Wert baut, hat jeden Monat gleich viel, muss aber in den beiden Sonderzahlungsmonaten den &Uuml;berschuss selbst zur&uuml;cklegen.</p>
+  </div>
+</section>
 <section id="sources" class="page">
   <div class="wrap">
     <h2>Quellen</h2>
-    <p>Beitragssätze Dienstnehmer 2026 (KV 3,87 %, PV 10,25 %, WBF 0,50 %, AK 0,50 %, Summe 18,07 %): <a href="https://www.wko.at/entlohnung/beitragswesen-dienstnehmer-2026" rel="nofollow noopener" target="_blank">WKO, Beitragswesen Dienstnehmer 2026</a>. Höchstbeitragsgrundlage 6.930 Euro und Geringfügigkeitsgrenze: <a href="https://www.usp.gv.at/services/suchen-und-finden/lexikon/hoechstbeitragsgrundlage.html" rel="nofollow noopener" target="_blank">USP, Höchstbeitragsgrundlage</a>. Tarifstufen 2026: <a href="https://www.usp.gv.at/themen/steuern-finanzen/einkommensteuer-ueberblick/weitere-informationen-est/tarifstufen.html" rel="nofollow noopener" target="_blank">USP, Tarifstufen</a>. Geprüft am 10. Dezember 2026.</p>
+    <p>Tarifstufen und Absetzbetr&auml;ge 2026: <a href="https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/steuertarif-steuerabsetzbetraege.html" rel="nofollow noopener" target="_blank">BMF, Steuertarif</a> und <a href="https://www.usp.gv.at/themen/steuern-finanzen/einkommensteuer-ueberblick/weitere-informationen-est/steuerabsetzbetraege.html" rel="nofollow noopener" target="_blank">USP, Steuerabsetzbetr&auml;ge</a>. Der amtliche Rechenweg mit Beispiel: <a href="https://www.usp.gv.at/themen/steuern-finanzen/einkommensteuer-ueberblick/weitere-informationen-est/tarifstufen.html" rel="nofollow noopener" target="_blank">USP, Tarifstufen</a>. Beitragss&auml;tze, H&ouml;chstbeitragsgrundlagen und die Tabellen der h&ouml;chsten und niedrigsten Beitr&auml;ge: <a href="https://www.sozialversicherung.at/cdscontent/load?contentid=10008.806858" rel="nofollow noopener" target="_blank">Beitragsrechtliche Werte in der Sozialversicherung 2026</a>, Rechtsgrundlage BGBl.&nbsp;II Nr.&nbsp;263/2025. Sonderzahlungen und Freigrenze: &sect;&nbsp;67 EStG 1988, <a href="https://ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274896/NOR40274896.html" rel="nofollow noopener" target="_blank">RIS, konsolidierte Fassung</a>, und <a href="https://www.bmf.gv.at/dam/jcr:436f8c01-38e0-41bf-b904-c0e62a862bf1/251117_Steuerbuch2026_DE_BF.pdf" rel="nofollow noopener" target="_blank">BMF Steuerbuch 2026</a>, Seiten 66 und 67. Auslaufen der Staffelung beim Arbeitslosenversicherungsbeitrag: &sect;&nbsp;2a AMPFG, <a href="https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008903&Paragraf=2a" rel="nofollow noopener" target="_blank">RIS</a>. Familienbonus: <a href="https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/steuertarif-steuerabsetzbetraege/familienbonus-plus.html" rel="nofollow noopener" target="_blank">BMF, Familienbonus Plus</a>. Pendlereuro: <a href="https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/pendlerfoerderung-das-pendlerpauschale/allgemeines-zum-pendlerpauschale.html" rel="nofollow noopener" target="_blank">BMF, Pendlerpauschale</a>. Alle Seiten gelesen am 11. Dezember 2026; die Rechenergebnisse wurden gegen den <a href="https://www.bmf.gv.at/brutto-netto-rechner" rel="nofollow noopener" target="_blank">Brutto-Netto-Rechner des BMF</a> f&uuml;r 2026 gepr&uuml;ft und stimmen auf den Cent &uuml;berein.</p>
+    <p class="reviewed">Gepr&uuml;ft im Dezember 2026. Alle Betr&auml;ge gelten f&uuml;r das Kalenderjahr 2026 und f&uuml;r einen Dienstnehmer ohne Kinder, ohne Pendleranspruch und ohne Sachbez&uuml;ge. Die 2027er &Auml;nderungen sind als Hinweis genannt, nicht eingerechnet. Das ist eine allgemeine Information und keine Steuerberatung; verbindlich ist der Bescheid des Finanzamts.</p>
   </div>
 </section>
 
