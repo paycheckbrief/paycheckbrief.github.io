@@ -77,18 +77,18 @@
   <p class="lede">There is no single Swiss net salary, because income tax is levied three times: by the confederation, by the canton and by the commune. Here is how the three fit together, and what withholding tax does differently if you are not a Swiss citizen with a settlement permit.</p>
 
   <form class="calcform" id="qstform">
-  <label for="zve">Steuerbares Einkommen (CHF)</label>
+  <label for="zve">Taxable income (CHF)</label>
   <input id="zve" type="text" inputmode="decimal" autocomplete="off" value="80000">
-  <label for="kanton">Kanton</label>
+  <label for="kanton">Canton</label>
   <select id="kanton"><option value="Zürich">Zürich</option><option value="Bern">Bern</option><option value="Luzern">Luzern</option><option value="Altdorf">Altdorf</option><option value="Schwyz">Schwyz</option><option value="Sarnen">Sarnen</option><option value="Stans">Stans</option><option value="Glarus">Glarus</option><option value="Zug">Zug</option><option value="Freiburg">Freiburg</option><option value="Solothurn">Solothurn</option><option value="Liestal">Liestal</option><option value="Schaffhausen">Schaffhausen</option><option value="Herisau">Herisau</option><option value="Appenzell">Appenzell</option><option value="St. Gallen">St. Gallen</option><option value="Chur">Chur</option><option value="Aarau">Aarau</option><option value="Frauenfeld">Frauenfeld</option><option value="Sitten">Sitten</option><option value="Delsberg">Delsberg</option></select>
-  <button type="submit" id="qst-go">Steuerlast zeigen</button>
-  <p class="calc-hint">Bundessteuer nach dem Tarif 2026, danach Kantons- und Gemeindesteuer mit dem Steuerfuss des Hauptorts.</p>
+  <button type="submit" id="qst-go">Show the tax</button>
+  <p class="calc-hint">Federal tax on the 2026 tariff, then cantonal and communal tax at the capital’s multiplier.</p>
 </form>
 <div id="qstout" class="calc-out"></div>
 <script>
 (function(){
   var C=[["Zürich",119.0,10.0],["Bern",154.0,18.4],["Luzern",145.0,25.0],["Altdorf",95.0,115.0],["Schwyz",175.0,25.0],["Sarnen",386.0,54.0],["Stans",235.0,26.0],["Glarus",61.0,7.5],["Zug",52.1,7.5],["Freiburg",80.0,9.0],["Solothurn",107.0,16.0],["Liestal",65.0,0.6],["Schaffhausen",83.0,13.0],["Herisau",410.0,60.0],["Appenzell",56.0,10.0],["St. Gallen",138.0,25.0],["Chur",88.0,14.5],["Aarau",96.0,15.0],["Frauenfeld",142.0,16.0],["Sitten",110.0,3.0],["Delsberg",190.0,8.1]];
-  var BR=[[0,0,0],[18500,25.41,0.77],[33200,138.60,0.88],[43500,229.20,2.64],[58000,612.00,2.97],[76200,1152.50,5.94],[82100,1502.95,6.60],[108900,3271.75,8.80],[141500,6140.55,11.00],[185100,10936.55,13.20],[793900,91298.15,11.50]];
+  var BR=[[0,0,0],[15200,0,0.77],[33200,138.60,0.88],[43500,229.20,2.64],[58000,612.00,2.97],[76200,1152.50,5.94],[82100,1502.95,6.60],[108900,3271.75,8.80],[141500,6140.55,11.00],[185100,10936.55,13.20],[793900,91298.15,11.50]];
   function bst(x){x=Math.max(0,x);var b=BR[0];for(var i=0;i<BR.length;i++){if(x>=BR[i][0])b=BR[i];else break;}return b[1]+(x-b[0])*b[2]/100;}
   function chf(n){return n.toLocaleString("de-CH",{maximumFractionDigits:0})+" CHF";}
   var f=document.getElementById("qstform"),out=document.getElementById("qstout");
@@ -97,18 +97,18 @@
     var z=parseFloat(String(document.getElementById("zve").value).replace(/[\s\u00a0\u2019']/g,"").replace(",","."));
     var name=document.getElementById("kanton").value;
     var row=null; for(var i=0;i<C.length;i++){ if(C[i][0]===name){ row=C[i]; break; } }
-    if(!isFinite(z)||z<=0||!row){ out.innerHTML='<p class="calc-error" role="alert">Geben Sie ein Einkommen über null ein.</p>'; return; }
+    if(!isFinite(z)||z<=0||!row){ out.innerHTML='<p class="calc-error" role="alert">Enter an income above zero.</p>'; return; }
     var bund=bst(z), kant=bund*row[1]/100, gem=bund*row[2]/100, tot=bund+kant+gem;
-    var zeroNote = (bund===0) ? '<p class="calc-hint"><strong>Keine direkte Bundessteuer.</strong> Der Bundestarif beginnt erst bei 18\u2019500 CHF steuerbarem Einkommen; darunter f\u00e4llt keine Bundessteuer an, und deshalb bleiben auch die Kantons- und Gemeindesteuer auf dieser Rechnung bei null. Sie steigen mit dem Einkommen \u00fcber dieser Schwelle.</p>' : '';
-    out.innerHTML='<h2>Ergebnis</h2><div class="tablewrap"><table><tbody>'+
-      '<tr><th>Steuerbares Einkommen</th><td>'+chf(z)+'</td></tr>'+
-      '<tr><th>Direkte Bundessteuer</th><td>'+chf(bund)+'</td></tr>'+
-      '<tr><th>Kantonssteuer ('+row[1]+' % Steuerfuss)</th><td>'+chf(kant)+'</td></tr>'+
-      '<tr><th>Gemeindesteuer ('+row[2]+' % Steuerfuss)</th><td>'+chf(gem)+'</td></tr>'+
-      '<tr class="total"><th>Zusammen, '+name+'</th><td>'+chf(tot)+'</td></tr>'+
-      '<tr><th>Durchschnittssatz auf das Einkommen</th><td>'+(tot/z*100).toFixed(2)+' %</td></tr>'+
+    var zeroNote = (bund===0) ? '<p class="calc-hint"><strong>No direct federal tax.</strong> The federal tariff starts only at 15\u2019200 CHF of taxable income; below that no federal tax is due, so the cantonal and communal tax in this calculation stay at zero as well. They rise with income above that threshold.</p>' : '';
+    out.innerHTML='<h2>Result</h2><div class="tablewrap"><table><tbody>'+
+      '<tr><th>Taxable income</th><td>'+chf(z)+'</td></tr>'+
+      '<tr><th>Direct federal tax</th><td>'+chf(bund)+'</td></tr>'+
+      '<tr><th>Cantonal tax ('+row[1]+' % multiplier)</th><td>'+chf(kant)+'</td></tr>'+
+      '<tr><th>Communal tax ('+row[2]+' % multiplier)</th><td>'+chf(gem)+'</td></tr>'+
+      '<tr class="total"><th>Total, '+name+'</th><td>'+chf(tot)+'</td></tr>'+
+      '<tr><th>Average rate on the income</th><td>'+(tot/z*100).toFixed(2)+' %</td></tr>'+
       '</tbody></table></div>'+
-      zeroNote+'<p class="calc-note">Das ist die ordentliche Steuer auf einem steuerbaren Einkommen, nicht der Quellensteuertarif. Wer der Quellensteuer unterliegt, wird nach dem Tarif seines Kantons abgezogen, und dieser Tarif ist ein anderer; die Zahlen hier zeigen, was Kanton und Gemeinde auf den Bundesbetrag aufschlagen, und nicht den Abzug auf der Lohnabrechnung.</p>';
+      zeroNote+'<p class="calc-note">This is the ordinary tax on taxable income, not the withholding tariff. Someone subject to withholding tax is taxed under their own canton’s withholding table, which is a different one; the figures here show what the canton and the commune add on top of the federal amount, not the deduction on a payslip.</p>';
   }
   f.addEventListener("submit",run);
   f.addEventListener("input",function(){ if(out.innerHTML) run(); });
@@ -234,7 +234,7 @@
     var v=(i.value||'').trim();
     if(v===''||isNaN(parseFloat(v))||parseFloat(v)<=0){
       ev.preventDefault(); ev.stopImmediatePropagation();
-      i.classList.add('pb-invalid'); err.textContent='Bitte geben Sie einen Betrag ein.'; err.hidden=false; var _o=document.getElementById('out')||document.getElementById('calc-out')||document.getElementById('c-out'); if(_o){_o.hidden=true;} i.focus();
+      i.classList.add('pb-invalid'); err.textContent='Enter an amount.'; err.hidden=false; var _o=document.getElementById('out')||document.getElementById('calc-out')||document.getElementById('c-out'); if(_o){_o.hidden=true;} i.focus();
     }
   },true);
   f.addEventListener('input',function(){var i=inp(); if(i) i.classList.remove('pb-invalid'); err.hidden=true;});
