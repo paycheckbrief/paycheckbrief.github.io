@@ -102,13 +102,16 @@
   function pmt(P,r,n){if(n<=0)return 0;if(r===0)return P/n;return P*r/(1-Math.pow(1+r,-n));}
   function compute(v,s){
     var n=Math.round(v.years*12);
-    var loan=v.price-v.down;
-    if(loan<0){return {error:'The down payment is larger than the home price.'};}
+    var loanBase=v.price-v.down;
+    if(loanBase<0){return {error:'The down payment is larger than the home price.'};}
+    var buyCosts=v.price*v.buycost/100;
+    var rolled=String(s.roll)==='1';
+    var loan=rolled?loanBase+buyCosts:loanBase;
     if(n<=0){return {error:'Enter at least one year.'};}
     var r=v.rate/100/12, inv=v.inv/100/12;
     var pay=pmt(loan,r,n>0?Math.round(v.term*12):1);
     var ownMonth=pay+v.price*v.tax/100/12+v.ins/12+v.hoa+v.price*v.maint/100/12;
-    var buyerCash=v.down+v.price*v.buycost/100;
+    var buyerCash=rolled?v.down:(v.down+buyCosts);
     var buyer=0, renter=buyerCash, rent=v.rent, bal=loan, value=v.price;
     for(var m=1;m<=n;m++){
       if(m>1&&((m-1)%12===0)){rent=rent*(1+v.rentgrow/100);value=value*(1+v.app/100);}
@@ -127,6 +130,9 @@
     var hero=gap>=0?['Buying leaves you ahead after '+v.years+' years by',money(gap)]
                    :['Renting leaves you ahead after '+v.years+' years by',money(-gap)];
     var rows=[];
+    rows.push(['Cash in at the start',money(buyerCash)]);
+    rows.push(['Loan amount',money(loan)]);
+    rows.push(['Buying costs added to the loan',rolled?money(buyCosts):money(0)]);
     rows.push(['Monthly cost of owning',money(ownMonth)]);
     rows.push(['Rent in the first year',money(v.rent)]);
     rows.push(['Home value after '+v.years+' years',money(value)]);
@@ -135,6 +141,7 @@
     rows.push(['Net worth if you buy',money(buyerNet)]);
     rows.push(['Net worth if you rent and invest the difference',money(renterNet)]);
     var note=[];
+    if(rolled){note.push('The buying costs are added to the loan instead of paid up front, so the cash you need at the start falls and the monthly payment carries the interest on them for the life of the loan.');}
     note.push('Both sides start with the same cash: the down payment plus the buying costs. The renter invests it, and whoever pays less each month invests the difference.');
     if(v.rentgrow>0){note.push('Rent rises '+v.rentgrow+'% a year in this model, and the home value '+v.app+'% a year. Change either one and the answer moves, which is the point: this is a model, not an answer.');}
     var table={title:'The same cash, two ways',head:['','Buy','Rent'],
