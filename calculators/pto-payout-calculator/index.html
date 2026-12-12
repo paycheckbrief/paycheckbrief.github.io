@@ -228,7 +228,7 @@
   var SSR=.062, MR=.0145, AMR=.009;
   ;
   function tax(ti,br){var out=0;for(var i=0;i<br.length;i++){if(ti>br[i][0]){out=br[i][2]+(ti-br[i][0])*br[i][1];}}return Math.max(0,out);}
-  function money(n){return '$'+Math.round(+(n).toFixed(6)).toLocaleString('en-US');}
+  function money(n){return (n<0?'-$':'$')+Math.round(+Math.abs(n).toFixed(6)).toLocaleString('en-US');}
   function netCalc(gross, opt){
     opt = opt || {};
     var st = opt.status || 'single';
@@ -301,7 +301,7 @@
 (function(){
   function v(id){return document.getElementById(id);}
   function num(id){var x=parseFloat(String(v(id).value).replace(/,/g,''));return isFinite(x)?x:0;}
-  function money(n){return '$'+Math.round(+(n).toFixed(6)).toLocaleString('en-US');}
+  function money(n){return (n<0?'-$':'$')+Math.round(+Math.abs(n).toFixed(6)).toLocaleString('en-US');}
   function show(id,val){v(id).textContent=val;}
   v('c-go').addEventListener('click',function(){
     var r=num('pto-rate'), h=num('pto-hours');
