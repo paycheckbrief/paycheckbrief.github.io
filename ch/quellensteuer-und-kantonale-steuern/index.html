@@ -82,14 +82,27 @@
   <label for="kanton">Canton</label>
   <select id="kanton" data-preset="Zürich"><option value="Zürich">Zürich</option><option value="Bern">Bern</option><option value="Luzern">Luzern</option><option value="Uri">Uri</option><option value="Schwyz">Schwyz</option><option value="Obwalden">Obwalden</option><option value="Nidwalden">Nidwalden</option><option value="Glarus">Glarus</option><option value="Zug">Zug</option><option value="Freiburg">Freiburg</option><option value="Solothurn">Solothurn</option><option value="Basel-Stadt">Basel-Stadt</option><option value="Basel-Landschaft">Basel-Landschaft</option><option value="Schaffhausen">Schaffhausen</option><option value="Appenzell Ausserrhoden">Appenzell Ausserrhoden</option><option value="Appenzell Innerrhoden">Appenzell Innerrhoden</option><option value="St. Gallen">St. Gallen</option><option value="Graubünden">Graubünden</option><option value="Aargau">Aargau</option><option value="Thurgau">Thurgau</option><option value="Tessin">Tessin</option><option value="Waadt">Waadt</option><option value="Wallis">Wallis</option><option value="Neuenburg">Neuenburg</option><option value="Genf">Genf</option><option value="Jura">Jura</option></select>
   <button type="submit" id="qst-go">Show the tax</button>
-  <p class="calc-hint">The direct federal tax on the 2026 tariff, and the two multipliers that the canton and its capital apply to the canton's own simple tax. It opens on Zürich; pick your canton.</p>
+  <p class="calc-hint">The direct federal tax on the 2026 tariff, then the canton's own tariff and the two multipliers, for the cantons whose tariff this page carries. It opens on Zürich; pick your canton.</p>
 </form>
 <div id="qstout" class="calc-out"></div>
 <script>
 (function(){
   var C=[["Zürich","Zürich",95,119],["Bern","Bern",297.5,154],["Luzern","Luzern",145,145],["Uri","Altdorf",100,95],["Schwyz","Schwyz",110,175],["Obwalden","Sarnen",325,386],["Nidwalden","Stans",266,235],["Glarus","Glarus",58,61],["Zug","Zug",78,52.1],["Freiburg","Freiburg",96,80],["Solothurn","Solothurn",104,107],["Basel-Stadt","Basel",100,null],["Basel-Landschaft","Liestal",100,65],["Schaffhausen","Schaffhausen",76,83],["Appenzell Ausserrhoden","Herisau",330,410],["Appenzell Innerrhoden","Appenzell",96,56],["St. Gallen","St. Gallen",105,138],["Graubünden","Chur",92,88],["Aargau","Aarau",103,96],["Thurgau","Frauenfeld",109,142],["Tessin","Bellinzona",100,93],["Waadt","Lausanne",155,78.5],["Wallis","Sitten",900,110],["Neuenburg","Neuenburg",124,65],["Genf","Genf",48.5,45.49],["Jura","Delsberg",285,190]];
+  var TARIFF={"Zürich":{s:[[7000,0],[5000,2],[4800,3],[8000,4],[9700,5],[11200,6],[13100,7],[17600,8],[34000,9],[33700,10],[53300,11],[69300,12],[null,13]]},"Bern":{s:[[3300,1.95],[3300,2.9],[9800,3.6],[16100,4.15],[26900,4.45],[26900,5],[26900,5.6],[26900,5.75],[26900,5.9],[26900,6.05],[37700,6.15],[86900,6.3],[152100,6.4],[null,6.5]]},"Aargau":{s:[[4300,0],[3800,1],[3900,2],[4200,3],[4300,4],[5200,5],[7400,6],[8600,7],[9600,8],[11800,8.5],[11700,9],[35300,9.5],[66300,10],[176300,10.5],[null,11]]},"Basel-Stadt":{s:[[212500,21],[103800,27.25],[null,28.25]]},"St. Gallen":{s:[[11600,0],[4200,4],[18000,6],[26500,8],[38100,9.2],[166100,9.4]],f:[264500,8.5]}};
   var BR=[[0,0,0],[15200,0,0.77],[33200,138.60,0.88],[43500,229.20,2.64],[58000,612.00,2.97],[76200,1152.50,5.94],[82100,1502.95,6.60],[108900,3271.75,8.80],[141500,6140.55,11.00],[185100,10936.55,13.20],[793900,91298.15,11.50]];
   function bst(x){x=Math.max(0,x);var b=BR[0];for(var i=0;i<BR.length;i++){if(x>=BR[i][0])b=BR[i];else break;}return b[1]+(x-b[0])*b[2]/100;}
+  function einfach(name,x){
+    var t=TARIFF[name]; if(!t) return null;
+    if(t.f && x>t.f[0]) return x*t.f[1]/100;
+    var tax=0,rest=Math.max(0,x);
+    for(var i=0;i<t.s.length;i++){
+      var w=t.s[i][0]===null?rest:Math.min(rest,t.s[i][0]);
+      tax+=w*t.s[i][1]/100;
+      rest-=w;
+      if(rest<=0) break;
+    }
+    return tax;
+  }
   function chf(n){return n.toLocaleString("de-CH",{maximumFractionDigits:0})+" CHF";}
   var f=document.getElementById("qstform"),out=document.getElementById("qstout");
   function run(e){
@@ -99,21 +112,38 @@
     var row=null; for(var i=0;i<C.length;i++){ if(C[i][0]===name){ row=C[i]; break; } }
     if(!isFinite(z)||z<=0||!row){ out.innerHTML='<p class="calc-error" role="alert">Enter an income above zero.</p>'; return; }
     var bund=bst(z);
+    var einf=einfach(name,z);
     var h='<h2>Result</h2><div class="tablewrap"><table><tbody>';
     h+='<tr><th>Taxable income</th><td>'+chf(z)+'</td></tr>';
-    h+='<tr class="total"><th>Direct federal tax</th><td>'+chf(bund)+'</td></tr>';
-    h+='<tr><th>Average federal rate on the income</th><td>'+(bund/z*100).toFixed(2)+' %</td></tr>';
-    h+='<tr><th>Cantonal multiplier, '+name+'</th><td>'+row[2]+' % of the cantonal simple tax</td></tr>';
-    if(row[3]===null){
-      h+='<tr><th>Communal multiplier</th><td>none: the communal tax is included in the cantonal tax</td></tr>';
+    h+='<tr><th>Direct federal tax</th><td>'+chf(bund)+'</td></tr>';
+    if(einf===null){
+      h+='<tr><th>Cantonal multiplier, '+name+'</th><td>'+row[2]+' % of the cantonal simple tax</td></tr>';
+      if(row[3]===null){
+        h+='<tr><th>Communal multiplier</th><td>none: the communal tax is included in the cantonal tax</td></tr>';
+      } else {
+        h+='<tr><th>Communal multiplier, '+row[1]+'</th><td>'+row[3]+' % of the same simple tax</td></tr>';
+      }
+      h+='</tbody></table></div>';
+      h+='<p class="calc-note">This page does not carry the cantonal tariff of '+name+' yet, so it gives the two multipliers instead of a franc amount. Turning them into francs needs the canton\u2019s own tariff on this income, which is not the federal one. The official ESTV Swiss Tax Calculator adds all three levels: <a href="https://swisstaxcalculator.estv.admin.ch" rel="nofollow noopener" target="_blank">swisstaxcalculator.estv.admin.ch</a>.</p>';
     } else {
-      h+='<tr><th>Communal multiplier, '+row[1]+'</th><td>'+row[3]+' % of the same simple tax</td></tr>';
+      var kant=einf*row[2]/100;
+      var gem=row[3]===null?0:einf*row[3]/100;
+      var tot=bund+kant+gem;
+      h+='<tr><th>Cantonal simple tax, '+name+' 2026 tariff</th><td>'+chf(einf)+'</td></tr>';
+      h+='<tr><th>Cantonal tax ('+row[2]+' % multiplier)</th><td>'+chf(kant)+'</td></tr>';
+      if(row[3]===null){
+        h+='<tr><th>Communal tax</th><td>included in the cantonal tax</td></tr>';
+      } else {
+        h+='<tr><th>Communal tax, '+row[1]+' ('+row[3]+' % multiplier)</th><td>'+chf(gem)+'</td></tr>';
+      }
+      h+='<tr class="total"><th>Total tax, '+name+'</th><td>'+chf(tot)+'</td></tr>';
+      h+='<tr><th>Average rate on the income</th><td>'+(tot/z*100).toFixed(2)+' %</td></tr>';
+      h+='</tbody></table></div>';
+      h+='<p class="calc-note">Federal tax on the 2026 federal tariff, cantonal and communal tax on the canton\u2019s own 2026 tariff at the multipliers of the canton and its capital. Church tax is not included, and neither is the wealth tax. The cantonal deductions that produce a cantonal taxable income are not the federal ones, so this is the tax on the income you typed, not a full return.</p>';
     }
-    h+='</tbody></table></div>';
     if(bund===0){
-      h+='<p class="calc-hint"><strong>No direct federal tax.</strong> The 2026 tariff starts above 15,200 CHF of taxable income, so the federal charge here is zero. The multipliers above still apply, but to the canton\u2019s own simple tax, not to this figure.</p>';
+      h+='<p class="calc-hint"><strong>No direct federal tax.</strong> The 2026 federal tariff starts above 15,200 CHF of taxable income.</p>';
     }
-    h+='<p class="calc-note">The two multipliers are percentages of the canton\u2019s simple tax, which comes from the canton\u2019s own tariff on this income and is not the federal amount above. Turning them into francs needs that tariff, so this page does not print a cantonal total; the official ESTV Swiss Tax Calculator adds confederation, canton and commune together: <a href="https://swisstaxcalculator.estv.admin.ch" rel="nofollow noopener" target="_blank">swisstaxcalculator.estv.admin.ch</a>.</p>';
     out.innerHTML=h;
   }
   f.addEventListener("submit",run);
@@ -123,6 +153,10 @@
 <h2>Three taxes, three masters</h2>
   <p>Income tax in Switzerland is collected three times over. The confederation has one tariff for the whole country. Each canton has its own tariff. Each commune then adds a percentage on top of the cantonal tax, and that percentage is the <em>Steuerfuss</em>.</p>
   <p>The consequence: two people on the same salary in the same situation pay different amounts, purely because they live in different communes. The gap can run to several thousand francs a year. The direct federal tax is usually the smallest of the three.</p>
+
+  <h2>Which cantons the calculator can price</h2>
+  <p>Five cantons have their own tariff in the calculator so far: Zürich, Bern, Aargau, Basel-Stadt and St. Gallen, each from its cantonal tax law as the Federal Tax Administration prints it in the cantonal sheet for 2026. For those five the multipliers become francs. For the other 21 the calculator shows the federal tax and the two multipliers and says that the franc amount is missing, rather than estimating one.</p>
+  <p>The tariff is the canton's own tariff on the taxable income you type in. The deductions that produce a cantonal taxable income are not the federal ones, and the wealth tax and the church tax are outside the figure.</p>
 
   <h2>What that means for a calculator</h2>
   <p>Our <a href="https://paycheckbrief.github.io/ch/nettolohn-rechner/">Swiss net pay calculator</a> shows the social contributions and the federal tax. It deliberately shows no cantonal or communal tax, because every figure for those needs a home address. If you want the whole bill, use the official Swiss Tax Calculator from the Federal Tax Administration, which does count canton and commune.</p>
@@ -179,6 +213,8 @@
   <ul>
     <li>Federal Tax Administration (ESTV), tariffs for the direct federal tax: <a href="https://www.estv.admin.ch" rel="nofollow noopener" target="_blank">estv.admin.ch</a></li>
     <li>ESTV, Swiss Tax Calculator, the official calculator for federal, cantonal and communal tax: <a href="https://swisstaxcalculator.estv.admin.ch" rel="nofollow noopener" target="_blank">swisstaxcalculator.estv.admin.ch</a></li>
+    <li>ESTV, cantonal sheets (Kantonsblätter) of the tax documentation, 2026: Zürich <a href="https://www.estv2.admin.ch/stp/kb/zh-de.pdf" rel="nofollow noopener" target="_blank">zh-de.pdf</a>, Bern <a href="https://www.estv2.admin.ch/stp/kb/be-de.pdf" rel="nofollow noopener" target="_blank">be-de.pdf</a>, Aargau <a href="https://www.estv2.admin.ch/stp/kb/ag-de.pdf" rel="nofollow noopener" target="_blank">ag-de.pdf</a>, Basel-Stadt <a href="https://www.estv2.admin.ch/stp/kb/bs-de.pdf" rel="nofollow noopener" target="_blank">bs-de.pdf</a>, St. Gallen <a href="https://www.estv2.admin.ch/stp/kb/sg-de.pdf" rel="nofollow noopener" target="_blank">sg-de.pdf</a>, each with the tariff for single taxpayers valid from tax period 2026</li>
+    <li>ESTV, Steuersatz und Steuerfuss, section 3.4.1, cantonal and municipal multipliers in the cantonal capitals 2026: <a href="https://www.estv2.admin.ch/stp/ds/e-steuersatz-steuerfuss-de.pdf" rel="nofollow noopener" target="_blank">estv2.admin.ch (PDF)</a></li>
     <li>Federal Social Insurance Office (BSV), contributions to the social insurance schemes: AHV 4.35%, IV 0.7%, EO 0.25%, ALV 1.1% up to an insured salary of 148,200 francs, with average values of 7.9% for the occupational pension and 1.06% for non-occupational accident insurance: <a href="https://www.bsv.admin.ch" rel="nofollow noopener" target="_blank">bsv.admin.ch</a></li>
   </ul>
   <p class="calc-hint">Every figure on this page was read from these sources on 10 December 2026.</p>

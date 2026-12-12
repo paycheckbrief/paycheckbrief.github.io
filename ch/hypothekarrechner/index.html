@@ -92,6 +92,9 @@
       <label>Kalkulatorischer Zins (%)
         <input type="number" id="kzins" inputmode="decimal" min="0" step="any" value="5">
       </label>
+      <label>Verkehrswert der Liegenschaft (CHF)
+        <input type="number" id="value" inputmode="decimal" min="0" step="any" value="750000">
+      </label>
     </div>
     <button type="submit" class="calc-go">Kosten berechnen</button>
   </form>
@@ -121,6 +124,7 @@
     var yrs=parseFloat(document.getElementById('years').value);
     var inc=parseFloat(document.getElementById('income').value)||0;
     var kz=parseFloat(document.getElementById('kzins').value)||5;
+    var val=parseFloat(document.getElementById('value').value)||0;
     if(!isFinite(P)||P<=0||!isFinite(yrs)||yrs<=0||!isFinite(rate)||rate<0){showErr();return;}
     if(rate>100||yrs>100){showErr('Geben Sie einen Zinssatz bis 100 % und höchstens 100 Jahre ein.');return;}
     var r=rate/100/12,n=Math.round(yrs*12);
@@ -133,15 +137,17 @@
     h+=row('Gesamtzahlung',eur(total));
     h+='</tbody></table></div>';
     if(inc>0){
+      if(val<=0){showErr('Geben Sie den Verkehrswert der Liegenschaft ein, sonst l\u00e4sst sich die zweite Hypothek nicht bestimmen.');return;}
       var kalkZins=P*(kz/100);
       var unterhalt=P*0.01;
-      var zweite=P*0.3333;
+      var zweite=Math.max(0,P-val*2/3);
       var amort=zweite/15;
       var kosten=kalkZins+unterhalt+amort;
       var anteil=kosten/inc*100;
       h+='<h2>Tragbarkeit</h2><div class="tablewrap"><table><tbody>';
       h+=row('Kalkulatorische Zinsen ('+kz+' %)',eur(kalkZins));
       h+=row('Unterhalt 1 %',eur(unterhalt));
+      h+=row('Zweite Hypothek (Teil \u00fcber zwei Dritteln des Verkehrswerts)',eur(zweite));
       h+=row('Amortisation der 2. Hypothek (15 Jahre)',eur(amort));
       h+=row('Kosten pro Jahr',eur(kosten));
       h+='<tr class="total"><th>Anteil am Bruttoeinkommen</th><td>'+anteil.toFixed(1)+' %</td></tr>';
@@ -172,21 +178,21 @@
   <p>Hypothek, Zinssatz, Laufzeit und Einkommen sind Ihre Eingaben. Für den Zinssatz gibt es keinen amtlichen Satz: Er ist die Kondition, die Ihre Bank oder Ihr Vermittler offeriert, und er hängt von Belehnung, Laufzeit und Bonität ab.</p>
   <p></p>
 <p>Die drei Werte der Tragbarkeit sind dagegen keine Gesetzeszahlen, sondern Bankenpraxis. Der kalkulatorische Zins liegt bei den meisten Instituten zwischen 4,5 und 5 Prozent, hier rechnet der Rechner mit 5 Prozent.</p>
-<p>Dazu kommt 1 Prozent des Liegenschaftswerts für Unterhalt und Nebenkosten, und die zweite Hypothek, also der Teil über zwei Dritteln des Verkehrswerts, wird über 15 Jahre amortisiert. Die Grenze liegt bei einem Drittel des nachhaltigen Einkommens.</p>
+<p>Dazu kommt 1 Prozent des Liegenschaftswerts für Unterhalt und Nebenkosten, und die zweite Hypothek, also der Teil der Schuld über zwei Dritteln des Verkehrswerts, wird über 15 Jahre amortisiert. Den Verkehrswert geben Sie selbst ein; ohne ihn lässt sich die zweite Hypothek nicht bestimmen. Die Grenze liegt bei einem Drittel des nachhaltigen Einkommens.</p>
 <p>Die Richtlinien der Bankiervereinigung verlangen, dass die Tragbarkeit langfristig gegeben ist. Mit welchem Zins, welchem Abschlag beim Einkommen und welcher Grenze jede Bank rechnet, legt sie selbst fest.</p>
   <p>Quelle für diese Werte: der Ratgeber Tragbarkeit von Hypotheken Schweiz, gelesen am 10. Dezember 2026 (Link unter Quellen). Der Rechner selbst rechnet mit denselben Annahmen. Weicht Ihre Bank ab, ändern Sie den kalkulatorischen Zins im Formular und die Tragbarkeit rechnet mit Ihrem Wert.</p>
 
   <h2>Ein Beispiel Schritt für Schritt</h2>
-  <p>Angenommen werden 600'000 Franken Hypothek, 1,6 Prozent Zins, 25 Jahre Laufzeit und 140'000 Franken Bruttoeinkommen.</p>
+  <p>Angenommen werden 600'000 Franken Hypothek, 1,6 Prozent Zins, 25 Jahre Laufzeit, 140'000 Franken Bruttoeinkommen und ein Verkehrswert von 750'000 Franken.</p>
   <p><strong>Schritt 1, Monatszins:</strong> 1,6 Prozent pro Jahr sind 0,1333 Prozent pro Monat, als Faktor 0,0013333.</p>
   <p><strong>Schritt 2, Rate:</strong> 600'000 × 0,0013333 ÷ (1 − 1,0013333<sup>−300</sup>) = 2'427.91 Franken pro Monat.</p>
   <p><strong>Schritt 3, Zinskosten:</strong> 2'427.91 × 300 = 728'373.37 Franken Gesamtzahlung, davon 128'373.37 Franken Zins.</p>
   <p><strong>Schritt 4, kalkulatorische Zinsen:</strong> 600'000 × 5 Prozent = 30'000 Franken pro Jahr.</p>
   <p><strong>Schritt 5, Unterhalt:</strong> 600'000 × 1 Prozent = 6'000 Franken pro Jahr.</p>
-  <p><strong>Schritt 6, Amortisation der zweiten Hypothek:</strong> ein Drittel der Hypothek über 15 Jahre = 13'332 Franken pro Jahr.</p>
-  <p><strong>Schritt 7, Summe:</strong> 30'000 + 6'000 + 13'332 = 49'332 Franken pro Jahr. Das sind 4'111 Franken pro Monat.</p>
-  <p><strong>Schritt 8, Anteil am Einkommen:</strong> 49'332 ÷ 140'000 = 35,2 Prozent. Damit liegt die Liegenschaft über der Drittelgrenze und gilt nach dieser Rechnung als nicht tragbar. Für 33 Prozent wären 49'332 ÷ 0,33 = 149'491 Franken Einkommen nötig, also rund 9'500 Franken mehr als vorhanden.</p>
-  <p>Der Vergleich der beiden Zahlen ist der eigentliche Punkt: Die Rate von 2'427.91 Franken wirkt bei 140'000 Franken Einkommen bequem, die Tragbarkeit sagt trotzdem Nein. Der Unterschied kommt vom kalkulatorischen Zins von 5 statt 1,6 Prozent und von den 13'332 Franken Amortisation, die zusätzlich zum Zins anfallen.</p>
+  <p><strong>Schritt 6, die zweite Hypothek:</strong> Zwei Drittel von 750'000 Franken sind 500'000 Franken. Die Hypothek liegt 100'000 Franken darüber, und dieser Teil wird über 15 Jahre amortisiert, also mit 6'667 Franken pro Jahr.</p>
+  <p><strong>Schritt 7, Summe:</strong> 30'000 + 6'000 + 6'667 = 42'667 Franken pro Jahr. Das sind 3'556 Franken pro Monat.</p>
+  <p><strong>Schritt 8, Anteil am Einkommen:</strong> 42'667 ÷ 140'000 = 30,5 Prozent. Damit liegt die Liegenschaft unter der Drittelgrenze und gilt nach dieser Rechnung als tragbar. Ab einem Einkommen von 42'667 ÷ 0,33 = 129'293 Franken wäre sie es nicht mehr.</p>
+  <p>Der Vergleich der beiden Zahlen ist der eigentliche Punkt: Die Rate von 2'427.91 Franken wirkt bei 140'000 Franken Einkommen bequem, und die Tragbarkeit kommt hier zum selben Urteil, aber aus einem anderen Grund. Sie rechnet mit 5 statt 1,6 Prozent Zins und mit 6'667 Franken Amortisation, also 42'667 statt 29'135 Franken im Jahr. Wer nur die Rate anschaut, überschätzt sein Budget um 13'532 Franken pro Jahr.</p>
 
   <h2>Fünf Fehler, die immer wieder passieren</h2>
   <p><strong>Erstens:</strong> mit dem effektiven Zins statt dem kalkulatorischen rechnen. Wer 1,6 Prozent einsetzt, bekommt eine Tragbarkeit, die keine Bank akzeptiert. Die Sicherheitsmarge ist der ganze Zweck der Rechnung.</p>
