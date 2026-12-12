@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Fail when a page's own language disagrees with English template text.
+
+Run from the repository root:  python3 scripts/check-lang-literals.py
+
+The breadcrumb trail and the onward block are generated from shared templates.
+When a template carries an English literal, it lands on every page regardless of
+the page's language: a Dutch page whose trail ends "... / Countries / Netherlands"
+is the defect this guards against. The check reads the two template regions and
+looks for the English words they must never contain on a page in another
+language. Page prose is not checked, because a page may quote English words.
+"""
+import glob
+import io
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+LANG = re.compile(r'<html[^>]*\blang="([a-zA-Z-]+)"')
+CRUMBS = re.compile(r'<nav class="crumbs".*?</nav>', re.S)
+ONWARD = re.compile(r'<!-- onward:start -->.*?<!-- onward:end -->', re.S)
+
+# Words that exist only in the English template. 'Home' is left out on purpose:
+# it is the correct word in Dutch and Italian, so it cannot be a signal.
+FORBIDDEN = [
+    'Countries', 'Calculators', 'Guides', 'States', 'About', 'Author',
+    'Local tax', 'Related calculators', 'Next:',
+    'Netherlands', 'Germany', 'Austria', 'Switzerland', 'Belgium', 'Spain',
+    'Italy', 'Poland', 'Sweden', 'Denmark', 'Norway', 'Finland', 'Portugal',
+    'Luxembourg', 'France', 'Ireland', 'Canada', 'Australia', 'United States',
+    'United Kingdom',
+]
+
+# A name that is spelled the same in the page's language is not a defect.
+SAME = {'fr': {'France', 'Luxembourg'}, 'pt': {'Portugal'}, 'nl': set(), 'de': set(),
+        'es': set(), 'it': set(), 'pl': set(), 'sv': set(), 'da': set(), 'no': set(),
+        'fi': set()}
+
+MANIFEST = os.path.join(ROOT, 'data/calculators.json')
+
+
+def text_of(html):
+    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', html)).strip()
+
+
+problems = []
+pages = 0
+for path in sorted(glob.glob(os.path.join(ROOT, '**/index.html'), recursive=True)):
+    rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+    if rel.startswith(('assets/', 'search/')):
+        continue
+    html = io.open(path, encoding='utf-8').read()
+    m = LANG.search(html)
+    lang = m.group(1).split('-')[0].lower() if m else 'en'
+    if lang == 'en':
+        continue
+    pages += 1
+    forbidden = [w for w in FORBIDDEN if w not in SAME.get(lang, set())]
+    regions = CRUMBS.findall(html) + ONWARD.findall(html)
+    for region in regions:
+        body = text_of(region)
+        for word in forbidden:
+            if re.search(r'(?<![A-Za-z])%s(?![A-Za-z])' % re.escape(word), body):
+                problems.append('%s [%s]: "%s" in %s' % (rel, lang, word, body[:120]))
+
+# The meta description is the line a reader sees in a search result, so an
+# English one on a French page is the same defect in a different place. The
+# manifest cannot be the reference: build-calc-index.py derives it from the
+# pages, so it agrees with whatever the page says. The test is the words.
+# 'of', 'to', 'for' and 'af' are ordinary words in Dutch, Danish, Norwegian
+# and Swedish, so they cannot be signals.
+ENGLISH_WORDS = re.compile(r'\b(the|and|what|how|your|with|that|from)\b', re.I)
+for path in sorted(glob.glob(os.path.join(ROOT, '**/index.html'), recursive=True)):
+    rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+    if rel.startswith(('assets/', 'search/')):
+        continue
+    html = io.open(path, encoding='utf-8').read()
+    m = LANG.search(html)
+    lang = m.group(1).split('-')[0].lower() if m else 'en'
+    if lang == 'en':
+        continue
+    d = re.search(r'<meta name="description" content="([^"]*)"', html)
+    if not d:
+        problems.append('%s [%s]: no meta description' % (rel, lang))
+        continue
+    hits = len(ENGLISH_WORDS.findall(d.group(1)))
+    if hits >= 2:
+        problems.append('%s [%s]: meta description reads English (%d English words): %s'
+                        % (rel, lang, hits, d.group(1)[:90]))
+
+print('language literals: %d non-English pages checked, %d problems' % (pages, len(problems)))
+for p in problems[:40]:
+    print('  ', p)
+if problems:
+    sys.exit(1)

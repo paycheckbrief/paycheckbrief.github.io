@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 254,
+ "total": 255,
  "groups": [
   {
    "id": "salary",
@@ -628,7 +628,7 @@
    "id": "tax",
    "name": "Taxes",
    "path": "calculators/taxes/",
-   "count": 96,
+   "count": 97,
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/income-tax-calculator/",
@@ -1122,7 +1122,7 @@
     {
      "url": "https://paycheckbrief.github.io/nl/30-procent-regeling/",
      "title": "30%-regeling (Nederland)",
-     "desc": "Bereken wat de 30%-regeling in 2026 oplevert: vrijgestelde vergoeding, belastbaar loon, inkomstenbelasting met en zonder de regeling, en of u aan de salarisnorm voldoet.",
+     "desc": "De 30%-regeling: wie de vrijstelling krijgt, hoe de vaste vergoeding wordt berekend en wat de regeling doet met uw netto loon.",
      "topics": [
       "tax"
      ]
@@ -1256,7 +1256,7 @@
     {
      "url": "https://paycheckbrief.github.io/lu/classes-impot-et-frontaliers/",
      "title": "Classes d'impôt Luxembourg : comparer classe 1 et classe 2",
-     "desc": "The three tax classes that move the Luxembourg net, how withholding works, what a class does not change, and how a cross-border worker is taxed where the salary is earned.",
+     "desc": "Les classes d'impôt au Luxembourg: comment fonctionne la retenue, ce qu'une classe ne change pas, et comment un frontalier est imposé là où le salaire est gagné.",
      "topics": [
       "tax"
      ]
@@ -1444,6 +1444,14 @@
      "topics": [
       "tax",
       "salary"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/australia-stamp-duty/",
+     "title": "Stamp duty, all eight jurisdictions",
+     "desc": "Stamp duty across Australia for 2026-27: what it is charged on, the eight scales compared on an $800,000 property, the foreign purchaser surcharges and the first home thresholds.",
+     "topics": [
+      "tax"
      ]
     }
    ],
