@@ -165,7 +165,7 @@ PERSON = """
   </div>
   </section>
 """
-FRAD = """
+FRAD_ART = """
   <nav class="crumbs" aria-label="Brødkrummer"><a href="{base}/">Hjem</a> <span>/</span> <a href="{base}/countries/">Lande</a> <span>/</span> <a href="{base}/dk/">Danmark</a> <span>/</span> <span aria-current="page">Beskæftigelsesfradrag 2026</span></nav>
   <h1>Beskæftigelsesfradrag og jobfradrag 2026</h1>
   <div class="byline">Af <a href="{base}/author/mohamed-ahmed/">Mohamed Ahmed</a> &middot; Opdateret <time datetime="2026-12-12">12. december 2026</time> &middot; Kontrolleret mod Skattestyrelsens fradragsside og Skatteministeriets satser</div>
@@ -305,7 +305,7 @@ PAGES = [
      PERSON),
     ("dk/beskaeftigelsesfradrag-2026", "Beskæftigelsesfradrag og jobfradrag 2026",
      "Beskæftigelsesfradraget er 12,75 procent og højst 63 300 kroner i 2026. Jobfradraget er 4,5 procent og højst 3 100 kroner. Sådan beregnes de, og hvad de er værd.",
-     FRAD),
+     FRAD_ART),
     ("dk/45000-i-loen-efter-skat", "45 000 kroner i løn: 29 779 kroner efter skat",
      "En løn på 45 000 kroner giver 29 779 kroner efter skat i 2026 med gennemsnitlig kommuneskat. Am-bidrag, fradrag og bundskat trin for trin, plus nettot ved andre lønninger.",
      LON45),
