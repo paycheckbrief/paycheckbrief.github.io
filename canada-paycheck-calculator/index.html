@@ -553,6 +553,18 @@
   function lowestRate(code){
     var b=D[code].bands; return b[0][2];
   }
+  /* Order of operations, per CRA T4127 and each provincial T4032 chapter.
+     Federal and provincial tax are both computed on taxable income, which is
+     gross pay minus the additional pension contributions (the 1% layer and
+     CPP2). Only the base 4.95% CPP layer is credited, capped at 3,519.45, and
+     the credit is at the lowest rate: personal amount, base CPP, EI, and the
+     Canada employment amount of 1,501.
+     Ontario is not just its rate table. In order: basic provincial tax, then
+     the surtax charged on that basic tax (20% over 5,818, plus 36% over 7,446),
+     then the health premium (0 to 900 by income tier), then the tax reduction
+     (twice the personal amounts minus the tax payable, capped at the tax
+     payable). The surtax is on the basic tax BEFORE the premium, and getting
+     that order wrong changes the answer. Source: T4032-ON, January 2026. */
   function calc(income,code){
     var cpp=Math.max(0,Math.min(income,YMPE)-YBE)*CPPR;
     var cpp2=Math.max(0,Math.min(income,YAMPE)-YMPE)*CPP2R;
@@ -564,7 +576,24 @@
     var credit=(bpa+baseCpp+ei+Math.min(CEA,income))*LOWFED;
     var fed=Math.max(0,bracketTax(taxable,D.FED.bands)-credit);
     var bpaP=provBpa(code,income);
-    var prov=Math.max(0,bracketTax(taxable,D[code].bands)-(bpaP+baseCpp+ei)*lowestRate(code));
+    var basic=Math.max(0,bracketTax(taxable,D[code].bands)-(bpaP+baseCpp+ei)*lowestRate(code));
+    var prov=basic;
+    if(code==='ON'){
+      var sur=0;
+      if(basic>5818) sur=0.20*(basic-5818);
+      if(basic>7446) sur=0.20*(basic-5818)+0.36*(basic-7446);
+      var hp=0;
+      if(taxable<=20000) hp=0;
+      else if(taxable<=36000) hp=Math.min(300,0.06*(taxable-20000));
+      else if(taxable<=48000) hp=Math.min(450,300+0.06*(taxable-36000));
+      else if(taxable<=72000) hp=Math.min(600,450+0.25*(taxable-48000));
+      else if(taxable<=200000) hp=600;
+      else if(taxable<=200600) hp=Math.min(900,600+0.25*(taxable-200000));
+      else hp=900;
+      var before=basic+sur+hp;
+      var red=Math.max(0,Math.min(before,600-before));
+      prov=Math.max(0,before-red);
+    }
     return {cpp:cpp,cpp2:cpp2,ei:ei,fed:fed,prov:prov,bpa:bpa,net:income-fed-prov-cpp-cpp2-ei};
   }
   $('calc-go').addEventListener('click',function(){
