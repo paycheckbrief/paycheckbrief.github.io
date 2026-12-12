@@ -107,6 +107,14 @@ def calc(income, code, D, N):
         before = basic + sur + hp
         red = max(0.0, min(before, 600 - before))
         prov = max(0.0, before - red)
+    if code == 'BC':
+        if income <= 25570:
+            bcred = 575.0
+        elif income <= 41722:
+            bcred = max(0.0, 575 - 0.0356 * (income - 25570))
+        else:
+            bcred = 0.0
+        prov = max(0.0, prov - bcred)
     net = income - fed - prov - cpp - cpp2 - ei
     return dict(fed=round(fed), prov=round(prov), net=round(net), month=round(net / 12))
 

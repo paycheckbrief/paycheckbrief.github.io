@@ -594,6 +594,10 @@
       var red=Math.max(0,Math.min(before,600-before));
       prov=Math.max(0,before-red);
     }
+    if(code==='BC'){
+      var bcred = income<=25570 ? 575 : (income<=41722 ? Math.max(0,575-0.0356*(income-25570)) : 0);
+      prov=Math.max(0,prov-bcred);
+    }
     return {cpp:cpp,cpp2:cpp2,ei:ei,fed:fed,prov:prov,bpa:bpa,net:income-fed-prov-cpp-cpp2-ei};
   }
   $('calc-go').addEventListener('click',function(){
