@@ -140,7 +140,7 @@
   if(!fromSel||!toSel||!sal) return;
   var byId={};
   D.places.forEach(function(p){byId[p.id]=p;});
-  function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+  function money(n){return '$'+Math.round(+(n).toFixed(6)).toLocaleString('en-US');}
   function signed(n){return (n<0?'-':'+')+'$'+Math.round(Math.abs(n)).toLocaleString('en-US');}
   function f1(x){return (Math.round(x*10)/10).toFixed(1);}
   function set(id,txt){var e=document.getElementById(id); if(e) e.textContent=txt;}

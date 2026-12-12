@@ -371,7 +371,7 @@ setTimeout(function(){var o=document.getElementById('c-out')||document.getElemen
 (function(){
   function v(id){return document.getElementById(id);}
   function num(id,d){var e=v(id); if(!e) return d; var x=parseFloat(e.value); return isNaN(x)?d:x;}
-  function money(n){return (n<0?'-$':'$')+Math.round(Math.abs(n)).toLocaleString('en-US');}
+  function money(n){return (n<0?'-$':'$')+Math.round(+Math.abs(n).toFixed(6)).toLocaleString('en-US');}
   function money2(n){return (n<0?'-$':'$')+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
   function run(){
     var bal=num('bal',0), cur=num('cur',0), fee=num('fee',0), promo=num('promo',0),
