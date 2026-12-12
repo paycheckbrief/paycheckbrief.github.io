@@ -942,3 +942,20 @@ main p,main li{overflow-wrap:anywhere}
 
 /* A crumb is text: an icon that finds its way in must not change the trail's size. */
 .crumbs svg{width:14px;height:14px;vertical-align:-2px}
+
+/* compare two states on the paycheck pages */
+.cmp{margin:22px 0 0;border-top:2px solid var(--ink);padding-top:14px}
+.cmp-h{font-size:20px;margin:0 0 6px}
+.cmp-sub{margin:0 0 12px;color:var(--ink-2);font-size:15px}
+.cmp-pick{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.cmp-pick label{font-size:14px;color:var(--ink-2)}
+.cmp-pick select{flex:1 1 auto;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cmp-col{border:1px solid var(--line);border-radius:10px;padding:12px}
+.cmp-col h3{margin:0 0 8px;font-size:15px}
+.cmp-col dl{margin:0;display:grid;gap:6px}
+.cmp-col dl div{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.cmp-col dt{color:var(--ink-2)}
+.cmp-col dd{margin:0;font-variant-numeric:tabular-nums}
+.cmp-lead{margin:12px 0 0;font-weight:600}
+@media (max-width:560px){.cmp-grid{grid-template-columns:1fr}.cmp-lead{font-size:15px}}
