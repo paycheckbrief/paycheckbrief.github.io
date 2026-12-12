@@ -1,12 +1,12 @@
 {
  "generated": "2026-12-11",
- "total": 252,
+ "total": 254,
  "groups": [
   {
    "id": "salary",
    "name": "Salary & net pay",
    "path": "calculators/salary/",
-   "count": 70,
+   "count": 72,
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/paycheck-calculator/",
@@ -595,6 +595,22 @@
      "topics": [
       "salary",
       "tax"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/nz/parental-leave/",
+     "title": "Paid parental leave (New Zealand)",
+     "desc": "How paid parental leave works in New Zealand for 2026-27: 26 weeks of primary carer leave, the 10 hour work tests, the $811.05 a week maximum and keeping in touch hours.",
+     "topics": [
+      "salary"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/nz/redundancy/",
+     "title": "Redundancy (New Zealand)",
+     "desc": "How redundancy works in New Zealand: the genuine reason test, the seven step process, notice, why there is no statutory redundancy pay, and what the final pay must include.",
+     "topics": [
+      "salary"
      ]
     },
     {
