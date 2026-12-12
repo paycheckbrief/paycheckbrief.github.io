@@ -27,12 +27,19 @@ CRITICAL_DIRS = ('paycheck', 'us', 'local-tax', 'canada', 'australia-paycheck-ca
                  'at', 'uk', 'ie', 'pl', 'sv', 'dk', 'no', 'fi', 'pt')
 
 
+FIGURE = re.compile(r'(?:[$€£]\s?\d[\d,. ]*|\d+(?:[.,]\d+)?\s?%)')
+
+
 def kind(rel, text):
+    """Critical means the page carries financial figures, not that it mentions
+    them: the about page says the word tax and has no rate on it. Three or more
+    amounts or percentages in the body, in a tax or pay section, is the test."""
+    figures = len(FIGURE.findall(text))
     if rel == 'index.html':
         return 'critical'
-    if rel.split('/')[0] in CRITICAL_DIRS:
+    if rel.split('/')[0] in CRITICAL_DIRS and figures >= 3:
         return 'critical'
-    if CRITICAL_WORDS.search(text[:4000]):
+    if figures >= 5 and CRITICAL_WORDS.search(text[:6000]):
         return 'critical'
     return 'simple'
 
