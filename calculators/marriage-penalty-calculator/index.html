@@ -130,7 +130,7 @@
 <h2>Worked example</h2>
 <p></p>
 <p>$72,000 and $48,000 in Alabama, the state the page opens on: your two single returns pay about $25,300 in federal, Social Security, Medicare and state tax, and one joint return pays about $24,700, a bonus of $550. Two $150,000 salaries give a bonus of about $6,700.</p>
-<p>Two $400,000 salaries come out almost exactly even on federal tax, because the joint brackets are double the single ones, and the whole difference comes from state tax.</p>
+<p>Two $400,000 salaries come out almost exactly even on federal tax, because the joint brackets are double the single ones through the 35% band. What separates the two arrangements at that level is the Additional Medicare Tax: two single filers pay it on $200,000 each, while the joint return pays it on everything above $250,000, so the joint return ends up about $1,350 worse off.</p>
 <p>At $500,000 and $400,000 the joint return pays about $2,000 more of federal tax, because the combined income is past $768,700, where the 37% band stops doubling.</p>
 <h2>What changes the answer</h2>
 <p></p>
@@ -234,7 +234,7 @@
     var d = Y[yr] || Y[2027];
     var ti = Math.max(0, gross - d.std[st]);
     var fed = Math.max(0, tax(ti, d.b[st]) - Math.min(kids * d.ctc, tax(ti, d.b[st])));
-    var ss = Math.min(gross, d.ssb) * SSR;
+    var ss = opt.parts ? opt.parts.reduce(function(a,p){return a+Math.min(p,d.ssb)*SSR;},0) : Math.min(gross, d.ssb) * SSR;
     var med = gross * MR;
     var am = Math.max(0, gross - AM[st]) * AMR;
     var medTotal = med + am;
@@ -307,7 +307,7 @@
     var st=v('i-state').value, kids=parseInt(v('i-kids').value,10)||0;
     var a=PB.netCalc(g1,{state:st,status:'single',year:'2026',kids:kids});
     var b=PB.netCalc(g2,{state:st,status:'single',year:'2026',kids:kids});
-    var j=PB.netCalc(g1+g2,{state:st,status:'mfj',year:'2026',kids:kids});
+    var j=PB.netCalc(g1+g2,{state:st,status:'mfj',year:'2026',kids:kids,parts:[g1,g2]});
     var ts=tax(a)+tax(b), tj=tax(j);
     var diff=tj-ts;
     var w=v('c-note');
