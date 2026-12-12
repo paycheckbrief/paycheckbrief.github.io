@@ -3,6 +3,7 @@
    reads the result the page prints, and puts the two figures side by side. */
 (function () {
   var form = document.getElementById('calc-amount');
+  var freq = document.getElementById('calc-freq');
   var sel = document.getElementById('calc-state');
   var go = document.getElementById('calc-go');
   var host = document.getElementById('calc-out');
@@ -15,6 +16,11 @@
   var own = sel.value;
   var ownName = nameOf(sel.options[sel.selectedIndex]);
 
+  /* With no salary typed above, the block would sit empty and a reader who
+     changed the state would see nothing happen. So it runs both columns on a
+     stated example instead, and says so under them. */
+  var EXAMPLE = { amount: 5000, freq: 'monthly' };
+
   var box = document.createElement('section');
   box.className = 'cmp';
   box.innerHTML =
@@ -26,7 +32,8 @@
     '<div class="cmp-col" id="cmp-a"><h3></h3><dl></dl></div>' +
     '<div class="cmp-col" id="cmp-b"><h3></h3><dl></dl></div>' +
     '</div>' +
-    '<p class="cmp-lead" id="cmp-lead"></p>';
+    '<p class="cmp-lead" id="cmp-lead"></p>' +
+    '<p class="cmp-note" id="cmp-note" hidden></p>';
 
   var pick = box.querySelector('#cmp-state');
   [].slice.call(sel.options).forEach(function (o) {
@@ -48,8 +55,14 @@
     if (hit) pick.value = hit.value;
   }
 
-  function runFor(state) {
+  function runFor(state, example) {
     var prev = sel.value;
+    var prevAmount = form.value;
+    var prevFreq = freq ? freq.value : null;
+    if (example) {
+      form.value = String(example.amount);
+      if (freq) { freq.value = example.freq; freq.dispatchEvent(new Event('change', { bubbles: true })); }
+    }
     sel.value = state;
     sel.dispatchEvent(new Event('change', { bubbles: true }));
     go.click();
@@ -60,6 +73,10 @@
     };
     sel.value = prev;
     sel.dispatchEvent(new Event('change', { bubbles: true }));
+    if (example) {
+      form.value = prevAmount;
+      if (freq && prevFreq !== null) { freq.value = prevFreq; freq.dispatchEvent(new Event('change', { bubbles: true })); }
+    }
     return out;
   }
 
@@ -77,14 +94,17 @@
     var entered = parseFloat(String(form.value).replace(/[^0-9.-]/g, '')) || 0;
     var grid = box.querySelector('.cmp-grid');
     var leadEl = box.querySelector('#cmp-lead');
-    if (!entered) {
-      grid.hidden = true;
-      leadEl.textContent = 'Enter a salary above and both columns fill in.';
-      return;
+    var noteEl = box.querySelector('#cmp-note');
+    var example = entered ? null : EXAMPLE;
+    if (noteEl) {
+      noteEl.hidden = !example;
+      noteEl.textContent = example
+        ? 'No salary entered above, so both columns use $5,000 a month, which is $60,000 a year. Enter a salary and they follow it.'
+        : '';
     }
     grid.hidden = false;
-    var a = runFor(own);
-    var b = runFor(other);
+    var a = runFor(own, example);
+    var b = runFor(other, example);
     go.click();  // leave the page's own result showing again
     var aNet = num(a.net), bNet = num(b.net);
     var otherName = nameOf(pick.options[pick.selectedIndex]);

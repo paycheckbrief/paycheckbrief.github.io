@@ -959,3 +959,4 @@ main p,main li{overflow-wrap:anywhere}
 .cmp-col dd{margin:0;font-variant-numeric:tabular-nums}
 .cmp-lead{margin:12px 0 0;font-weight:600}
 @media (max-width:560px){.cmp-grid{grid-template-columns:1fr}.cmp-lead{font-size:15px}}
+.cmp-note{margin:8px 0 0;font-size:13px;color:var(--ink-2)}
