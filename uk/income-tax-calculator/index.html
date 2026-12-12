@@ -110,8 +110,8 @@
     if(!isFinite(g)||g<=0){showErr();return;}
     var pa=PA; if(g>TAPER){pa=Math.max(0,PA-(g-TAPER)/2);}
     var taxable=Math.max(0,g-pa);
-    var b1=Math.min(taxable,Math.max(0,BT-pa));
-    var b2=Math.min(Math.max(0,taxable-b1),Math.max(0,HT-BT));
+    var b1=Math.min(taxable,37700);
+    var b2=Math.min(Math.max(0,taxable-b1),87440);
     var b3=Math.max(0,taxable-b1-b2);
     var t1=b1*0.2,t2=b2*0.4,t3=b3*0.45,tax=t1+t2+t3;
     var nim=Math.min(Math.max(0,g-PA),Math.max(0,BT-PA))*0.08;
