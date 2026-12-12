@@ -74,7 +74,7 @@
     <p class="lede">Every calculator and every guide, searched together. Type a word, a state, or a phrase like take home.</p>
     <form class="hero-search" action="/search/" method="get" role="search">
       <label class="sr" for="q">Search</label>
-      <input id="q" name="q" type="search" placeholder="Search 777 pages" autocomplete="off" autofocus>
+      <input id="q" name="q" type="search" placeholder="Search 778 pages" autocomplete="off" autofocus>
       <button type="submit">Search</button>
     </form>
     <div class="search-facets" id="facets" role="group" aria-label="Filter by category"></div>
@@ -91,7 +91,7 @@
   function norm(s){ return (s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
   function load(){
     if(data) return Promise.resolve(data);
-    return fetch('/assets/search-index.json?v=d0c852aa').then(function(r){return r.json();}).then(function(j){data=j;return j;});
+    return fetch('/assets/search-index.json?v=7c952b0b').then(function(r){return r.json();}).then(function(j){data=j;return j;});
   }
   function snippet(e,terms){
     var x=(e.x||'');
