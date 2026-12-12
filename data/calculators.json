@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 249,
+ "total": 251,
  "groups": [
   {
    "id": "salary",
@@ -612,7 +612,7 @@
    "id": "tax",
    "name": "Taxes",
    "path": "calculators/taxes/",
-   "count": 94,
+   "count": 96,
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/income-tax-calculator/",
@@ -1389,11 +1389,28 @@
      ]
     },
     {
+     "url": "https://paycheckbrief.github.io/nz/earner-credit/",
+     "title": "Earner credit (New Zealand)",
+     "desc": "The independent earner tax credit for 2026-27: $10 a week between $24,000 and $66,000, abating 13 cents a dollar to $70,000, claimed through tax code ME.",
+     "topics": [
+      "tax"
+     ]
+    },
+    {
      "url": "https://paycheckbrief.github.io/nz/income-tax-rates/",
      "title": "Income tax rates (New Zealand)",
      "desc": "The New Zealand income tax scale for 2026-27: five brackets from 10.5% to 39%, the secondary codes for a second job, and the earner credit.",
      "topics": [
       "tax"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/nz/student-loan/",
+     "title": "Student loan repayments (New Zealand)",
+     "desc": "How the student loan deduction works on a New Zealand salary in 2026-27: 12% of pay above $24,128, the pay-period thresholds, a second job and the SL code.",
+     "topics": [
+      "tax",
+      "loans"
      ]
     },
     {

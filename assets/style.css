@@ -531,9 +531,13 @@ h3.calc-sec{margin:1.9rem 0 .6rem;font-size:1.15rem}
 /* Wide data tables (4+ columns) stack into labelled rows on a phone instead of
    scrolling sideways inside the card. */
 @media (max-width:560px){
-  .tablewrap table[data-stack]{min-width:0;width:100%}
+  .tablewrap table[data-stack]{min-width:0;width:100%;display:flex;flex-direction:column}
   .tablewrap table[data-stack] thead{display:none}
-  .tablewrap table[data-stack],.tablewrap table[data-stack] tbody,.tablewrap table[data-stack] tr,.tablewrap table[data-stack] td{display:block;width:auto}
+  /* A caption inside a table that is no longer a table box gets shrink-wrapped
+     into a narrow anonymous column and breaks mid-word. Keep it a full-width
+     block and keep it under the rows, where caption-side:bottom puts it. */
+  .tablewrap table[data-stack] caption{display:block;order:2;width:auto;max-width:100%;white-space:normal}
+  .tablewrap table[data-stack] tbody,.tablewrap table[data-stack] tr,.tablewrap table[data-stack] td{display:block;width:auto}
   .tablewrap table[data-stack] tr{padding:12px 0;border-bottom:1px solid var(--line)}
   .tablewrap table[data-stack] tr:last-child{border-bottom:0}
   .tablewrap table[data-stack] td{padding:0 12px;border:0;display:flex;justify-content:space-between;gap:14px;font-size:14px;text-align:right}
