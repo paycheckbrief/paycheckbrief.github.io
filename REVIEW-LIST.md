@@ -364,7 +364,6 @@ a contribution, a premium, a pension - and come first.
 | pending | critical | paycheck/south-carolina-paycheck-calculator/index.html |
 | pending | critical | paycheck/south-dakota-paycheck-calculator/index.html |
 | pending | critical | paycheck/tennessee-paycheck-calculator/index.html |
-| pending | critical | paycheck/texas-paycheck-calculator/index.html |
 | pending | critical | paycheck/two-jobs-second-paycheck-tax/index.html |
 | pending | critical | paycheck/utah-paycheck-calculator/index.html |
 | pending | critical | paycheck/vermont-paycheck-calculator/index.html |
@@ -508,5 +507,6 @@ a contribution, a premium, a pension - and come first.
 | verified 11 December 2026 | critical | local-tax/st-louis-earnings-tax-calculator/index.html |
 | verified 11 December 2026 | critical | local-tax/wilmington-wage-tax-calculator/index.html |
 | verified 11 December 2026 | critical | local-tax/yonkers-income-tax-calculator/index.html |
+| verified 12 December 2026 | critical | paycheck/texas-paycheck-calculator/index.html |
 
-Critical pages pending review: **414**. Critical pages verified: **28**. All pages with a figure: **499**.
+Critical pages pending review: **413**. Critical pages verified: **29**. All pages with a figure: **499**.
