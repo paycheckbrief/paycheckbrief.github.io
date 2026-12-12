@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 247,
+ "total": 248,
  "groups": [
   {
    "id": "salary",
@@ -612,7 +612,7 @@
    "id": "tax",
    "name": "Taxes",
    "path": "calculators/taxes/",
-   "count": 92,
+   "count": 93,
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/income-tax-calculator/",
@@ -1376,6 +1376,14 @@
      "title": "Tax rates in Sweden 2026",
      "desc": "Municipal tax at an average of 32.38%, the 20% state tax above 643,000 kronor, the job tax credit and the marginal rate.",
      "native": "Skattesatser i Sverige 2026",
+     "topics": [
+      "tax"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/nz/acc-levy/",
+     "title": "ACC earners levy (New Zealand)",
+     "desc": "The ACC earners levy on a New Zealand salary for 2026-27: 1.75% of earnings up to $156,641, how it is collected through PAYE, and what changes above the cap.",
      "topics": [
       "tax"
      ]
