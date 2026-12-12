@@ -138,10 +138,16 @@
       if (n) {
         status.textContent = n + ' of ' + items.length + ' calculators ' + parts.join(' ');
       } else {
-        var miss = [];
-        if (topic !== 'all') miss.push((TNAME[topic] || topic) + ' calculator');
-        else miss.push('calculator');
-        status.textContent = 'No ' + miss.join(' ') + (country !== 'all' ? ' for ' + country : '') + ' yet. ';
+        if (term) {
+          status.textContent = 'No calculator matches \u201c' + q.value.trim() + '\u201d' +
+            (topic !== 'all' ? ' in ' + (TNAME[topic] || topic) : '') +
+            (country !== 'all' ? ' for ' + country : '') + '. ';
+        } else {
+          var miss = [];
+          if (topic !== 'all') miss.push((TNAME[topic] || topic) + ' calculator');
+          else miss.push('calculator');
+          status.textContent = 'No ' + miss.join(' ') + (country !== 'all' ? ' for ' + country : '') + ' yet. ';
+        }
         var rst = document.createElement('button');
         rst.type = 'button';
         rst.className = 'pf-reset';
