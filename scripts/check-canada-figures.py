@@ -83,6 +83,30 @@ def calc(income, code, D, N):
         bpaP = D[code]['bpa']
     lowest = D[code]['bands'][0][2]
     prov = max(0.0, bracket_tax(taxable, D[code]['bands']) - (bpaP + base + ei) * lowest)
+    if code == 'ON':
+        basic = prov
+        sur = 0.0
+        if basic > 5818:
+            sur = 0.20 * (basic - 5818)
+        if basic > 7446:
+            sur = 0.20 * (basic - 5818) + 0.36 * (basic - 7446)
+        if taxable <= 20000:
+            hp = 0.0
+        elif taxable <= 36000:
+            hp = min(300.0, 0.06 * (taxable - 20000))
+        elif taxable <= 48000:
+            hp = min(450.0, 300 + 0.06 * (taxable - 36000))
+        elif taxable <= 72000:
+            hp = min(600.0, 450 + 0.25 * (taxable - 48000))
+        elif taxable <= 200000:
+            hp = 600.0
+        elif taxable <= 200600:
+            hp = min(900.0, 600 + 0.25 * (taxable - 200000))
+        else:
+            hp = 900.0
+        before = basic + sur + hp
+        red = max(0.0, min(before, 600 - before))
+        prov = max(0.0, before - red)
     net = income - fed - prov - cpp - cpp2 - ei
     return dict(fed=round(fed), prov=round(prov), net=round(net), month=round(net / 12))
 
