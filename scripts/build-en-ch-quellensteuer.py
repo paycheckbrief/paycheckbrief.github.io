@@ -57,6 +57,51 @@ BODY = """
     </div>
   <p class="lede">There is no single Swiss net salary, because income tax is levied three times: by the confederation, by the canton and by the commune. Here is how the three fit together, and what withholding tax does differently if you are not a Swiss citizen with a settlement permit.</p>
 
+<form class="calcform" id="qstform">
+  <label for="zve">Taxable income (CHF)</label>
+  <input id="zve" type="number" inputmode="decimal" min="0" step="1000" value="80000">
+  <label for="kanton">Canton</label>
+  <select id="kanton" data-preset="Zürich"><option value="Zürich">Zürich</option><option value="Bern">Bern</option><option value="Luzern">Luzern</option><option value="Uri">Uri</option><option value="Schwyz">Schwyz</option><option value="Obwalden">Obwalden</option><option value="Nidwalden">Nidwalden</option><option value="Glarus">Glarus</option><option value="Zug">Zug</option><option value="Freiburg">Freiburg</option><option value="Solothurn">Solothurn</option><option value="Basel-Stadt">Basel-Stadt</option><option value="Basel-Landschaft">Basel-Landschaft</option><option value="Schaffhausen">Schaffhausen</option><option value="Appenzell Ausserrhoden">Appenzell Ausserrhoden</option><option value="Appenzell Innerrhoden">Appenzell Innerrhoden</option><option value="St. Gallen">St. Gallen</option><option value="Graubünden">Graubünden</option><option value="Aargau">Aargau</option><option value="Thurgau">Thurgau</option><option value="Tessin">Tessin</option><option value="Waadt">Waadt</option><option value="Wallis">Wallis</option><option value="Neuenburg">Neuenburg</option><option value="Genf">Genf</option><option value="Jura">Jura</option></select>
+  <button type="submit" id="qst-go">Show the tax</button>
+  <p class="calc-hint">The direct federal tax on the 2026 tariff, and the two multipliers that the canton and its capital apply to the canton's own simple tax. It opens on Zürich; pick your canton.</p>
+</form>
+<div id="qstout" class="calc-out"></div>
+<script>
+(function(){
+  var C=[["Zürich","Zürich",95,119],["Bern","Bern",297.5,154],["Luzern","Luzern",145,145],["Uri","Altdorf",100,95],["Schwyz","Schwyz",110,175],["Obwalden","Sarnen",325,386],["Nidwalden","Stans",266,235],["Glarus","Glarus",58,61],["Zug","Zug",78,52.1],["Freiburg","Freiburg",96,80],["Solothurn","Solothurn",104,107],["Basel-Stadt","Basel",100,null],["Basel-Landschaft","Liestal",100,65],["Schaffhausen","Schaffhausen",76,83],["Appenzell Ausserrhoden","Herisau",330,410],["Appenzell Innerrhoden","Appenzell",96,56],["St. Gallen","St. Gallen",105,138],["Graubünden","Chur",92,88],["Aargau","Aarau",103,96],["Thurgau","Frauenfeld",109,142],["Tessin","Bellinzona",100,93],["Waadt","Lausanne",155,78.5],["Wallis","Sitten",900,110],["Neuenburg","Neuenburg",124,65],["Genf","Genf",48.5,45.49],["Jura","Delsberg",285,190]];
+  var BR=[[0,0,0],[15200,0,0.77],[33200,138.60,0.88],[43500,229.20,2.64],[58000,612.00,2.97],[76200,1152.50,5.94],[82100,1502.95,6.60],[108900,3271.75,8.80],[141500,6140.55,11.00],[185100,10936.55,13.20],[793900,91298.15,11.50]];
+  function bst(x){x=Math.max(0,x);var b=BR[0];for(var i=0;i<BR.length;i++){if(x>=BR[i][0])b=BR[i];else break;}return b[1]+(x-b[0])*b[2]/100;}
+  function chf(n){return n.toLocaleString("de-CH",{maximumFractionDigits:0})+" CHF";}
+  var f=document.getElementById("qstform"),out=document.getElementById("qstout");
+  function run(e){
+    if(e) e.preventDefault();
+    var z=parseFloat(String(document.getElementById("zve").value).replace(/[\s\u00a0\u2019']/g,"").replace(",","."));
+    var name=document.getElementById("kanton").value;
+    var row=null; for(var i=0;i<C.length;i++){ if(C[i][0]===name){ row=C[i]; break; } }
+    if(!isFinite(z)||z<=0||!row){ out.innerHTML='<p class="calc-error" role="alert">Enter an income above zero.</p>'; return; }
+    var bund=bst(z);
+    var h='<h2>Result</h2><div class="tablewrap"><table><tbody>';
+    h+='<tr><th>Taxable income</th><td>'+chf(z)+'</td></tr>';
+    h+='<tr class="total"><th>Direct federal tax</th><td>'+chf(bund)+'</td></tr>';
+    h+='<tr><th>Average federal rate on the income</th><td>'+(bund/z*100).toFixed(2)+' %</td></tr>';
+    h+='<tr><th>Cantonal multiplier, '+name+'</th><td>'+row[2]+' % of the cantonal simple tax</td></tr>';
+    if(row[3]===null){
+      h+='<tr><th>Communal multiplier</th><td>none: the communal tax is included in the cantonal tax</td></tr>';
+    } else {
+      h+='<tr><th>Communal multiplier, '+row[1]+'</th><td>'+row[3]+' % of the same simple tax</td></tr>';
+    }
+    h+='</tbody></table></div>';
+    if(bund===0){
+      h+='<p class="calc-hint"><strong>No direct federal tax.</strong> The 2026 tariff starts above 15,200 CHF of taxable income, so the federal charge here is zero. The multipliers above still apply, but to the canton\u2019s own simple tax, not to this figure.</p>';
+    }
+    h+='<p class="calc-note">The two multipliers are percentages of the canton\u2019s simple tax, which comes from the canton\u2019s own tariff on this income and is not the federal amount above. Turning them into francs needs that tariff, so this page does not print a cantonal total; the official ESTV Swiss Tax Calculator adds confederation, canton and commune together: <a href="https://swisstaxcalculator.estv.admin.ch" rel="nofollow noopener" target="_blank">swisstaxcalculator.estv.admin.ch</a>.</p>';
+    out.innerHTML=h;
+  }
+  f.addEventListener("submit",run);
+  f.addEventListener("input",function(){ if(out.innerHTML) run(); });
+})();
+</script>
+
   <h2>Three taxes, three masters</h2>
   <p>Income tax in Switzerland is collected three times over. The confederation has one tariff for the whole country. Each canton has its own tariff. Each commune then adds a percentage on top of the cantonal tax, and that percentage is the <em>Steuerfuss</em>.</p>
   <p>The consequence: two people on the same salary in the same situation pay different amounts, purely because they live in different communes. The gap can run to several thousand francs a year. The direct federal tax is usually the smallest of the three.</p>

@@ -18,7 +18,7 @@ TITLES = {
     "ch/nettolohn-rechner/": ("Net pay calculator (Switzerland)", "AHV/IV/EO, the pension fund and withholding, from gross to net."),
     "ch/70000-franken-brutto-netto/": ("70,000 francs gross to net", "What 70,000 francs a year leaves after contributions and tax."),
     "ch/bundessteuer-rechner/": ("Federal income tax calculator", "The 2026 federal tariff on a taxable income, with the average and marginal rate."),
-    "ch/quellensteuer-und-kantonale-steuern/": ("Cantonal, communal and withholding tax", "Federal, cantonal and communal tax for a taxable income and a canton."),
+    "ch/quellensteuer-und-kantonale-steuern/": ("Cantonal, communal and withholding tax", "The federal tax on a taxable income, with the canton's and the capital's multipliers."),
     "ch/kantone/": ("The 26 cantons", "Every canton with its cantonal and communal multiplier."),
     "ch/grenzgaenger-besteuerung/": ("Cross-border workers", "The 4.5% source tax on Swiss pay for a cross-border commuter."),
     "ch/mehrwertsteuer-rechner/": ("VAT calculator", "Swiss VAT at 8.1%, 2.6% and 3.8%."),

@@ -78,16 +78,16 @@
 
   <form class="calcform" id="qstform">
   <label for="zve">Taxable income (CHF)</label>
-  <input id="zve" type="text" inputmode="decimal" autocomplete="off" value="80000">
+  <input id="zve" type="number" inputmode="decimal" min="0" step="any" value="80000">
   <label for="kanton">Canton</label>
-  <select id="kanton"><option value="Zürich">Zürich</option><option value="Bern">Bern</option><option value="Luzern">Luzern</option><option value="Altdorf">Altdorf</option><option value="Schwyz">Schwyz</option><option value="Sarnen">Sarnen</option><option value="Stans">Stans</option><option value="Glarus">Glarus</option><option value="Zug">Zug</option><option value="Freiburg">Freiburg</option><option value="Solothurn">Solothurn</option><option value="Liestal">Liestal</option><option value="Schaffhausen">Schaffhausen</option><option value="Herisau">Herisau</option><option value="Appenzell">Appenzell</option><option value="St. Gallen">St. Gallen</option><option value="Chur">Chur</option><option value="Aarau">Aarau</option><option value="Frauenfeld">Frauenfeld</option><option value="Sitten">Sitten</option><option value="Delsberg">Delsberg</option></select>
+  <select id="kanton" data-preset="Zürich"><option value="Zürich">Zürich</option><option value="Bern">Bern</option><option value="Luzern">Luzern</option><option value="Uri">Uri</option><option value="Schwyz">Schwyz</option><option value="Obwalden">Obwalden</option><option value="Nidwalden">Nidwalden</option><option value="Glarus">Glarus</option><option value="Zug">Zug</option><option value="Freiburg">Freiburg</option><option value="Solothurn">Solothurn</option><option value="Basel-Stadt">Basel-Stadt</option><option value="Basel-Landschaft">Basel-Landschaft</option><option value="Schaffhausen">Schaffhausen</option><option value="Appenzell Ausserrhoden">Appenzell Ausserrhoden</option><option value="Appenzell Innerrhoden">Appenzell Innerrhoden</option><option value="St. Gallen">St. Gallen</option><option value="Graubünden">Graubünden</option><option value="Aargau">Aargau</option><option value="Thurgau">Thurgau</option><option value="Tessin">Tessin</option><option value="Waadt">Waadt</option><option value="Wallis">Wallis</option><option value="Neuenburg">Neuenburg</option><option value="Genf">Genf</option><option value="Jura">Jura</option></select>
   <button type="submit" id="qst-go">Show the tax</button>
-  <p class="calc-hint">Federal tax on the 2026 tariff, then cantonal and communal tax at the capital’s multiplier.</p>
+  <p class="calc-hint">The direct federal tax on the 2026 tariff, and the two multipliers that the canton and its capital apply to the canton's own simple tax. It opens on Zürich; pick your canton.</p>
 </form>
 <div id="qstout" class="calc-out"></div>
 <script>
 (function(){
-  var C=[["Zürich",119.0,10.0],["Bern",154.0,18.4],["Luzern",145.0,25.0],["Altdorf",95.0,115.0],["Schwyz",175.0,25.0],["Sarnen",386.0,54.0],["Stans",235.0,26.0],["Glarus",61.0,7.5],["Zug",52.1,7.5],["Freiburg",80.0,9.0],["Solothurn",107.0,16.0],["Liestal",65.0,0.6],["Schaffhausen",83.0,13.0],["Herisau",410.0,60.0],["Appenzell",56.0,10.0],["St. Gallen",138.0,25.0],["Chur",88.0,14.5],["Aarau",96.0,15.0],["Frauenfeld",142.0,16.0],["Sitten",110.0,3.0],["Delsberg",190.0,8.1]];
+  var C=[["Zürich","Zürich",95,119],["Bern","Bern",297.5,154],["Luzern","Luzern",145,145],["Uri","Altdorf",100,95],["Schwyz","Schwyz",110,175],["Obwalden","Sarnen",325,386],["Nidwalden","Stans",266,235],["Glarus","Glarus",58,61],["Zug","Zug",78,52.1],["Freiburg","Freiburg",96,80],["Solothurn","Solothurn",104,107],["Basel-Stadt","Basel",100,null],["Basel-Landschaft","Liestal",100,65],["Schaffhausen","Schaffhausen",76,83],["Appenzell Ausserrhoden","Herisau",330,410],["Appenzell Innerrhoden","Appenzell",96,56],["St. Gallen","St. Gallen",105,138],["Graubünden","Chur",92,88],["Aargau","Aarau",103,96],["Thurgau","Frauenfeld",109,142],["Tessin","Bellinzona",100,93],["Waadt","Lausanne",155,78.5],["Wallis","Sitten",900,110],["Neuenburg","Neuenburg",124,65],["Genf","Genf",48.5,45.49],["Jura","Delsberg",285,190]];
   var BR=[[0,0,0],[15200,0,0.77],[33200,138.60,0.88],[43500,229.20,2.64],[58000,612.00,2.97],[76200,1152.50,5.94],[82100,1502.95,6.60],[108900,3271.75,8.80],[141500,6140.55,11.00],[185100,10936.55,13.20],[793900,91298.15,11.50]];
   function bst(x){x=Math.max(0,x);var b=BR[0];for(var i=0;i<BR.length;i++){if(x>=BR[i][0])b=BR[i];else break;}return b[1]+(x-b[0])*b[2]/100;}
   function chf(n){return n.toLocaleString("de-CH",{maximumFractionDigits:0})+" CHF";}
@@ -98,17 +98,23 @@
     var name=document.getElementById("kanton").value;
     var row=null; for(var i=0;i<C.length;i++){ if(C[i][0]===name){ row=C[i]; break; } }
     if(!isFinite(z)||z<=0||!row){ out.innerHTML='<p class="calc-error" role="alert">Enter an income above zero.</p>'; return; }
-    var bund=bst(z), kant=bund*row[1]/100, gem=bund*row[2]/100, tot=bund+kant+gem;
-    var zeroNote = (bund===0) ? '<p class="calc-hint"><strong>No direct federal tax.</strong> The federal tariff starts only at 15\u2019200 CHF of taxable income; below that no federal tax is due, so the cantonal and communal tax in this calculation stay at zero as well. They rise with income above that threshold.</p>' : '';
-    out.innerHTML='<h2>Result</h2><div class="tablewrap"><table><tbody>'+
-      '<tr><th>Taxable income</th><td>'+chf(z)+'</td></tr>'+
-      '<tr><th>Direct federal tax</th><td>'+chf(bund)+'</td></tr>'+
-      '<tr><th>Cantonal tax ('+row[1]+' % multiplier)</th><td>'+chf(kant)+'</td></tr>'+
-      '<tr><th>Communal tax ('+row[2]+' % multiplier)</th><td>'+chf(gem)+'</td></tr>'+
-      '<tr class="total"><th>Total, '+name+'</th><td>'+chf(tot)+'</td></tr>'+
-      '<tr><th>Average rate on the income</th><td>'+(tot/z*100).toFixed(2)+' %</td></tr>'+
-      '</tbody></table></div>'+
-      zeroNote+'<p class="calc-note">This is the ordinary tax on taxable income, not the withholding tariff. Someone subject to withholding tax is taxed under their own canton’s withholding table, which is a different one; the figures here show what the canton and the commune add on top of the federal amount, not the deduction on a payslip.</p>';
+    var bund=bst(z);
+    var h='<h2>Result</h2><div class="tablewrap"><table><tbody>';
+    h+='<tr><th>Taxable income</th><td>'+chf(z)+'</td></tr>';
+    h+='<tr class="total"><th>Direct federal tax</th><td>'+chf(bund)+'</td></tr>';
+    h+='<tr><th>Average federal rate on the income</th><td>'+(bund/z*100).toFixed(2)+' %</td></tr>';
+    h+='<tr><th>Cantonal multiplier, '+name+'</th><td>'+row[2]+' % of the cantonal simple tax</td></tr>';
+    if(row[3]===null){
+      h+='<tr><th>Communal multiplier</th><td>none: the communal tax is included in the cantonal tax</td></tr>';
+    } else {
+      h+='<tr><th>Communal multiplier, '+row[1]+'</th><td>'+row[3]+' % of the same simple tax</td></tr>';
+    }
+    h+='</tbody></table></div>';
+    if(bund===0){
+      h+='<p class="calc-hint"><strong>No direct federal tax.</strong> The 2026 tariff starts above 15,200 CHF of taxable income, so the federal charge here is zero. The multipliers above still apply, but to the canton\u2019s own simple tax, not to this figure.</p>';
+    }
+    h+='<p class="calc-note">The two multipliers are percentages of the canton\u2019s simple tax, which comes from the canton\u2019s own tariff on this income and is not the federal amount above. Turning them into francs needs that tariff, so this page does not print a cantonal total; the official ESTV Swiss Tax Calculator adds confederation, canton and commune together: <a href="https://swisstaxcalculator.estv.admin.ch" rel="nofollow noopener" target="_blank">swisstaxcalculator.estv.admin.ch</a>.</p>';
+    out.innerHTML=h;
   }
   f.addEventListener("submit",run);
   f.addEventListener("input",function(){ if(out.innerHTML) run(); });
@@ -382,5 +388,6 @@
 })();</script>
   <script src="/assets/header-search.js?v=080c933f" defer></script>
   <script src="/assets/nav-toggle.js?v=9b8edc2b" defer></script>
+  <script src="/assets/num-input.js?v=3e2e240e" defer></script>
 </body>
 </html>
