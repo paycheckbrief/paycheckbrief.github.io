@@ -105,6 +105,7 @@ DOS_MITADES = """
     <ul>
       <li>Escala estatal: art&iacute;culo 63.1 de la <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764" rel="nofollow noopener" target="_blank">Ley 35/2006, del IRPF</a>, en la versi&oacute;n que publica la Agencia Tributaria en el manual de Renta.</li>
       <li>Escalas y m&iacute;nimos auton&oacute;micos de 2026: <a href="{hacienda}" rel="nofollow noopener" target="_blank">cap&iacute;tulo IV de &laquo;Tributaci&oacute;n Auton&oacute;mica. Medidas 2026&raquo;</a>, Secretar&iacute;a General de Financiaci&oacute;n Auton&oacute;mica y Local.</li>
+<li>Escala de la Comunitat Valenciana de 2026 (29,35 % en el tramo alto): art&iacute;culo 18 de la <a href="https://www.boe.es/ccaa/dogv/2026/10425/r00001-00125.pdf" rel="nofollow noopener" target="_blank">Ley 5/2026, de 31 de julio (DOGV n&uacute;m. 10425, de 10 de agosto)</a>, que da nueva redacci&oacute;n al art&iacute;culo 2 de la Ley 13/1997.</li>
       <li>Escala de retenci&oacute;n de la n&oacute;mina: art&iacute;culo 101 de la Ley del IRPF y <a href="{aeat}" rel="nofollow noopener" target="_blank">algoritmo de c&aacute;lculo del tipo de retenci&oacute;n de 2026</a> de la Agencia Tributaria.</li>
       <li>M&iacute;nimo personal estatal: art&iacute;culo 57 de la Ley del IRPF, 5.550 euros.</li>
     </ul>
