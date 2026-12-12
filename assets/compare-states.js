@@ -129,12 +129,12 @@
     var diff = aNet - bNet;
     var lead = box.querySelector('#cmp-lead');
     if (Math.abs(diff) < 1) {
-      lead.textContent = ownName + ' and ' + otherName + ' leave the same take-home on this salary.';
+      lead.textContent = ownName + ' and ' + otherName + ' leave the same take-home ' + (example ? 'on $60,000 a year.' : 'on this salary.');
     } else {
       var ahead = diff > 0 ? ownName : otherName;
       var behind = diff > 0 ? otherName : ownName;
       lead.textContent = ahead + ' is ahead by ' + money(Math.abs(diff)) + ' a year, or ' +
-        money(Math.abs(diff) / 26) + ' every two weeks, on the salary entered above.';
+        money(Math.abs(diff) / 26) + ' every two weeks, ' + (example ? 'on $60,000 a year.' : 'on the salary entered above.');
     }
   }
 
