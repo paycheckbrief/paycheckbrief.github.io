@@ -72,9 +72,9 @@
 <section class="page">
   <div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Accueil</a> <span>/</span> <a href="https://paycheckbrief.github.io/countries/">Pays</a> <span>/</span> <a href="https://paycheckbrief.github.io/fr/">France</a> <span>/</span> <span aria-current="page">Calculateur d'imp&ocirc;t sur le revenu 2026</span></nav>
-  <h1>Calculateur d'imp&ocirc;t sur le revenu 2026</h1>
-    <div class="byline">Par <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a> &middot; Mis &agrave; jour le <time datetime="2026-12-10">10 December 2026</time></div>
-  <p class="lede">Entrez votre revenu net imposable et vos parts: bar&egrave;me 2026, quotient familial, d&eacute;cote et taux moyen, tranche par tranche.</p>
+  <h1>Calculateur d'impôt sur le revenu 2026</h1>
+  <div class="byline">Par <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a> &middot; Mis &agrave; jour le <time datetime="2026-12-12">12 décembre 2026</time> &middot; 8 min de lecture</div>
+  <p class="lede">Entrez votre revenu net imposable et vos parts: vous voyez le barème 2026 tranche par tranche, la décote et le taux moyen.</p>
 <div class="calc" id="calc">
   <form id="calcform" autocomplete="off">
     <div class="calc-grid">
@@ -146,45 +146,52 @@ var RES='Votre imp&ocirc;t';
   f.addEventListener('submit',run); run();
 })();
 </script>
-  <h2>Ce que calcule ce calculateur</h2>
-  <p>Il applique le bar&egrave;me fran&ccedil;ais de 2026 &agrave; un revenu net imposable, avec le quotient familial et la d&eacute;cote. Vous voyez chaque tranche, le taux marginal, le taux moyen et l'imp&ocirc;t net &agrave; payer, par an et par mois.</p>
-  <p>Le revenu &agrave; entrer est le revenu net imposable, c'est-&agrave;-dire celui qui figure sur votre d&eacute;claration apr&egrave;s d&eacute;duction des frais professionnels, pas votre salaire brut ni votre net avant imp&ocirc;t.</p>
-  <h2>Ce que ce calculateur ne fait pas</h2>
-  <p></p>
-<p>Il n'applique ni le plafonnement du quotient familial, ni les r&eacute;ductions et cr&eacute;dits d'imp&ocirc;t (dons, emploi &agrave; domicile, garde d'enfants, investissements locatifs), ni les revenus exceptionnels tax&eacute;s s&eacute;par&eacute;ment, ni le pr&eacute;l&egrave;vement forfaitaire unique sur les revenus du capital.</p>
-<p>Il ne calcule pas non plus l'imp&ocirc;t d'un couple mari&eacute; dont les revenus doivent &ecirc;tre agr&eacute;g&eacute;s puis divis&eacute;s par le nombre de parts, ce qui correspond au m&ecirc;me calcul mais avec un quotient plus bas.</p>
-  <h2>Les sources officielles et la date</h2>
-  <p></p>
-<p>Le bar&egrave;me vient de la fiche Service-Public F1419, v&eacute;rifi&eacute;e le 12 novembre 2026, et du BOFiP BOI-IR-LIQ-20-10, mis &agrave; jour le 7 avril 2026: 0 % jusqu'&agrave; 11 600 &euro;, 11 % jusqu'&agrave; 29 579 &euro;, 30 % jusqu'&agrave; 84 577 &euro;, 41 % jusqu'&agrave; 181 917 &euro;, 45 % au-del&agrave;.</p>
-<p>La d&eacute;cote vient du BOFiP BOI-IR-LIQ-20-20-30: seuil de 897 &euro; pour une part, 1 483 &euro; pour deux parts, coefficient 0,4525. V&eacute;rification faite le 10 d&eacute;cembre 2026.</p>
-  <h2>Un exemple chiffr&eacute;, &eacute;tape par &eacute;tape</h2>
-  <p>Prenons 30 000 &euro; de revenu net imposable et une part. C'est l'exemple officiel de Service-Public.</p>
-  <p><strong>Tranche 1.</strong> Les premiers 11 600 &euro; sont tax&eacute;s &agrave; 0 %, soit 0,00 &euro;.</p>
-  <p><strong>Tranche 2.</strong> De 11 600 &euro; &agrave; 29 579 &euro;, il y a 17 979 &euro; &agrave; 11 %, soit 1 977,69 &euro;.</p>
-  <p><strong>Tranche 3.</strong> De 29 579 &euro; &agrave; 30 000 &euro;, il y a 421 &euro; &agrave; 30 %, soit 126,30 &euro;.</p>
-  <p><strong>Imp&ocirc;t brut.</strong> 2 103,99. C'est exactement le chiffre de l'exemple officiel.</p>
-  <p><strong>D&eacute;cote.</strong> L'imp&ocirc;t brut est inf&eacute;rieur au seuil de d&eacute;cote: 897 &euro; moins 0,4525 fois 2 103,99 donne 0,00. L'imp&ocirc;t net est donc 2 103,99.</p>
-  <p><strong>Taux.</strong> L'imp&ocirc;t net repr&eacute;sente 7,01 % du revenu, alors que le taux marginal est de 30 %. C'est la diff&eacute;rence entre le taux de la derni&egrave;re tranche et le taux moyen r&eacute;el.</p>
+  <h2>Ce que calcule le calculateur</h2>
+  <p>Il applique le barème de 2026 à un revenu net imposable, avec le quotient familial et la décote. Vous voyez chaque tranche, le taux marginal, le taux moyen et l'impôt net à payer, par an et par mois.</p>
+  <p>Le revenu à entrer est celui qui figure sur votre déclaration, après déduction des frais professionnels: ce n'est ni votre salaire brut, ni votre net avant impôt.</p>
+  <p>Si vous ne connaissez que votre brut, passez d'abord par le <a href="https://paycheckbrief.github.io/fr/salaire-brut-net/">calculateur brut en net</a>, qui fait la conversion.</p>
+
+  <h2>Ce que le calculateur ne fait pas</h2>
+  <p>Il n'applique ni le plafonnement du quotient familial, ni les réductions et crédits d'impôt, ni les revenus exceptionnels taxés séparément, et le prélèvement forfaitaire unique n'est pas traité non plus.</p>
+  <p>Les dons, l'emploi à domicile et la garde d'enfants se déduisent après le barème, et peuvent annuler une partie de l'impôt.</p>
+
+  <h2>Les sources et la date</h2>
+  <p>Le barème vient de la fiche Service-Public F1419, vérifiée le 12 novembre 2026, et du BOFiP BOI-IR-LIQ-20-10, mis à jour le 7 avril 2026: 0 % jusqu'à 11 600 €, 11 % jusqu'à 29 579 €, 30 % jusqu'à 84 577 €, 41 % jusqu'à 181 917 €, 45 % au-delà.</p>
+  <p>La décote vient du BOFiP BOI-IR-LIQ-20-20-30: 897 € pour une part, 1 483 € pour deux parts, avec un coefficient de 0,4525. Elle s'applique quand l'impôt brut reste sous 1 982 € pour une part, ou 3 277 € pour un couple.</p>
+  <p>Le plafond de 1 807 € par demi-part vient de la même fiche F1419, et tous les chiffres de cette page ont été vérifiés le 12 décembre 2026.</p>
+
+  <h2>Un exemple chiffré</h2>
+  <p>Prenez 30 000 € de revenu net imposable et une part, l'exemple officiel de Service-Public.</p>
+  <p><strong>Tranche 1.</strong> Les premiers 11 600 € sont taxés à 0 %, soit 0 €.</p>
+  <p><strong>Tranche 2.</strong> De 11 600 € à 29 579 €, il y a 17 979 € à 11 %, soit 1 977,69 €.</p>
+  <p><strong>Tranche 3.</strong> De 29 579 € à 30 000 €, il y a 421 € à 30 %, soit 126,30 €.</p>
+  <p><strong>Impôt brut.</strong> 2 103,99 €, exactement le chiffre de l'exemple officiel.</p>
+  <p><strong>Décote.</strong> L'impôt brut dépasse le seuil de 1 982 €, donc la décote ne s'applique pas et l'impôt net reste à 2 103,99 €.</p>
+  <p><strong>Taux.</strong> Votre taux moyen est de 7,01 %, alors que le taux marginal est de 30 %. C'est la différence entre la dernière tranche et ce que vous payez réellement.</p>
+
   <h2>Le quotient familial en pratique</h2>
-  <p></p>
-<p>Avec deux parts et 60 000 &euro; de revenu, le quotient est de 30 000 &euro;, l'imp&ocirc;t par part est de 2 103,99, et l'imp&ocirc;t du couple est de 4 207,98 avant d&eacute;cote.</p>
-<p>Le m&ecirc;me revenu avec une seule part donnerait un imp&ocirc;t tr&egrave;s sup&eacute;rieur, parce que le quotient serait de 60 000 &euro; et une partie tomberait dans la tranche &agrave; 30 %.</p>
-  <p>Attention: l'avantage du quotient familial est plafonn&eacute; pour les hauts revenus. Ce plafonnement n'est pas appliqu&eacute; ici.</p>
-  <h2>Cinq erreurs fr&eacute;quentes</h2>
-  <p><strong>Entrer son salaire brut.</strong> Le calculateur attend le revenu net imposable, d&eacute;j&agrave; net de cotisations d&eacute;ductibles et d'abattement.</p>
-  <p><strong>Croire que la tranche &agrave; 30 % taxe tout.</strong> Seule la part au-dessus de 29 579 &euro; est tax&eacute;e &agrave; 30 %.</p>
-  <p><strong>Oublier la d&eacute;cote.</strong> Pour les petits imp&ocirc;ts, elle r&eacute;duit la facture de plusieurs dizaines &agrave; plusieurs centaines d'euros.</p>
-  <p><strong>Confondre taux moyen et taux marginal.</strong> Le taux moyen est toujours inf&eacute;rieur au taux marginal.</p>
-  <p><strong>Oublier les cr&eacute;dits d'imp&ocirc;t.</strong> Ils se d&eacute;duisent apr&egrave;s le calcul du bar&egrave;me, et peuvent annuler l'imp&ocirc;t.</p>
-  <h2>Cinq questions fr&eacute;quentes</h2>
-  <p><strong>&Agrave; quoi correspond une part?</strong> Une personne seule a une part, un couple mari&eacute; ou pacs&eacute; deux, et chaque enfant ajoute une demi-part, et une part entière à partir du troisième.</p>
-  <p><strong>Le bar&egrave;me change-t-il chaque ann&eacute;e?</strong> Oui, il est revaloris&eacute; par la loi de finances, de 0,9 % pour 2026.</p>
-  <p><strong>Pourquoi mon imp&ocirc;t r&eacute;el diff&egrave;re-t-il?</strong> Parce que la d&eacute;claration tient compte de vos r&eacute;ductions, cr&eacute;dits et de votre situation de famille compl&egrave;te.</p>
-  <p><strong>Le pr&eacute;l&egrave;vement &agrave; la source correspond-il &agrave; ce montant?</strong> Il en est une approximation mensuelle, r&eacute;gularis&eacute;e apr&egrave;s la d&eacute;claration.</p>
-  <p><strong>Et les revenus du capital?</strong> Ils rel&egrave;vent du pr&eacute;l&egrave;vement forfaitaire unique de 30 %, pas de ce bar&egrave;me.</p>
+  <p>Avec deux parts et 60 000 € de revenu, votre quotient est de 30 000 €, l'impôt par part est de 2 103,99 €, et celui du couple de 4 207,98 € avant décote.</p>
+  <p>Le même revenu avec une seule part donnerait un impôt très supérieur, parce que le quotient serait de 60 000 € et qu'une partie tomberait dans la tranche à 30 %.</p>
+  <p>L'avantage est plafonné pour les hauts revenus, à 1 807 € par demi-part. Ce plafonnement n'est pas appliqué ici, et votre impôt réel peut donc être plus élevé que celui affiché.</p>
+
+  <h2>Cinq erreurs fréquentes</h2>
+  <ul>
+    <li>Entrer votre salaire brut: le calculateur attend le revenu net imposable, déjà net de cotisations déductibles et d'abattement.</li>
+    <li>Croire que la tranche à 30 % taxe tout: seule la part au-dessus de 29 579 € est taxée à 30 %.</li>
+    <li>Oublier la décote: pour les petits impôts, elle réduit la facture de plusieurs dizaines à plusieurs centaines d'euros.</li>
+    <li>Confondre taux moyen et taux marginal: le taux moyen est toujours inférieur au taux marginal.</li>
+    <li>Oublier les crédits d'impôt: ils se déduisent après le barème, et peuvent annuler l'impôt.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <p><strong>À quoi correspond une part ?</strong> Une personne seule compte une part, un couple marié ou pacsé deux, et chaque enfant ajoute une demi-part, puis une part entière à partir du troisième.</p>
+  <p><strong>Le barème change-t-il chaque année ?</strong> Oui, il est revalorisé par la loi de finances, de 0,9 % pour 2026.</p>
+  <p><strong>Pourquoi mon impôt réel diffère-t-il ?</strong> Parce que votre déclaration tient compte de vos réductions, de vos crédits et de votre situation de famille complète.</p>
+  <p><strong>Le prélèvement à la source correspond-il à ce montant ?</strong> Il en est une approximation mensuelle, régularisée après votre déclaration.</p>
+  <p><strong>Et les revenus du capital ?</strong> Ils relèvent du prélèvement forfaitaire unique de 30 %, pas de ce barème.</p>
+
   <h2>Continuer</h2>
-  <p>Pour le parcours complet du brut au net, voir le <a href="https://paycheckbrief.github.io/fr/salaire-brut-net/">calculateur brut en net</a>. Pour les taux d&eacute;taill&eacute;s, la page des <a href="https://paycheckbrief.github.io/fr/cotisations-salariales/">cotisations salariales</a>. Toute la section sur la <a href="https://paycheckbrief.github.io/fr/">page France</a>.</p>
-  </div>
+  <p>Pour le parcours complet du brut au net, voir le <a href="https://paycheckbrief.github.io/fr/salaire-brut-net/">calculateur brut en net</a>. Pour les taux détaillés, la page des <a href="https://paycheckbrief.github.io/fr/cotisations-salariales/">cotisations salariales</a>. Toute la section sur la <a href="https://paycheckbrief.github.io/fr/">page France</a>.</p>
 </section>
 <section id="sources" class="page">
   <div class="wrap">
