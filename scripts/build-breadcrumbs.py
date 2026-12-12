@@ -42,6 +42,46 @@ GUIDE_SECTIONS = {
 }
 
 
+# The trail is read by the reader of that page, so its labels are in the page's
+# own language. English is the fallback; a label missing here stays English
+# rather than turning into a half-translated trail.
+L10N = {
+    'de': {'Home': 'Startseite', 'Countries': 'L\u00e4nder', 'Calculators': 'Rechner',
+           'Guides': 'Ratgeber', 'States': 'Bundesstaaten', 'About': '\u00dcber uns',
+           'Author': 'Autor', 'Local tax': 'Kommunalsteuer'},
+    'fr': {'Home': 'Accueil', 'Countries': 'Pays', 'Calculators': 'Calculateurs',
+           'Guides': 'Guides', 'States': '\u00c9tats', 'About': '\u00c0 propos',
+           'Author': 'Auteur', 'Local tax': 'Imp\u00f4ts locaux', 'Expats': 'Expatri\u00e9s'},
+    'nl': {'Home': 'Home', 'Countries': 'Landen', 'Calculators': 'Rekenmachines',
+           'Guides': 'Gidsen', 'States': 'Staten', 'About': 'Over ons',
+           'Author': 'Auteur', 'Local tax': 'Lokale belastingen'},
+    'es': {'Home': 'Inicio', 'Countries': 'Pa\u00edses', 'Calculators': 'Calculadoras',
+           'Guides': 'Gu\u00edas', 'States': 'Estados', 'About': 'Acerca de',
+           'Author': 'Autor', 'Local tax': 'Impuestos locales', 'Expats': 'Expatriados'},
+    'it': {'Home': 'Home', 'Countries': 'Paesi', 'Calculators': 'Calcolatrici',
+           'Guides': 'Guide', 'States': 'Stati', 'About': 'Chi siamo',
+           'Author': 'Autore', 'Local tax': 'Tributi locali'},
+    'pt': {'Home': 'In\u00edcio', 'Countries': 'Pa\u00edses', 'Calculators': 'Calculadoras',
+           'Guides': 'Guias', 'States': 'Estados', 'About': 'Sobre',
+           'Author': 'Autor', 'Local tax': 'Impostos locais'},
+    'pl': {'Home': 'Strona g\u0142\u00f3wna', 'Countries': 'Kraje', 'Calculators': 'Kalkulatory',
+           'Guides': 'Poradniki', 'States': 'Stany', 'About': 'O nas',
+           'Author': 'Autor', 'Local tax': 'Podatki lokalne'},
+    'sv': {'Home': 'Hem', 'Countries': 'L\u00e4nder', 'Calculators': 'Kalkylatorer',
+           'Guides': 'Guider', 'States': 'Delstater', 'About': 'Om oss',
+           'Author': 'F\u00f6rfattare', 'Local tax': 'Lokala skatter'},
+    'da': {'Home': 'Forside', 'Countries': 'Lande', 'Calculators': 'Beregnere',
+           'Guides': 'Guider', 'States': 'Stater', 'About': 'Om',
+           'Author': 'Forfatter', 'Local tax': 'Lokale skatter'},
+    'no': {'Home': 'Hjem', 'Countries': 'Land', 'Calculators': 'Kalkulatorer',
+           'Guides': 'Guider', 'States': 'Stater', 'About': 'Om',
+           'Author': 'Forfatter', 'Local tax': 'Lokale skatter'},
+    'fi': {'Home': 'Etusivu', 'Countries': 'Maat', 'Calculators': 'Laskurit',
+           'Guides': 'Oppaat', 'States': 'Osavaltiot', 'About': 'Tietoja',
+           'Author': 'Tekij\u00e4', 'Local tax': 'Paikalliset verot'},
+}
+
+
 def clean(text):
     text = re.sub(r'<[^>]+>', '', text)
     return re.sub(r'\s+', ' ', text).strip()
@@ -128,9 +168,11 @@ def page_exists(url):
     return os.path.isfile(target)
 
 
-def render(crumbs):
+def render(crumbs, lang='en'):
+    words = L10N.get(lang, {})
     bits = []
     for i, (name, url) in enumerate(crumbs):
+        name = words.get(name, name)
         last = (i == len(crumbs) - 1)
         if last or not page_exists(url):
             bits.append('<span aria-current="page">%s</span>' % name)
@@ -157,7 +199,8 @@ def main():
         if want is None:
             skipped.append(rel)
             continue
-        new = render(want)
+        lang = re.search(r'<html[^>]*lang="([a-z]{2})', html)
+        new = render(want, lang.group(1) if lang else 'en')
         m = CRUMBS.search(html)
         if m:
             have += 1
