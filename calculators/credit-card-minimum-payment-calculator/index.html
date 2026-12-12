@@ -139,7 +139,7 @@
     rows.push(['Monthly payment that does it', money(in36)]);
     rows.push(['Interest you would pay', money(in36*36-v.bal)]);
     var note=[];
-    note.push('The minimum payment is a formula, not a fixed amount: usually a percentage of the balance with a floor, so it falls as the balance falls. That is why a minimum-payment balance can take decades and cost more in interest than the original spending.');
+    note.push('The minimum payment is a formula, not a fixed amount: usually a percentage of the balance with a floor, so it falls as the balance falls. A minimum-payment balance can therefore take decades and cost more in interest than the original spending.');
     note.push('Your statement has to tell you this. Regulation Z, 12 CFR 1026.7, requires the issuer to show a minimum payment repayment estimate and a total cost estimate for paying only the minimum, and to say when a balance will not amortise in a fixed period at all.');
     note.push('This assumes no new spending, a fixed APR, and interest charged on the balance at the monthly rate. A real statement uses an average daily balance and your APR can change.');
     return {hero:hero,rows:rows,note:note};
