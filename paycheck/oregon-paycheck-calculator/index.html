@@ -160,7 +160,7 @@
 <h2 id="work-out-your-own-take-home-in-oregon">Work out your take-home</h2>
 <p>The calculator below has Oregon selected and the 2026 Oregon figures loaded. It follows the state formula: federal income tax withheld is subtracted from annualised wages, then the $2,910 standard deduction, then the 4.75% to 9.9% brackets, then the $263 personal exemption credit. It does not include the transit tax or Paid Leave Oregon.</p>
 
-<script src="/assets/states.js?v=52d0d3d5"></script>
+<script src="/assets/states.js?v=92eb7070"></script>
 <script>
 (function(){
   
@@ -337,10 +337,10 @@
 <div class="tablewrap"><table data-stack class="statetable">
 <thead><tr><th>Salary</th><th>Federal income tax</th><th>Social Security + Medicare</th><th>Oregon tax</th><th>Take-home</th><th>Share taken</th></tr></thead>
 <tbody>
-<tr><td data-label="Salary">$40,000</td><td data-label="Federal income tax">$2,620</td><td data-label="Social Security + Medicare">$3,060</td><td data-label="Oregon tax">$2,434</td><td data-label="Take-home"><strong>$31,886</strong></td><td data-label="Share taken">20.3%</td></tr>
+<tr><td data-label="Salary">$40,000</td><td data-label="Federal income tax">$2,620</td><td data-label="Social Security + Medicare">$3,060</td><td data-label="Oregon tax">$2,697</td><td data-label="Take-home"><strong>$31,623</strong></td><td data-label="Share taken">20.9%</td></tr>
 <tr><td data-label="Salary">$60,000</td><td data-label="Federal income tax">$5,020</td><td data-label="Social Security + Medicare">$4,590</td><td data-label="Oregon tax">$3,974</td><td data-label="Take-home"><strong>$46,416</strong></td><td data-label="Share taken">22.6%</td></tr>
-<tr><td data-label="Salary">$90,000</td><td data-label="Federal income tax">$10,970</td><td data-label="Social Security + Medicare">$6,885</td><td data-label="Oregon tax">$6,273</td><td data-label="Take-home"><strong>$65,872</strong></td><td data-label="Share taken">26.8%</td></tr>
-<tr><td data-label="Salary">$120,000</td><td data-label="Federal income tax">$17,570</td><td data-label="Social Security + Medicare">$9,180</td><td data-label="Oregon tax">$8,898</td><td data-label="Take-home"><strong>$84,352</strong></td><td data-label="Share taken">29.7%</td></tr>
+<tr><td data-label="Salary">$90,000</td><td data-label="Federal income tax">$10,970</td><td data-label="Social Security + Medicare">$6,885</td><td data-label="Oregon tax">$6,272</td><td data-label="Take-home"><strong>$65,873</strong></td><td data-label="Share taken">26.8%</td></tr>
+<tr><td data-label="Salary">$120,000</td><td data-label="Federal income tax">$17,570</td><td data-label="Social Security + Medicare">$9,180</td><td data-label="Oregon tax">$8,897</td><td data-label="Take-home"><strong>$84,353</strong></td><td data-label="Share taken">29.7%</td></tr>
 </tbody></table></div>
 
 <p>Single filer, no dependants, no pre-tax deductions, 26 checks, one Oregon allowance. State figures are the output of the same engine as the <a href="/paycheck-calculator/">paycheck calculator</a> and follow the Oregon withholding formula. Table amounts are rounded to the nearest dollar. The arithmetic in the text is exact.</p>
@@ -354,7 +354,7 @@
 <p></p>
 <p>Oregon publishes two formula tables rather than a wage-bracket table: one for annual wages up to $50,000 and one for wages of $50,000 or more. Both start the same way.</p>
 <p>Take your wages, subtract the federal income tax withheld (capped), subtract the standard deduction, and you have BASE. Then apply the bracket that BASE falls into, and subtract $263 for each allowance claimed on the Oregon W-4.</p>
-<div class="tablewrap"><table data-stack class="statetable"><thead><tr><th>BASE, single filer</th><th>Rate</th><th>Withholding formula, wages of $50,000 or more</th></tr></thead><tbody><tr><td data-label="BASE">$0 to $4,550</td><td data-label="Rate">4.75%</td><td data-label="Formula">not reached at this wage level</td></tr><tr><td data-label="BASE">$4,550 to $11,400</td><td data-label="Rate">6.75%</td><td data-label="Formula">not reached at this wage level</td></tr><tr><td data-label="BASE">$11,400 to $125,000</td><td data-label="Rate">8.75%</td><td data-label="Formula">$678 + 8.75% of the excess over $11,400 &minus; $263 per allowance</td></tr><tr><td data-label="BASE">Over $125,000</td><td data-label="Rate">9.9%</td><td data-label="Formula">$10,618 + 9.9% of the excess over $125,000 &minus; $263 per allowance</td></tr></tbody></table></div>
+<div class="tablewrap"><table data-stack class="statetable"><thead><tr><th>BASE, single filer</th><th>Rate</th><th>Withholding formula, wages of $50,000 or more</th></tr></thead><tbody><tr><td data-label="BASE">$0 to $4,550</td><td data-label="Rate">4.75%</td><td data-label="Formula">not reached at this wage level</td></tr><tr><td data-label="BASE">$4,550 to $11,400</td><td data-label="Rate">6.75%</td><td data-label="Formula">not reached at this wage level</td></tr><tr><td data-label="BASE">$11,400 to $38,340, wages under $50,000</td><td data-label="Rate">8.75%</td><td data-label="Formula">$941 + 8.75% of the excess over $11,400 &minus; $263 per allowance</td></tr><tr><td data-label="BASE">$38,340 to $125,000, wages of $50,000 or more</td><td data-label="Rate">8.75%</td><td data-label="Formula">$678 + 8.75% of the excess over $11,400 &minus; $263 per allowance</td></tr><tr><td data-label="BASE">Over $125,000</td><td data-label="Rate">9.9%</td><td data-label="Formula">$10,618 + 9.9% of the excess over $125,000 &minus; $263 per allowance</td></tr></tbody></table></div>
 <p>The standard deduction is $2,910 for a single filer, a head of household, or a married person filing separately, and $5,820 for a married couple. The federal subtraction is capped at $8,750 a year, and Oregon phases that cap down above $125,000 of wages, in steps of $1,750 for every $5,000 of wages, until it reaches zero at $145,000.</p>
 <p></p>
 <p>Two smaller rules are worth knowing. Oregon rounds nothing inside the formula, so the annual figure carries cents until the employer divides it by the number of pay periods.</p>
@@ -368,9 +368,9 @@
 <p></p>
 <p>That is the annual figure the state formula produces for a filer claiming one allowance, and it is what the calculator on this page shows: the brackets, the $263 credit and the federal subtraction are all in the same engine.</p>
 <p>If you claim no Oregon allowances, your employer withholds $4,237 instead, and each allowance you add takes another $263 off your year.</p>
-<p>On $40,000 BASE is $40,000 &minus; $2,620 minus $2,910 leaves $34,470, which is $678 plus 8.75% of $23,070: $2,697 before the credit, so $2,434 after it. Take-home is $31,886 a year, or $1,226 every two weeks.</p>
-<p>On $90,000 BASE is $90,000 &minus; $10,970 minus $2,910 leaves $76,120, giving $6,536 before the credit and $6,273 after it. Take-home is $65,872 a year, or $2,534 every two weeks.</p>
-<p>On $120,000 BASE is $120,000 &minus; $17,570 minus $2,910 leaves $99,440, giving $9,161 before the credit and $8,898 after it. Take-home is $84,352 a year, or $3,244 every two weeks. The 9.9% top rate is not reached until BASE passes $125,000, which for a single filer is a salary of about $146,000 once the federal subtraction has phased out.</p>
+<p>On $40,000 BASE is $40,000 &minus; $2,620 minus $2,910 leaves $34,470, which is $941 plus 8.75% of $23,070: $2,959.63 before the credit, so $2,696.63 after it. Take-home is $31,623 a year, or $1,216 every two weeks.</p>
+<p>On $90,000 the federal subtraction is capped at $8,750, so BASE is $90,000 &minus; $8,750 minus $2,910 leaves $78,340, giving $6,535.25 before the credit and $6,272.25 after it. Take-home is $65,872 a year, or $2,534 every two weeks.</p>
+<p>On $120,000 BASE is $120,000 &minus; $17,570 minus $2,910 leaves $99,440, giving $9,161 before the credit and $8,897 after it. Take-home is $84,353 a year, or $3,244 every two weeks. The 9.9% top rate is not reached until BASE passes $125,000, which for a single filer is a salary of about $146,000 once the federal subtraction has phased out.</p>
 
 <h2 id="the-same-salary-in-five-states">The same salary in five states</h2>
 <p>The table below runs the same $60,000 through Oregon and four neighbouring states. Federal income tax and FICA are identical in every row, so the whole difference is your state line.</p>
@@ -385,7 +385,7 @@
 <p>Your Oregon line is the highest on this site at $60,000, and you pay it in a state with no sales tax, which is the trade Oregonians make knowingly.</p>
 <p>Washington, next door, charges nothing on wages and makes up for it with a sales tax. California charges $1,573 on the same salary because its standard deduction and its exemption credits are larger and its 9.3% rate only starts at $75,197 of taxable income.</p>
 <p>Idaho charges $2,090 at a flat 5.3% on income above its $15,750 deduction.</p>
-<p>Your Oregon line is $2,434 higher than California’s at this salary, which is the opposite of what most people expect from a state with a reputation for low taxes on modest incomes. The federal subtraction is worth about $439 here. Without it, Oregon would charge $4,412 and the gap to California would be wider still.</p>
+<p>Your Oregon line is $2,697 higher than California’s at this salary, which is the opposite of what most people expect from a state with a reputation for low taxes on modest incomes. The federal subtraction is worth about $439 here. Without it, Oregon would charge $4,412 and the gap to California would be wider still.</p>
 
 <h2 id="two-more-oregon-deductions">Two deductions the calculator leaves out</h2>
 <p>Oregon income tax is not the only Oregon deduction on a paycheck, and the other two are small enough to miss and large enough to notice.</p>
