@@ -90,6 +90,66 @@ for path in sorted(glob.glob(os.path.join(ROOT, '**/index.html'), recursive=True
         problems.append('%s [%s]: meta description reads English (%d English words): %s'
                         % (rel, lang, hits, d.group(1)[:90]))
 
+# The onward block may only offer calculators of the page's own country: a
+# Belgian payroll calculator on a Dutch page is the same defect as an English
+# card on a French one. Two cards minimum, or no block at all.
+COUNTRY_CODES = ('us', 'uk', 'de', 'lu', 'ch', 'ie', 'nl', 'be', 'fr', 'es', 'it',
+                 'pl', 'sv', 'dk', 'no', 'fi', 'pt', 'at')
+
+
+COUNTRY_PREFIX = {'canada': 'ca', 'canada-paycheck-calculator': 'ca',
+                  'australia-paycheck-calculator': 'au', 'australia-stamp-duty': 'au',
+                  'australia-payroll-tax': 'au', 'new-zealand': 'nz'}
+
+
+def country_of(rel):
+    first = rel.split('/')[0]
+    if first in COUNTRY_PREFIX:
+        return COUNTRY_PREFIX[first]
+    return first if first in COUNTRY_CODES else ''
+
+
+CARD = re.compile(r'<a href="https://paycheckbrief\.github\.io/([^"]*)"')
+for path in sorted(glob.glob(os.path.join(ROOT, '**/index.html'), recursive=True)):
+    rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+    if rel.startswith(('assets/', 'search/')):
+        continue
+    html = io.open(path, encoding='utf-8').read()
+    m = ONWARD.search(html)
+    if not m:
+        continue
+    listed = re.search(r'<div class="onward-list">(.*?)</div>', m.group(0), re.S)
+    cards = CARD.findall(listed.group(1)) if listed else []
+    if len(cards) < 2:
+        problems.append('%s: onward block carries %d cards' % (rel, len(cards)))
+    here = country_of(rel)
+    for href in cards:
+        there = country_of(href)
+        if there != here:
+            problems.append('%s [%s]: onward card points at %s (%s)'
+                            % (rel, here or 'root', href, there or 'root'))
+
+# Two strings printed one after the other with no separator: "... salary
+# (Austria)Sonderzahlungen-Rechner". Two tests, both binary: a closing bracket
+# followed straight away by a capital, and a card-native span that does not sit
+# behind a space. Lower-case followed by a capital is not a signal on its own,
+# because EveryDollar and iPhone are real titles.
+GLUE = re.compile(r'\)(?=[A-Z\u00c0-\u00de])')
+NATIVE = '<span class="card-native">'
+for path in sorted(glob.glob(os.path.join(ROOT, '**/index.html'), recursive=True)):
+    rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+    if rel.startswith(('assets/', 'search/')):
+        continue
+    html = io.open(path, encoding='utf-8').read()
+    for raw in re.findall(r'<h3[^>]*>(.*?)</h3>', html, re.S):
+        title = re.sub(r'<[^>]+>', '', raw).strip()
+        if GLUE.search(title):
+            problems.append('%s: card title runs two strings together: %s' % (rel, title[:100]))
+        elif NATIVE in raw:
+            before = raw.split(NATIVE)[0]
+            if before and not before[-1].isspace():
+                problems.append('%s: card title runs into its native title: %s' % (rel, title[:100]))
+
 print('language literals: %d non-English pages checked, %d problems' % (pages, len(problems)))
 for p in problems[:40]:
     print('  ', p)

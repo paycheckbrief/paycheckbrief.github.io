@@ -16,7 +16,7 @@ import io
 import json
 import os
 import re
-from textutil import shorten
+from textutil import shorten, clause
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://paycheckbrief.github.io"
@@ -56,16 +56,16 @@ def card_text(x, lang):
     English even for the French and German pages, so a page in another language
     is described from its own heading and its own meta description."""
     if lang == 'en':
-        return x["title"], shorten(x["desc"], 110)
+        return x["title"], clause(x["desc"], 150)
     try:
         html = io.open(os.path.join(ROOT, path_of(x["url"])), encoding="utf-8").read()
     except (IOError, OSError):
-        return x["title"], shorten(x["desc"], 110)
+        return x["title"], clause(x["desc"], 150)
     h1 = _h1_re.search(html)
     d = _desc_re.search(html)
     title = re.sub(r"<[^>]+>", "", h1.group(1)).strip() if h1 else x["title"]
     desc = d.group(1).strip() if d else x["desc"]
-    return title, shorten(desc, 110)
+    return title, clause(desc, 150)
 
 
 _lang_cache = {}
@@ -97,6 +97,24 @@ CALC_WORD = {
     'it': 'Calcolatrici', 'pt': 'Calculadoras', 'pl': 'Kalkulatory', 'sv': 'Kalkylatorer',
     'da': 'Beregnere', 'no': 'Kalkulatorer', 'fi': 'Laskurit',
 }
+
+
+COUNTRY_CODES = ('us', 'uk', 'de', 'lu', 'ch', 'ie', 'nl', 'be', 'fr', 'es', 'it',
+                 'pl', 'sv', 'dk', 'no', 'fi', 'pt', 'at')
+
+
+COUNTRY_PREFIX = {'canada': 'ca', 'canada-paycheck-calculator': 'ca',
+                  'australia-paycheck-calculator': 'au', 'australia-stamp-duty': 'au',
+                  'australia-payroll-tax': 'au', 'new-zealand': 'nz'}
+
+
+def country_of(rel):
+    """The country a page belongs to, from its path. A page at the root belongs
+    to no country, and the root pages are the ones written for the US reader."""
+    first = rel.split('/')[0]
+    if first in COUNTRY_PREFIX:
+        return COUNTRY_PREFIX[first]
+    return first if first in COUNTRY_CODES else ''
 
 
 def path_of(url):
@@ -139,8 +157,18 @@ for g in manifest["groups"]:
             continue
         lang = page_lang(html)
         linked = set(re.findall(r'href="(%s/[^"]*)"' % re.escape(BASE), main.group(0)))
+        country = country_of(rel)
         others = [x for x in g["calculators"]
-                  if x["url"] != c["url"] and lang_of(path_of(x["url"])) == lang]
+                  if x["url"] != c["url"] and lang_of(path_of(x["url"])) == lang
+                  and country_of(path_of(x["url"])) == country]
+        if len(others) < 2:
+            # A country with fewer than two calculators of its own gets no block:
+            # a Belgian payroll calculator on a Dutch page costs more trust than
+            # an empty space does.
+            dropped.append(rel)
+            if had_block:
+                io.open(full, "w", encoding="utf-8").write(html)
+            continue
         already = len([u for u in linked if u in order])
         if already >= MIN_LINKS:
             skipped += 1
@@ -200,7 +228,11 @@ for full in sorted(glob.glob(os.path.join(ROOT, "**/index.html"), recursive=True
     picks = []
     if main:
         linked = set(re.findall(r'href="(%s/[^"]*)"' % re.escape(BASE), main.group(0)))
-        cand = [x for x in ALL if lang_of(path_of(x["url"])) == lang]
+        country = country_of(rel)
+        cand = [x for x in ALL if lang_of(path_of(x["url"])) == lang
+                and country_of(path_of(x["url"])) == country]
+        if len(cand) < 2:
+            cand = []
         picks = [x for x in cand if x["url"] not in linked][:BLOCK] or cand[:BLOCK]
     if picks and main:
         rows = "".join(
@@ -216,6 +248,30 @@ for full in sorted(glob.glob(os.path.join(ROOT, "**/index.html"), recursive=True
         removed.append(rel)
     io.open(full, "w", encoding="utf-8").write(stripped)
 
+# Last pass: a block left by an older run can break today's rule - one card, or a
+# card from another country. Take it off rather than leave it.
+CARD = re.compile(r'<a href="https://paycheckbrief\.github\.io/([^"]*)"')
+cleaned = 0
+for full in sorted(glob.glob(os.path.join(ROOT, "**/index.html"), recursive=True)):
+    rel = os.path.relpath(full, ROOT).replace(os.sep, "/")
+    if rel.startswith(("assets/", "search/")):
+        continue
+    html = io.open(full, encoding="utf-8").read()
+    m = re.search(re.escape(START) + r".*?" + re.escape(END), html, re.S)
+    if not m:
+        continue
+    listed = re.search(r'<div class="onward-list">(.*?)</div>', m.group(0), re.S)
+    cards = CARD.findall(listed.group(1)) if listed else []
+    here = country_of(rel)
+    bad = len(cards) < 2 or any(country_of(h) != here for h in cards)
+    if not bad:
+        continue
+    html = html[:m.start()] + html[m.end():]
+    html = re.sub(r"[ \t]*\n(?:[ \t]*\n)*[ \t]*(</main>)", r"\n\1", html)
+    io.open(full, "w", encoding="utf-8").write(html)
+    cleaned += 1
+
+print("onward blocks taken off by the country rule: %d" % cleaned)
 print("onward blocks added: %d, pages already linked enough: %d" % (added, skipped))
 print("outside the manifest: rebuilt in the page's language %d, taken off %d" % (rebuilt, len(removed)))
 for rel in removed:

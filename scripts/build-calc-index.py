@@ -172,7 +172,7 @@ def render_group(gid, items):
     other.sort(key=lambda t: (COUNTRY_ORDER.index(t[0]) if t[0] in COUNTRY_ORDER else 99,
                               t[2]["title"].lower()))
     def card(c, native=None):
-        h3 = c["title"] + ('<span class="card-native">%s</span>' % native if native else "")
+        h3 = c["title"] + (' <span class="card-native">%s</span>' % native if native else "")
         return '  <a class="card" href="%s"><h3>%s</h3><p>%s</p></a>\n' % (c["url"], h3, c["desc"])
     out = ['<h2 id="united-states">United States <span class="card-count">%d calculators</span></h2>\n' % len(us),
            '<div class="cards">\n', "".join(card(c) for c in us), '</div>\n']

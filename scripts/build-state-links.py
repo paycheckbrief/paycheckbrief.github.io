@@ -54,9 +54,13 @@ def main():
         if START in h and END in h:
             h = re.sub(re.escape(START) + r".*?" + re.escape(END), text, h, flags=re.S)
         else:
+            # A page can legitimately have no onward block now: the block only
+            # renders where the page's own country has two calculators to offer.
             anchor = '<section class="related-onward">'
             if anchor not in h:
-                sys.exit("build-state-links: no onward section in %s" % rel)
+                anchor = '</main>'
+            if anchor not in h:
+                sys.exit("build-state-links: nowhere to put the state links in %s" % rel)
             h = h.replace(anchor, text + "\n" + anchor, 1)
         io.open(path, "w", encoding="utf-8").write(h)
     print("state links: %d states on %d pages" % (len(rows), len(PAGES)))

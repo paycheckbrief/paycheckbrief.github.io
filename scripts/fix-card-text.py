@@ -14,17 +14,23 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARD = re.compile(r'(<a class="card"[^>]*>.*?<p[^>]*>)(.*?)(</p>)', re.S)
-TERMINAL = ('.', '!', '?', '…', ':', ')')
+TERMINAL = ('.', '!', '?', ':', ')')
 
 
 def repair(text):
     text = text.strip()
-    if not text or text.endswith(TERMINAL):
+    if not text:
+        return text, False
+    # An ellipsis in the middle of a phrase reads as broken text. Take it off
+    # and close the sentence, so the card ends where a reader expects.
+    if text.endswith('…'):
+        text = text[:-1].rstrip(' ,;:-')
+    if text.endswith(TERMINAL):
         return text, False
     cut = text.rstrip(' ,;:-')
     if ' ' in cut:
         cut = cut[:cut.rfind(' ')].rstrip(' ,;:-')
-    return cut + '…', True
+    return cut + '.', True
 
 
 def main(fix):
