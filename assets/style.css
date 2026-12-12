@@ -960,3 +960,8 @@ main p,main li{overflow-wrap:anywhere}
 .cmp-lead{margin:12px 0 0;font-weight:600}
 @media (max-width:560px){.cmp-grid{grid-template-columns:1fr}.cmp-lead{font-size:15px}}
 .cmp-note{margin:8px 0 0;font-size:13px;color:var(--ink-2)}
+.state-links{margin:28px 0 8px}
+.state-list{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 14px}
+.state-list a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);display:inline-block;padding:2px 0}
+.state-list a:hover{border-bottom-color:var(--ink)}
+@media (max-width:560px){.state-list{grid-template-columns:1fr 1fr;font-size:14px}}
