@@ -90,7 +90,7 @@
   function norm(s){ return (s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
   function load(){
     if(data) return Promise.resolve(data);
-    return fetch('/assets/search-index.json?v=726b285b').then(function(r){return r.json();}).then(function(j){data=j;return j;});
+    return fetch('/assets/search-index.json?v=52146d6f').then(function(r){return r.json();}).then(function(j){data=j;return j;});
   }
   function snippet(e,terms){
     var x=(e.x||'');
