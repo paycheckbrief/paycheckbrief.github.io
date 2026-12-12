@@ -73,6 +73,71 @@
   <h1><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" style="height:.62em;width:auto;vertical-align:-.04em;margin-right:.35em;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.08)"><rect width="32" height="32" fill="#d52b1e"/><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#fff"/></svg>Sozialversicherungen 2026</h1>
     <div class="byline">Von <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a> &middot; Aktualisiert <time datetime="2026-12-10">10 December 2026</time></div>
   <p class="lede">AHV, IV, EO, ALV und Pensionskasse: Die Ans&auml;tze sind schweizweit gleich, die Grenzbetr&auml;ge auch. Das ist der Teil des Schweizer Lohnabzugs, der sich wirklich berechnen l&auml;sst.</p>
+  <form id="calcform" autocomplete="off">
+    <div class="calc-grid">
+      <label>Bruttolohn pro Jahr (CHF)
+        <input type="number" id="brutto" inputmode="decimal" min="0" step="any" placeholder="70000" required>
+      </label>
+      <label>Altersjahr (f&uuml;r die Pensionskasse)
+        <select id="alter" required>
+          <option value="">Altersgruppe w&auml;hlen</option>
+          <option value="30">25&ndash;34 (7 %)</option>
+          <option value="35">35&ndash;44 (10 %)</option>
+          <option value="45">45&ndash;54 (15 %)</option>
+          <option value="55">55&ndash;65 (18 %)</option>
+        </select>
+      </label>
+    </div>
+    <button type="submit" class="calc-go">Sozialabz&uuml;ge berechnen</button>
+  </form>
+  <div id="out" class="calc-out single-col" hidden></div>
+  <p class="calc-hint">AHV, IV und EO mit 5,3 Prozent auf dem ganzen Lohn, die Arbeitslosenversicherung mit 1,1 Prozent bis CHF 148.200, die Pensionskasse mit der halbierten gesetzlichen Altersgutschrift (BVG Art. 16) auf dem koordinierten Lohn. <strong>Nicht enthalten:</strong> Nichtberufsunfall, Krankentagegeld und jeder Beitrag, den Ihre Kasse &uuml;ber das gesetzliche Minimum hinaus verlangt.</p>
+<script>
+(function(){
+  var BVG_ALTER={30:7,35:10,45:15,55:18};
+  var ALTER_LABEL={30:'25\u201334',35:'35\u201344',45:'45\u201354',55:'55\u201365'};
+  function eur(x){var neg=x<0;var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,"'");return 'CHF '+(neg?'-':'')+p[0]+'.'+p[1];}
+  function showErr(msg){
+    var inp=document.querySelector('#calcform input[type=number]');
+    if(inp){inp.classList.add('pb-invalid');inp.setAttribute('aria-invalid','true');}
+    out.innerHTML='<p class="calc-error" role="alert">'+msg+'</p>';
+    out.hidden=false;
+  }
+  function clearErr(){
+    var inps=document.querySelectorAll('#calcform input, #calcform select');
+    for(var i=0;i<inps.length;i++){inps[i].classList.remove('pb-invalid');inps[i].removeAttribute('aria-invalid');}
+  }
+  var f=document.getElementById('calcform'), out=document.getElementById('out');
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
+  function run(ev){
+    if(ev) ev.preventDefault();
+    clearErr();
+    var b=parseFloat(document.getElementById('brutto').value);
+    var age=document.getElementById('alter').value;
+    if(!isFinite(b)||b<=0){showErr('Geben Sie einen Bruttolohn größer als null ein.');return;}
+    if(!age){showErr('Wählen Sie die Altersgruppe, weil die Pensionskasse davon abhängt.');return;}
+    var ahv=b*5.3/100;
+    var alvBase=Math.min(b,148200);
+    var alv=alvBase*1.1/100;
+    var koord=b<22680?0:Math.min(Math.max(Math.min(b,90720)-26460,0),64260);
+    var bvg=koord*(BVG_ALTER[age]||0)/2/100;
+    var svs=ahv+alv+bvg;
+    var h='<h2>Ergebnis</h2><div class="tablewrap"><table><tbody>';
+    h+=row('AHV/IV/EO (5,3 %)',eur(ahv));
+    h+=row('Arbeitslosenversicherung (1,1 % auf '+eur(alvBase)+')',eur(alv));
+    h+=row('Pensionskasse, Arbeitnehmeranteil (Alter '+ALTER_LABEL[age]+', halbierte Altersgutschrift auf '+eur(koord)+')',eur(bvg));
+    h+='<tr class="total"><th>Sozialabz&uuml;ge zusammen</th><td class="amt">'+eur(svs)+'</td></tr>';
+    h+=row('Anteil am Bruttolohn',(b>0?(svs/b*100).toFixed(2):'0.00')+' %');
+    h+='</tbody></table></div>';
+    h+='<p class="calc-hint">Das ist der Arbeitnehmeranteil. Der Arbeitgeber zahlt AHV/IV/EO, ALV und Pensionskasse je zur H&auml;lfte dazu, den Berufsunfall ganz. Der Nichtberufsunfall kommt als individuelle Pr&auml;mie Ihres Versicherers dazu und steht auf der Lohnabrechnung.</p>';
+    out.innerHTML=h; out.hidden=false;
+  }
+  f.addEventListener('submit',run);
+  f.addEventListener('input',function(){ if(!out.hidden) run(); });
+  f.addEventListener('change',function(){ if(!out.hidden) run(); });
+})();
+</script>
+
   <h2>Die Ans&auml;tze</h2>
   <div class="tablewrap"><table data-stack>
   <thead><tr><th>Versicherung</th><th>Arbeitnehmer</th><th>Arbeitgeber</th><th>Basis</th></tr></thead>
