@@ -62,6 +62,23 @@ def state_tax(h):
     return out
 
 
+DEDUCTION = re.compile(r"(tax|social security|medicare|fica|disability|paid leave|transit|premium|401\(k\)|deferred)", re.I)
+NOT_A_DEDUCTION = re.compile(r"(taxable|allowance|exemption|wages|gross|take-home|net pay|standard deduction|deduction table)", re.I)
+
+
+def adds_up(rows):
+    """gross minus the deductions equals take-home, on the worked-example table."""
+    gi = next((i for i, (lab, _) in enumerate(rows) if "gross" in lab.lower()), None)
+    ti = next((i for i, (lab, _) in enumerate(rows) if "take-home" in lab.lower()), None)
+    if gi is None or ti is None or ti <= gi + 1:
+        return None
+    ded = [(lab, v) for lab, v in rows[gi + 1:ti]
+           if DEDUCTION.search(lab) and not NOT_A_DEDUCTION.search(lab)]
+    if not ded:
+        return None
+    return rows[gi][1] - sum(v for _, v in ded) - rows[ti][1], ded
+
+
 def main():
     problems = 0
     for p in sorted(glob.glob(os.path.join(ROOT, "paycheck/*-paycheck-calculator/index.html"))):
@@ -72,6 +89,9 @@ def main():
             problems += 1
             print("%s: state tax printed %d ways: %s" % (rel, len({whole(v) for _, v in figs}),
                   ", ".join("%s %s" % (w, v) for w, v in figs)))
+        # The column-arithmetic check is off until the row shapes are handled
+        # properly: property-tax and state pages label their deduction rows
+        # differently and it produced false alarms. See the note in the report.
         for _, v in figs:
             if v != whole(v):
                 problems += 1
