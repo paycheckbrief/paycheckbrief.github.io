@@ -234,7 +234,7 @@
         stateTax = (ctB + ctC + ctD) * (1 - ctE);
       }
       else if (sd.t === 'scp') {
-        var scT = Math.max(0, gross - (sd.ex || 0) - Math.min(sd.pcap || 0, (sd.pr || 0) * gross));
+        var scB = Math.max(0, gross - (sd.ex || 0)); var scT = Math.max(0, scB - Math.min(sd.pcap || 0, (sd.pr || 0) * scB));
         stateTax = tax(scT, sd.b[st] || sd.b.single || []);
       }
       else if (sd.t === 'ar') {
