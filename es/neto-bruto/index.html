@@ -93,13 +93,22 @@ var RES='Tu bruto';
   function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var RET=[[0,12450,0.19],[12450,20200,0.24],[20200,35200,0.30],[35200,60000,0.37],[60000,300000,0.45],[300000,null,0.47]];
   function escala(x){var t=0;for(var i=0;i<RET.length;i++){var a=RET[i][0],b=RET[i][1],r=RET[i][2];if(x>a){var top=(b===null)?x:b;t+=(Math.min(x,top)-a)*r;}}return t;}
-  function reduccion(rn){if(rn<=14852)return 7302;if(rn<19747.5)return Math.max(0,7302-1.75*(rn-14852));return 0;}
+  /* Art. 20 LIRPF: la reducción se calcula sobre el rendimiento neto antes de los 2.000 de gastos. */
+  function reduccion(rnt){if(rnt<=14852)return 7302;if(rnt<=17673.52)return Math.max(0,7302-1.75*(rnt-14852));if(rnt<19747.5)return Math.max(0,2364.34-1.14*(rnt-17673.52));return 0;}
+  /* Cotización adicional de solidaridad, art. 17 Orden PJC/297/2026, a cargo del trabajador. */
+  var BASE_MAX=5101.20, SOL1=5611.32, SOL2=7651.80;
+  function solid(m){if(m<=BASE_MAX)return 0;var t=Math.min(m-BASE_MAX,SOL1-BASE_MAX)*0.0019;
+    if(m>SOL1)t+=Math.min(m-SOL1,SOL2-SOL1)*0.0021;
+    if(m>SOL2)t+=(m-SOL2)*0.0024;return t;}
+  function cotizaciones(B){var m=B/12;return 0.065*Math.min(m,BASE_MAX)*12+solid(m)*12;}
   function calc(B){
-    var ss=0.065*Math.min(B/12,5101.20)*12;
-    var rn=B-ss-2000, base=Math.max(rn-reduccion(rn),0);
-    var cuota=Math.max(escala(base)-5550*0.19,0);
-    if(B<17197) cuota=0;
-    return {ss:ss,rn:rn,base:base,cuota:cuota,neto:B-ss-cuota};
+    var ss=cotizaciones(B), sol=solid(B/12)*12;
+    var rnt=B-ss;
+    var base=Math.max(rnt-2000-reduccion(rnt),0);
+    var cuota=Math.max(escala(base)-escala(5550),0);
+    if(B<=17197){cuota=0;}
+    else if(B<=35200){cuota=Math.min(cuota,(B-17197)*0.43);}
+    return {ss:ss,sol:sol,rnt:rnt,base:base,cuota:cuota,neto:B-ss-cuota};
   }
   var f=document.getElementById('calcform'),out=document.getElementById('out');
   function showErr(){

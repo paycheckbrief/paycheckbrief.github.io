@@ -93,7 +93,14 @@ var RES='Tu resultado';
   function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var RET=[[0,12450,0.19],[12450,20200,0.24],[20200,35200,0.30],[35200,60000,0.37],[60000,300000,0.45],[300000,null,0.47]];
   function escala(x){var t=0;for(var i=0;i<RET.length;i++){var a=RET[i][0],b=RET[i][1],r=RET[i][2];if(x>a){var top=(b===null)?x:b;t+=(Math.min(x,top)-a)*r;}}return t;}
-  function reduccion(rn){if(rn<=14852)return 7302;if(rn<19747.5)return Math.max(0,7302-1.75*(rn-14852));return 0;}
+  /* Art. 20 LIRPF: la reducción se calcula sobre el rendimiento neto antes de los 2.000 de gastos. */
+  function reduccion(rnt){if(rnt<=14852)return 7302;if(rnt<=17673.52)return Math.max(0,7302-1.75*(rnt-14852));if(rnt<19747.5)return Math.max(0,2364.34-1.14*(rnt-17673.52));return 0;}
+  /* Cotización adicional de solidaridad, art. 17 Orden PJC/297/2026, a cargo del trabajador. */
+  var BASE_MAX=5101.20, SOL1=5611.32, SOL2=7651.80;
+  function solid(m){if(m<=BASE_MAX)return 0;var t=Math.min(m-BASE_MAX,SOL1-BASE_MAX)*0.0019;
+    if(m>SOL1)t+=Math.min(m-SOL1,SOL2-SOL1)*0.0021;
+    if(m>SOL2)t+=(m-SOL2)*0.0024;return t;}
+  function cotizaciones(B){var m=B/12;return 0.065*Math.min(m,BASE_MAX)*12+solid(m)*12;}
   var f=document.getElementById('calcform'),out=document.getElementById('out');
   function showErr(){
     if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
@@ -110,17 +117,20 @@ var RES='Tu resultado';
     if(ev) ev.preventDefault();
     var B=parseFloat(document.getElementById('bruto').value);
     if(!isFinite(B)||B<=0){showErr();return;}
-    var ss=0.065*Math.min(B/12,5101.20)*12;
-    var rn=B-ss-2000, base=Math.max(rn-reduccion(rn),0);
-    var cuota=Math.max(escala(base)-5550*0.19,0);
-    if(B<17197) cuota=0;
+    var ss=cotizaciones(B), sol=solid(B/12)*12;
+    var rnt=B-ss;
+    var base=Math.max(rnt-2000-reduccion(rnt),0);
+    var cuota=Math.max(escala(base)-escala(5550),0);
+    if(B<=17197){cuota=0;}
+    else if(B<=35200){cuota=Math.min(cuota,(B-17197)*0.43);}
     var tipo=cuota/B, neto=B-ss-cuota;
     var h='<h2>'+RES+'</h2><div class="tablewrap"><table><tbody>';
     h+=row('Salario bruto anual',eur(B));
-    h+=row('Cotizaciones a la Seguridad Social (6,50 %)',eur(-ss));
-    h+=row('Rendimiento neto (menos 2.000 de gastos)',eur(rn));
-    h+=row('Reducci&oacute;n por rendimientos del trabajo',eur(reduccion(rn)));
-    h+=row('Base para la retenci&oacute;n',eur(base));
+    h+=row('Cotizaciones a la Seguridad Social (6,50 %)',eur(-(ss-sol)));
+    if(sol>0) h+=row('Cotizaci&oacute;n adicional de solidaridad',eur(-sol));
+    h+=row('Rendimiento neto del trabajo (bruto menos cotizaciones)',eur(rnt));
+    h+=row('Reducci&oacute;n por rendimientos del trabajo',eur(reduccion(rnt)));
+    h+=row('Base para la retenci&oacute;n (menos 2.000 de gastos)',eur(base));
     h+=row('Retenci&oacute;n del IRPF',eur(-cuota));
     h+='<tr class="total"><th>Neto anual</th><td class=\"amt\">'+eur(neto)+'</td></tr>';
     h+=row('Neto mensual (12 pagas)',eur(neto/12));
@@ -137,9 +147,10 @@ var RES='Tu resultado';
   <p>Esta página explica qué hace exactamente la calculadora, qué deja fuera y cómo se llega, número a número, al sueldo neto de un caso concreto.</p>
   <h2>Lo que sí calcula la calculadora</h2>
   <ul>
-    <li>las cuatro cotizaciones que paga el trabajador: contingencias comunes al 4,70 %, desempleo al 1,55 % en contrato indefinido (1,60 % si es temporal), formación profesional al 0,10 % y el mecanismo de equidad intergeneracional al 0,15 %, que en 2026 suma 0,90 puntos entre empresa y trabajador;</li>
+    <li>las cuatro cotizaciones que paga el trabajador: contingencias comunes al 4,70 %, desempleo al 1,55 % en contrato indefinido (1,60 % si es temporal), formación profesional al 0,10 % y el mecanismo de equidad intergeneracional al 0,15 %, que en 2026 suma 0,90 puntos entre empresa y trabajador, más la cotización de solidaridad sobre lo que supera la base máxima;</li>
     <li>la base de cotización, con el máximo de 5 101,20 € al mes y los mínimos por grupo de cotización (1 989,30 € en el grupo 1 y 1 424,40 € en los grupos 4 a 7);</li>
     <li>la retención del IRPF con el algoritmo de la Agencia Tributaria: retribución íntegra anual, menos cotizaciones, menos 2 000 € de gastos deducibles, menos la reducción por obtención de rendimientos del trabajo, aplicando la escala de retención del 19 % al 47 %, restando después la cuota correspondiente al mínimo personal de 5 550 €, y con el límite del 43 % para rentas bajas;</li>
+    <li>el límite del 43 % para las retribuciones de hasta 35.200 €, que es lo que hace que un sueldo de 20.000 € retenga bastante menos de lo que sugiere la escala;</li>
     <li>el tipo de retención resultante y el neto mensual y anual.</li>
   </ul>
   <p>Todo se calcula con los tipos de 2026 publicados por la Seguridad Social y por la Agencia Tributaria.</p>
@@ -193,12 +204,12 @@ var RES='Tu resultado';
 <tr><td data-label="Salario bruto anual">30.000 &euro;</td><td data-label="Neto anual">23.124,00 &euro;</td><td data-label="Neto mensual (12 pagas)">1.927,00 &euro;</td><td data-label="Retención total">22,9 %</td></tr>
 <tr><td data-label="Salario bruto anual">45.000 &euro;</td><td data-label="Neto anual">32.600,25 &euro;</td><td data-label="Neto mensual (12 pagas)">2.716,69 &euro;</td><td data-label="Retención total">27,6 %</td></tr>
 <tr><td data-label="Salario bruto anual">60.000 &euro;</td><td data-label="Neto anual">41.436,00 &euro;</td><td data-label="Neto mensual (12 pagas)">3.453,00 &euro;</td><td data-label="Retención total">30,9 %</td></tr>
-<tr><td data-label="Salario bruto anual">80.000 &euro;</td><td data-label="Neto anual">52.864,59 &euro;</td><td data-label="Neto mensual (12 pagas)">4.405,38 &euro;</td><td data-label="Retención total">33,9 %</td></tr>
-<tr><td data-label="Salario bruto anual">100.000 &euro;</td><td data-label="Neto anual">63.864,59 &euro;</td><td data-label="Neto mensual (12 pagas)">5.322,05 &euro;</td><td data-label="Retención total">36,1 %</td></tr>
+<tr><td data-label="Salario bruto anual">80.000 &euro;</td><td data-label="Neto anual">52.843,56 &euro;</td><td data-label="Neto mensual (12 pagas)">4.403,63 &euro;</td><td data-label="Retención total">34,0 %</td></tr>
+<tr><td data-label="Salario bruto anual">100.000 &euro;</td><td data-label="Neto anual">63.819,11 &euro;</td><td data-label="Neto mensual (12 pagas)">5.318,26 &euro;</td><td data-label="Retención total">36,2 %</td></tr>
 </tbody></table></div>
 <p></p>
-<p>La retenci&oacute;n total sube de 22,9 a 36,1 por ciento, pero no sube en l&iacute;nea recta: entre 30.000 y 45.000 euros se lleva 4,7 puntos m&aacute;s, y entre 80.000 y 100.000 solo 2,2.</p>
-<p>La raz&oacute;n es que la cotizaci&oacute;n a la Seguridad Social tiene una base m&aacute;xima: a partir de cierto salario deja de crecer y lo &uacute;nico que sube es el IRPF.</p>
+<p>La retenci&oacute;n total sube de 22,9 a 36,2 por ciento, pero no sube en l&iacute;nea recta: entre 30.000 y 45.000 euros se lleva 4,7 puntos m&aacute;s, y entre 80.000 y 100.000 solo 2,2.</p>
+<p>La raz&oacute;n es que la cotizaci&oacute;n a la Seguridad Social tiene una base m&aacute;xima: a partir de 5 101,20 &euro; al mes deja de crecer. Desde 2026 s&iacute; entra la cotizaci&oacute;n de solidaridad sobre el exceso, pero son c&eacute;ntimos al lado del IRPF: 38,23 &euro; al a&ntilde;o con 80.000 y 82,68 &euro; con 100.000.</p>
 
 <h2>Por qu&eacute; tu n&oacute;mina no coincide con esta calculadora</h2>
 <ul>
@@ -218,7 +229,7 @@ var RES='Tu resultado';
 </ul>
 
 <h2>Dos preguntas frecuentes</h2>
-<p><strong>&iquest;Cu&aacute;nto se cotiza a la Seguridad Social en 2026?</strong> En esta calculadora, el 6,50 por ciento del salario bruto a cargo del trabajador, con una base m&aacute;xima a partir de la cual la cotizaci&oacute;n deja de subir. Por eso a 100.000 euros la cotizaci&oacute;n es la misma que a 80.000.</p>
+<p><strong>&iquest;Cu&aacute;nto se cotiza a la Seguridad Social en 2026?</strong> El 6,50 por ciento del salario bruto a cargo del trabajador, con una base m&aacute;xima de 5 101,20 &euro; al mes. Por encima de esa base la cotizaci&oacute;n ordinaria ya no sube, pero desde 2026 se paga adem&aacute;s la cotizaci&oacute;n de solidaridad, del 0,19 al 0,24 por ciento del exceso: con 100.000 euros son 82,68 &euro; al a&ntilde;o.</p>
 <p><strong>&iquest;Sirve para Navarra y Pa&iacute;s Vasco?</strong> No. Las dos tienen r&eacute;gimen foral, con su propia escala y su propia gesti&oacute;n. Para esas comunidades hay que usar la calculadora de su hacienda foral.</p>
 
 <section id="sources" class="page">

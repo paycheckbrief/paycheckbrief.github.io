@@ -97,6 +97,10 @@ var RES='Tus cotizaciones';
 (function(){
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (x<0?'&minus;':'')+p[0]+','+p[1]+' \u20AC';}
   function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
+  var BASE_MAX=5101.20, SOL1=5611.32, SOL2=7651.80;
+  function solid(m){if(m<=BASE_MAX)return 0;var t=Math.min(m-BASE_MAX,SOL1-BASE_MAX)*0.0019;
+    if(m>SOL1)t+=Math.min(m-SOL1,SOL2-SOL1)*0.0021;
+    if(m>SOL2)t+=(m-SOL2)*0.0024;return t;}
   var f=document.getElementById('calcform'),out=document.getElementById('out');
   function showErr(){
     if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
@@ -116,7 +120,8 @@ var RES='Tus cotizaciones';
     if(!isFinite(m)||m<=0){showErr();return;}
     var base=Math.min(m,5101.20);
     var cc=0.047*base, des=(temp?0.016:0.0155)*base, fp=0.001*base, mei=0.0015*base;
-    var total=cc+des+fp+mei;
+    var sol=solid(m);
+    var total=cc+des+fp+mei+sol;
     var h='<h2>'+RES+'</h2><div class="tablewrap"><table><tbody>';
     h+=row('Salario bruto mensual',eur(m));
     h+=row('Base de cotizaci&oacute;n',eur(base));
@@ -124,10 +129,11 @@ var RES='Tus cotizaciones';
     h+=row('Desempleo ('+(temp?'1,60':'1,55')+' %)',eur(-des));
     h+=row('Formaci&oacute;n profesional (0,10 %)',eur(-fp));
     h+=row('MEI (0,15 %)',eur(-mei));
+    if(sol>0) h+=row('Cotizaci&oacute;n adicional de solidaridad',eur(-sol));
     h+='<tr class="total"><th>Total mensual</th><td class=\"amt\">'+eur(total)+'</td></tr>';
     h+=row('Total anual (12 pagas)',eur(total*12));
     h+=row('Porcentaje del bruto',(100*total/m).toFixed(2)+' %');
-    if(m>5101.20) h+=row('Aviso','La base est&aacute; topada: por encima de 5.101,20 &euro; no se cotiza m&aacute;s.');
+    if(m>5101.20) h+=row('Aviso','La base est&aacute; topada en 5.101,20 &euro;: por encima solo entra la cotizaci&oacute;n de solidaridad, del 0,19 % al 0,24 %.');
     h+='</tbody></table></div>';
     out.innerHTML=h;clearErr();out.hidden=false;
   }
@@ -136,7 +142,7 @@ var RES='Tus cotizaciones';
 </script>
   <h2>Qu&eacute; calcula esta calculadora</h2>
   <p>Desglosa las cuatro cotizaciones que paga el trabajador por cuenta ajena en Espa&ntilde;a: contingencias comunes al 4,70 %, desempleo al 1,55 % en contrato indefinido y al 1,60 % en temporal, formaci&oacute;n profesional al 0,10 % y el mecanismo de equidad intergeneracional al 0,15 %. El total es el 6,50 % del salario bruto para un indefinido.</p>
-  <p>Tambi&eacute;n aplica la base m&aacute;xima de cotizaci&oacute;n de 5 101,20 &euro; al mes: por encima de ese importe no se cotiza m&aacute;s, aunque el sueldo siga subiendo. Es la raz&oacute;n por la que un directivo con un sueldo muy alto paga un porcentaje menor que un t&eacute;cnico.</p>
+  <p>Tambi&eacute;n aplica la base m&aacute;xima de cotizaci&oacute;n de 5 101,20 &euro; al mes. Por encima de ese importe la cotizaci&oacute;n ordinaria deja de crecer, y desde 2026 entra en su lugar la cotizaci&oacute;n adicional de solidaridad: 0,19 % sobre lo que va de 5 101,21 a 5 611,32 &euro; al mes, 0,21 % hasta 7 651,80 &euro; y 0,24 % por encima. Es mucho m&aacute;s peque&ntilde;a que el 6,50 %, y por eso un directivo sigue pagando un porcentaje menor que un t&eacute;cnico.</p>
   <h2>Qu&eacute; no calcula</h2>
   <p></p>
 <p>No incluye la parte de la empresa, que suma alrededor del 30 % del bruto: contingencias comunes al 23,60 %, desempleo al 5,50 %, Fogasa al 0,20 %, formaci&oacute;n al 0,60 %, MEI al 0,75 % y el tipo de accidentes de trabajo, que depende de la actividad.</p>
