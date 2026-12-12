@@ -607,171 +607,6 @@
    "count": 91,
    "calculators": [
     {
-     "url": "https://paycheckbrief.github.io/germany/",
-     "title": "Income tax in Germany for expats 2026",
-     "desc": "German income tax for foreigners in 2026: the bands, the social contributions and ceilings, tax residency, cross-border work and what a double taxation treaty does, with a calculator.",
-     "topics": [
-      "tax"
-     ]
-    },
-    {
-     "url": "https://paycheckbrief.github.io/us/estimated-tax-calculator/",
-     "title": "Estimated tax (US)",
-     "desc": "Work out your 2026 quarterly estimated tax from the 90% and 100%/110% safe harbors in IRS Publication 505.",
-     "topics": [
-      "tax"
-     ]
-    },
-    {
-     "url": "https://paycheckbrief.github.io/local-tax/baltimore-city-income-tax-calculator/",
-     "title": "Baltimore City Income Tax Calculator: 3.20% Local Rate",
-     "desc": "See what Baltimore City&#x27;s 3.20% local income tax takes from a paycheck in 2026, split from Maryland&#x27;s 4.75% state rate, with federal tax and FICA.",
-     "topics": [
-      "tax"
-     ]
-    },
-    {
-     "url": "https://paycheckbrief.github.io/local-tax/birmingham-occupational-tax-calculator/",
-     "title": "Birmingham Occupational Tax Calculator: The 1% City Fee",
-     "desc": "Birmingham charges a 1% occupational license fee on compensation for anyone working in the city, on top of Alabama&#x27;s income tax.",
-     "topics": [
-      "tax"
-     ]
-    },
-    {
-     "url": "https://paycheckbrief.github.io/local-tax/denver-occupational-privilege-tax-calculator/",
-     "title": "Denver Occupational Privilege Tax Calculator: $5.75 a Month",
-     "desc": "Denver&#x27;s OPT is a flat $5.75 a month withheld from employees who earn at least $500 a month in the city, not a percentage of pay. See what it costs a year.",
-     "topics": [
-      "tax"
-     ]
-    },
-    {
-     "url": "https://paycheckbrief.github.io/local-tax/grand-rapids-income-tax-calculator/",
-     "title": "Grand Rapids Income Tax Calculator: 1.5% and 0.75%",
-     "desc": "Grand Rapids charges 1.5% of pay to residents and 0.75% to non-residents who work in the city, on top of Michigan&#x27;s 4.25% flat tax.",
-     "topics": [
-      "tax"
-     ]
-    },
-    {
-     "url": "https://paycheckbrief.github.io/local-tax/kansas-city-earnings-tax-calculator/",
-     "title": "Kansas City Earnings Tax Calculator: The 1% E-Tax",
-     "desc": "Kansas City&#x27;s 1% earnings tax on wages, commissions and tips, for residents and for people who work in the city, on top of Missouri&#x27;s income tax.",
-     "topics": [
-      "tax"
-     ]
-    },
-    {
-     "url": "https://paycheckbrief.github.io/local-tax/lexington-occupational-tax-calculator/",
-     "title": "Lexington Occupational Tax Calculator: The 2.25% Fee",
-     "desc": "Lexington-Fayette&#x27;s 2.25% occupational license fee on pay, on top of Kentucky&#x27;s 3.5% income tax. See what the fee takes from a paycheck.",
-     "topics": [
-      "tax"
-     ]
-    },
-    {
-     "url": "https://paycheckbrief.github.io/local-tax/louisville-occupational-tax-calculator/",
-     "title": "Louisville Occupational Tax Calculator: 2.2% and 1.45%",
-     "desc": "Louisville Metro&#x27;s occupational license tax: 2.2% for residents and 1.45% for non-residents, on top of Kentucky&#x27;s 3.5% income tax.",
-     "topics": [
-      "tax"
-     ]
-    },
-    {
-     "url": "https://paycheckbrief.github.io/local-tax/montgomery-county-income-tax-calculator/",
-     "title": "Montgomery County Income Tax Calculator: 3.20% Local Rate",
-     "desc": "Montgomery County&#x27;s 3.20% local income tax on top of Maryland&#x27;s state rate: what it takes from a paycheck in 2026 and what the county line costs you.",
-     "topics": [
-      "tax"
-     ]
-    },
-    {
-     "url": "https://paycheckbrief.github.io/local-tax/portland-preschool-and-supportive-housing-tax-calculator/",
-     "title": "Portland Metro and Multnomah Tax Calculator: 1% and 1.5%",
-     "desc": "Two local income taxes hit Portland-area earners above $125,000: Metro&#x27;s 1% supportive housing tax and Multnomah County&#x27;s 1.5% preschool tax.",
-     "topics": [
-      "tax"
-     ]
-    },
-    {
-     "url": "https://paycheckbrief.github.io/local-tax/st-louis-earnings-tax-calculator/",
-     "title": "St. Louis Earnings Tax Calculator: The 1% City Tax",
-     "desc": "St. Louis takes 1% of earned income from residents and from people who work in the city. See the city line next to Missouri tax, federal tax and FICA.",
-     "topics": [
-      "tax"
-     ]
-    },
-    {
-     "url": "https://paycheckbrief.github.io/local-tax/wilmington-wage-tax-calculator/",
-     "title": "Wilmington Wage Tax Calculator: The 1.25% City Tax",
-     "desc": "Wilmington&#x27;s 1.25% wage tax on gross pay, collected through New Castle County, on top of Delaware&#x27;s graduated income tax.",
-     "topics": [
-      "tax",
-      "salary"
-     ]
-    },
-    {
-     "url": "https://paycheckbrief.github.io/local-tax/yonkers-income-tax-calculator/",
-     "title": "Yonkers Tax Calculator: 0.5% Non-Resident and the 16.75% Surcharge",
-     "desc": "Yonkers adds a 16.75% surcharge to the New York State tax for residents, and a 0.5% earnings tax for people who work in the city but live elsewhere.",
-     "topics": [
-      "tax"
-     ]
-    },
-    {
-     "url": "https://paycheckbrief.github.io/us/states/new-york/",
-     "title": "New York Income Tax Calculator 2026 (NYS + NYC)",
-     "desc": "Work out New York State income tax and the New York City resident tax on your 2026 wages, using the official NYS-50-T-NYS and NYS-50-T-NYC schedules.",
-     "topics": [
-      "tax"
-     ]
-    },
-    {
-     "url": "https://paycheckbrief.github.io/ie/residence-and-split-year/",
-     "title": "Irish tax residence and split-year",
-     "desc": "Work out whether you are resident in Ireland for tax purposes from your days here, and whether split-year treatment applies in your year of arrival or departure.",
-     "topics": [
-      "tax"
-     ]
-    },
-    {
-     "url": "https://paycheckbrief.github.io/nl/30-procent-regeling/",
-     "title": "30%-regeling (Nederland)",
-     "desc": "Bereken wat de 30%-regeling in 2026 oplevert: vrijgestelde vergoeding, belastbaar loon, inkomstenbelasting met en zonder de regeling, en of u aan de salarisnorm voldoet.",
-     "topics": [
-      "tax"
-     ]
-    },
-    {
-     "url": "https://paycheckbrief.github.io/at/kapitalertragsteuer-2026/",
-     "title": "Capital gains tax (Austria)",
-     "desc": "The 27.5% on shares, funds and bonds, the 25% on savings and current account interest, no allowance, and what is left of the interest.",
-     "native": "Kapitalertragsteuer Österreich 2026",
-     "topics": [
-      "tax"
-     ]
-    },
-    {
-     "url": "https://paycheckbrief.github.io/at/pendlerpauschale-2026/",
-     "title": "Commuter allowance (Austria)",
-     "desc": "The small and large commuter allowance for 2026, the Pendlereuro at 6 euro per kilometre, the day rule, and what it saves in net pay.",
-     "native": "Pendlerpauschale Österreich 2026",
-     "topics": [
-      "tax"
-     ]
-    },
-    {
-     "url": "https://paycheckbrief.github.io/at/familienbonus-2026/",
-     "title": "Family bonus (Austria)",
-     "desc": "The Familienbonus Plus for 2026: 2,000.16 a year per child under 18, 700.08 above, how parents split it, and the low-income alternative.",
-     "native": "Familienbonus Plus Österreich 2026",
-     "topics": [
-      "tax",
-      "salary"
-     ]
-    },
-    {
      "url": "https://paycheckbrief.github.io/income-tax-calculator/",
      "title": "Federal income tax calculator (US)",
      "desc": "Work out federal income tax on a salary for 2026: taxable income, the bracket you land in, the child tax credit, the effective rate and what is left.",
@@ -829,6 +664,30 @@
      ]
     },
     {
+     "url": "https://paycheckbrief.github.io/local-tax/baltimore-city-income-tax-calculator/",
+     "title": "Baltimore City Income Tax Calculator: 3.20% Local Rate",
+     "desc": "See what Baltimore City&#x27;s 3.20% local income tax takes from a paycheck in 2026, split from Maryland&#x27;s 4.75% state rate, with federal tax and FICA.",
+     "topics": [
+      "tax"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/local-tax/birmingham-occupational-tax-calculator/",
+     "title": "Birmingham Occupational Tax Calculator: The 1% City Fee",
+     "desc": "Birmingham charges a 1% occupational license fee on compensation for anyone working in the city, on top of Alabama&#x27;s income tax.",
+     "topics": [
+      "tax"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/local-tax/denver-occupational-privilege-tax-calculator/",
+     "title": "Denver Occupational Privilege Tax Calculator: $5.75 a Month",
+     "desc": "Denver&#x27;s OPT is a flat $5.75 a month withheld from employees who earn at least $500 a month in the city, not a percentage of pay. See what it costs a year.",
+     "topics": [
+      "tax"
+     ]
+    },
+    {
      "url": "https://paycheckbrief.github.io/local-tax/detroit-city-income-tax-calculator/",
      "title": "Detroit City Income Tax Calculator: 2.4% Residents, 1.2%",
      "desc": "Work out a Detroit paycheck after the city income tax, Michigan income tax, federal tax and FICA, for residents and for people who work in the city.",
@@ -837,9 +696,49 @@
      ]
     },
     {
+     "url": "https://paycheckbrief.github.io/local-tax/grand-rapids-income-tax-calculator/",
+     "title": "Grand Rapids Income Tax Calculator: 1.5% and 0.75%",
+     "desc": "Grand Rapids charges 1.5% of pay to residents and 0.75% to non-residents who work in the city, on top of Michigan&#x27;s 4.25% flat tax.",
+     "topics": [
+      "tax"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/local-tax/kansas-city-earnings-tax-calculator/",
+     "title": "Kansas City Earnings Tax Calculator: The 1% E-Tax",
+     "desc": "Kansas City&#x27;s 1% earnings tax on wages, commissions and tips, for residents and for people who work in the city, on top of Missouri&#x27;s income tax.",
+     "topics": [
+      "tax"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/local-tax/lexington-occupational-tax-calculator/",
+     "title": "Lexington Occupational Tax Calculator: The 2.25% Fee",
+     "desc": "Lexington-Fayette&#x27;s 2.25% occupational license fee on pay, on top of Kentucky&#x27;s 3.5% income tax. See what the fee takes from a paycheck.",
+     "topics": [
+      "tax"
+     ]
+    },
+    {
      "url": "https://paycheckbrief.github.io/local-tax/",
      "title": "Local tax: NYC, Philadelphia, Detroit, Ohio",
      "desc": "City, county and school district income tax calculators for New York City, Philadelphia, Detroit, Ohio cities.",
+     "topics": [
+      "tax"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/local-tax/louisville-occupational-tax-calculator/",
+     "title": "Louisville Occupational Tax Calculator: 2.2% and 1.45%",
+     "desc": "Louisville Metro&#x27;s occupational license tax: 2.2% for residents and 1.45% for non-residents, on top of Kentucky&#x27;s 3.5% income tax.",
+     "topics": [
+      "tax"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/local-tax/montgomery-county-income-tax-calculator/",
+     "title": "Montgomery County Income Tax Calculator: 3.20% Local Rate",
+     "desc": "Montgomery County&#x27;s 3.20% local income tax on top of Maryland&#x27;s state rate: what it takes from a paycheck in 2026 and what the county line costs you.",
      "topics": [
       "tax"
      ]
@@ -864,6 +763,47 @@
      "url": "https://paycheckbrief.github.io/local-tax/pennsylvania-local-earned-income-tax-calculator/",
      "title": "Pennsylvania Local Earned Income Tax Calculator: EIT and School",
      "desc": "Pennsylvania charges local earned income tax on top of the 3.07% state rate. Enter your municipality and school district rates and see your paycheck that is.",
+     "topics": [
+      "tax"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/local-tax/portland-preschool-and-supportive-housing-tax-calculator/",
+     "title": "Portland Metro and Multnomah Tax Calculator: 1% and 1.5%",
+     "desc": "Two local income taxes hit Portland-area earners above $125,000: Metro&#x27;s 1% supportive housing tax and Multnomah County&#x27;s 1.5% preschool tax.",
+     "topics": [
+      "tax"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/local-tax/st-louis-earnings-tax-calculator/",
+     "title": "St. Louis Earnings Tax Calculator: The 1% City Tax",
+     "desc": "St. Louis takes 1% of earned income from residents and from people who work in the city. See the city line next to Missouri tax, federal tax and FICA.",
+     "topics": [
+      "tax"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/local-tax/wilmington-wage-tax-calculator/",
+     "title": "Wilmington Wage Tax Calculator: The 1.25% City Tax",
+     "desc": "Wilmington&#x27;s 1.25% wage tax on gross pay, collected through New Castle County, on top of Delaware&#x27;s graduated income tax.",
+     "topics": [
+      "tax",
+      "salary"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/local-tax/yonkers-income-tax-calculator/",
+     "title": "Yonkers Tax Calculator: 0.5% Non-Resident and the 16.75% Surcharge",
+     "desc": "Yonkers adds a 16.75% surcharge to the New York State tax for residents, and a 0.5% earnings tax for people who work in the city but live elsewhere.",
+     "topics": [
+      "tax"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/us/states/new-york/",
+     "title": "New York Income Tax Calculator 2026 (NYS + NYC)",
+     "desc": "Work out New York State income tax and the New York City resident tax on your 2026 wages, using the official NYS-50-T-NYS and NYS-50-T-NYC schedules.",
      "topics": [
       "tax"
      ]
@@ -897,6 +837,14 @@
      "url": "https://paycheckbrief.github.io/calculators/effective-tax-rate-calculator/",
      "title": "Effective tax rate",
      "desc": "Your effective rate is total tax divided by gross pay, not your bracket. See the federal, Social Security, Medicare and state pieces and the share each takes.",
+     "topics": [
+      "tax"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/us/estimated-tax-calculator/",
+     "title": "Estimated tax (US)",
+     "desc": "Work out your 2026 quarterly estimated tax from the 90% and 100%/110% safe harbors in IRS Publication 505.",
      "topics": [
       "tax"
      ]
@@ -994,6 +942,14 @@
      "url": "https://paycheckbrief.github.io/uk/vat-calculator/",
      "title": "VAT (UK)",
      "desc": "Add or remove UK VAT at 20 %, 5 % or 0 %, with the net, VAT and gross shown separately.",
+     "topics": [
+      "tax"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/ie/residence-and-split-year/",
+     "title": "Irish tax residence and split-year",
+     "desc": "Work out whether you are resident in Ireland for tax purposes from your days here, and whether split-year treatment applies in your year of arrival or departure.",
      "topics": [
       "tax"
      ]
@@ -1140,6 +1096,14 @@
      ]
     },
     {
+     "url": "https://paycheckbrief.github.io/nl/30-procent-regeling/",
+     "title": "30%-regeling (Nederland)",
+     "desc": "Bereken wat de 30%-regeling in 2026 oplevert: vrijgestelde vergoeding, belastbaar loon, inkomstenbelasting met en zonder de regeling, en of u aan de salarisnorm voldoet.",
+     "topics": [
+      "tax"
+     ]
+    },
+    {
      "url": "https://paycheckbrief.github.io/nl/btw-berekenen/",
      "title": "VAT calculator (Netherlands)",
      "desc": "Dutch VAT (btw) at 21% and 9%: converting a price excluding VAT to including it and back.",
@@ -1173,6 +1137,34 @@
      "native": "RSZ-calculator 2026",
      "topics": [
       "tax"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/at/kapitalertragsteuer-2026/",
+     "title": "Capital gains tax (Austria)",
+     "desc": "The 27.5% on shares, funds and bonds, the 25% on savings and current account interest, no allowance, and what is left of the interest.",
+     "native": "Kapitalertragsteuer Österreich 2026",
+     "topics": [
+      "tax"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/at/pendlerpauschale-2026/",
+     "title": "Commuter allowance (Austria)",
+     "desc": "The small and large commuter allowance for 2026, the Pendlereuro at 6 euro per kilometre, the day rule, and what it saves in net pay.",
+     "native": "Pendlerpauschale Österreich 2026",
+     "topics": [
+      "tax"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/at/familienbonus-2026/",
+     "title": "Family bonus (Austria)",
+     "desc": "The Familienbonus Plus for 2026: 2,000.16 a year per child under 18, 700.08 above, how parents split it, and the low-income alternative.",
+     "native": "Familienbonus Plus Österreich 2026",
+     "topics": [
+      "tax",
+      "salary"
      ]
     },
     {
@@ -1376,6 +1368,14 @@
      "title": "Tax rates in Sweden 2026",
      "desc": "Municipal tax at an average of 32.38%, the 20% state tax above 643,000 kronor, the job tax credit and the marginal rate.",
      "native": "Skattesatser i Sverige 2026",
+     "topics": [
+      "tax"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/germany/",
+     "title": "Income tax in Germany for expats 2026",
+     "desc": "German income tax for foreigners in 2026: the bands, the social contributions and ceilings, tax residency, cross-border work and what a double taxation treaty does, with a calculator.",
      "topics": [
       "tax"
      ]
