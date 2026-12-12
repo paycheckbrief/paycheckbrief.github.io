@@ -77,7 +77,7 @@
     <h1><img class="h1flag" src="/assets/flags/ca.svg" alt="" width="34" height="24" loading="eager"> Canada paycheck calculator</h1>
     <div class="byline">By <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a> &middot; Updated 12 December 2026</div>
     <div class="body">
-      <p class="lede">Take-home pay in Canada for the 2026 tax year: federal income tax, the provincial or territorial tax for the province you live in on 31 December, Canada Pension Plan contributions including CPP2, and Employment Insurance. Every rate and threshold is from the Canada Revenue Agency.</p>
+      <p class="lede">A Canadian salary is taxed twice before it reaches your account, once by Ottawa and once by the province you live in. Pension and insurance contributions come off on top of that, and this calculator runs the 2026 rates.</p>
 
 <div class="calc" id="ca-widget">
   <div class="calc-grid">
@@ -88,7 +88,7 @@
     </div>
     <div>
       <label for="c-prov">Province or territory</label>
-      <select id="c-prov" data-default-noted="the estimate names Ontario until another province is chosen">
+      <select id="c-prov">
         <option value="ON" selected>Ontario</option>
         <option value="AB">Alberta</option>
         <option value="BC">British Columbia</option>
@@ -123,7 +123,7 @@
     <div class="calc-row"><span>Basic personal amount applied</span><b id="o-bpa">&mdash;</b></div>
     <div class="calc-row"><span>All deductions as a share of salary</span><b id="o-share">&mdash;</b></div>
   </div>
-  <p class="calc-note">Federal tax is worked out the Canadian way: tax on the brackets first, then the non-refundable credits (basic personal amount, CPP, EI and the Canada employment amount) at the lowest federal rate. Provincial tax uses the province's own brackets and basic personal amount, before surtaxes, tax reductions and health premiums. Quebec is not included.</p>
+  <p class="calc-note">Federal tax is worked out the Canadian way: tax on the brackets first, then the non-refundable credits (basic personal amount, the base CPP contribution, EI and the Canada employment amount) at the lowest federal rate. Provincial tax uses the province's own brackets and basic personal amount, before surtaxes, tax reductions and health premiums. Quebec is not included.</p>
 </div>
 
 <script>
@@ -539,6 +539,15 @@
     if(income>=BPA_TAPER_HI) return BPA_MIN;
     return BPA_MAX-(BPA_MAX-BPA_MIN)*(income-BPA_TAPER_LO)/(BPA_TAPER_HI-BPA_TAPER_LO);
   }
+  function provBpa(code,income){
+    if(code==='MB'){
+      if(income<=200000) return 15780;
+      if(income>=400000) return 0;
+      return 15780-(income-200000)*(15780/200000);
+    }
+    if(code==='YT') return bpaFed(income);
+    return D[code].bpa;
+  }
   function lowestRate(code){
     var b=D[code].bands; return b[0][2];
   }
@@ -547,9 +556,11 @@
     var cpp2=Math.max(0,Math.min(income,YAMPE)-YMPE)*CPP2R;
     var ei=Math.min(income,EIMAX)*EIR;
     var bpa=bpaFed(income);
-    var credit=(bpa+cpp+ei+Math.min(CEA,income))*LOWFED;
+    var baseCpp=Math.min(cpp,3519.45);
+    var credit=(bpa+baseCpp+ei+Math.min(CEA,income))*LOWFED;
     var fed=Math.max(0,bracketTax(income,D.FED.bands)-credit);
-    var prov=Math.max(0,bracketTax(income,D[code].bands)-D[code].bpa*lowestRate(code));
+    var bpaP=provBpa(code,income);
+    var prov=Math.max(0,bracketTax(income,D[code].bands)-(bpaP+baseCpp+ei)*lowestRate(code));
     return {cpp:cpp,cpp2:cpp2,ei:ei,fed:fed,prov:prov,bpa:bpa,net:income-fed-prov-cpp-cpp2-ei};
   }
   $('calc-go').addEventListener('click',function(){
@@ -574,64 +585,108 @@
 })();
 </script>
 
-<h2 id="system">Canada works on credits, not deductions</h2>
-<p>Most countries subtract an allowance before applying their tax rates. Canada does it the other way round: it applies the rates to the whole income, then subtracts non-refundable tax credits worked out at the lowest rate. The basic personal amount is a credit, not a deduction, and so are the CPP contributions, the EI premiums and the Canada employment amount.</p>
-<p></p>
-<p>That distinction changes your arithmetic. In Ontario a $75,000 salary is taxed bracket by bracket on the full $75,000, and then a credit of 14% of the personal amount and the other credits comes off the answer.</p>
-<p>The result is close to what a deduction system would produce, but not identical, and it is why your employer's payroll tables show a credit line rather than an allowance.</p>
+<h2 id="system">Canada taxes you first and credits you afterwards</h2>
+<p>Most countries take an allowance off your income before the rates apply. Canada works the other way round: it taxes the whole amount first and then hands back a credit worked out at the lowest rate. That order matters.</p>
+<p>That is why your payroll tables carry a credit line rather than an allowance. Your employer does not subtract your personal amount from your pay, but taxes the pay first and then knocks a fixed percentage of that amount off the bill.</p>
+<p>The personal amount is the largest of those credits, and the pension contribution, the insurance premium and the employment amount each add their own. A credit is worth less than a deduction of the same size once you climb a bracket, because it is always multiplied by the bottom rate.</p>
 
 <h2 id="federal">Federal tax for 2026</h2>
-<p>The 2026 federal brackets are 14% up to $58,523, 20.5% to $117,045, 26% to $181,440, 29% to $258,482 and 33% above that. Each rate applies only to the slice of income inside its band.</p>
-<p></p>
-<p>Your basic personal amount for 2026 is $16,452, and it is worth 14% of that, $2,303, as a credit. Above $181,440 it starts to fall by a formula set in the same table, reaching $14,829 at $258,482.</p>
-<p>The Canada employment amount adds a credit on the first $1,501 of employment income, worth $210, and CPP and EI contributions generate their own credits at 14%.</p>
-<p>The lowest federal rate is 14% for 2026, down from 15% in 2025, and the credit rate follows it. These figures use 14%, not the 15% that older calculators and older payroll tables still show.</p>
+<p>Ottawa's rates start at 14% and climb in four steps to 33%. Each rate applies only to the slice of income inside its band, never to the whole salary. Nobody pays the top rate on everything.</p>
+<table data-stack>
+<thead><tr><th>Band</th><th>Taxable income</th><th>Rate</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>$0 to $58,523</td><td>14%</td></tr>
+<tr><td>2</td><td>$58,523 to $117,045</td><td>20.5%</td></tr>
+<tr><td>3</td><td>$117,045 to $181,440</td><td>26%</td></tr>
+<tr><td>4</td><td>$181,440 to $258,482</td><td>29%</td></tr>
+<tr><td>5</td><td>Above $258,482</td><td>33%</td></tr>
+</tbody>
+</table>
+<p>The bottom rate fell from 15% last year to 14% for this one, and the credit rate fell with it. Plenty of calculators and older payroll tables still use 15%, which is one reason their answer can sit a few hundred dollars above the figure here.</p>
+<p>Your personal amount is $16,452, and it shrinks for high earners along a formula set in the same table until it bottoms out at $14,829.</p>
+<p>The employment amount adds a credit on the first $1,501 of work income, which is small at $210 but is yours for turning up.</p>
 
 <h2 id="provincial">Provincial tax</h2>
-<p></p>
-<p>Each province and territory sets its own brackets, and the province that matters is the one you live in on 31 December, not the one where your office is. Ontario's 2026 brackets start at 5.05% to $53,891, then 9.15%, 11.16%, 12.16% and 13.16%.</p>
-<p>Alberta starts at 8% and reaches 15% only above $370,220, so if you live there your provincial line stays lower for longer. British Columbia starts at 5.6% and has seven bands. Newfoundland and Labrador has eight.</p>
-<p>Each province also has its own basic personal amount, and the amounts you can claim differ sharply: $22,769 in Alberta, $20,381 in Saskatchewan, $19,659 in Nunavut, $12,989 in Ontario and $11,188 in Newfoundland and Labrador. That single number is often the difference between two provinces at the same salary.</p>
-<p>If you want the number that applies to you, set the province first and the salary second. The province changes the answer by more than most people expect: the same $75,000 pays $3,997 of provincial tax in Ontario and $4,454 in Alberta, so choosing the wrong province gives you a figure you cannot reconcile with your own stub.</p>
-<p>Your first Canadian stub is worth checking line by line: CPP, EI, federal tax and provincial tax. If your provincial line is far from this estimate, the province on your employer's file is the first thing to look at, and the provincial TD1 form you filed is the second.</p>
-<p>Three things are not in this calculator, so check them against your own return. Provincial surtaxes, such as Ontario's, add tax on top of the bracket calculation. Tax reductions, such as Ontario's and British Columbia's, take some away. The Ontario Health Premium is a separate payroll deduction with its own thresholds. All three move the provincial line, and none of them is included here.</p>
+<p>The province that matters is the one you live in on 31 December rather than the one where the office sits. Move in December and the whole year is filed in the new province. The calendar is what counts.</p>
+<p>Each province runs its own ladder, and the spread is wide. Alberta opens at 8%, Ontario at 5.05% and Nova Scotia at 8.79%, while the top rates differ just as sharply.</p>
+<table data-stack>
+<thead><tr><th>Province or territory</th><th>Lowest rate</th><th>Bands</th><th>Basic personal amount</th></tr></thead>
+<tbody>
+<tr><td>Alberta</td><td>8%</td><td>6</td><td>$22,769</td></tr>
+<tr><td>British Columbia</td><td>5.6%</td><td>7</td><td>$13,216</td></tr>
+<tr><td>Manitoba</td><td>10.8%</td><td>3</td><td>$15,780</td></tr>
+<tr><td>New Brunswick</td><td>9.4%</td><td>4</td><td>$13,664</td></tr>
+<tr><td>Newfoundland and Labrador</td><td>8.7%</td><td>8</td><td>$11,188</td></tr>
+<tr><td>Northwest Territories</td><td>5.9%</td><td>4</td><td>$18,198</td></tr>
+<tr><td>Nova Scotia</td><td>8.79%</td><td>5</td><td>$11,932</td></tr>
+<tr><td>Nunavut</td><td>4%</td><td>4</td><td>$19,659</td></tr>
+<tr><td>Ontario</td><td>5.05%</td><td>5</td><td>$12,989</td></tr>
+<tr><td>Prince Edward Island</td><td>9.5%</td><td>6</td><td>$15,000</td></tr>
+<tr><td>Saskatchewan</td><td>10.5%</td><td>3</td><td>$20,381</td></tr>
+<tr><td>Yukon</td><td>6.4%</td><td>5</td><td>$16,452</td></tr>
+</tbody>
+</table>
+<p>The personal amount explains most of the surprise between two provinces at one salary. Alberta lets you claim $22,769 and Newfoundland and Labrador only $11,188, a gap worth more than some of the rate differences between them.</p>
+<p>Two of those amounts move with income, because Manitoba's fades away above $200,000 and reaches nothing at $400,000. Yukon copies the federal taper instead, so its amount falls to $14,829 at the top.</p>
+<p>Choose the province first and the salary second. The province on your employer's file decides which ladder you get, and getting it wrong is the usual reason a stub refuses to match an online estimate.</p>
+<p>Three things sit outside this calculator. Provincial surtaxes add tax on top of the bracket sum and tax reductions take some away, while Ontario's health premium is a separate payroll deduction with its own thresholds. Check all three against your own stub.</p>
 
 <h2 id="cpp">CPP, CPP2 and EI</h2>
-<p>Canada Pension Plan contributions for 2026 are 5.95% of pensionable earnings between the $3,500 basic exemption and the $74,600 maximum pensionable earnings, which caps the employee contribution at $4,230. The second additional contribution, CPP2, adds 4% on earnings between $74,600 and the $85,000 additional maximum, capped at $416.</p>
-<p>Employment Insurance is 1.63% of insurable earnings up to $68,900, which caps the employee premium at $1,123. Both CPP and EI are deducted from your paycheck and both of them generate a federal credit at 14%, which is why the credit base in the federal calculation includes them.</p>
-<p>On a $75,000 salary your CPP contribution is the maximum $4,230, CPP2 is $16 and your EI is the maximum $1,123. Those three come to $5,370 before a dollar of income tax.</p>
+<p>The Canada Pension Plan takes a share of pensionable earnings after a small basic exemption, and contributions stop once you reach the year's ceiling. That is why the deduction disappears from your last pay packets.</p>
+<p>Above that ceiling a second contribution begins, and CPP2 charges a lower rate on a narrow band that most people never reach. Both stop at a ceiling.</p>
+<p>Employment Insurance works the same way with its own ceiling and its own rate, and for most salaries it is the smaller of the two deductions.</p>
+<table data-stack>
+<thead><tr><th>Contribution</th><th>Rate</th><th>Earnings ceiling</th><th>Most you pay</th></tr></thead>
+<tbody>
+<tr><td>CPP, base</td><td>4.95%</td><td>$74,600</td><td>$3,519</td></tr>
+<tr><td>CPP, first additional</td><td>1%</td><td>$74,600</td><td>$711</td></tr>
+<tr><td>CPP2</td><td>4%</td><td>$85,000</td><td>$416</td></tr>
+<tr><td>EI</td><td>1.63%</td><td>$68,900</td><td>$1,123</td></tr>
+</tbody>
+</table>
+<p>Only part of the pension contribution earns a credit: the base layer does, and the whole insurance premium does. The two extra pension layers are deductible when you file instead, so they lower the bill you settle in the spring rather than the tax taken from each pay.</p>
 
 <h2 id="example">One salary, worked through</h2>
-<p>On $75,000 in Ontario your federal bracket tax comes to $11,571. The credits are 14% of $23,307, which is the personal amount of $16,452 plus CPP of $4,230, EI of $1,123 and the employment amount of $1,501. That is $3,263, so federal tax is $8,308.</p>
-<p>Ontario tax is 5.05% on the first $53,891 and 9.15% on the rest, $4,653, less the credit of 5.05% of the $12,989 personal amount, $656. Provincial tax is $3,997. Add CPP, CPP2 and EI of $5,370 and the deductions total $17,675, leaving $57,325 a year, or $4,777 a month.</p>
-<p></p>
-<p>The same salary in Alberta is taxed at 8% to $61,200 and 10% above, with a personal amount of $22,769, so you can see what the province changes.</p>
-<p>Provincial tax there comes to $4,454, slightly more than Ontario's $3,997 at this salary: Alberta's first bracket is wider but its rate is higher at the bottom, and the two provinces trade places at other salaries. That is what the province selector is for.</p>
+<p>Take a salary of $75,000 in Ontario. The federal ladder charges $11,571 before any credit, and the credits come to $3,163, which leaves $8,408 of federal tax.</p>
+<p>Ontario charges $4,653 on its own ladder and gives back $890, so the provincial line lands at $3,763. The pension and insurance contributions take $5,369 more, leaving $57,460 for the year, or $4,788 a month.</p>
+<table data-stack>
+<thead><tr><th>Line</th><th>Amount</th></tr></thead>
+<tbody>
+<tr><td data-label="Line">Gross salary</td><td data-label="Amount">$75,000</td></tr>
+<tr><td data-label="Line">Federal income tax</td><td data-label="Amount">$8,408</td></tr>
+<tr><td data-label="Line">Ontario income tax</td><td data-label="Amount">$3,763</td></tr>
+<tr><td data-label="Line">CPP</td><td data-label="Amount">$4,230</td></tr>
+<tr><td data-label="Line">CPP2</td><td data-label="Amount">$16</td></tr>
+<tr><td data-label="Line">EI</td><td data-label="Amount">$1,123</td></tr>
+<tr><td data-label="Line">Take-home pay</td><td data-label="Amount">$57,460</td></tr>
+</tbody>
+</table>
+<p>Alberta would charge $4,083 on the same salary, so the province alone moves the answer by $320. That is no rounding difference, and it is the first thing to check when your stub disagrees with an online estimate.</p>
+<p>Alberta's opening band is wider but its rate is higher, which is why it loses here and wins at other salaries. Use the province selector to see where the two provinces cross.</p>
 
 <h2 id="quebec">Quebec is different</h2>
-<p></p>
-<p>Quebec is not in this calculator, and the reason is not an oversight you have to wonder about. Quebec residents pay the Quebec Pension Plan instead of the CPP, the Quebec Parental Insurance Plan premium on top of EI, and provincial tax to Revenu Québec under a separate schedule.</p>
-<p>The federal tax also carries an abatement of 16.5% for Quebec residents. Modelling that properly needs a different calculation, and mixing it into this one would give you a number that is wrong in several directions at once.</p>
+<p>Quebec keeps its own pension plan, its own parental insurance premium and its own tax return, and residents there also get an abatement on the federal side.</p>
+<p>Squeezing all of that into this calculator would give you a figure that is wrong in several directions at once. So Quebec is left out on purpose. If you live there, use Revenu Québec's tables instead.</p>
 
 <h2 id="questions">Questions</h2>
 <h3>Why is the personal amount a credit and not a deduction?</h3>
-<p>Because that is how the Income Tax Act structures it: the amount is multiplied by the lowest rate and subtracted from the tax rather than from the income. For you in the lowest bracket the effect is the same. For one in a higher bracket it is worth less than a deduction of the same size.</p>
+<p>Because the Income Tax Act is written that way: the amount is multiplied by the lowest rate and taken off the tax rather than off the income. In the bottom bracket you cannot tell the difference, and higher up the credit is worth less.</p>
 <h3>What is CPP2?</h3>
-<p>The second additional CPP contribution, introduced in 2024, charged at 4% on earnings above the year's maximum pensionable earnings up to the additional maximum. In 2026 that is the band from $74,600 to $85,000.</p>
+<p>A second pension contribution that began in 2024, charged at 4% on earnings between the year's maximum and an additional maximum above it.</p>
 <h3>Does the province affect CPP or EI?</h3>
-<p>No. Both are federal programmes with the same rates everywhere outside Quebec, so only your income tax line changes.</p>
+<p>No. Both are federal programmes with one set of rates outside Quebec, so only your income tax line moves when you change province.</p>
 <h3>Is a bonus taxed differently?</h3>
-<p>It is added to your income and taxed at the same rates, but employers often withhold on a bonus using a method that assumes it is paid every period, which over-withholds and produces a refund at filing.</p>
+<p>It joins your income and faces the same rates. Employers often withhold as if the bonus were paid every period, though, which overtaxes it and hands the difference back at filing.</p>
 
 <h2 id="sources">Sources</h2>
 <ul>
 <li>Canada Revenue Agency, <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html">Current year tax rates and income brackets (2026)</a>: the federal brackets and the brackets for each province and territory.</li>
-<li>Canada Revenue Agency, <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032on-jan/t4032on-january-general-information.html">T4032 Payroll Deductions Tables, January 2026</a>: the $16,452 and $14,829 basic personal amounts, the $1,501 Canada employment amount, the 14% credit rate and the 2026 CPP and EI figures.</li>
-<li>Canada Revenue Agency, <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html">CPP contribution rates, maximums and exemptions</a>: the $74,600 maximum pensionable earnings and the 5.95% rate.</li>
-<li>Employment and Social Development Canada, <a href="https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2026-quarterly-january-march.html">CPP statistics, January to March 2026</a>: the $85,000 additional maximum and the 4% CPP2 rate.</li>
+<li>Canada Revenue Agency, <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-122nd-edition-effective-january-1-2026/t4127-jan-payroll-deductions-formulas-computer-programs.html">T4127 Payroll Deductions Formulas, 122nd edition, January 2026</a>: the personal amounts for each province and territory, the Canada employment amount, the 14% credit rate, the base and additional pension layers with their $3,519, $711 and $416 caps, and the Manitoba and Yukon personal amount formulas.</li>
+<li>Canada Revenue Agency, <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/cpp-contribution-rates-maximums-exemptions.html">CPP contribution rates, maximums and exemptions</a>: the $74,600 maximum pensionable earnings, the $3,500 exemption and the 5.95% rate.</li>
 <li>Canada Revenue Agency, <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/employment-insurance-ei/ei-premium-rates-maximums.html">EI premium rates and maximums</a>: the 1.63% rate and the $68,900 maximum insurable earnings.</li>
+<li>Province of British Columbia, <a href="https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/tax-rates">Personal income tax rates</a>: the 5.6% opening rate for 2026, which replaced 5.06%.</li>
 </ul>
-<p class="byline">Reviewed 10 December 2026 for the 2026 tax year. The deductions are arithmetic from the salary entered, using the published federal and provincial brackets, the basic personal amounts and the 2026 CPP and EI rates. This is general information, not tax advice.</p>
+<p class="byline">Reviewed 12 December 2026 for the 2026 tax year. The deductions are arithmetic from the salary entered, using the published federal and provincial brackets, the personal amounts and the 2026 pension and insurance rates. This is general information, not tax advice.</p>
     </div>
   </div>
 </section>
