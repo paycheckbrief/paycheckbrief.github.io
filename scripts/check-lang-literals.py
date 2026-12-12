@@ -189,6 +189,39 @@ for path in sorted(glob.glob(os.path.join(ROOT, '**/index.html'), recursive=True
             continue
         problems.append('%s [%s]: English month in a date: "%s"' % (rel, lang, hit.group(0)))
 
+# The month alone is not enough: localising it left the day unmarked, so Spanish
+# read "10 diciembre 2026" instead of "10 de diciembre de 2026", and German,
+# Danish, Norwegian and Finnish lost the full stop after the day. The whole
+# shape is checked here, per language, against the table fix-byline-date.py
+# writes with.
+TIME_EL = re.compile(r'<time datetime="(\d{4})-(\d{2})-(\d{2})">\s*([^<]*?)\s*</time>')
+DOT = {'de', 'da', 'no', 'fi'}
+JOIN = {'es': 'de', 'pt': 'de'}
+for path in sorted(glob.glob(os.path.join(ROOT, '**/index.html'), recursive=True)):
+    rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+    if rel.startswith(('assets/', 'search/')):
+        continue
+    html = io.open(path, encoding='utf-8').read()
+    m = LANG.search(html)
+    lang = m.group(1).split('-')[0].lower() if m else 'en'
+    if lang == 'en' or lang not in LOCAL_MONTHS:
+        continue
+    names = list(LOCAL_MONTHS[lang].values())
+    for hit in TIME_EL.finditer(html):
+        year, month, day, shown = hit.groups()
+        shown = ' '.join(shown.split())
+        month_name = names[int(month) - 1]
+        d = str(int(day))
+        if lang in JOIN:
+            want = '%s %s %s %s %s' % (d, JOIN[lang], month_name, JOIN[lang], year)
+        elif lang in DOT:
+            want = '%s. %s %s' % (d, month_name, year)
+        else:
+            want = '%s %s %s' % (d, month_name, year)
+        if shown and shown != want:
+            problems.append('%s [%s]: date reads "%s", this language writes "%s"'
+                            % (rel, lang, shown, want))
+
 print('language literals: %d non-English pages checked, %d problems' % (pages, len(problems)))
 for p in problems[:40]:
     print('  ', p)
