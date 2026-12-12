@@ -89,7 +89,8 @@
     <div>
       <label for="c-prov">Province or territory</label>
       <select id="c-prov">
-        <option value="ON" selected>Ontario</option>
+        <option value="" selected>Choose a province or territory</option>
+        <option value="ON">Ontario</option>
         <option value="AB">Alberta</option>
         <option value="BC">British Columbia</option>
         <option value="MB">Manitoba</option>
@@ -102,7 +103,7 @@
         <option value="SK">Saskatchewan</option>
         <option value="YT">Yukon</option>
       </select>
-    <p class="calc-hint">The estimate uses Ontario&#8217;s 2026 brackets until you choose the province or territory you live in.</p>
+    <p class="calc-hint">Pick the province or territory you live in on 31 December.</p>
       <span class="calc-hint">Where you live on 31 December 2026.</span>
     </div>
   </div>
@@ -567,6 +568,7 @@
     $('c-salary').classList.remove('pb-invalid');
     var income=parseFloat($('c-salary').value), code=$('c-prov').value;
     var warn=$('c-warn');
+    if(!code){warn.textContent='Choose your province or territory.';warn.hidden=false;$('calc-out').hidden=true;return;}
     if(!(income>0)){$('c-salary').classList.add('pb-invalid');warn.textContent='Enter a salary above zero.';warn.hidden=false;$('calc-out').hidden=true;return;}
     warn.hidden=true;
     var r=calc(income,code);
