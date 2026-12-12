@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RSZ calculator 2026: 13,07 % en werkbonus | Paycheck Brief</title>
-<meta name="description" content="Bereken je RSZ-bijdrage als werknemer in Belgie 2026: 13,07 % van het brutoloon, met de werkbonus voor lage lonen per maand en per jaar.">
+<meta name="description" content="Bereken je RSZ-bijdrage als werknemer in Belgi&euml; 2026: 13,07 % van het brutoloon, met de werkbonus voor bedienden en arbeiders.">
 <link rel="canonical" href="https://paycheckbrief.github.io/be/rsz-calculator/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Paycheck Brief">
 <meta property="og:title" content="RSZ calculator 2026: 13,07 % en werkbonus | Paycheck Brief">
-<meta property="og:description" content="Bereken je RSZ-bijdrage als werknemer in Belgie 2026: 13,07 % van het brutoloon, met de werkbonus voor lage lonen per maand en per jaar.">
+<meta property="og:description" content="Bereken je RSZ-bijdrage als werknemer in Belgi&euml; 2026: 13,07 % van het brutoloon, met de werkbonus voor bedienden en arbeiders.">
 <meta property="og:url" content="https://paycheckbrief.github.io/be/rsz-calculator/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="https://paycheckbrief.github.io/assets/icon-32.png" sizes="32x32" type="image/png">
@@ -73,29 +73,38 @@
   <div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/countries/">Countries</a> <span>/</span> <a href="https://paycheckbrief.github.io/be/">Belgium</a> <span>/</span> <span aria-current="page">RSZ-calculator 2026</span></nav>
   <h1>RSZ-calculator 2026</h1>
-    <div class="byline">Door <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a> &middot; Bijgewerkt <time datetime="2026-12-10">10 December 2026</time> &middot; 8 min lezen</div>
-  <p class="lede">Hoeveel van je brutoloon naar de sociale zekerheid gaat: 13,07 %, en de werkbonus die lagere lonen daarvan terugkrijgen.</p>
+  <div class="byline">Door <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a>. Bijgewerkt <time datetime="2026-12-12">12 december 2026</time>. Nagekeken tegen de RSZ-instructies met de werkbonusbedragen vanaf 1 september 2026.</div>
+  <p class="lede">Zie hoeveel van je brutoloon naar de sociale zekerheid gaat, en wat de werkbonus daarvan teruggeeft.</p>
 <div class="calc" id="calc">
   <form id="calcform" autocomplete="off">
     <div class="calc-grid">
       <label>Bruto maandloon (&euro;)
-        <input type="number" id="bruto" inputmode="decimal" min="0" step="any" value="2300">
+        <input type="number" id="bruto" inputmode="decimal" min="0" step="any" value="3500">
+      </label>
+      <label>Soort werknemer
+        <select id="cat">
+          <option value="bediende" selected>Bediende</option>
+          <option value="arbeider">Arbeider</option>
+        </select>
       </label>
     </div>
     <button type="submit" class="calc-go">Bereken RSZ</button>
   </form>
   <div id="out" class="calc-out single-col" hidden></div>
-  <p class="calc-hint">Werknemersbijdrage 13,07 %. Werkbonus volgens de bedragen vanaf 1 juli 2026, bedienden.</p>
+  <p class="calc-hint">Werknemersbijdrage 13,07 %. Werkbonus volgens de bedragen vanaf 1 september 2026, apart voor bedienden en arbeiders.</p>
 </div>
 <script>
 var RES='Je bijdrage';
 (function(){
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (x<0?'&minus;':'')+p[0]+','+p[1]+' \u20AC';}
   function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
-  function wb(S){
+
+  function wb(S,cat){
+    var aB=(cat==='arbeider')?137.74:127.54, aS=(cat==='arbeider')?0.2958:0.2739;
+    var bB=(cat==='arbeider')?185.75:171.99, bS=(cat==='arbeider')?0.2915:0.2699;
     var A=0,B=0;
-    if(S<=2937.93){A=127.54;}else if(S<=3403.62){A=Math.max(0,127.54-0.2739*(S-2937.93));}
-    if(S<=2300.62){B=171.99;}else if(S<=2937.93){B=Math.max(0,171.99-0.2699*(S-2300.62));}
+    if(S<=2937.93){A=aB;}else if(S<=3403.62){A=Math.max(0,aB-aS*(S-2937.93));}
+    if(S<=2300.62){B=bB;}else if(S<=2937.93){B=Math.max(0,bB-bS*(S-2300.62));}
     return {A:A,B:B,tot:A+B};
   }
   var f=document.getElementById('calcform'),out=document.getElementById('out');
@@ -113,8 +122,9 @@ var RES='Je bijdrage';
   function run(ev){
     if(ev) ev.preventDefault();
     var m=parseFloat(document.getElementById('bruto').value);
+    var cat=document.getElementById('cat').value;
     if(!isFinite(m)||m<=0){showErr();return;}
-    var j=m*12, rsz=j*0.1307, w=wb(m), bonus=Math.min(w.tot*12,rsz), netto=rsz-bonus;
+    var j=m*12, rsz=j*0.1307, w=wb(m,cat), bonus=Math.min(w.tot*12,rsz), netto=rsz-bonus;
     var h='<h2>'+RES+'</h2><div class="tablewrap"><table><tbody>';
     h+=row('Bruto jaarloon',eur(j));
     h+=row('RSZ aan 13,07 %',eur(rsz));
@@ -131,60 +141,58 @@ var RES='Je bijdrage';
 })();
 </script>
   <h2>Wat deze calculator berekent</h2>
-  <p>Deze calculator rekent de werknemersbijdrage voor de sociale zekerheid uit: 13,07 % van je brutoloon, verminderd met de werkbonus als je loon laag genoeg is. Je ziet de bijdrage voor en na de vermindering, en hoeveel procent van je brutoloon er uiteindelijk naar de RSZ gaat.</p>
-  <p>De RSZ-bijdrage is de eerste inhouding op een Belgisch loon, en ze komt voor de belasting. Dat is geen detail: de fiscus belast het bedrag n&aacute; de RSZ, dus de RSZ verlaagt ook je belastbaar inkomen.</p>
+  <p>Deze calculator rekent de werknemersbijdrage voor de sociale zekerheid uit: 13,07 % van je brutoloon, verminderd met de werkbonus als je loon laag genoeg is.</p>
+  <p>Je ziet de bijdrage voor en na de vermindering, en hoeveel procent van je brutoloon er uiteindelijk naar de RSZ gaat.</p>
+  <p>De RSZ-bijdrage is de eerste inhouding op een Belgisch loon. Ze komt voor de belasting, dus ze verlaagt ook je belastbaar inkomen.</p>
   <h2>Wat deze calculator niet berekent</h2>
-  <p>De bijzondere bijdrage voor de sociale zekerheid zit er niet in, net zomin als de werkgeversbijdrage van ongeveer 25 %, die bovenop je brutoloon komt en die je nooit op je rekening ziet. Ook de inhoudingen op extralegale voordelen, maaltijdcheques en een bedrijfswagen blijven buiten beeld.</p>
-  <p>Voor arbeiders liggen de werkbonusbedragen iets hoger dan voor bedienden. Deze calculator gebruikt de bediendenbedragen, de meest voorkomende categorie. Het verschil is enkele euro's per maand.</p>
-  <h2>De offici&euml;le bron en de datum</h2>
-  <p></p>
-<p>Het tarief van 13,07 % komt van de Sociale Zekerheid, op de pagina over de gewone bijdragen in de priv&eacute;sector. De werkbonusbedragen komen van Securex, bijgewerkt op 3 juli 2026, met de waarden die gelden vanaf 1 juli 2026.</p>
-<p>Dat is een loonadministratiekantoor en geen offici&euml;le publicatie, dus we vermelden dat hier. De bedragen zijn ge&iuml;ndexeerd en veranderen meestal twee keer per jaar.</p>
-  <h2>Een rekenvoorbeeld, stap voor stap</h2>
-  <p>Neem een bruto maandloon van 3.500 &euro;, dat is 42.000 &euro; per jaar. 13,07 % daarvan is 5 489,40. Het refertemaandloon ligt boven 3.403,62 &euro;, dus de werkbonus is nul en je betaalt de volle bijdrage: 5 489,40 per jaar, of 456,00 &euro; per maand.</p>
-  <p></p>
-<p>Neem nu 2.300 &euro; bruto per maand, of 27.600 &euro; per jaar. De bijdrage aan 13,07 % is 3 607,32.</p>
-<p>Maar op dit loon komt de werkbonus tussen: deel A geeft 127,54 &euro; per maand omdat het loon onder 2.937,93 &euro; ligt, en deel B geeft 171,99 &euro; omdat het onder 2.300,62 &euro; blijft.</p>
-<p>Samen is dat 299,53 &euro; per maand, of 3 594,36 per jaar. Je betaalt dan nog maar 12,96 per jaar aan RSZ, ofwel 12,96 &euro;.</p>
-  <p>Dat is het hele punt van de werkbonus: bij een laag loon blijft er bijna niets van de RSZ over, terwijl de teller voor je pensioen en je ziekenfonds gewoon doorloopt. De overheid betaalt het verschil bij.</p>
+  <p>De bijzondere bijdrage voor de sociale zekerheid zit er niet in, net zomin als de werkgeversbijdrage van ongeveer 25 %. Die betaalt je werkgever bovenop je brutoloon.</p>
+  <p>Inhoudingen op extralegale voordelen, maaltijdcheques en een bedrijfswagen blijven ook buiten beeld.</p>
+  <p>De werkbonus hangt af van je uurloon en van je prestaties. Deze calculator rekent met een voltijdse job en het volledige brutoloon als refertemaandloon.</p>
+  <h2>De bron en de datum</h2>
+  <p>Het tarief van 13,07 % komt van de Sociale Zekerheid, op de pagina over de gewone bijdragen in de priv&eacute;sector.</p>
+  <p>De werkbonusbedragen komen uit de administratieve instructies van de RSZ. In 2026 veranderden ze op 1 april, 1 juli en 1 september. Deze pagina gebruikt de waarden vanaf 1 september 2026, de recentste set.</p>
+  <p>Alle cijfers zijn nagekeken op 12 december 2026.</p>
+  <h2>Een rekenvoorbeeld</h2>
+  <p>Neem een bruto maandloon van 3.500 euro, dat is 42.000 euro per jaar. De RSZ aan 13,07 % is 5.489,40 per jaar, of 457,45 per maand.</p>
+  <p>Het refertemaandloon ligt boven 3.403,62 euro, dus de werkbonus is nul. Je betaalt de volle bijdrage, voor bedienden en arbeiders hetzelfde.</p>
+  <p>Bij 2.300 euro bruto per maand komt de werkbonus wel tussen. Een bediende krijgt 127,54 euro uit deel A en 171,99 euro uit deel B, samen 299,53 euro per maand.</p>
+  <p>Dat is 3.594,36 euro per jaar, tegenover een bijdrage van 3.607,32 euro. Er blijft dus 12,96 euro per jaar over om te betalen.</p>
+  <p>Een arbeider krijgt op dat loon 323,49 euro per maand, meer dan de bijdrage zelf. De vermindering kan de bijdrage niet overstijgen, dus een arbeider op 2.300 euro betaalt geen RSZ.</p>
   <h2>Waarom de werkbonus in twee delen werkt</h2>
-  <p>Deel A is de gewone vermindering voor lage lonen, die afbouwt tussen 2.937,93 &euro; en 3.403,62 &euro;. Deel B is een extra vermindering voor zeer lage lonen, die afbouwt tussen 2.300,62 &euro; en 2.937,93 &euro;. Beide delen worden samen van je bijdrage afgetrokken, en het resultaat kan nooit meer zijn dan de bijdrage zelf.</p>
-  <p>Vanaf 1 april 2026 lagen de drempels iets lager (2.880,32 &euro; en 3.336,98 &euro;). Wie een loonbrief van maart naast een van augustus legt, ziet daardoor een klein verschil in dezelfde loonschijf. De indexering gebeurt meestal op 1 januari, 1 april, 1 juli en 1 september.</p>
+  <p>Deel A is de gewone vermindering voor lage lonen, die afbouwt tussen 2.937,93 en 3.403,62 euro. Deel B is een extra vermindering voor zeer lage lonen, die afbouwt tussen 2.300,62 en 2.937,93 euro.</p>
+  <p>Beide delen worden samen van je bijdrage afgetrokken, en het resultaat kan nooit meer zijn dan de bijdrage zelf.</p>
+  <p>Arbeiders krijgen iets meer dan bedienden: 137,74 tegenover 127,54 euro in deel A, en 185,75 tegenover 171,99 euro in deel B. Het verschil loopt op tot ongeveer 23 euro per maand, rond een brutoloon van 2.360 euro.</p>
+  <p>In 2026 veranderden de drempels drie keer. Wie een loonbrief van maart naast een van augustus legt, ziet daardoor een klein verschil in dezelfde loonschijf.</p>
   <h2>Hoe je de bijdrage op je loonbrief terugvindt</h2>
-  <p></p>
-<p>Op een Belgische loonbrief staat de RSZ in het blok brutoloon naar belastbaar loon, meestal aangeduid als RSZ-bijdrage of persoonlijke sociale zekerheidsbijdrage. Daaronder staan soms aparte lijnen voor de bijzondere bijdrage en voor inhoudingen op extralegale voordelen.</p>
-<p>De werkbonus verschijnt als een aparte regel met een positief bedrag, of als een vermindering onder de bijdrage, afhankelijk van het loonpakket dat je werkgever gebruikt.</p>
-  <p></p>
-<p>Controleer twee dingen. Eerst of het bedrag waarop de 13,07 % is berekend overeenkomt met je brutoloon van die maand, inclusief eventuele premies. Daarna of de werkbonus verschijnt als je onder de drempel zit.</p>
-<p>Wie in dezelfde maand een voorschot, een bonus of een terugbetaling van kosten krijgt, ziet soms een hogere bijdrage dan verwacht, omdat die posten meetellen in de basis.</p>
+  <p>Op een Belgische loonbrief staat de RSZ in het blok van brutoloon naar belastbaar loon, meestal aangeduid als RSZ-bijdrage of persoonlijke sociale zekerheidsbijdrage.</p>
+  <p>Daaronder staan soms aparte lijnen voor de bijzondere bijdrage en voor inhoudingen op extralegale voordelen. De werkbonus verschijnt als een aparte regel met een positief bedrag, of als een vermindering onder de bijdrage.</p>
+  <p>Controleer twee dingen. Eerst of het bedrag waarop de 13,07 % is berekend overeenkomt met je brutoloon van die maand, inclusief premies. Daarna of de werkbonus verschijnt als je onder de drempel zit.</p>
   <h2>Vijf fouten die mensen maken</h2>
   <p><strong>Denken dat 13,07 % altijd van je loon gaat.</strong> Onder de drempels van de werkbonus betaal je minder.</p>
   <p><strong>De werkbonus als belastingvoordeel zien.</strong> Het is een vermindering van sociale bijdragen, geen belastingkrediet.</p>
-  <p><strong>De werkbonus bij een deeltijdse job op het voltijdse loon berekenen.</strong> Voor deeltijdse prestaties gelden aparte regels.</p>
+  <p><strong>De werkbonus bij deeltijd op het voltijdse loon berekenen.</strong> Voor deeltijdse prestaties gelden aparte regels.</p>
   <p><strong>De werkgeversbijdrage meetellen als inhouding.</strong> Die betaalt je werkgever bovenop je brutoloon.</p>
   <p><strong>De bijzondere bijdrage vergeten.</strong> Die staat apart op je loonbrief en komt bovenop de gewone RSZ.</p>
   <h2>Vijf vragen over de RSZ-bijdrage</h2>
   <p><strong>Wat betaalt de RSZ eigenlijk?</strong> Pensioen, ziekteverzekering, arbeidsongeschiktheid, werkloosheid, kinderbijslag en arbeidsongevallenverzekering.</p>
-  <p><strong>Waarom betaal ik RSZ als ik bijna niets betaal?</strong> Omdat de werkbonus de bijdrage verlaagt, maar je rechten opgebouwd blijven worden op basis van je brutoloon.</p>
+  <p><strong>Waarom betaal ik bijna niets als mijn loon laag is?</strong> Omdat de werkbonus de bijdrage verlaagt, terwijl je rechten opgebouwd blijven op basis van je brutoloon.</p>
   <p><strong>Verandert de RSZ per sector?</strong> Het werknemersdeel van 13,07 % is hetzelfde in de priv&eacute;sector. Het werkgeversdeel verschilt.</p>
   <p><strong>Telt mijn RSZ mee voor mijn pensioen?</strong> Ja. Daarom is een laag loon met werkbonus gunstiger dan het lijkt.</p>
   <p><strong>Wat is de bijzondere bijdrage?</strong> Een extra inhouding die op je loonbrief apart staat en die niet in deze calculator zit.</p>
   <h2>Verder rekenen</h2>
-  <p>Wil je het volledige traject tot je nettoloon, gebruik de <a href="https://paycheckbrief.github.io/be/bruto-netto-calculator/">bruto naar netto calculator</a>. Voor alleen de belasting is er de <a href="https://paycheckbrief.github.io/be/belastingen-calculator/">belastingcalculator</a>. Het overzicht staat op <a href="https://paycheckbrief.github.io/be/">de Belgi&euml;-pagina</a>.</p>
+  <p>Wil je het volledige traject tot je nettoloon, gebruik de <a href="https://paycheckbrief.github.io/be/bruto-netto-calculator/">bruto naar netto calculator</a>. Voor alleen de belasting is er de <a href="https://paycheckbrief.github.io/be/belastingen-calculator/">belastingcalculator</a>, en het overzicht staat op <a href="https://paycheckbrief.github.io/be/">de Belgi&euml;-pagina</a>.</p>
   </div>
 </section>
+
 <section id="sources" class="page">
   <div class="wrap">
     <h2>Bronnen</h2>
 <ul>
-      <li>FOD Financi&euml;n, <a href="https://fin.belgium.be/nl/particulieren/belastingaangifte/inkomsten/belastingtarieven">Belastingtarieven</a>: schijven en belastingvrije som voor inkomstenjaar 2026. Offici&euml;le bron, geraadpleegd 10 december 2026.</li>
-      <li>Sociale Zekerheid, <a href="https://www.socialsecurity.be/site_nl/employer/infos/employers_nsso/which-contributions.htm">Welke soorten bijdragen bestaan er?</a>: werknemersbijdrage 13,07 %. Offici&euml;le bron.</li>
-      <li>RSVZ, <a href="https://www.rsvz.be/nl/faq/hoeveel-sociale-bijdragen-moet-ik-betalen">Hoeveel sociale bijdragen moet ik betalen?</a>: 20,50 % en 14,16 %, minimuminkomen 17.374,08 &euro;. Offici&euml;le bron.</li>
-      <li>Securex, <a href="https://www.securex.be/nl/lex4you/werkgever/actuele-bedragen/sociaalrechtelijke-bedragen/werkbonus">Werkbonus</a>, bijgewerkt 3 juli 2026. Niet-offici&euml;le bron.</li>
+      <li>Sociale Zekerheid, <a href="https://www.socialsecurity.be/site_nl/employer/infos/employers_nsso/which-contributions.htm">Welke soorten bijdragen bestaan er?</a> Werknemersbijdrage 13,07 %, werkgeversbijdrage 25 % in de priv&eacute;sector.</li>
+      <li>RSZ, <a href="https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/news">Administratieve instructies</a>. Werkbonusbedragen vanaf 1 april, 1 juli en 1 september 2026.</li>
     </ul>
   </div>
 </section>
-
 
 <!-- othercountries:start --><p class="onward-next othercountries">Other countries: <a href="https://paycheckbrief.github.io/us">United States</a><a href="https://paycheckbrief.github.io/uk">United Kingdom</a><a href="https://paycheckbrief.github.io/de">Germany</a><a href="https://paycheckbrief.github.io/lu">Luxembourg</a><a href="https://paycheckbrief.github.io/ch">Switzerland</a><a href="https://paycheckbrief.github.io/ie">Ireland</a><a href="https://paycheckbrief.github.io/nl">Netherlands</a><a href="https://paycheckbrief.github.io/fr">France</a><a href="https://paycheckbrief.github.io/es">Spain</a><a href="https://paycheckbrief.github.io/it">Italy</a><a href="https://paycheckbrief.github.io/pl">Poland</a><a href="https://paycheckbrief.github.io/sv">Sweden</a><a href="https://paycheckbrief.github.io/dk">Denmark</a><a href="https://paycheckbrief.github.io/no">Norway</a><a href="https://paycheckbrief.github.io/fi">Finland</a><a href="https://paycheckbrief.github.io/pt">Portugal</a><a href="https://paycheckbrief.github.io/at">Austria</a><a href="https://paycheckbrief.github.io/canada">Canada</a><a href="https://paycheckbrief.github.io/australia-paycheck-calculator">Australia</a></p><!-- othercountries:end -->
 

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bruto naar netto calculator België 2026 | Paycheck Brief</title>
-<meta name="description" content="Bereken je Belgisch nettoloon in 2026: RSZ 13,07 %, werkbonus, vier schijven, belastingvrije som 11.550 euro en gemeentelijke opcentiemen.">
+<meta name="description" content="Bereken je Belgisch nettoloon in 2026: RSZ 13,07 %, werkbonus, beroepskosten, vier schijven, belastingvrije som 11.550 euro en gemeentelijke opcentiemen.">
 <link rel="canonical" href="https://paycheckbrief.github.io/be/bruto-netto-calculator/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Paycheck Brief">
 <meta property="og:title" content="Bruto naar netto calculator België 2026 | Paycheck Brief">
-<meta property="og:description" content="Bereken je Belgisch nettoloon in 2026: RSZ 13,07 %, werkbonus, vier schijven, belastingvrije som 11.550 euro en gemeentelijke opcentiemen.">
+<meta property="og:description" content="Bereken je Belgisch nettoloon in 2026: RSZ 13,07 %, werkbonus, beroepskosten, vier schijven, belastingvrije som 11.550 euro en gemeentelijke opcentiemen.">
 <meta property="og:url" content="https://paycheckbrief.github.io/be/bruto-netto-calculator/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="https://paycheckbrief.github.io/assets/icon-32.png" sizes="32x32" type="image/png">
@@ -73,8 +73,8 @@
   <div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/countries/">Countries</a> <span>/</span> <a href="https://paycheckbrief.github.io/be/">Belgium</a> <span>/</span> <span aria-current="page">Bruto naar netto calculator 2026</span></nav>
   <h1>Bruto naar netto calculator 2026</h1>
-    <div class="byline">Door <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a> &middot; Bijgewerkt <time datetime="2026-12-10">10 December 2026</time> &middot; 8 min lezen</div>
-  <p class="lede">Vul je brutoloon in en zie wat er in Belgi&euml; overblijft: RSZ, werkbonus, vier schijven, belastingvrije som en de opcentiemen van je gemeente.</p>
+  <div class="byline">Door <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a>. Bijgewerkt <time datetime="2026-12-12">12 december 2026</time>. Nagekeken tegen de FOD-tarieven en de beroepskosten voor inkomstenjaar 2026, de RSZ-bijdragen en de RSVZ-bijdragen 2026.</div>
+  <p class="lede">Vul je brutoloon in en zie wat je in Belgi&euml; overhoudt, van de RSZ tot de belasting van je gemeente.</p>
 <div class="calc" id="calc">
   <form id="calcform" autocomplete="off">
     <div class="calc-grid">
@@ -84,21 +84,29 @@
       <label>Gemeentelijke opcentiemen (%)
         <input type="number" id="opc" inputmode="decimal" min="0" max="20" step="any" value="7">
       </label>
+      <label>Soort werknemer
+        <select id="cat">
+          <option value="bediende" selected>Bediende</option>
+          <option value="arbeider">Arbeider</option>
+        </select>
+      </label>
     </div>
     <button type="submit" class="calc-go">Bereken netto</button>
   </form>
   <div id="out" class="calc-out single-col" hidden></div>
-  <p class="calc-hint">RSZ 13,07 %. Schijven 2026: 25 % tot &euro; 16.720, 40 % tot &euro; 29.510, 45 % tot &euro; 51.070, 50 % daarboven. Belastingvrije som &euro; 11.550, toegepast aan 25 %.</p>
+  <p class="calc-hint">RSZ 13,07 %. Beroepskosten 30 %, max. &euro; 6.070. Schijven 2026: 25 % tot &euro; 16.720, 40 % tot &euro; 29.510, 45 % tot &euro; 51.070, 50 % daarboven. Belastingvrije som &euro; 11.550, toegepast aan 25 %.</p>
 </div>
 <script>
 var RES='Je resultaat';
 (function(){
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (x<0?'&minus;':'')+p[0]+','+p[1]+' \u20AC';}
   function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
-  function werkbonus(S){
+  function wb(S,cat){
+    var aB=(cat==='arbeider')?137.74:127.54, aS=(cat==='arbeider')?0.2958:0.2739;
+    var bB=(cat==='arbeider')?185.75:171.99, bS=(cat==='arbeider')?0.2915:0.2699;
     var A=0,B=0;
-    if(S<=2937.93){A=127.54;}else if(S<=3403.62){A=Math.max(0,127.54-0.2739*(S-2937.93));}
-    if(S<=2300.62){B=171.99;}else if(S<=2937.93){B=Math.max(0,171.99-0.2699*(S-2300.62));}
+    if(S<=2937.93){A=aB;}else if(S<=3403.62){A=Math.max(0,aB-aS*(S-2937.93));}
+    if(S<=2300.62){B=bB;}else if(S<=2937.93){B=Math.max(0,bB-bS*(S-2300.62));}
     return A+B;
   }
   function schijven(t){
@@ -120,15 +128,18 @@ var RES='Je resultaat';
     if(ev) ev.preventDefault();
     var m=parseFloat(document.getElementById('bruto').value);
     var opc=parseFloat(document.getElementById('opc').value); if(!isFinite(opc)) opc=0;
+    var cat=document.getElementById('cat').value;
     if(!isFinite(m)||m<=0){showErr();return;}
-    var j=m*12, rsz=j*0.1307, bonus=Math.min(werkbonus(j/12)*12,rsz);
-    var bel=j-rsz, voor=schijven(bel), vrij=Math.min(bel,11550)*0.25, na=Math.max(voor-vrij,0);
+    var j=m*12, rsz=j*0.1307, bonus=Math.min(wb(m,cat)*12,rsz);
+    var bel=j-rsz, beroep=Math.min(bel*0.30,6070), belast=bel-beroep;
+    var voor=schijven(belast), vrij=Math.min(belast,11550)*0.25, na=Math.max(voor-vrij,0);
     var gem=na*opc/100, tot=na+gem, netto=j-rsz+bonus-tot;
     var h='<h2>'+RES+'</h2><div class="tablewrap"><table><tbody>';
     h+=row('Bruto jaarloon (12 maanden)',eur(j));
     h+=row('RSZ-werknemersbijdrage (13,07 %)',eur(-rsz));
     h+=row('Werkbonus (terug op je RSZ)',eur(bonus));
-    h+=row('Belastbaar inkomen',eur(bel));
+    h+=row('Beroepskosten (30 %, max. 6.070)',eur(-beroep));
+    h+=row('Belastbaar inkomen',eur(belast));
     h+=row('Belasting voor vermindering',eur(voor));
     h+=row('Belastingvrije som aan 25 %',eur(-vrij));
     h+=row('Belasting na vermindering',eur(na));
@@ -145,93 +156,104 @@ var RES='Je resultaat';
 })();
 </script>
   <h2>Wat deze calculator berekent</h2>
-  <p></p>
-<p>Je vult je bruto maandloon in en de calculator rekent het volledige traject door: de RSZ-bijdrage van 13,07 %, de werkbonus als je loon laag genoeg is, de vier belastingschijven van 2026, de belastingvrije som van 11.550 &euro; en de gemeentelijke opcentiemen.</p>
-<p>Je ziet elke stap apart, zodat je kan nagaan waar je nettoloon vandaan komt en welk onderdeel het meeste van je loon afneemt.</p>
-  <p>De berekening gaat uit van twaalf maanden. Een dertiende maand, vakantiegeld, een bonus of overuren zitten er niet in. Wie die heeft, kan beter zijn volledige jaarloon als twaalfde van het maandbedrag invullen, of het bedrag eenmalig zelf bijtellen.</p>
+  <p>Je vult je brutoloon in en de calculator zet de hele reeks stappen na elkaar: RSZ, werkbonus, forfaitaire beroepskosten, de vier schijven van 2026, de belastingvrije som en de opcentiemen van je gemeente.</p>
+  <p>Elke stap staat apart in de tabel, met het bedrag erbij. Zo zie je welke post je loon het meest verlaagt.</p>
+  <p>De berekening gaat uit van twaalf gelijke maanden. Een dertiende maand, vakantiegeld, een bonus of overuren zitten er niet in.</p>
   <h2>Wat deze calculator niet berekent</h2>
-  <p>Kinderen ten laste, een partner ten laste, aftrekbare giften, pensioensparen, een eigen woning, maaltijdcheques, ecocheques, een bedrijfswagen, tussenkomst in woon-werkverkeer en de bijzondere bijdrage voor de sociale zekerheid blijven buiten beeld. Die posten veranderen het nettobedrag soms met honderden euro's per maand, in beide richtingen.</p>
-  <p>De gemeentelijke opcentiemen zijn een aanname: je stelt ze zelf in. Ze verschillen van gemeente tot gemeente en staan op je aanslagbiljet. Zeven procent is een gangbare waarde, geen wet.</p>
-  <h2>De offici&euml;le bronnen en de datum</h2>
-  <p></p>
-<p>De schijven en de belastingvrije som komen van de FOD Financi&euml;n, op de pagina met de belastingtarieven voor inkomstenjaar 2026: 25 % tot 16.720 &euro;, 40 % tot 29.510 &euro;, 45 % tot 51.070 &euro; en 50 % daarboven, met een basisbedrag van 11.550 &euro; voor de belastingvrije som.</p>
-<p>De RSZ-bijdrage van 13,07 % komt van de Sociale Zekerheid. De werkbonusbedragen komen van Securex, een loonadministratiekantoor, met de waarden die gelden vanaf 1 juli 2026. Dat is geen offici&euml;le publicatie, dus we vermelden het hier expliciet.</p>
-  <p>Alle cijfers zijn nagekeken op 10 december 2026. Belgi&euml; indexeert de schijven en de belastingvrije som elk jaar, dus een pagina zonder datum is een pagina om niet te vertrouwen.</p>
-  <h2>Een rekenvoorbeeld, stap voor stap</h2>
-  <p>Neem een bruto maandloon van 3.500 &euro;, dat is 42 000,00 per jaar.</p>
-  <p><strong>Stap 1, RSZ.</strong> 13,07 % van 42 000,00 is 5 489,40. Dat gaat van je brutoloon af voordat er belasting wordt berekend.</p>
-  <p><strong>Stap 2, werkbonus.</strong> Bij 3.500 &euro; per maand is het refertemaandloon hoger dan 3.403,62 &euro;, dus de vermindering is nul. Bij lagere lonen komt hier wel een bedrag bij.</p>
-  <p><strong>Stap 3, belastbaar inkomen.</strong> 42 000,00 min 5 489,40 is 36 510,60.</p>
-  <p><strong>Stap 4, de schijven.</strong> 25 % op de eerste 16.720 &euro; is 4.180,00 &euro;. 40 % op de volgende 12.790 &euro; is 5.116,00 &euro;. 45 % op de laatste 7.000,60 &euro; is 3.150,27 &euro;. Samen 12 446,27.</p>
-  <p><strong>Stap 5, belastingvrije som.</strong> 11.550 &euro; aan 25 % is 2.887,50 &euro;. Dat gaat van de belasting af, niet van het inkomen. Resultaat: 9 558,77.</p>
-  <p><strong>Stap 6, opcentiemen.</strong> 7 % van 9 558,77 is 669,11. Totaal belastingen: 10 227,88.</p>
-  <p><strong>Stap 7, netto.</strong> 42 000,00 min 5 489,40 min 10 227,88 is 26 282,72 per jaar, of 2 190,23 per maand. Dat is een inhouding van 37,4 %.</p>
-  <p></p>
-<p>Zelfde berekening bij een laag loon, 2.300 &euro; bruto per maand. De RSZ is 3 607,32 per jaar, maar de werkbonus geeft 3 594,36 terug, omdat het loon onder de drempels voor deel A en deel B valt.</p>
-<p>De belasting komt op 4 495,68 en het netto op 23 091,36 per jaar, of 1 924,28 per maand. De werkbonus is hier goed voor bijna 300 &euro; per maand, en dat is precies waarom lagere lonen in Belgi&euml; minder dan 13,07 % RSZ betalen.</p>
+  <p>Kinderen ten laste, een partner ten laste, aftrekbare giften, pensioensparen, een eigen woning, maaltijdcheques, ecocheques, een bedrijfswagen, tussenkomst in woon-werkverkeer en de bijzondere bijdrage voor de sociale zekerheid blijven buiten beeld.</p>
+  <p>Die posten veranderen je netto soms met honderden euro's per maand, in beide richtingen.</p>
+  <p>De opcentiemen stel je zelf in, want elke gemeente kiest haar tarief. Over de 565 gemeenten in de lijst van de FOD Financi&euml;n voor aanslagjaar 2026 is het gemiddelde 7,55 %.</p>
+  <h2>De bronnen en de datum</h2>
+  <p>De schijven en de belastingvrije som komen van de FOD Financi&euml;n, op de pagina met de belastingtarieven voor inkomstenjaar 2026: 25 % tot 16.720 euro, 40 % tot 29.510 euro, 45 % tot 51.070 euro en 50 % daarboven, met een basisbedrag van 11.550 euro.</p>
+  <p>De beroepskosten komen van dezelfde FOD: 30 % van je brutoloon na RSZ, met een maximum van 6.070 euro voor inkomstenjaar 2026. De fiscus trekt ze automatisch af, ook als je niets invult op je aangifte.</p>
+  <p>De RSZ-bijdrage van 13,07 % komt van de Sociale Zekerheid. De werkbonusbedragen komen uit de administratieve instructies van de RSZ, met de waarden die gelden vanaf 1 september 2026.</p>
+  <p>Alle cijfers zijn nagekeken op 12 december 2026. Belgi&euml; indexeert de schijven, de belastingvrije som en de werkbonus elk jaar, dus een pagina zonder datum is een pagina om niet te vertrouwen.</p>
+  <h2>Een rekenvoorbeeld</h2>
+  <p>Neem een bruto maandloon van 3.500 euro, dat is 42.000,00 per jaar. De tabel hieronder zet elke stap naast elkaar.</p>
+  <div class="tablewrap"><table data-stack><thead><tr><th>Post</th><th>Bedrag per jaar</th></tr></thead><tbody>
+<tr><td data-label="Post">Bruto jaarloon</td><td data-label="Bedrag per jaar">&euro; 42.000,00</td></tr>
+<tr><td data-label="Post">RSZ, 13,07 %</td><td data-label="Bedrag per jaar">&euro; 5.489,40</td></tr>
+<tr><td data-label="Post">Beroepskosten, 30 % met een maximum van 6.070</td><td data-label="Bedrag per jaar">&euro; 6.070,00</td></tr>
+<tr><td data-label="Post">Belastbaar inkomen</td><td data-label="Bedrag per jaar">&euro; 30.440,60</td></tr>
+<tr><td data-label="Post">Belasting voor vermindering</td><td data-label="Bedrag per jaar">&euro; 9.714,77</td></tr>
+<tr><td data-label="Post">Belastingvrije som aan 25 %</td><td data-label="Bedrag per jaar">&minus; &euro; 2.887,50</td></tr>
+<tr><td data-label="Post">Opcentiemen, 7 %</td><td data-label="Bedrag per jaar">&euro; 477,91</td></tr>
+<tr><td data-label="Post">Totaal belastingen</td><td data-label="Bedrag per jaar">&euro; 7.305,18</td></tr>
+<tr><td data-label="Post">Netto per maand</td><td data-label="Bedrag per jaar">&euro; 2.433,79</td></tr>
+</tbody></table></div>
+  <p>Bron: FOD Financi&euml;n, belastingtarieven en beroepskosten voor inkomstenjaar 2026.</p>
+  <p>De beroepskosten zijn de regel die de meeste rekenmachines overslaan. Zonder die aftrek zou je op 36.510,60 belast worden in plaats van op 30.440,60, en dan kom je ongeveer 240 euro per maand te laag uit.</p>
+  <p>De belastingvrije som werkt aan 25 %. Ze is 11.550 euro aan onbelast inkomen, wat 2.887,50 euro aan belasting scheelt, niet 11.550 euro.</p>
+  <h2>Een laag loon met werkbonus</h2>
+  <p>Bij 2.300 euro bruto per maand verandert het beeld. De RSZ is 3.607,32 per jaar, maar de werkbonus geeft 3.594,36 terug, omdat je loon onder de drempels voor deel A en deel B valt.</p>
+  <p>Na de beroepskosten blijft er 17.922,68 belastbaar over. De belasting komt op 1.897,72 per jaar, met de opcentiemen erbij.</p>
+  <p>Het netto is dan 25.689,32 per jaar, of 2.140,78 per maand. De werkbonus is hier goed voor bijna 300 euro per maand.</p>
+  <p>Arbeiders krijgen iets meer werkbonus dan bedienden. Het verschil loopt op tot ongeveer 23 euro per maand, rond een brutoloon van 2.360 euro.</p>
   <h2>Vijf fouten die mensen maken</h2>
-  <p><strong>De belastingvrije som als cashbedrag tellen.</strong> Ze is 11.550 &euro; aan onbelast inkomen, wat 2.887,50 &euro; aan belasting scheelt. Niet 11.550 &euro;.</p>
-  <p><strong>De opcentiemen op het loon rekenen.</strong> Ze gaan over de belasting, niet over het inkomen. 7 % van de belasting is iets heel anders dan 7 % van je loon.</p>
-  <p><strong>De RSZ aftrekken na de belasting.</strong> De volgorde is omgekeerd: eerst RSZ, dan belasting op de rest. Wie het andersom doet, komt tientallen euro's per maand te laag uit.</p>
-  <p><strong>De voorheffing op de loonbrief als eindafrekening zien.</strong> Dat is een maandelijkse schatting. Het werkelijke bedrag komt pas met de aanslag, na je aangifte.</p>
-  <p><strong>De dertiende maand vergeten.</strong> Wie twaalf keer het maandloon invult terwijl er dertien keer wordt uitbetaald, onderschat zijn jaarloon met 8,3 % en dus ook zijn belasting.</p>
-  <h2>Vijf vragen over bruto en netto in Belgi&euml;</h2>
-  <p><strong>Waarom houdt Belgi&euml; zo veel in?</strong> De combinatie van een hoge RSZ (13,07 %) met hoge toptarieven (45 % en 50 %) maakt de totale druk hoog. Belgi&euml; staat daardoor al jaren in de top van de OESO-ranglijst van belasting op arbeid.</p>
-  <p><strong>Verandert mijn netto als ik van gemeente verander?</strong> Ja, via de opcentiemen. Het verschil tussen een gemeente met 6 % en een met 9 % is bij een belasting van 10.000 &euro; zo'n 300 &euro; per jaar.</p>
-  <p><strong>Is de werkbonus automatisch?</strong> Ja, je werkgever past ze toe op je loonbrief. Je moet er niets voor aanvragen, maar ze verschijnt alleen bij lonen onder ongeveer 3.404 &euro; bruto per maand.</p>
-  <p><strong>Klopt mijn nettoloon op mijn loonbrief met deze calculator?</strong> Meestal ongeveer. Verschillen komen van extralegale voordelen, kinderen ten laste en de jaarlijkse afrekening.</p>
-  <p><strong>Wat als ik halftijds werk?</strong> De RSZ en de belasting werken op het bedrag dat je werkelijk verdient, dus vul je werkelijke brutoloon in. De werkbonus wordt bij deeltijd anders berekend dan hier.</p>
+  <p><strong>De beroepskosten vergeten.</strong> Wie alleen de RSZ van het brutoloon aftrekt en dat als belastbaar inkomen gebruikt, rekent te veel belasting. De fiscus trekt 30 % beroepskosten af, met een maximum van 6.070 euro.</p>
+  <p><strong>De belastingvrije som als cashbedrag tellen.</strong> Ze is 11.550 euro aan onbelast inkomen, wat 2.887,50 euro aan belasting scheelt.</p>
+  <p><strong>De opcentiemen op het loon rekenen.</strong> Ze gaan over de belasting, niet over het inkomen.</p>
+  <p><strong>De RSZ na de belasting aftrekken.</strong> De volgorde is omgekeerd: eerst RSZ, dan beroepskosten, dan belasting op de rest.</p>
+  <p><strong>De dertiende maand vergeten.</strong> Wie twaalf keer het maandloon invult terwijl er dertien keer wordt uitbetaald, onderschat het jaarloon met 8,3 % en dus ook de belasting.</p>
+  <h2>Vijf vragen over bruto en netto</h2>
+  <p><strong>Waarom houdt Belgi&euml; zo veel in?</strong> De RSZ van 13,07 % komt bovenop toptarieven van 45 % en 50 %. Belgi&euml; staat daardoor al jaren hoog op de OESO-ranglijst van belasting op arbeid.</p>
+  <p><strong>Verandert mijn netto als ik van gemeente verander?</strong> Ja, via de opcentiemen. Het verschil tussen 6 % en 9 % is bij 7.000 euro belasting ongeveer 200 euro per jaar.</p>
+  <p><strong>Is de werkbonus automatisch?</strong> Ja, je werkgever past ze toe op je loonbrief. Ze verschijnt alleen bij lonen onder ongeveer 3.404 euro bruto per maand.</p>
+  <p><strong>Klopt mijn loonbrief met deze calculator?</strong> Meestal ongeveer. Verschillen komen van extralegale voordelen, kinderen ten laste, een ziektedag en de jaarlijkse afrekening.</p>
+  <p><strong>Wat als ik halftijds werk?</strong> Vul je werkelijke brutoloon in. De werkbonus wordt bij deeltijd berekend op het voltijdse loon, dus het bedrag wijkt af van wat hier staat.</p>
   <h2>Verder rekenen</h2>
-  <p>Wil je alleen de belasting zien, zonder RSZ, gebruik dan de <a href="https://paycheckbrief.github.io/be/belastingen-calculator/">belastingcalculator</a>. Wil je weten welk brutoloon bij een nettobedrag hoort, dan is er de <a href="https://paycheckbrief.github.io/be/netto-bruto-calculator/">netto naar bruto calculator</a>. Voor een inkomen als zelfstandige is er de <a href="https://paycheckbrief.github.io/be/zelfstandigen-calculator/">zelfstandigencalculator</a>, en het overzicht van de hele Belgische sectie staat op <a href="https://paycheckbrief.github.io/be/">de Belgi&euml;-pagina</a>.</p>
+  <p>Wil je alleen de belasting zien, gebruik dan de <a href="https://paycheckbrief.github.io/be/belastingen-calculator/">belastingcalculator</a>. Wil je weten welk brutoloon bij een nettobedrag hoort, dan is er de <a href="https://paycheckbrief.github.io/be/netto-bruto-calculator/">netto naar bruto calculator</a>.</p>
+  <p>Voor een inkomen als zelfstandige is er de <a href="https://paycheckbrief.github.io/be/zelfstandigen-calculator/">zelfstandigencalculator</a>, en het overzicht van de hele Belgische sectie staat op <a href="https://paycheckbrief.github.io/be/">de Belgi&euml;-pagina</a>.</p>
   </div>
 </section>
 <h2>Netloon bij andere brutolonen</h2>
-<p>Dezelfde berekening voor vijf brutolonen per maand, alleenstaande zonder kinderen, gewone bedrijfsvoorheffing en 7 procent gemeentelijke opcentiemen. Elke uitkomst komt uit de rekenmachine hierboven:</p>
+<p>Dezelfde berekening voor vijf brutolonen per maand, bediende, alleenstaand, zonder kinderen en met 7 procent opcentiemen. Elke uitkomst komt uit de rekenmachine hierboven.</p>
 <div class="tablewrap"><table data-stack><thead><tr><th>Bruto per maand</th><th>Netto per maand</th><th>Netto per jaar</th><th>Totale inhouding</th></tr></thead><tbody>
-<tr><td data-label="Bruto per maand">2.500 &euro;</td><td data-label="Netto per maand">1.969,92 &euro;</td><td data-label="Netto per jaar">23.638,98 &euro;</td><td data-label="Totale inhouding">21,2 %</td></tr>
-<tr><td data-label="Bruto per maand">3.750 &euro;</td><td data-label="Netto per maand">2.302,91 &euro;</td><td data-label="Netto per jaar">27.634,91 &euro;</td><td data-label="Totale inhouding">38,6 %</td></tr>
-<tr><td data-label="Bruto per maand">5.000 &euro;</td><td data-label="Netto per maand">2.861,47 &euro;</td><td data-label="Netto per jaar">34.337,68 &euro;</td><td data-label="Totale inhouding">42,8 %</td></tr>
-<tr><td data-label="Bruto per maand">6.667 &euro;</td><td data-label="Netto per maand">3.535,32 &euro;</td><td data-label="Netto per jaar">42.423,79 &euro;</td><td data-label="Totale inhouding">47,0 %</td></tr>
-<tr><td data-label="Bruto per maand">8.333 &euro;</td><td data-label="Netto per maand">4.208,75 &euro;</td><td data-label="Netto per jaar">50.505,05 &euro;</td><td data-label="Totale inhouding">49,5 %</td></tr>
+<tr><td data-label="Bruto per maand">&euro; 2.500</td><td data-label="Netto per maand">&euro; 2.186,41</td><td data-label="Netto per jaar">&euro; 26.236,94</td><td data-label="Totale inhouding">12,5 %</td></tr>
+<tr><td data-label="Bruto per maand">&euro; 3.750</td><td data-label="Netto per maand">&euro; 2.546,47</td><td data-label="Netto per jaar">&euro; 30.557,62</td><td data-label="Totale inhouding">32,1 %</td></tr>
+<tr><td data-label="Bruto per maand">&euro; 5.000</td><td data-label="Netto per maand">&euro; 3.109,88</td><td data-label="Netto per jaar">&euro; 37.318,60</td><td data-label="Totale inhouding">37,8 %</td></tr>
+<tr><td data-label="Bruto per maand">&euro; 6.667</td><td data-label="Netto per maand">&euro; 3.805,94</td><td data-label="Netto per jaar">&euro; 45.671,24</td><td data-label="Totale inhouding">42,9 %</td></tr>
+<tr><td data-label="Bruto per maand">&euro; 8.333</td><td data-label="Netto per maand">&euro; 4.479,37</td><td data-label="Netto per jaar">&euro; 53.752,50</td><td data-label="Totale inhouding">46,2 %</td></tr>
 </tbody></table></div>
-<p></p>
-<p>Twee dingen vallen op. Bij 2.500 euro bruto houdt Belgi&euml; ruim een vijfde in, en dat aandeel stijgt snel: op 3.750 euro zit je al bijna aan 39 procent.</p>
-<p>Daarna vlakt de curve af, omdat de hoogste belastingschijf 50 procent is en de sociale bijdrage van 13,07 procent niet meer stijgt. Wie het netto verschil tussen twee brutolonen wil weten, moet naar de laatste kolom kijken, niet naar de belastingschijf.</p>
+<p>Bron: eigen berekening met de FOD-tarieven, de beroepskosten en de opcentiemen van 7 %.</p>
+<p>Bij 2.500 euro bruto gaat er 12,5 procent af, en dat loopt op tot 46,2 procent bij 8.333 euro. De sprong zit tussen 2.500 en 3.750 euro, waar de werkbonus wegvalt en de tweede schijf begint.</p>
+<p>Daarna vlakt de curve af, omdat de hoogste schijf 50 procent is en de RSZ van 13,07 procent niet stijgt. Wie het verschil tussen twee brutolonen wil weten, kijkt naar de laatste kolom.</p>
 
-<h2>Waarom je loonbrief afwijkt van deze berekening</h2>
+<h2>Waarom je loonbrief afwijkt</h2>
 <ul>
-<li><strong>De bedrijfsvoorheffing is een voorheffing, geen eindbelasting.</strong> De rekenmachine schat ze op basis van een gewoon jaar. Wie een dertiende maand, een bonus of een eindejaarspremie krijgt, ziet op die maand een hogere inhouding, die bij de belastingaangifte weer wordt rechtgetrokken.</li>
-<li><strong>De werkbonus.</strong> Voor lage lonen verlaagt de overheid de RSZ-bijdrage. De rekenmachine past dat toe, maar de exacte drempels hangen af van het uurloon en van of je voltijds of deeltijds werkt.</li>
-<li><strong>De gemeentelijke opcentiemen.</strong> Hier staat 7 procent, het tarief van de meeste gemeenten. In sommige gemeenten loopt dat op tot 9 procent, elders blijft het lager.</li>
-<li><strong>Extralegale voordelen.</strong> Maaltijdcheques, ecocheques, een fietsvergoeding of een thuiswerkvergoeding staan niet in het brutoloon en dus ook niet in deze berekening, maar ze komen wel bovenop je netto.</li>
-<li><strong>Kinderen ten laste.</strong> Elk kind verhoogt de belastingvrije som en verlaagt de belasting, niet het brutoloon. De rekenmachine rekent zonder kinderen.</li>
+<li><strong>De bijzondere bijdrage en de voorheffingstabellen.</strong> De calculator rekent de jaarlijkse belasting uit, maar modelleert de bijzondere bijdrage voor de sociale zekerheid en de maandelijkse voorheffing niet. Daardoor kan het verschil met je loonbrief, of met een andere rekenmachine, enkele tientallen euro’s per maand zijn.</li>
+<li><strong>De bedrijfsvoorheffing is een voorheffing, geen eindbelasting.</strong> De rekenmachine schat ze op basis van een gewoon jaar. Wie een dertiende maand of een eindejaarspremie krijgt, ziet op die maand een hogere inhouding, die bij de aangifte wordt rechtgezet.</li>
+<li><strong>De werkbonus.</strong> Voor lage lonen verlaagt de overheid de RSZ-bijdrage. De rekenmachine past dat toe met de drempels voor een voltijdse job.</li>
+<li><strong>De gemeentelijke opcentiemen.</strong> Hier staat 7 procent, terwijl het gemiddelde 7,55 procent is en het hoogste tarief 9 procent.</li>
+<li><strong>Extralegale voordelen.</strong> Maaltijdcheques, ecocheques, een fietsvergoeding of een thuiswerkvergoeding staan niet in het brutoloon, maar ze komen wel bovenop je netto.</li>
+<li><strong>Kinderen ten laste.</strong> Elk kind verhoogt de belastingvrije som en verlaagt de belasting, niet het brutoloon.</li>
 </ul>
 
 <h2>Wat echt meer netto oplevert</h2>
 <ul>
-<li><strong>De belastingaangifte invullen.</strong> Beroepskosten, pensioensparen, langetermijnsparen en giften verlagen de belasting achteraf. Wie niets invult, laat dat liggen.</li>
-<li><strong>Pensioensparen.</strong> De storting geeft een belastingvermindering van 30 procent binnen de eerste schijf en 25 procent daarboven, afhankelijk van het bedrag dat je stort.</li>
+<li><strong>De belastingaangifte invullen.</strong> Pensioensparen, langetermijnsparen en giften verlagen de belasting achteraf. Wie niets invult, laat dat liggen.</li>
+<li><strong>Pensioensparen.</strong> De storting geeft een belastingvermindering van 30 procent binnen de eerste schijf en 25 procent daarboven, afhankelijk van het bedrag.</li>
 <li><strong>Maaltijdcheques en ecocheques.</strong> Binnen de wettelijke grenzen zijn ze vrijgesteld en kosten ze de werkgever minder dan hetzelfde bedrag in brutoloon.</li>
 <li><strong>Fietsvergoeding en thuiswerkvergoeding.</strong> Vrijgesteld tot een wettelijk maximum, en ze verhogen je netto zonder je brutoloon te verhogen.</li>
 </ul>
 <p>Wat niets oplevert: onderhandelen over de belastingschijf. Die staat vast. Onderhandelen over extralegale voordelen levert bijna altijd meer op dan hetzelfde bedrag in bruto.</p>
 
-<h2>Twee vragen die vaak terugkomen</h2>
-<p><strong>Is bruto min 13,07 procent gelijk aan het netto?</strong> Nee. Die 13,07 procent is alleen de RSZ-werknemersbijdrage. Daar komt de bedrijfsvoorheffing bovenop, en daarna nog de gemeentelijke opcentiemen. Bij 3.750 euro bruto per maand is de RSZ 490,13 euro, maar de totale inhouding 1.447,09 euro.</p>
-<p><strong>Waarom verschilt mijn loonbrief dan toch van deze berekening?</strong> Omdat een loonbrief met echte maanden werkt: voorschotten, een ziektedag, een indexaanpassing in de loop van het jaar, eenmalige premies. Deze rekenmachine gaat uit van twaalf gelijke maanden.</p>
+<h2>Twee vragen die terugkomen</h2>
+<p><strong>Is bruto min 13,07 procent gelijk aan het netto?</strong> Nee. Die 13,07 procent is alleen de RSZ. Daar komen de beroepskosten, de bedrijfsvoorheffing en de opcentiemen nog bij. Bij 3.750 euro bruto is de RSZ 490,13 euro per maand, maar de totale inhouding 1.203,53 euro.</p>
+<p><strong>Waarom verschilt mijn loonbrief dan toch?</strong> Omdat een loonbrief met echte maanden werkt: voorschotten, een ziektedag, een indexaanpassing in de loop van het jaar, eenmalige premies. Deze rekenmachine gaat uit van twaalf gelijke maanden.</p>
 
 <section id="sources" class="page">
   <div class="wrap">
     <h2>Bronnen</h2>
 <ul>
-      <li>FOD Financi&euml;n, <a href="https://fin.belgium.be/nl/particulieren/belastingaangifte/inkomsten/belastingtarieven">Belastingtarieven</a>. Schijven en belastingvrije som voor inkomstenjaar 2026. Offici&euml;le bron, geraadpleegd 10 december 2026.</li>
-      <li>Sociale Zekerheid, <a href="https://www.socialsecurity.be/site_nl/employer/infos/employers_nsso/which-contributions.htm">Welke soorten bijdragen bestaan er?</a> Werknemersbijdrage 13,07 %. Offici&euml;le bron.</li>
-      <li>Securex, <a href="https://www.securex.be/nl/lex4you/werkgever/actuele-bedragen/sociaalrechtelijke-bedragen/werkbonus">Werkbonus</a>, bijgewerkt 3 juli 2026. Bedragen vanaf 1 juli 2026. Niet-offici&euml;le bron.</li>
+      <li>FOD Financi&euml;n, <a href="https://fin.belgium.be/nl/particulieren/belastingaangifte/inkomsten/belastingtarieven">Belastingtarieven</a>. Schijven en belastingvrije som voor inkomstenjaar 2026.</li>
+      <li>FOD Financi&euml;n, <a href="https://fin.belgium.be/nl/particulieren/belastingaangifte/inkomsten/beroepsinkomen">Beroepsinkomen</a>. Forfaitaire beroepskosten van 30 %, maximum 6.070 euro voor inkomstenjaar 2026.</li>
+      <li>FOD Financi&euml;n, <a href="https://fin.belgium.be/sites/default/files/media/documents/tarieven-gemeentebelasting-2026.pdf">Aanslagvoeten van de gemeentebelasting 2026</a>. Tarief per gemeente, aanslagjaar 2026.</li>
+      <li>Sociale Zekerheid, <a href="https://www.socialsecurity.be/site_nl/employer/infos/employers_nsso/which-contributions.htm">Welke soorten bijdragen bestaan er?</a> Werknemersbijdrage 13,07 %.</li>
+      <li>RSZ, <a href="https://www.socialsecurity.be/employer/instructions/dmfa/nl/latest/news">Administratieve instructies</a>. Werkbonusbedragen vanaf 1 september 2026, bedienden en arbeiders.</li>
     </ul>
-    <p>De gemeentelijke opcentiemen zijn geen vast percentage. Ze staan per gemeente op het aanslagbiljet en worden hier als instelbare aanname gebruikt.</p>
   </div>
 </section>
-
 
 <!-- othercountries:start --><p class="onward-next othercountries">Other countries: <a href="https://paycheckbrief.github.io/us">United States</a><a href="https://paycheckbrief.github.io/uk">United Kingdom</a><a href="https://paycheckbrief.github.io/de">Germany</a><a href="https://paycheckbrief.github.io/lu">Luxembourg</a><a href="https://paycheckbrief.github.io/ch">Switzerland</a><a href="https://paycheckbrief.github.io/ie">Ireland</a><a href="https://paycheckbrief.github.io/nl">Netherlands</a><a href="https://paycheckbrief.github.io/fr">France</a><a href="https://paycheckbrief.github.io/es">Spain</a><a href="https://paycheckbrief.github.io/it">Italy</a><a href="https://paycheckbrief.github.io/pl">Poland</a><a href="https://paycheckbrief.github.io/sv">Sweden</a><a href="https://paycheckbrief.github.io/dk">Denmark</a><a href="https://paycheckbrief.github.io/no">Norway</a><a href="https://paycheckbrief.github.io/fi">Finland</a><a href="https://paycheckbrief.github.io/pt">Portugal</a><a href="https://paycheckbrief.github.io/at">Austria</a><a href="https://paycheckbrief.github.io/canada">Canada</a><a href="https://paycheckbrief.github.io/australia-paycheck-calculator">Australia</a></p><!-- othercountries:end -->
 
