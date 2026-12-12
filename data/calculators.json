@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 244,
+ "total": 243,
  "groups": [
   {
    "id": "salary",
@@ -1378,7 +1378,7 @@
    "id": "time",
    "name": "Hours, dates & time",
    "path": "calculators/hours-dates-time/",
-   "count": 10,
+   "count": 9,
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/calculators/hourly-to-salary-calculator/",
@@ -1411,15 +1411,6 @@
      "url": "https://paycheckbrief.github.io/calculators/time-card-calculator/",
      "title": "Time card",
      "desc": "A seven-day time card calculator: clock in and out, unpaid breaks, daily and weekly hours, overtime after 40 hours, and the gross pay for the week.",
-     "topics": [
-      "time",
-      "salary"
-     ]
-    },
-    {
-     "url": "https://paycheckbrief.github.io/calculators/time-card-calculators/",
-     "title": "Time card and overtime",
-     "desc": "Six time card and overtime calculators that handle unpaid breaks, daily overtime rules by state, the California seventh day and shifts that cross midnight.",
      "topics": [
       "time",
       "salary"
