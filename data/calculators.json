@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 248,
+ "total": 249,
  "groups": [
   {
    "id": "salary",
@@ -612,7 +612,7 @@
    "id": "tax",
    "name": "Taxes",
    "path": "calculators/taxes/",
-   "count": 93,
+   "count": 94,
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/income-tax-calculator/",
@@ -1402,6 +1402,15 @@
      "desc": "German income tax for foreigners in 2026: the bands, the social contributions and ceilings, tax residency, cross-border work and what a double taxation treaty does, with a calculator.",
      "topics": [
       "tax"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/australia-payroll-tax/",
+     "title": "Payroll tax, all eight jurisdictions",
+     "desc": "Work out payroll tax for 2026-27 in all eight states and territories: the rate, the threshold, the surcharges and how the threshold fades as wages rise.",
+     "topics": [
+      "tax",
+      "salary"
      ]
     }
    ],
