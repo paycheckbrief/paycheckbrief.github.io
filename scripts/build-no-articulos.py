@@ -144,6 +144,144 @@ MINSTE = """
   </div>
   </section>
 """
+PERSONFRADRAG = """
+  <nav class="crumbs" aria-label="Brødsmuler"><a href="{base}/">Hjem</a> <span>/</span> <a href="{base}/countries/">Land</a> <span>/</span> <a href="{base}/no/">Norge</a> <span>/</span> <span aria-current="page">Personfradrag 2026</span></nav>
+  <h1>Personfradrag 2026: 114 540 kroner</h1>
+  <div class="byline">Av <a href="{base}/author/mohamed-ahmed/">Mohamed Ahmed</a> &middot; Oppdatert <time datetime="2026-12-12">12. desember 2026</time> &middot; Kontrollert mot Skatteetatens satser for 2026</div>
+  <p class="lede">Personfradraget er 114 540 kroner i året. Det trekkes fra inntekten før de 22 prosentene beregnes.</p>
+
+  <h2>Hva personfradraget er</h2>
+  <p>Personfradraget er et fast fradrag som alle skattytere får automatisk. Det trekkes fra alminnelig inntekt etter minstefradraget, og det er derfor det siste fradraget før skatten på 22 prosent beregnes.</p>
+  <p>For inntektsåret 2026 er fradraget 114 540 kroner i skatteklasse 1, ifølge Skatteetatens oversikt over skatte- og avgiftssatser. I 2025 var beløpet 108 550 kroner.</p>
+  <p>Fradraget er det samme for alle i samme skatteklasse, uansett hvor mye du tjener. Det er forskjellen fra minstefradraget, som avhenger av lønnen og har et tak.</p>
+
+  <h2>Hva fradraget er verdt</h2>
+  <p>Siden personfradraget bare virker på skatten på alminnelig inntekt, er verdien fradraget ganger 22 prosent. Det gir 25 199 kroner i lavere skatt i året, eller omtrent 2 100 kroner i måneden.</p>
+  <p>Fradraget påvirker ikke trinnskatten og ikke trygdeavgiften. Begge beregnes av bruttolønnen, uten fradrag, og derfor blir den samlede skatten høyere enn 22 prosent av lønnen.</p>
+  <p>For en årslønn på 600 000 kroner er alminnelig inntekt 504 300 kroner etter minstefradraget. Etter personfradraget er grunnlaget 389 760 kroner, og skatten 85 747 kroner.</p>
+
+  <h2>Skatteklasse 1 og 2</h2>
+  <p>Skatteklasse 2 brukes når du forsørger ektefelle eller samboer med lav inntekt, og gir et høyere personfradrag. De fleste ligger i skatteklasse 1, og det er den kalkulatoren på denne siden bruker.</p>
+  <p>Fradraget fordeles over året i skattekortet, slik at det trekkes litt hver måned. Derfor ser du det ikke som en egen linje på lønnsslippen, bare som et lavere skattetrekk.</p>
+
+  <h2>Fradraget i sammenheng</h2>
+  <p>Personfradraget er det ene av to store standardfradrag. Minstefradraget er 46 prosent av lønnen, høyst 95 700 kroner, og personfradraget kommer i tillegg med et fast beløp.</p>
+  <div class="tablewrap"><table data-stack>
+    <caption>Kilde: Skatteetaten, skatte- og avgiftssatser for 2026; egen beregning.</caption>
+    <thead><tr><th>Årslønn</th><th>Minstefradrag</th><th>Personfradrag</th><th>Netto per måned</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Årslønn">360 000 kr</td><td data-label="Minstefradrag">95 700 kr</td><td data-label="Personfradrag">114 540 kr</td><td data-label="Netto per måned">25 336 kr</td></tr>
+      <tr><td data-label="Årslønn">480 000 kr</td><td data-label="Minstefradrag">95 700 kr</td><td data-label="Personfradrag">114 540 kr</td><td data-label="Netto per måned">31 976 kr</td></tr>
+      <tr><td data-label="Årslønn">600 000 kr</td><td data-label="Minstefradrag">95 700 kr</td><td data-label="Personfradrag">114 540 kr</td><td data-label="Netto per måned">38 616 kr</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Hva som ikke er med</h2>
+  <p>Personfradraget gjelder alminnelig inntekt. Formuesskatt, utbytteskatt og skatt på kapitalinntekt beregnes etter andre regler og påvirkes ikke av fradraget.</p>
+  <p>Fradrag du fører selv i skattemeldingen, som reisefradrag, gjeldsrenter og BSU, kommer i tillegg og kan gi lavere skatt enn tabellen viser.</p>
+
+  <h2>Personfradrag og skattetrekk</h2>
+  <p>Fordi fradraget fordeles over tolv måneder, er det omtrent 9 545 kroner i måneden som ikke beskattes med 22 prosent. Trekket på lønnsslippen blir tilsvarende lavere, men uten at det står noe om fradraget.</p>
+  <p>Endrer inntekten seg i løpet av året, justeres fradraget i skattekortet. Den som får ny jobb eller går opp i lønn, bør sjekke at trekket fortsatt stemmer, ellers kan det bli restskatt.</p>
+
+  <h2>Spørsmål og svar</h2>
+  <p><strong>Hvor stort er personfradraget i 2026?</strong> 114 540 kroner i skatteklasse 1.</p>
+  <p><strong>Får jeg det automatisk?</strong> Ja. Det ligger i skattekortet og trekkes over året.</p>
+  <p><strong>Reduserer det trinnskatten?</strong> Nei. Trinnskatten beregnes av bruttolønn.</p>
+  <p><strong>Hva er skatteklasse 2?</strong> En høyere fradragsramme for dem som forsørger ektefelle eller samboer med lav inntekt.</p>
+  <p><strong>Hvorfor stemmer ikke tallet med skattemeldingen?</strong> Fordi skattemeldingen også tar med fradrag du fører selv og eventuell formuesskatt.</p>
+
+  <h2>Dette kan du gjøre</h2>
+  <p>Sjekk skattekortet og se at personfradraget står med riktig beløp og riktig skatteklasse. Er du usikker på klassen, spør Skatteetaten før året er omme.</p>
+  <p>Bruk kalkulatoren for lønn etter skatt for å se hvordan fradraget virker i din kommune.</p>
+
+  <section id="sources" class="page">
+  <div class="wrap">
+    <h2>Kilder</h2>
+    <ul>
+      <li>Skatteetaten, skatte- og avgiftssatser: personfradrag 114 540 kroner for 2026 og 108 550 kroner for 2025 — <a href="{z2}" rel="nofollow noopener" target="_blank">skatteetaten.no</a>.</li>
+      <li>Skatteetaten, trinnskatt: satser og grenser for 2026 — <a href="{trinn}" rel="nofollow noopener" target="_blank">skatteetaten.no</a>.</li>
+      <li>Skatteetaten, trygdeavgift: 7,6 prosent av lønnsinntekt og nedre grense 99 650 kroner — <a href="{trygd}" rel="nofollow noopener" target="_blank">skatteetaten.no</a>.</li>
+    </ul>
+    <p class="reviewed">Kontrollert 12. desember 2026. Generell informasjon, ikke skatterådgivning.</p>
+  </div>
+  </section>
+"""
+
+LONN50 = """
+  <nav class="crumbs" aria-label="Brødsmuler"><a href="{base}/">Hjem</a> <span>/</span> <a href="{base}/countries/">Land</a> <span>/</span> <a href="{base}/no/">Norge</a> <span>/</span> <span aria-current="page">50 000 i lønn etter skatt</span></nav>
+  <h1>50 000 kroner i lønn: 38 616 kroner etter skatt</h1>
+  <div class="byline">Av <a href="{base}/author/mohamed-ahmed/">Mohamed Ahmed</a> &middot; Oppdatert <time datetime="2026-12-12">12. desember 2026</time> &middot; Kontrollert mot Skatteetatens satser for 2026</div>
+  <p class="lede">Du beholder 77 prosent av lønnen etter skatt. Av 50 000 kroner i måneden blir det 38 616 kroner med vanlig kommuneskatt.</p>
+
+  <h2>Fra brutto til netto</h2>
+  <p>En månedslønn på 50 000 kroner er 600 000 kroner i året. Minstefradraget når taket på 95 700 kroner, og alminnelig inntekt blir 504 300 kroner.</p>
+  <p>Etter personfradraget på 114 540 kroner er grunnlaget 389 760 kroner. Skatten på alminnelig inntekt blir 22 prosent av det, altså 85 747 kroner.</p>
+  <div class="tablewrap"><table data-stack>
+    <caption>Kilde: Skatteetaten, satser for 2026; egen beregning.</caption>
+    <thead><tr><th>Post</th><th>I måneden</th><th>I året</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Post">Bruttolønn</td><td data-label="I måneden">50 000 kr</td><td data-label="I året">600 000 kr</td></tr>
+      <tr><td data-label="Post">Skatt på alminnelig inntekt 22 %</td><td data-label="I måneden">7 146 kr</td><td data-label="I året">85 747 kr</td></tr>
+      <tr><td data-label="Post">Trinnskatt</td><td data-label="I måneden">1 070 kr</td><td data-label="I året">12 835 kr</td></tr>
+      <tr><td data-label="Post">Trygdeavgift 7,6 %</td><td data-label="I måneden">3 169 kr</td><td data-label="I året">38 027 kr</td></tr>
+      <tr><td data-label="Post">Netto</td><td data-label="I måneden">38 616 kr</td><td data-label="I året">463 391 kr</td></tr>
+    </tbody>
+  </table></div>
+  <p>Samlet skatt blir 136 609 kroner i året, og den effektive skattesatsen er 22,77 prosent. Det er lavere enn mange tror, fordi fradragene senker grunnlaget for de 22 prosentene.</p>
+
+  <h2>Hvorfor tre beregninger gir ett svar</h2>
+  <p>Norsk skatt på lønn er tre beregninger med hvert sitt grunnlag. Skatten på alminnelig inntekt bruker inntekten etter fradrag, mens trinnskatt og trygdeavgift bruker bruttolønnen.</p>
+  <p>Det er derfor fradragene ikke kan trekkes fra hele skatten. De virker bare på de 22 prosentene, og resten av skatten står fast uansett hvor store fradrag du har.</p>
+  <p>Trinnskatten er 1 567 kroner i trinn 1 og 11 268 kroner i trinn 2. Trygdeavgiften er 7,6 prosent av lønnen over 99 650 kroner, altså 38 027 kroner.</p>
+
+  <h2>Andre lønninger</h2>
+  <p>Tabellen viser netto ved fem lønnsnivåer, med samme forutsetninger: skatteklasse 1, fullt opphold i Norge og lønn som eneste inntekt.</p>
+  <div class="tablewrap"><table data-stack>
+    <caption>Kilde: Skatteetaten, satser for 2026; egen beregning.</caption>
+    <thead><tr><th>Bruttolønn i måneden</th><th>Netto i måneden</th><th>Effektiv skatt</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Bruttolønn i måneden">30 000 kr</td><td data-label="Netto i måneden">25 336 kr</td><td data-label="Effektiv skatt">15,55 %</td></tr>
+      <tr><td data-label="Bruttolønn i måneden">40 000 kr</td><td data-label="Netto i måneden">31 976 kr</td><td data-label="Effektiv skatt">20,06 %</td></tr>
+      <tr><td data-label="Bruttolønn i måneden">50 000 kr</td><td data-label="Netto i måneden">38 616 kr</td><td data-label="Effektiv skatt">22,77 %</td></tr>
+      <tr><td data-label="Bruttolønn i måneden">60 000 kr</td><td data-label="Netto i måneden">45 256 kr</td><td data-label="Effektiv skatt">24,57 %</td></tr>
+      <tr><td data-label="Bruttolønn i måneden">70 000 kr</td><td data-label="Netto i måneden">50 967 kr</td><td data-label="Effektiv skatt">27,19 %</td></tr>
+    </tbody>
+  </table></div>
+  <p>Den effektive skatten stiger med lønnen, men ikke i samme takt. Det skyldes at minstefradraget er fast over 208 000 kroner, mens trinnskatten bare øker i trinnene over.</p>
+
+  <h2>Hva som ikke er med</h2>
+  <p>Arbeidsgiveravgiften er ikke med, fordi den betales av arbeidsgiveren og avhenger av hvilken sone virksomheten ligger i. Den er en del av kostnaden ved å ansette, ikke av nettolønnen.</p>
+  <p>Reisefradrag, gjeldsrenter, BSU og fagforeningskontingent kommer i tillegg når du leverer skattemeldingen. De kan gi lavere skatt enn tabellen, men synes først som etterregulering.</p>
+
+  <h2>Hva en lønnsøkning er verdt</h2>
+  <p>Ved 50 000 kroner i måneden ligger du i trinn 2. Marginalskatten er da 22 prosent skatt på alminnelig inntekt, 4,0 prosent trinnskatt og 7,6 prosent trygdeavgift, til sammen omtrent 33,6 prosent.</p>
+  <p>En økning på 1 000 kroner i måneden gir derfor omtrent 664 kroner mer utbetalt. Resten forsvinner i de tre beregningene, og det er grunnen til at en lønnsøkning alltid er mindre enn den ser ut som.</p>
+
+  <h2>Spørsmål og svar</h2>
+  <p><strong>Hva er 50 000 kroner brutto i netto?</strong> 38 616 kroner i måneden med vanlig kommuneskatt og skatteklasse 1.</p>
+  <p><strong>Hvor mye skatt betaler man av 50 000?</strong> 136 609 kroner i året, fordelt på 22 prosent skatt, trinnskatt og trygdeavgift.</p>
+  <p><strong>Er beløpet nøyaktig?</strong> Det er nøyaktig etter Skatteetatens satser for 2026 med de forutsetningene som er nevnt. Kommunen og fradrag du fører selv endrer resultatet.</p>
+  <p><strong>Når kommer trinn 3?</strong> Ved 725 050 kroner i personinntekt, altså omtrent 60 421 kroner i måneden.</p>
+  <p><strong>Hvorfor skiller lønnsslippen seg?</strong> Fordi trekket hver måned er et forskudd, og den endelige skatten fastsettes i skattemeldingen.</p>
+
+  <h2>Dette kan du gjøre</h2>
+  <p>Bruk kalkulatoren for lønn etter skatt med din egen kommune for å se nettot med din sats, ikke med landsgjennomsnittet.</p>
+  <p>Regn på netto før du forhandler lønn. Det er nettot som betaler husleien, og marginalskatten avgjør hva en økning faktisk er verdt.</p>
+
+  <section id="sources" class="page">
+  <div class="wrap">
+    <h2>Kilder</h2>
+    <ul>
+      <li>Skatteetaten, skatte- og avgiftssatser: personfradrag 114 540 kroner og minstefradrag 46 prosent med tak på 95 700 kroner for 2026 — <a href="{z2}" rel="nofollow noopener" target="_blank">skatteetaten.no</a>.</li>
+      <li>Skatteetaten, trinnskatt: fem trinn fra 226 100 til 1 467 200 kroner — <a href="{trinn}" rel="nofollow noopener" target="_blank">skatteetaten.no</a>.</li>
+      <li>Skatteetaten, trygdeavgift: 7,6 prosent av lønnsinntekt og nedre grense 99 650 kroner — <a href="{trygd}" rel="nofollow noopener" target="_blank">skatteetaten.no</a>.</li>
+    </ul>
+    <p class="reviewed">Kontrollert 12. desember 2026. Generell informasjon, ikke skatterådgivning.</p>
+  </div>
+  </section>
+"""
+
 PAGES = [
     ("no/trinnskatt-2026", "Trinnskatt 2026: satsene og grensene",
      "Trinnskatten i 2026: fem trinn fra 226 100 til 1 467 200 kroner, 1,7 til 17,8 prosent, regnet av bruttolønnen. Med regneeksempel for 50 000 i måneden.",
@@ -151,6 +289,12 @@ PAGES = [
     ("no/minstefradrag-2026", "Minstefradrag 2026: 46 prosent, maks 95 700 kroner",
      "Minstefradraget er 46 prosent av lønnen og høyst 95 700 kroner i 2026. Slik virker taket, slik henger det sammen med personfradraget på 114 540 kroner.",
      MINSTE),
+    ("no/personfradrag-2026", "Personfradrag 2026: 114 540 kroner",
+     "Personfradraget er 114 540 kroner i skatteklasse 1 i 2026. Det gir 25 199 kroner lavere skatt, virker bare på de 22 prosentene og påvirker ikke trinnskatten.",
+     PERSONFRADRAG),
+    ("no/50000-i-lonn-etter-skatt", "50 000 kroner i lønn: 38 616 kroner etter skatt",
+     "En månedslønn på 50 000 kroner gir 38 616 kroner etter skatt i 2026. Minstefradrag, personfradrag, trinnskatt og trygdeavgift trinn for trinn.",
+     LONN50),
 ]
 
 
