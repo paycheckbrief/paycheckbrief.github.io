@@ -12,7 +12,21 @@ It regenerates every derived file in order (calculator index, topic hubs, countr
 sources, index cards, page filters, asset hashes, sitemap) and then runs the
 checks. It fails on any problem, and a failed check is never bypassed.
 
-Two rules that came out of the pages themselves:
+Three rules that came out of the pages themselves:
+
+- The top menu is rebuilt by `scripts/build-nav-top.py`, and it must run **first**
+  in the nav chain, before `build-nav-expats.py`, `build-nav-countries.py` and
+  `build-nav-icons.py`. It writes the menu from `data/calculators.json`, so the
+  count in the search box and in "All N calculators" moves with the manifest;
+  the three scripts after it put back the expat row, the flags and the section
+  icons, which nav-top does not know about. Run nav-top last and the icons go.
+- `scripts/fix-byline.py` takes the reading time out of the byline (the study's
+  rule: writer, date in words, the document checked against). The builder
+  scripts still write it, so it is stripped after them rather than fixed in
+  thirty templates.
+- `scripts/check-masthead.py` fails if any page is missing the header, the menu,
+  the search box or the brand link. Five New Zealand pages went live without a
+  menu and every other check passed.
 
 - Card attributes (`data-c`, `data-cat`) are written by `scripts/build-page-filters.py`.
   It runs after the index rebuild in `prepush.sh`, so a rebuild cannot leave a group
@@ -31,6 +45,7 @@ Two rules that came out of the pages themselves:
     python3 scripts/check-table-columns.py     # salary tables add up across the row
     python3 scripts/check-compare-rows.py      # five-state tables: take-home and difference
     python3 scripts/build-sitemap.py           # sitemap matches the pages that exist
+    python3 scripts/check-masthead.py          # every page has the header, the menu and the search box
 
 The last four were written because faults of those shapes reached the live site.
 Each one prints its count and exits non-zero on a problem.
