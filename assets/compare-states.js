@@ -9,8 +9,11 @@
   if (!form || !sel || !go || !host) return;
   var calc = host.closest('.calc') || host.parentElement;
 
+  function nameOf(opt) {
+    return opt.text.split(' — ')[0].split('.')[0].trim();
+  }
   var own = sel.value;
-  var ownName = sel.options[sel.selectedIndex].text.replace(/ — not yet$/, '');
+  var ownName = nameOf(sel.options[sel.selectedIndex]);
 
   var box = document.createElement('section');
   box.className = 'cmp';
@@ -30,7 +33,7 @@
     if (o.value === own) return;
     var t = document.createElement('option');
     t.value = o.value;
-    t.textContent = o.text.replace(/ — not yet$/, '');
+    t.textContent = nameOf(o);
     pick.appendChild(t);
   });
   var saved = (new URLSearchParams(location.search)).get('cmp');
@@ -84,7 +87,7 @@
     var b = runFor(other);
     go.click();  // leave the page's own result showing again
     var aNet = num(a.net), bNet = num(b.net);
-    var otherName = pick.options[pick.selectedIndex].text;
+    var otherName = nameOf(pick.options[pick.selectedIndex]);
 
     function fill(el, name, r) {
       el.querySelector('h3').textContent = name;
