@@ -91,7 +91,7 @@
   function norm(s){ return (s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
   function load(){
     if(data) return Promise.resolve(data);
-    return fetch('/assets/search-index.json?v=36f08c00').then(function(r){return r.json();}).then(function(j){data=j;return j;});
+    return fetch('/assets/search-index.json?v=fdc662dd').then(function(r){return r.json();}).then(function(j){data=j;return j;});
   }
   function snippet(e,terms){
     var x=(e.x||'');

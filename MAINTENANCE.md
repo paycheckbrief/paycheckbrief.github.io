@@ -62,6 +62,20 @@ running. Fetch and rebase before running prepush, not after a rejected push:
 If the rebase brings in new pages, prepush regenerates their blocks, cards and
 sitemap entries, so run it after the rebase rather than before.
 
+
+## A page with no read date on its source is not published
+
+Every page that carries a figure must name the document the figure came from
+and the date that document was read, in the same block:
+
+    IRS, Revenue Procedure 2025-32, irs.gov. Read 11 December 2026.
+
+No read date means the page counts as unverified, and an unverified page does
+not stay up. A source with a date on it is not proof that the arithmetic is
+right either: the figure has to be recomputed from the document before the page
+is called reviewed, and the recomputation belongs in the review, tranche by
+tranche where there are tranches.
+
 ## Checks worth running on their own
 
     python3 scripts/check-figures.py           # every figure against its source
