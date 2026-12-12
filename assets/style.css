@@ -325,6 +325,9 @@ h1,h2,h3,p,li,td,th,figcaption,summary{overflow-wrap:break-word;word-break:norma
 .calc-out table td:last-child,.calc-out table th:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 .calc-out table td:first-child,.calc-out table th:first-child{overflow-wrap:anywhere}
 .amt{white-space:nowrap;font-variant-numeric:tabular-nums}
+.unitwrap{position:relative;display:block}
+.unitwrap>input{padding-right:38px}
+.unitwrap .unit{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.65;pointer-events:none;font-variant-numeric:tabular-nums}
 .calc-out[hidden]{display:none}
 .calc-out{display:block;margin-top:6px}
 .calc-out>.calc-table{width:100%}
