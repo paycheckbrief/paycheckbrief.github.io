@@ -91,6 +91,10 @@
       <input id="a-401" type="number" inputmode="decimal" min="0" step="1" value="0">
     </div>
     <div>
+      <label for="a-match">Offer A: employer 401(k) match, % of pay</label>
+      <input id="a-match" type="number" inputmode="decimal" min="0" step="1" value="0">
+    </div>
+    <div>
       <label for="a-prem">Offer A: health premium a year</label>
       <input id="a-prem" type="number" inputmode="decimal" min="0" step="any" value="0">
     </div>
@@ -105,6 +109,10 @@
     <div>
       <label for="b-401">Offer B: 401(k) % of pay</label>
       <input id="b-401" type="number" inputmode="decimal" min="0" step="1" value="0">
+    </div>
+    <div>
+      <label for="b-match">Offer B: employer 401(k) match, % of pay</label>
+      <input id="b-match" type="number" inputmode="decimal" min="0" step="1" value="0">
     </div>
     <div>
       <label for="b-prem">Offer B: health premium a year</label>
@@ -124,18 +132,22 @@
     <span class="calc-hint">Press the button to see the result.</span>
   </div>
   <div id="c-out" hidden>
-    <div class="calc-hero"><small>Difference in take-home pay</small><span class="calc-big" id="o-diff">&mdash;</span></div>
+    <div class="calc-hero"><small>Difference in what each offer is worth a year</small><span class="calc-big" id="o-diff">&mdash;</span></div>
     <div class="calc-out" style="margin-top:12px">
         <div class="calc-row"><span>Offer A: take-home a year</span><b id="o-a">&mdash;</b></div>
+        <div class="calc-row"><span>Offer A: employer 401(k) match</span><b id="o-am">&mdash;</b></div>
+        <div class="calc-row"><span>Offer A: worth a year, cash plus match</span><b id="o-aw">&mdash;</b></div>
         <div class="calc-row"><span>Offer A: per paycheck, every two weeks</span><b id="o-a2">&mdash;</b></div>
         <div class="calc-row"><span>Offer B: take-home a year</span><b id="o-b">&mdash;</b></div>
+        <div class="calc-row"><span>Offer B: employer 401(k) match</span><b id="o-bm">&mdash;</b></div>
+        <div class="calc-row"><span>Offer B: worth a year, cash plus match</span><b id="o-bw">&mdash;</b></div>
         <div class="calc-row"><span>Offer B: per paycheck, every two weeks</span><b id="o-b2">&mdash;</b></div>
-        <div class="calc-row total"><span>Better offer in cash</span><b id="o-win">&mdash;</b></div>
+        <div class="calc-row total"><span>Better offer, cash plus match</span><b id="o-win">&mdash;</b></div>
         <div class="calc-row"><span>Extra salary the other offer would need</span><b id="o-need">&mdash;</b></div>
     </div>
   </div>
   <p class="calc-warn" id="c-note" hidden></p>
-  <p class="calc-note">An estimate for planning, not tax advice. Cost of living, commute, bonus and benefits other than the health premium are not included; a dollar in one city is not a dollar in another.</p>
+  <p class="calc-note">An estimate for planning, not tax advice. Cost of living, commute and bonus are not included, and benefits beyond the health premium and the 401(k) match are not valued; a dollar in one city is not a dollar in another.</p>
 </div>
 
 <h2>How this is calculated</h2>
@@ -154,9 +166,9 @@
 <h2>Things worth converting into money before you decide</h2>
 <p></p>
 <p>A commute of 45 minutes each way is roughly 7.5 hours a week, or about 19% of a 40-hour job, before the fuel and the parking. A premium that is $200 a month higher is $2,400 a year of take-home.</p>
-<p>A 401(k) match is pay that never appears in the salary line. None of these are in the calculator, and each can be larger than the difference the calculator reports.</p>
+<p>A 401(k) match is pay that never appears in the salary line, which is why the calculator asks for it. Enter the most the plan pays in as a percentage of pay, and the page pays the smaller of that and the rate you contribute: a plan matching five percent adds five percent of salary if you defer five, and nothing if you defer nothing. The match is added to each offer’s take-home figure to give what the offer is worth a year, and the difference line compares those two totals. A commute and the hours are still yours to work out; the premium, the contribution and the match are in the arithmetic.</p>
 <h2>Reading the result</h2>
-<p>The difference is the cash you would have in hand over a year, not the value of the job. If the better-paying offer wins by a small amount, the non-cash differences decide it. If it wins by a large amount, the decision is usually already made and the rest is confirmation.</p>
+<p>The difference is what the two offers are worth over a year, cash in hand plus the employer 401(k) match, not the value of the job. If the better-paying offer wins by a small amount, the non-cash differences decide it. If it wins by a large amount, the decision is usually already made and the rest is confirmation.</p>
 
 <h3>Sources</h3>
 <p></p>
@@ -169,7 +181,7 @@
 <section class="related"><div class="wrap"><h2>Sources</h2><ul>
 <li><a href="https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500" rel="nofollow" target="_blank">IRS, 401(k) limit increases to $24,500 for 2026</a>: the 401(k) elective deferral limit, $24,500 for 2026.</li>
 <li>State income tax comes from the state rate tables, and <a href="https://paycheckbrief.github.io/us/states/" rel="nofollow" target="_blank">each state page</a> names and links the revenue department document behind each one. City and county rates are on the local tax pages.</li>
-<li>The hours, the commute, the premium and the 401(k) match are yours to enter, so the rest is arithmetic.</li>
+<li>The premium, the contribution rate and the employer match are yours to enter, so the rest is arithmetic.</li>
 <li>Read 11 December 2026.</li>
 </ul>
 <h2>Related calculators</h2><div class="list"><a href="https://paycheckbrief.github.io/paycheck-calculator/"><h3>Take-Home Pay Calculator</h3><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/net-pay-by-state-calculator/"><h3>Net Pay by State Calculator</h3><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/raise-calculator/"><h3>Raise Calculator</h3><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/net-to-gross-calculator/"><h3>Net to Gross Calculator</h3><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/401k-calculator/"><h3>401(k) Calculator</h3><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/calculators/salary/"><svg class="navsec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg><h3>All calculators in this section</h3><div class="meta">Index</div></a></div></div></section>
@@ -316,41 +328,40 @@
   function num(id){var x=parseFloat(String(v(id).value).replace(/,/g,''));return isFinite(x)?x:0;}
   function money(n){ if(Math.abs(n)<1 && n!==0){ return '$'+n.toFixed(2); } return '$'+Math.round(n).toLocaleString('en-US');}
   function show(id,val){v(id).textContent=val;}
-  function calcRaw(sal,state,k401,prem){
+  function worthOf(sal,state,k401,match,prem){
     var k=sal*k401/100;
     var taxable=Math.max(0,sal-k-prem);
     var n=PB.netCalc(taxable,{state:state,status:v('off-status').value,year:v('off-year').value});
-    return n.net-prem;
+    var m=sal*Math.min(k401,match)/100;
+    var take=n.net;
+    return {take:take, k:k, match:m, worth:take+m};
   }
-  function needFor(state,k401,prem,target){
+  function needFor(state,k401,match,prem,target){
     var lo=0, hi=Math.max(200000, target*3);
-    for(var i=0;i<50;i++){ var mid=(lo+hi)/2; if(calcRaw(mid,state,k401,prem)<target){ lo=mid; } else { hi=mid; } }
+    for(var i=0;i<50;i++){ var mid=(lo+hi)/2; if(worthOf(mid,state,k401,match,prem).worth<target){ lo=mid; } else { hi=mid; } }
     return hi;
   }
-  function calc(sal,state,k401,prem){
-    var k=sal*k401/100;
-    var taxable=Math.max(0,sal-k-prem);
-    var n=PB.netCalc(taxable,{state:state,status:v('off-status').value,year:v('off-year').value});
-    var take=n.net-prem;
-    return {take:take, k:k};
-  }
+  function calc(sal,state,k401,match,prem){ return worthOf(sal,state,k401,match,prem); }
   v('c-go').addEventListener('click',function(){
     var a=num('a-sal'), b=num('b-sal');
     if(a<=0||b<=0){ v('c-out').hidden=true; var w=v('c-note'); w.textContent='Enter a salary for both offers.'; w.hidden=false; return; }
     v('c-note').hidden=true;
-    var A=calc(a,v('a-state').value,num('a-401'),num('a-prem'));
-    var B=calc(b,v('b-state').value,num('b-401'),num('b-prem'));
+    var A=calc(a,v('a-state').value,num('a-401'),num('a-match'),num('a-prem'));
+    var B=calc(b,v('b-state').value,num('b-401'),num('b-match'),num('b-prem'));
     show('o-a',money(A.take)); show('o-a2',money(A.take/26));
+    show('o-am',money(A.match)); show('o-aw',money(A.worth));
     show('o-b',money(B.take)); show('o-b2',money(B.take/26));
-    var d=B.take-A.take;
+    show('o-bm',money(B.match)); show('o-bw',money(B.worth));
+    var d=B.worth-A.worth;
     show('o-diff',(d>=0?'+':'-')+money(Math.abs(d)));
-    show('o-win',(d>=0?'Offer B':'Offer A')+' by '+money(Math.abs(d)));
+    show('o-win',(d>=0?'Offer B':'Offer A')+' by '+money(Math.abs(d))+' a year');
     var loserState = d>=0 ? v('a-state').value : v('b-state').value;
     var loserK = d>=0 ? num('a-401') : num('b-401');
+    var loserM = d>=0 ? num('a-match') : num('b-match');
     var loserPrem = d>=0 ? num('a-prem') : num('b-prem');
     var loserSal = d>=0 ? a : b;
-    var winnerTake = Math.max(A.take,B.take);
-    var need = needFor(loserState, loserK, loserPrem, winnerTake) - loserSal;
+    var winnerWorth = Math.max(A.worth,B.worth);
+    var need = needFor(loserState, loserK, loserM, loserPrem, winnerWorth) - loserSal;
     show('o-need', money(Math.max(0,need))+' a year');
     v('c-out').hidden=false;
   });
