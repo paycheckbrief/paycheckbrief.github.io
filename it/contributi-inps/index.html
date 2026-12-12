@@ -120,7 +120,7 @@ var RES='I tuoi contributi';
     h+='<tr class="total"><th>Totale contributi</th><td class=\"amt\">'+eur(tot)+'</td></tr>';
     h+=row('Al mese (13 mensilit&agrave;)',eur(tot/13));
     h+=row('Percentuale sul lordo',(100*tot/L).toFixed(2)+' %');
-    if(L>122295) h+=row('Nota','Oltre il massimale di 122.295 &euro; non si versa pi&ugrave; nulla.');
+    if(L>122295) h+=row('Nota','Oltre il massimale di 122 295 &euro; non si versa pi&ugrave; nulla.');
     h+='</tbody></table></div>';
     out.innerHTML=h;clearErr();out.hidden=false;
   }
