@@ -125,12 +125,11 @@ var RES='Uitkomst';
     var excl,btw,incl;
     if(dir==='excl'){excl=a;btw=a*r;incl=a+btw;}
     else{incl=a;excl=a/(1+r);btw=incl-excl;}
-    var h='<h2>'+RES+'</h2><div class="tablewrap"><table><tbody>';
-    h+=row('Exclusief btw',eur(excl));
-    h+=row('Btw ('+(r*100).toFixed(0)+' %)',eur(btw));
-    h+='<tr class="total"><th>Inclusief btw</th><td class=\"amt\">'+eur(incl)+'</td></tr>';
-    h+=row('Aandeel btw in het inclusief bedrag',(btw/incl*100).toFixed(2).replace('.',',')+' %');
-    h+='</tbody></table></div>';
+    var h='<h2>'+RES+'</h2><div class="tablewrap"><table><tbody>
+  <tr><th>&euro;&nbsp;1.000 exclusief, 21 procent</th><td>&euro;&nbsp;210 btw, &euro;&nbsp;1.210 inclusief</td></tr>
+  <tr><th>&euro;&nbsp;1.210 inclusief, 21 procent</th><td>&euro;&nbsp;210 btw, &euro;&nbsp;1.000 exclusief</td></tr>
+  <tr><th>&euro;&nbsp;1.000 exclusief, 9 procent</th><td>&euro;&nbsp;90 btw, &euro;&nbsp;1.090 inclusief</td></tr>
+  </tbody></table></div>';
     out.innerHTML=h;clearErr();out.hidden=false;
   }
   f.addEventListener('submit',run);
