@@ -38,7 +38,8 @@
     var hit = pick.querySelector('option[value="' + saved + '"]');
     if (!hit) {
       [].slice.call(pick.options).forEach(function (o) {
-        if (!hit && o.text.toLowerCase() === saved.toLowerCase()) hit = o;
+        var t = o.text.toLowerCase();
+        if (!hit && (t === saved.toLowerCase() || t.indexOf(saved.toLowerCase() + '.') === 0)) hit = o;
       });
     }
     if (hit) pick.value = hit.value;
