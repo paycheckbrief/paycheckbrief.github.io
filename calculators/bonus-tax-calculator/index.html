@@ -113,13 +113,14 @@
         <div class="calc-row"><span>Bonus</span><b id="o-bonus">&mdash;</b></div>
         <div class="calc-row"><span>Withheld at 22%</span><b id="o-wh">&mdash;</b></div>
         <div class="calc-row"><span>Real extra federal tax</span><b id="o-real">&mdash;</b></div>
+        <div class="calc-row"><span>State income tax the bonus adds</span><b id="o-state">&mdash;</b></div>
         <div class="calc-row total"><span>Refund (+) or owed (-) at filing</span><b id="o-gap">&mdash;</b></div>
         <div class="calc-row"><span>Bonus after its real tax</span><b id="o-net">&mdash;</b></div>
         <div class="calc-row"><span>Real rate on the bonus</span><b id="o-rate">&mdash;</b></div>
     </div>
   </div>
   <p class="calc-warn" id="c-note" hidden></p>
-  <p class="calc-note">An estimate for planning, not tax advice. It assumes the bonus is paid separately from regular wages, which is the case the 22% flat rate is written for.</p>
+  <p class="calc-note">An estimate for planning, not tax advice. It assumes the bonus is paid separately from regular wages, which is the case the 22% flat rate is written for. The state row is the state income tax the bonus adds; the rate and the after-tax bonus above it are federal only.</p>
 </div>
 <h2>How this is calculated</h2>
 <p>The 22% is a withholding rate, not a tax rate. The calculator runs your salary through the brackets, then your salary plus the bonus, and takes the difference. That difference is what the bonus really adds to your tax, and it is the only figure that matters when you file.</p>
@@ -336,6 +337,8 @@ function run(){
     var real=(c.fed-a.fed), wh=b*0.22, gap=wh-real;
     set('o-hero',money(real));
     set('o-bonus',money(b)); set('o-wh',money(wh)); set('o-real',money(real));
+    var stReal=(a.stateTax===null||c.stateTax===null)?null:(c.stateTax-a.stateTax);
+    set('o-state',stReal===null?'not included':money(stReal));
     set('o-gap',(gap>=0?money(gap)+' back':money(-gap)+' owed'));
     set('o-net',money(b-real)); set('o-rate',b>0?pct(real/b,1):'0%');
     stateNote(c);
