@@ -34,6 +34,34 @@ Three rules that came out of the pages themselves:
 - Asset URLs carry a content hash, stamped by `scripts/build-assets.py`. Add any new
   asset to its `ASSETS` list or browsers will keep the old file.
 
+
+## When something is wrong on many pages
+
+Look at what the pages share before looking at the pages.
+
+Three defects in one evening proved it: the related-calculator block offered
+US calculators in English at the bottom of every French and German page, the
+breadcrumb named the country in English on every page whose language was not
+English, and one truncation helper cut card descriptions, calculator cards and
+rail labels mid-phrase. Each was one shared piece of the template, and each
+showed up on hundreds of pages at once.
+
+So: a defect on one page is a page problem; the same defect on ten pages is a
+generator problem. Find the generator, fix it there, add the check that fails
+the build if it comes back, and let the next build repair what the old one
+wrote. Editing the pages by hand hides the generator and the defect returns.
+
+## Rebasing before a push
+
+Country agents push to `main` all day, so it moves while a review pass is
+running. Fetch and rebase before running prepush, not after a rejected push:
+
+    git fetch origin && git rebase origin/main
+    sh scripts/prepush.sh
+
+If the rebase brings in new pages, prepush regenerates their blocks, cards and
+sitemap entries, so run it after the rebase rather than before.
+
 ## Checks worth running on their own
 
     python3 scripts/check-figures.py           # every figure against its source

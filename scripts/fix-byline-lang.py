@@ -24,6 +24,38 @@ BY = {
     'sv': ('Av', 'Uppdaterad'), 'da': ('Af', 'Opdateret'),
     'no': ('Av', 'Oppdatert'), 'fi': ('Tekij&auml;:', 'P&auml;ivitetty'),
 }
+
+# The date inside the byline was still English on every non-English page:
+# "Actualizado el 10 December 2026". A date is generated, so the month has to be
+# localised here, in the one place that owns the byline.
+EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+             'August', 'September', 'October', 'November', 'December']
+MONTHS = {
+    'de': ['Januar', 'Februar', 'M\u00e4rz', 'April', 'Mai', 'Juni', 'Juli',
+           'August', 'September', 'Oktober', 'November', 'Dezember'],
+    'fr': ['janvier', 'f\u00e9vrier', 'mars', 'avril', 'mai', 'juin', 'juillet',
+           'ao\u00fbt', 'septembre', 'octobre', 'novembre', 'd\u00e9cembre'],
+    'nl': ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli',
+           'augustus', 'september', 'oktober', 'november', 'december'],
+    'es': ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
+           'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
+    'it': ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio',
+           'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'],
+    'pt': ['janeiro', 'fevereiro', 'mar\u00e7o', 'abril', 'maio', 'junho', 'julho',
+           'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'],
+    'pl': ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca',
+           'sierpnia', 'wrze\u015bnia', 'pa\u017adziernika', 'listopada', 'grudnia'],
+    'sv': ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli',
+           'augusti', 'september', 'oktober', 'november', 'december'],
+    'da': ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli',
+           'august', 'september', 'oktober', 'november', 'december'],
+    'no': ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli',
+           'august', 'september', 'oktober', 'november', 'desember'],
+    'fi': ['tammikuuta', 'helmikuuta', 'maaliskuuta', 'huhtikuuta', 'toukokuuta',
+           'kes\u00e4kuuta', 'hein\u00e4kuuta', 'elokuuta', 'syyskuuta',
+           'lokakuuta', 'marraskuuta', 'joulukuuta'],
+}
+
 LEAD = re.compile(r'(Written by|Von|Par|Door|Por|Scritto da|Autor:|Tekij&auml;:|Av|Af)(\s*)')
 WHEN = re.compile(r'(Updated|Aktualisiert|Mis &agrave; jour le|Bijgewerkt|Actualizado el|Aggiornato il|Atualizado em|Zaktualizowano|Uppdaterad|Opdateret|Oppdatert|P&auml;ivitetty)')
 BYLINE = re.compile(r'<(div|p) class="byline"[^>]*>.*?</\1>', re.S)
@@ -48,6 +80,9 @@ def main():
             block = bm.group(0)
             fixed = LEAD.sub(lambda mm: by + ' ', block, count=1)
             fixed = WHEN.sub(when, fixed, count=1)
+            if lang.group(1) in MONTHS:
+                for en, loc in zip(EN_MONTHS, MONTHS[lang.group(1)]):
+                    fixed = re.sub(r'\b%s\b' % en, loc, fixed)
             if fixed != block:
                 new = new.replace(block, fixed, 1)
         if new != html:

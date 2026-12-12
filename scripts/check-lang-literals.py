@@ -150,6 +150,45 @@ for path in sorted(glob.glob(os.path.join(ROOT, '**/index.html'), recursive=True
             if before and not before[-1].isspace():
                 problems.append('%s: card title runs into its native title: %s' % (rel, title[:100]))
 
+# A date is generated, not typed, so it escaped the literal check: a Spanish page
+# rendered "Actualizado el 10 December 2026". On a page in another language, an
+# English month inside a date is the same defect as an English heading.
+def _local_months():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        '_byline', os.path.join(ROOT, 'scripts/fix-byline-lang.py'))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return {lang: dict(zip(mod.EN_MONTHS, names)) for lang, names in mod.MONTHS.items()}
+
+
+try:
+    LOCAL_MONTHS = _local_months()
+except Exception:
+    LOCAL_MONTHS = {}
+
+MONTHS = ('January', 'February', 'March', 'April', 'May', 'June', 'July',
+          'August', 'September', 'October', 'November', 'December')
+EN_DATE = re.compile(r'\b(?:\d{1,2}\s+)?(%s)\s+\d{4}\b|\b\d{1,2}\s+(%s)\b'
+                     % ('|'.join(MONTHS), '|'.join(MONTHS)))
+for path in sorted(glob.glob(os.path.join(ROOT, '**/index.html'), recursive=True)):
+    rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+    if rel.startswith(('assets/', 'search/')):
+        continue
+    html = io.open(path, encoding='utf-8').read()
+    m = LANG.search(html)
+    lang = m.group(1).split('-')[0].lower() if m else 'en'
+    if lang == 'en':
+        continue
+    text_only = re.sub(r'<[^>]+>', ' ', html)
+    for hit in EN_DATE.finditer(text_only):
+        month = hit.group(1) or hit.group(2)
+        # November is November in German, French, Dutch, Swedish and Danish, so
+        # a month that is spelled the same in the page's language is not a hit.
+        if LOCAL_MONTHS.get(lang, {}).get(month, '').lower() == month.lower():
+            continue
+        problems.append('%s [%s]: English month in a date: "%s"' % (rel, lang, hit.group(0)))
+
 print('language literals: %d non-English pages checked, %d problems' % (pages, len(problems)))
 for p in problems[:40]:
     print('  ', p)
