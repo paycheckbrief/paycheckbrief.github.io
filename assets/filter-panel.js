@@ -105,11 +105,28 @@
     blocks().forEach(function (box) {
       var kids = [].slice.call(box.querySelectorAll(ITEM));
       if (!kids.length) return;
-      var any = kids.some(function (el) { return !el.hidden; });
-      box.hidden = !any;
-      var prev = box.previousElementSibling;
-      while (prev && /^(SCRIPT|STYLE|TEMPLATE)$/.test(prev.tagName)) prev = prev.previousElementSibling;
-      if (prev && /^H[1-4]$/.test(prev.tagName)) prev.hidden = !any;
+      var shown = kids.filter(function (el) { return !el.hidden; }).length;
+      box.hidden = !shown;
+      // the heading that introduces a block can sit above a note paragraph, so
+      // walk back to it and hide the whole head, not just the element next door
+      var between = [], walk = box.previousElementSibling, head = null;
+      while (walk) {
+        if (/^H[1-4]$/.test(walk.tagName)) { head = walk; break; }
+        if (!/^(SCRIPT|STYLE|TEMPLATE)$/.test(walk.tagName)) between.push(walk);
+        walk = walk.previousElementSibling;
+      }
+      between.forEach(function (el) { el.hidden = !shown; });
+      if (head) {
+        head.hidden = !shown;
+        // and the count it prints has to be the count of what is on screen
+        var cnt = head.querySelector('.card-count, .count');
+        if (cnt) {
+          if (!cnt.hasAttribute('data-n')) cnt.setAttribute('data-n', cnt.textContent);
+          var orig = cnt.getAttribute('data-n');
+          var bare = /^\s*\d+\s*$/.test(orig);
+          cnt.textContent = bare ? String(shown) : (shown + (shown === 1 ? ' calculator' : ' calculators'));
+        }
+      }
     });
     var filtering = country !== 'all' || topic !== 'all' || !!term;
     status.hidden = !filtering;

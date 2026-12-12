@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=ac52e784">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=c30fb041">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Calculators", "url": "https://paycheckbrief.github.io/calculators/", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -234,8 +234,14 @@
       if(vis) shown++;
     });
     groups.forEach(function(g){
-      var any=[].slice.call(g.querySelectorAll('.calc-card')).some(function(c){return !c.hidden;});
-      g.hidden=!any;
+      var vis=[].slice.call(g.querySelectorAll('.calc-card')).filter(function(c){return !c.hidden;});
+      g.hidden=!vis.length;
+      // the heading prints a count, so it has to count what is on screen
+      var cnt=g.querySelector('h3 .count');
+      if(cnt){
+        if(!cnt.hasAttribute('data-n')) cnt.setAttribute('data-n',cnt.textContent);
+        cnt.textContent=vis.length;
+      }
     });
     var filtering=!!(term||country!=='all'||topic!=='all');
     var srcBody=document.getElementById('src-body');

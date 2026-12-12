@@ -251,6 +251,18 @@ h1,h2,h3,p,li,td,th,figcaption,summary{overflow-wrap:break-word;word-break:norma
   .navtoggle:checked ~ .nav a{display:block;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px;white-space:normal}
   .navtoggle:checked ~ .nav a:last-child{border-bottom:0}
 }
+/* phones: the bar has to stay one row, or it grows a second one holding only
+   the Menu button and leaves a white band under the logo */
+@media (max-width:520px){
+  .masthead .bar{flex-wrap:nowrap;gap:6px;padding:10px 12px;min-height:56px}
+  .masthead .bar .brand{font-size:17px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .masthead .bar .brand .mark{width:26px;height:26px}
+  .navbtn{padding:8px 10px;font-size:11px;letter-spacing:.05em;margin-left:auto}
+  .navbtn span{font-size:14px}
+}
+/* the tools bar parks under the header instead of sliding behind it */
+@media (max-width:900px){.calctools{top:60px}}
+@media (max-width:520px){.calctools{top:56px}}
 
 /* brand mark */
 .brand{display:inline-flex;align-items:center;gap:9px}
