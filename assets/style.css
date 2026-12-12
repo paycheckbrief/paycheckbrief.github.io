@@ -944,7 +944,7 @@ main p,main li{overflow-wrap:anywhere}
 .crumbs svg{width:14px;height:14px;vertical-align:-2px}
 
 /* compare two states on the paycheck pages */
-.cmp{margin:22px 0 0;border-top:2px solid var(--ink);padding-top:14px}
+.cmp{margin:26px 0 30px;border-top:2px solid var(--ink);padding-top:14px}
 .cmp-h{font-size:20px;margin:0 0 6px}
 .cmp-sub{margin:0 0 12px;color:var(--ink-2);font-size:15px}
 .cmp-pick{display:flex;align-items:center;gap:10px;margin:0 0 12px}
