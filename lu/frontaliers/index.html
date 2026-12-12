@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -72,10 +72,10 @@
 <section class="page">
   <div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/countries/">Countries</a> <span>/</span> <a href="https://paycheckbrief.github.io/lu/">Luxembourg</a> <span>/</span> <span aria-current="page">Working in Luxembourg while living abroad: where the salary is taxed</span></nav>
-  <h1><svg viewBox="0 0 5 3" aria-hidden="true" focusable="false" style="height:.62em;width:auto;vertical-align:-.04em;margin-right:.35em;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.08)"><rect width="5" height="1" fill="#ed2939"/><rect y="1" width="5" height="1" fill="#fff"/><rect y="2" width="5" height="1" fill="#00a5d5"/></svg>Working in Luxembourg while living abroad: where the salary is taxed</h1>
-    <div class="byline">By <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a> &middot; Updated <time datetime="2026-12-11">11 December 2026</time></div>
-  <p class="lede">If you live in Belgium, France or Germany and work in Luxembourg, the salary is taxed where you work, and the days you work from home decide how much of it stays there. Here is the Luxembourg part, and what it leaves out.</p>
-  <div class="calc" id="calc">
+  <h1>Travailler au Luxembourg en habitant à l'étranger</h1>
+  <div class="byline">Par <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a> &middot; Mis &agrave; jour le <time datetime="2026-12-12">12 décembre 2026</time> &middot; 8 min de lecture</div>
+  <p class="lede">Si vous habitez en Belgique, en France ou en Allemagne et travaillez au Luxembourg, le salaire est imposé là où vous travaillez. Vos jours de télétravail décident ensuite de la part qui reste au Luxembourg.</p>
+<div class="calc" id="calc">
   <form id="calcform" autocomplete="off">
     <div class="calc-grid">
       <label>Gross salary a year (&euro;)
@@ -122,83 +122,75 @@
     var j=parseFloat(document.getElementById('jours').value)||0;
     if(b<=0){showErr();return;}
     var cot=b*12.95/100, base=b-cot;
-    var imp=tarif(base);
-    var h='<h2>Luxembourg part</h2><div class="tablewrap"><table><tbody>';
-    h+=row('Gross salary',eur(b));
-    h+=row('Social contributions (12.95%)',eur(cot));
-    h+=row('Estimated Luxembourg tax (class 1, no credits)',eur(imp));
-    h+='<tr class="total"><th>Left after those two deductions</th><td class=\"amt\">'+eur(b-cot-imp)+'</td></tr>';
-    h+=row('Telework threshold',(j<=34?'met ('+j+' of 34 days)':'exceeded ('+j+' of 34 days)'));
+    var imp=tarif(base)*1.07;
+    var h='<h2>Part luxembourgeoise</h2><div class="tablewrap"><table><tbody>';
+    h+=row('Salaire brut',eur(b));
+    h+=row('Cotisations sociales (12,95 %)',eur(cot));
+    h+=row('Imp&ocirc;t luxembourgeois estim&eacute; (classe 1, sans cr&eacute;dit)',eur(imp));
+    h+='<tr class="total"><th>Reste apr&egrave;s ces deux retenues</th><td class=\"amt\">'+eur(b-cot-imp)+'</td></tr>';
+    h+=row('Seuil de t&eacute;l&eacute;travail',(j<=34?'respect&eacute; ('+j+' sur 34 jours)':'d&eacute;pass&eacute; ('+j+' sur 34 jours)'));
     h+='</tbody></table></div>';
-    h+='<p class="calc-hint">'+(j<=34?'Up to 34 telework days the whole salary stays taxable in Luxembourg.':'Past 34 days, the days worked outside Luxembourg can be taxed in the country where you live. The exact calculation depends on the treaty and on your situation, and this page does not model it.')+' The tax shown is that of a single person with no dependants: your real tax class changes the amount.</p>';
+    h+='<p class="calc-hint">'+(j<=34?'Jusqu\u0027\u00e0 34 jours de t&eacute;l&eacute;travail, tout le salaire reste imposable au Luxembourg.':'Au-del\u00e0 de 34 jours, les jours travaill\u00e9s hors du Luxembourg peuvent \u00eatre impos\u00e9s dans votre pays de r\u00e9sidence. Le calcul exact d\u00e9pend de la convention et de votre situation, et cette page ne le mod\u00e9lise pas.')+' The tax shown is that of a single person with no dependants: your real tax class changes the amount.</p>';
     out.innerHTML=h;clearErr();out.hidden=false;
   }
   f.addEventListener('submit',run);
   f.addEventListener('input',function(){if(!out.hidden)run();});
 })();
 </script>
-  <h2>What the calculator works out</h2>
-  <p>It works out what a Luxembourg gross salary leaves for a cross-border worker: social contributions at 12.95 percent, the estimated Luxembourg tax on the salary, and what remains after both. It also checks your telework days against the 34-day tolerance.</p>
-  <p></p>
-<p>The point to hold on to: a cross-border worker pays social contributions in Luxembourg and pays tax there on the Luxembourg salary. This is not an estimate of the French, Belgian or German net. It is the net after Luxembourg deductions.</p>
-<p>The rules of your country of residence then apply to other income, not to a salary already taxed in Luxembourg.</p>
-  <p><strong>What it does not do:</strong> it does not decide your real tax class, does not compute tax credits, does not handle director's remuneration, does not deal with days beyond the telework threshold, and does not compute tax in your country of residence. It does not replace the withholding certificate your employer issues.</p>
+  <h2>Ce que calcule le calculateur</h2>
+  <p>Il applique les cotisations sociales luxembourgeoises de 12,95 % au brut, puis le tarif de l'impôt sur le revenu. Il affiche ensuite ce qui reste après ces deux retenues. Il vérifie aussi vos jours de télétravail contre la tolérance de 34 jours par an.</p>
+  <p>Le point à retenir: un frontalier cotise au Luxembourg et y paie l'impôt sur le salaire luxembourgeois, et ce n'est pas une estimation du net français, belge ou allemand.</p>
+  <p>Les règles de votre pays de résidence s'appliquent ensuite aux autres revenus, pas à un salaire déjà imposé au Luxembourg.</p>
+  <p>Le calculateur ne décide pas votre classe d'impôt réelle. Il ne calcule ni crédits ni frais d'obtention, et il ne remplace pas la fiche de retenue que votre employeur reçoit.</p>
 
-  <h2>Where the numbers come from</h2>
-  <p></p>
-<p>The 12.95 percent contribution rate comes from the Centre commun de la securite sociale, employee rates in force on 1 January 2026: health 2.80, surcharge 0.25, pension 8.50, dependency 1.40.</p>
-<p>The 34-day telework threshold comes from the Administration des contributions directes, information for non-residents: up to 34 days a year the whole salary stays taxable in Luxembourg for residents of Germany, Belgium and France.</p>
-<p>Both were read on 10 December 2026, and the link is under Sources.</p>
-  <p>The tax shown is that of a single person with no dependants, class 1. That is a cautious estimate: the real class, the credits and the family situation all change the amount.</p>
+  <h2>D'où viennent les chiffres</h2>
+  <p>Le taux de 12,95 % vient du Centre commun de la sécurité sociale, avis aux employeurs pour les taux au 1<sup>er</sup> janvier 2026: maladie 2,80, majoration 0,25, pension 8,50, dépendance 1,40.</p>
+  <p>Le seuil de 34 jours vient de l'Administration des contributions directes: jusqu'à 34 jours de télétravail par an, tout le salaire reste imposable au Luxembourg pour les résidents d'Allemagne, de Belgique et de France.</p>
+  <p>L'impôt affiché est celui d'une personne seule sans personne à charge, en classe 1, et c'est une estimation prudente: la classe réelle change le montant.</p>
+  <p>Le tarif est majoré de 7 % pour le fonds pour l'emploi, comme sur toute fiche de paie luxembourgeoise.</p>
 
-  <h2>Resident or non-resident: the rule that decides everything else</h2>
-  <p></p>
-<p>For a cross-border worker the salary is taxed where you work, and the treaty with the country where you live decides whether that holds for the whole year. Luxembourg taxes the salary.</p>
-<p>Your country of residence taxes the rest, and under the treaty it removes the double charge in one of two ways: by exempting the salary, or by taxing it and crediting the Luxembourg tax.</p>
-  <p>Living abroad does not make the Luxembourg salary disappear at home. It changes how the second charge is removed, not whether the income has to be reported, which of the two methods applies depends on the treaty with your country, and this page names none, because a wrong rate is worse than none.</p>
-  <p>The days matter too. The telework tolerance is a treaty-level concession rather than a Luxembourg habit, and past 34 days the split can move. Many cross-border workers only discover that when the employer asks for the day count.</p>
+  <h2>Résident ou non-résident</h2>
+  <p>Pour un frontalier, le salaire est imposé là où vous travaillez, et la convention avec votre pays de résidence décide si cela vaut pour l'année entière. Le Luxembourg taxe le salaire.</p>
+  <p>Votre pays de résidence taxe le reste, et la convention supprime la double imposition, soit en exonérant le salaire, soit en le taxant avec un crédit pour l'impôt luxembourgeois.</p>
+  <p>Habiter à l'étranger ne fait pas disparaître le salaire luxembourgeois chez vous, cela change la façon d'éliminer la seconde imposition, pas l'obligation de déclarer.</p>
+  <p>Les jours comptent aussi. La tolérance de télétravail est une concession prévue par les conventions, et au-delà de 34 jours le partage peut basculer. Beaucoup de frontaliers le découvrent quand l'employeur demande le décompte des jours.</p>
 
-  <h2>A worked example</h2>
-  <p>Take 70,000 euros gross and 20 telework days in the year.</p>
-  <p><strong>Step 1, contributions:</strong> 70,000 x 12.95% = 9,065 euros.</p>
-  <p><strong>Step 2, estimated Luxembourg tax:</strong> 11,529.15 euros for a single person with no credits.</p>
-  <p><strong>Step 3, what remains:</strong> 70,000 - 9,065 - 11,529.15 = 49,405.85 euros a year, about 4,117 euros a month over twelve months.</p>
-  <p><strong>Step 4, telework:</strong> 20 days out of 34, so the threshold is met and the salary stays taxable in Luxembourg.</p>
-  <p>Past 34 days the position changes: the excess days can be taxed in your country of residence, with a recalculation in both countries.</p>
+  <h2>Un exemple chiffré</h2>
+  <p>Prenez 70 000 € brut et 20 jours de télétravail dans l'année.</p>
+  <p><strong>Étape 1, cotisations.</strong> 70 000 × 12,95 % donne 9 065 €.</p>
+  <p><strong>Étape 2, impôt.</strong> Le tarif donne 11 529,15 €, et la majoration de 7 % porte l'impôt à 12 336,19 €.</p>
+  <p><strong>Étape 3, ce qui reste.</strong> 70 000 − 9 065 − 12 336,19 = 48 598,81 € par an, soit environ 4 050 € par mois.</p>
+  <p><strong>Étape 4, télétravail.</strong> 20 jours sur 34, le seuil est respecté et le salaire reste imposable au Luxembourg.</p>
 
-  <h2>Five common mistakes</h2>
-  <p><strong>One:</strong> treating the net shown as the net of your country of residence. It is the net after Luxembourg deductions.</p>
-  <p><strong>Two:</strong> going past 34 telework days without declaring it, when the taxation can then be split between the two countries.</p>
-  <p><strong>Three:</strong> ignoring the tax class, which moves the withholding substantially.</p>
-  <p><strong>Four:</strong> forgetting that Luxembourg contributions buy rights in Luxembourg, not in your country of residence.</p>
-  <p><strong>Five:</strong> comparing a cross-border salary and a local one on the net alone, when the tax of the country you live in and the commute both count.</p>
+  <h2>Cinq erreurs fréquentes</h2>
+  <ul>
+    <li>Prendre le net affiché pour le net de votre pays de résidence: c'est le net après les retenues luxembourgeoises.</li>
+    <li>Dépasser 34 jours de télétravail sans le déclarer, alors que l'imposition peut être partagée entre les deux pays.</li>
+    <li>Ignorer la classe d'impôt, qui déplace la retenue de plusieurs centaines d'euros par mois.</li>
+    <li>Oublier que les cotisations luxembourgeoises ouvrent des droits au Luxembourg, pas dans votre pays de résidence.</li>
+    <li>Comparer un salaire frontalier et un salaire local sur le seul net, sans compter l'impôt du pays de résidence et les trajets.</li>
+  </ul>
 
-  <h2>Questions people ask</h2>
-  <h3>Where is the tax paid by a cross-border worker?</h3>
-  <p>On the Luxembourg salary, in Luxembourg, by withholding at source. Other income belongs to the country of residence.</p>
-  <h3>How many telework days are tolerated?</h3>
-  <p>34 days a year for residents of Germany, Belgium and France, according to the Administration des contributions directes.</p>
-  <h3>What happens beyond that?</h3>
-  <p>The excess days can be taxed in the country of residence, and the calculation then depends on the treaty that applies.</p>
-  <h3>Are the contributions the same as for a resident?</h3>
-  <p>Yes. The employee rate of 12.95 percent applies in the same way.</p>
-  <h3>Does the calculation include tax class 1a?</h3>
-  <p>No. The tax shown is class 1, with no dependants.</p>
-  <h3>Can I deduct commuting costs?</h3>
-  <p>Those are dealt with in the return, not in the withholding on the salary, and the calculator does not include them.</p>
+  <h2>Questions</h2>
+  <p><strong>Où le salaire est-il imposé ?</strong> Au Luxembourg, sur le salaire luxembourgeois, par retenue à la source. Les autres revenus relèvent du pays de résidence.</p>
+  <p><strong>Combien de jours de télétravail ?</strong> 34 jours par an pour les résidents d'Allemagne, de Belgique et de France, selon l'Administration des contributions directes.</p>
+  <p><strong>Et au-delà de 34 jours ?</strong> Les jours excédentaires peuvent être imposés dans le pays de résidence, et le calcul dépend alors de la convention applicable.</p>
+  <p><strong>Le taux change-t-il pour un frontalier ?</strong> Non, le taux salarial de 12,95 % s'applique de la même façon.</p>
+  <p><strong>Le calculateur donne-t-il mon net réel ?</strong> Non, l'impôt affiché est celui de la classe 1, sans personne à charge.</p>
+  <p><strong>Et les frais d'obtention ?</strong> Ils se déduisent dans la déclaration, pas dans la retenue sur salaire, et le calculateur ne les inclut pas.</p>
 
-  <h2>Where to go next</h2>
-  <p>The net pay of a resident, with the same contributions: <a href="https://paycheckbrief.github.io/lu/calculateur-salaire-net/">the Luxembourg net salary calculator</a>. Income tax: <a href="https://paycheckbrief.github.io/lu/calculateur-impot-revenu/">the income tax calculator</a>. Every calculator: <a href="https://paycheckbrief.github.io/lu/">Luxembourg</a>.</p>
-
-  <section id="sources" class="page">
+  <h2>Pour aller plus loin</h2>
+  <p>Le net d'un résident, avec les mêmes cotisations: le <a href="https://paycheckbrief.github.io/lu/calculateur-salaire-net/">calculateur de salaire net</a>. L'impôt seul: le <a href="https://paycheckbrief.github.io/lu/calculateur-impot-revenu/">calculateur d'impôt</a>. Tous les calculateurs: <a href="https://paycheckbrief.github.io/lu/">Luxembourg</a>.</p>
+</section>
+<section id="sources" class="page">
   <div class="wrap">
   <h2>Sources</h2>
   <ul>
     <li>Administration des contributions directes, information for non-residents: the 34-day telework tolerance for residents of Germany, Belgium and France, at <a href="https://impotsdirects.public.lu" rel="nofollow noopener" target="_blank">impotsdirects.public.lu</a></li>
     <li>Centre commun de la securite sociale, employee contribution rates in force on 1 January 2026 (health 2.80, surcharge 0.25, pension 8.50, dependency 1.40, total 12.95 percent), at <a href="https://www.ccss.lu" rel="nofollow noopener" target="_blank">ccss.lu</a></li>
   </ul>
-  <p class="calc-hint">Every amount on this page was read from these sources on 10 December 2026.</p>
-  <p class="reviewed">This is general information, not tax advice. Your treaty, your tax class and your country of residence decide your case.</p>
+  <p class="calc-hint">Tous les montants de cette page ont été lus dans ces sources le 12 décembre 2026.</p>
+  <p class="reviewed">Information générale, pas un conseil fiscal. Votre convention, votre classe et votre pays de résidence décident de votre cas.</p>
   </div>
   </section>
 
