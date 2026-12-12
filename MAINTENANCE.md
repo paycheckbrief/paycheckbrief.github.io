@@ -53,3 +53,18 @@ comparison can never disagree with the calculator above it.
 - Withholding is what the state's withholding document says, not what the annual
   return charges; where they differ, the page says which one it uses.
 - No page links to a page that does not exist.
+
+## Reviewing an article before it goes up
+
+    python3 scripts/review-article.py <path/to/index.html>
+
+It prints every external link with its HTTP status, the sources block and how
+many links it carries, the tables on the page, every currency figure with the
+sentence it sits in, and the writing-style measurements. It does not verify
+figures: that means opening the document the article names and reading the
+number for the right year.
+
+Two traps it cannot see. A 403 or 503 from a government site is usually a bot
+wall, not a dead link — check it in a real browser before calling it dead. And
+the style checker counts the English word "you", so on a Dutch, German or
+French page that measure is meaningless; count the local pronoun instead.
