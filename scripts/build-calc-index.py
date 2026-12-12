@@ -201,6 +201,11 @@ def render_group(gid, items):
                    % " \u00b7 ".join('<a href="%s">%s</a>' % (u, t) for u, t in gl))
     return "".join(out)
 
+# Section guide hubs are not calculators: they are cards on a group page so the
+# group can be browsed, but they must not be counted as tools.
+GUIDE_HUBS = {"paycheck/", "budgeting-systems/", "fees-and-banks/", "debt/", "insurance/",
+              "deductions-and-your-employer/", "money-law/", "insurance-and-paycheck/"}
+
 CARD = re.compile(r'<a class="card" href="([^"]+)"[^>]*><h3>(.*?)</h3><p>(.*?)</p></a>', re.S)
 FEATURED = re.compile(r'<a class="calc-card" href="([^"]+)"[^>]*data-cat="([a-z]+)"[^>]*>(.*?)</a>', re.S)
 
@@ -264,6 +269,8 @@ for gid, name, path in GROUPS:
     guides = []
     for url, title, desc in cards:
         if url in seen:
+            continue
+        if url.replace(BASE + "/", "") in GUIDE_HUBS:
             continue
         seen.add(url)
         root = url.replace(BASE + "/", "").split("/")[0]
