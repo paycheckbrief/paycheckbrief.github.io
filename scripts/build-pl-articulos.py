@@ -28,6 +28,7 @@ ZUS_BAZA = ("https://www.zus.pl/pracujacy/ubezpieczenie-zdrowotne-w-polsce/"
             "podstawa-wymiaru-skladek-na-ubezpieczenie-zdrowotne")
 ZUS_SKLADKI = "https://www.zus.pl/firmy/rozliczenia-z-zus/skladki-na-ubezpieczenia/spoleczne"
 ZUS_LIMIT = "https://dziennikustaw.gov.pl/M2025000120601.pdf"
+ZUS_UMOWY = "https://www.zus.pl/-/umowy-cywilnoprawne-w-ubezpieczeniach-spolecznych"
 MINIMUM = "https://dziennikustaw.gov.pl/D2025000124201.pdf"
 
 ZDROWOTNA = """
@@ -101,6 +102,7 @@ ZDROWOTNA = """
       <li>ZUS, finansowanie składek: emerytalna 9,76 procent, rentowa 1,5 procent, chorobowa 2,45 procent po stronie pracownika — <a href="{zus_skladki}" rel="nofollow noopener" target="_blank">zus.pl</a>.</li>
       <li>podatki.gov.pl, odliczenie składek na ubezpieczenie zdrowotne: tylko działalność na 19 procent, ryczałt i karta podatkowa, aktualizacja 30 listopada 2026 — <a href="{zdrow_odl}" rel="nofollow noopener" target="_blank">podatki.gov.pl</a>.</li>
       <li>podatki.gov.pl, stawki i limity: skala 12 i 32 procent, kwota zmniejszająca 3 600 zł — <a href="{pit}" rel="nofollow noopener" target="_blank">podatki.gov.pl</a>.</li>
+      <li>ZUS, umowy zlecenia i umowy o dzieło w ubezpieczeniach społecznych: student lub uczeń do 26 lat nie jest obejmowany ubezpieczeniami, a zlecenie dla własnego pracodawcy jest oskładkowane jak stosunek pracy — <a href="{zus_umowy}" rel="nofollow noopener" target="_blank">zus.pl</a>.</li>
       <li>Obwieszczenie Ministra Rodziny, Pracy i Polityki Społecznej z 19 listopada 2025 r. w sprawie kwoty ograniczenia rocznej podstawy wymiaru składek: 282 600 zł — <a href="{zus_limit}" rel="nofollow noopener" target="_blank">Monitor Polski poz. 1206</a>.</li>
     </ul>
     <p class="reviewed">Sprawdzone 12 grudnia 2026. Informacja ogólna, nie porada podatkowa.</p>
@@ -243,6 +245,7 @@ MINIMUM_ART = """
       <li>Rozporządzenie Rady Ministrów z 11 września 2025 r. w sprawie wysokości minimalnego wynagrodzenia za pracę oraz minimalnej stawki godzinowej w 2026 r.: 4 806 zł i 31,40 zł od 1 stycznia 2026 r. — <a href="{minimum}" rel="nofollow noopener" target="_blank">Dziennik Ustaw poz. 1242</a>.</li>
       <li>ZUS, finansowanie składek: emerytalna 9,76 procent, rentowa 1,5 procent, chorobowa 2,45 procent po stronie pracownika — <a href="{zus_skladki}" rel="nofollow noopener" target="_blank">zus.pl</a>.</li>
       <li>ZUS, składka na ubezpieczenie zdrowotne: 9 procent podstawy wymiaru — <a href="{zus_zdrow}" rel="nofollow noopener" target="_blank">zus.pl</a>.</li>
+      <li>ZUS, umowy zlecenia i umowy o dzieło w ubezpieczeniach społecznych: student lub uczeń do 26 lat nie jest obejmowany ubezpieczeniami — <a href="{zus_umowy}" rel="nofollow noopener" target="_blank">zus.pl</a>.</li>
       <li>podatki.gov.pl, stawki i limity: 12 procent do 120 000 zł i kwota zmniejszająca 3 600 zł — <a href="{pit}" rel="nofollow noopener" target="_blank">podatki.gov.pl</a>.</li>
       <li>podatki.gov.pl, dochody z umowy zlecenia: koszty 20 procent od przychodu pomniejszonego o składki — <a href="{zlecenie}" rel="nofollow noopener" target="_blank">podatki.gov.pl</a>.</li>
     </ul>
@@ -320,6 +323,7 @@ ZLECENIE = """
       <li>podatki.gov.pl, dochody z umowy zlecenia lub o dzieło: koszty 20 procent od przychodu pomniejszonego o składki społeczne, aktualizacja 3 grudnia 2026 — <a href="{zlecenie}" rel="nofollow noopener" target="_blank">podatki.gov.pl</a>.</li>
       <li>ZUS, finansowanie składek: emerytalna 9,76 procent, rentowa 1,5 procent, chorobowa 2,45 procent po stronie ubezpieczonego — <a href="{zus_skladki}" rel="nofollow noopener" target="_blank">zus.pl</a>.</li>
       <li>ZUS, składka na ubezpieczenie zdrowotne: 9 procent podstawy wymiaru — <a href="{zus_zdrow}" rel="nofollow noopener" target="_blank">zus.pl</a>.</li>
+      <li>ZUS, umowy zlecenia i umowy o dzieło w ubezpieczeniach społecznych: student lub uczeń do 26 lat nie jest obejmowany ubezpieczeniami, a zlecenie dla własnego pracodawcy jest oskładkowane jak stosunek pracy — <a href="{zus_umowy}" rel="nofollow noopener" target="_blank">zus.pl</a>.</li>
       <li>podatki.gov.pl, PIT-2: 1/12 kwoty zmniejszającej, czyli 300 zł miesięcznie — <a href="{pit2}" rel="nofollow noopener" target="_blank">podatki.gov.pl</a>.</li>
       <li>podatki.gov.pl, stawki i limity: 12 procent do 120 000 zł i 32 procent od nadwyżki — <a href="{pit}" rel="nofollow noopener" target="_blank">podatki.gov.pl</a>.</li>
       <li>podatki.gov.pl, ulga dla młodych: limit 85 528 zł do 26. roku życia — <a href="{mlodzi}" rel="nofollow noopener" target="_blank">podatki.gov.pl</a>.</li>
@@ -457,7 +461,7 @@ def main():
     footer = tpl[tpl.index('<footer class="footer">'):]
     links = dict(base=BASE, pit=PIT, pit2=PIT2, kup=KUP, zdrow_odl=ZDROW_ODL, mlodzi=MLODZI,
                  zus_zdrow=ZUS_ZDROW, zus_baza=ZUS_BAZA, zus_skladki=ZUS_SKLADKI,
-                 zus_limit=ZUS_LIMIT, minimum=MINIMUM, zlecenie=ZLECENIE_URL)
+                 zus_limit=ZUS_LIMIT, zus_umowy=ZUS_UMOWY, minimum=MINIMUM, zlecenie=ZLECENIE_URL)
 
     for path, title, desc, body in PAGES:
         url = BASE + "/" + path + "/"
