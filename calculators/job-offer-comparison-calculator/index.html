@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=329ee220">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=28c8cf2b">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Job Offer Comparison Calculator: Two Salaries After Tax", "url": "https://paycheckbrief.github.io/calculators/job-offer-comparison-calculator/", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -133,7 +133,7 @@
     <span class="calc-hint">Press the button to see the result.</span>
   </div>
   <div id="c-out" hidden>
-    <div class="calc-hero"><small>Difference in what each offer is worth a year</small><span class="calc-big" id="o-diff">&mdash;</span></div>
+    <div class="calc-hero"><small>Which offer is ahead</small><span class="calc-big is-sentence" id="o-diff">&mdash;</span></div>
     <div class="calc-out" style="margin-top:12px">
         <div class="calc-row"><span>Offer A: take-home a year</span><b id="o-a">&mdash;</b></div>
         <div class="calc-row"><span>Offer A: employer 401(k) match</span><b id="o-am">&mdash;</b></div>
@@ -357,7 +357,9 @@
     show('o-b',money(B.take)); show('o-b2',money(B.take/26));
     show('o-bm',money(B.match)); show('o-bw',money(B.worth));
     var d=B.worth-A.worth;
-    show('o-diff',(d>=0?'+':'-')+money(Math.abs(d)));
+    /* The line answers the question in words, the way the state comparison
+       does: "Offer B is ahead by $4,017 a year". The footer keeps the detail. */
+    show('o-diff',(d>=0?'Offer B is ahead by ':'Offer A is ahead by ')+money(Math.abs(d))+' a year');
     show('o-win',(d>=0?'Offer B':'Offer A')+' by '+money(Math.abs(d))+' a year');
     var loserState = d>=0 ? v('a-state').value : v('b-state').value;
     var loserK = d>=0 ? num('a-401') : num('b-401');

@@ -362,6 +362,9 @@ a.calc-go{display:inline-block;text-decoration:none}
 
 /* single-purpose calculators */
 .calc-big{display:block;font-family:var(--sans);font-size:44px;line-height:1.1;font-weight:700;color:var(--green-text);margin-top:4px}
+/* A comparison line that answers in words is a sentence, not a number: it
+   needs a size that keeps it to two lines on a phone. */
+.calc-big.is-sentence{font-size:26px;line-height:1.25}
 .calc-hero{background:var(--surface-2);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:18px 20px;margin-top:6px}
 .calc-hero small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#cfe3d8}
 .calc-out.single-col{grid-template-columns:1fr}
@@ -373,7 +376,7 @@ a.calc-go{display:inline-block;text-decoration:none}
 .example{margin:18px 0;padding:14px 16px;border-left:3px solid var(--green);background:var(--green-soft);border-radius:0 8px 8px 0}
 .example p{margin:0 0 6px}.example p:last-child{margin:0}
 .reviewed-tag{font-size:13px;color:var(--ink-2)}
-@media (max-width:560px){.calc-big{font-size:38px}.calc-seg label{flex:1 1 100%}}
+@media (max-width:560px){.calc-big{font-size:38px}.calc-big.is-sentence{font-size:23px}.calc-seg label{flex:1 1 100%}}
 .page .related{padding:18px 0 30px}
 .page .related h2{margin-top:0}
 .partner{margin:26px 0;padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:0 10px 10px 0;background:var(--surface-2)}
