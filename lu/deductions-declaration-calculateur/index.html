@@ -145,7 +145,7 @@ var RES='Résultat';
     var foR=Math.max(fo,ffo), dsR=Math.max(ds,480);
     var total=foR+dsR+ac;
     var newBase=Math.max(base-total,0);
-    var t0=tax(base), t1=tax(newBase);
+    var t0=tax(base)*1.07, t1=tax(newBase)*1.07; /* fonds pour l'emploi: 7 % de l'impôt */
     var h='<h2>'+RES+'</h2><div class="tablewrap"><table><tbody>';
     h+=row("Revenu imposable de départ",eur(base));
     h+=row("Frais d'obtention retenus",eur(foR)+(fo<ffo?' (forfait)':' (réels)'));
@@ -153,8 +153,8 @@ var RES='Résultat';
     h+=row('Abattement conjoint',ac?eur(ac):'non applicable');
     h+=row('Total des déductions',eur(total));
     h+=row('Revenu imposable après déductions',eur(newBase));
-    h+=row('Impôt sans déductions',eur(t0));
-    h+=row('Impôt avec déductions',eur(t1));
+    h+=row('Impôt sans déductions, fonds pour l\'emploi compris',eur(t0));
+    h+=row('Impôt avec déductions, fonds pour l\'emploi compris',eur(t1));
     h+='<tr class="total"><th>Économie d\'impôt</th><td class=\"amt\">'+eur(t0-t1)+'</td></tr>';
     var idx=0; while(idx<UP.length && newBase>UP[idx]) idx++;
     h+=row('Taux marginal de la dernière tranche',pct(RT[Math.min(idx,RT.length-1)]));
@@ -168,27 +168,27 @@ var RES='Résultat';
 </script>
 
   <h2>Ce que le calculateur fait et ce qu'il ne fait pas</h2>
-  <p>Il applique le barème officiel à votre revenu imposable, puis le même barème après déductions, et affiche la différence. C'est la seule façon honnête de chiffrer une déduction: une déduction ne vaut pas son montant, elle vaut le montant multiplié par le taux de la tranche qu'elle fait disparaître.</p>
-  <p>Il ne décide pas quelles dépenses sont admissibles. Il ne traite pas les crédits d'impôt, qui se déduisent de l'impôt et non du revenu, ni les charges extraordinaires, ni les plafonds propres à certaines assurances. Il suppose un revenu imposable déjà établi.</p>
+  <p>Il applique le barème officiel à votre revenu imposable, puis le même barème à votre revenu après déductions, et affiche la différence. C'est la seule façon honnête de chiffrer une déduction: une déduction ne vaut pas son montant, elle vaut le montant multiplié par le taux de la tranche qu'elle fait disparaître.</p>
+  <p>Il ne décide pas à votre place quelles dépenses sont admissibles. Il ne traite pas les crédits d'impôt, qui se déduisent de l'impôt et non du revenu, ni les charges extraordinaires, ni les plafonds propres à certaines assurances. Il suppose que votre revenu imposable est déjà établi.</p>
 
   <h2>Un exemple chiffré, étape par étape</h2>
   <p><strong>Étape 1.</strong> Revenu imposable de départ: 52.230 euros. Le barème donne 8.152,80 euros d'impôt, plus 570,70 euros d'impôt de solidarité, soit 8.723,50 euros et un taux moyen de 16,70 %.</p>
   <p><strong>Étape 2.</strong> Frais d'obtention réels déclarés: 0 euro. Le forfait de 540 euros s'applique d'office, il est plus favorable.</p>
   <p><strong>Étape 3.</strong> Dépenses spéciales réelles: 1.200 euros. Elles dépassent le forfait de 480 euros, c'est donc le montant réel qui est retenu.</p>
   <p><strong>Étape 4.</strong> Total des déductions: 1.740 euros. Le revenu imposable tombe à 50.490 euros.</p>
-  <p><strong>Étape 5.</strong> Impôt après déductions: 7.517,70 euros. L'économie est de 635,10 euros, soit 36,5 % des 1.740 euros déduits, parce que ces euros auraient été taxés dans la tranche à 36 %.</p>
+  <p><strong>Étape 5.</strong> Impôt après déductions: 8.043,94 euros, fonds pour l'emploi compris, contre 8.723,50 euros avant. Le barème seul passe de 8.152,80 à 7.517,70 euros, soit 635,10 euros de moins, et le fonds pour l'emploi porte l'économie à 679,56 euros, soit 39 % des 1.740 euros déduits.</p>
 
   <h2>Les trois déductions qui comptent vraiment</h2>
-  <p><strong>Les frais d'obtention.</strong> Le forfait est de 540 euros pour un salarié et de 300 euros pour un pensionné. Il est inscrit d'office sur la fiche de retenue, sans demande. Qui a des frais réels plus élevés, déplacement ou double résidence par exemple, peut opter pour le montant réel avec justificatifs.</p>
-  <p><strong>Les dépenses spéciales.</strong> Forfait de 480 euros, également d'office. Entrent notamment dans cette catégorie les primes d'assurance, les cotisations d'épargne-logement et les intérêts de prêts à la consommation, sous conditions et dans la limite des plafonds légaux.</p>
-  <p><strong>L'abattement conjoint.</strong> 5.520 euros par an lorsque les deux conjoints imposés collectivement perçoivent chacun un revenu professionnel. C'est la déduction la plus lourde des trois, et celle que l'on oublie le plus souvent de vérifier.</p>
+  <p><strong>Les frais d'obtention.</strong> Le forfait est de 540 euros pour un salarié et de 300 euros pour un pensionné. Il est inscrit d'office sur la fiche de retenue, sans demande. Si vos frais réels dépassent le forfait, déplacement ou double résidence par exemple, vous pouvez opter pour le montant réel, justificatifs à l'appui.</p>
+  <p><strong>Les dépenses spéciales.</strong> Forfait de 480 euros, également d'office. Vous y retrouvez notamment vos primes d'assurance, vos cotisations d'épargne-logement et les intérêts de vos prêts à la consommation, sous conditions et dans la limite des plafonds légaux.</p>
+  <p><strong>L'abattement conjoint.</strong> 5.520 euros par an lorsque les deux conjoints imposés collectivement perçoivent chacun un revenu professionnel. C'est la déduction la plus lourde des trois, et celle que vous oubliez le plus souvent de vérifier.</p>
 
   <h2>Cinq erreurs fréquentes</h2>
-  <p><strong>1. Croire qu'une déduction vaut son montant.</strong> 1.740 euros déduits dans la tranche à 36 % font 635 euros d'économie, pas 1.740.</p>
+  <p><strong>1. Croire qu'une déduction vaut son montant.</strong> 1.740 euros déduits font 679,56 euros d'économie, pas 1.740.</p>
   <p><strong>2. Additionner forfait et dépenses réelles.</strong> C'est l'un ou l'autre, jamais les deux.</p>
-  <p><strong>3. Oublier l'abattement conjoint.</strong> Un couple marié où les deux travaillent y a droit, souvent sans le savoir.</p>
-  <p><strong>4. Déclarer des dépenses non admissibles.</strong> Les intérêts d'un prêt immobilier locatif sont des frais d'obtention dans la catégorie des revenus locatifs, pas des dépenses spéciales.</p>
-  <p><strong>5. Attendre un remboursement sans déclarer.</strong> La retenue mensuelle ignore la plupart des déductions. Sans déclaration, l'économie reste dans les caisses de l'État.</p>
+  <p><strong>3. Oublier l'abattement conjoint.</strong> Si vous êtes mariés et que vous travaillez tous les deux, vous y avez droit, souvent sans le savoir.</p>
+  <p><strong>4. Déclarer des dépenses non admissibles.</strong> Si vous louez un bien, les intérêts du prêt sont des frais d'obtention dans la catégorie des revenus locatifs, pas des dépenses spéciales.</p>
+  <p><strong>5. Attendre un remboursement sans déclarer.</strong> La retenue mensuelle ignore la plupart des déductions: sans déclaration, votre économie reste dans les caisses de l'État.</p>
 
   <h2>Questions fréquentes</h2>
   <p><strong>Faut-il demander le forfait?</strong> Non, il est inscrit d'office sur la fiche de retenue d'impôt.</p>
@@ -196,7 +196,7 @@ var RES='Résultat';
   <p><strong>Que se passe-t-il si les dépenses réelles sont inférieures au forfait?</strong> Le forfait s'applique, il n'y a rien à faire.</p>
   <p><strong>L'abattement conjoint est-il automatique?</strong> Il est lié à la situation des deux conjoints et à leurs revenus professionnels. Vérifiez qu'il figure sur la fiche.</p>
   <p><strong>Un frontalier y a-t-il droit?</strong> Les non-résidents peuvent bénéficier de certaines déductions sous conditions, avec un formulaire spécifique. Vérifiez votre situation avant de compter dessus.</p>
-  <p><strong>Pourquoi mon économie est-elle si faible?</strong> Parce que la déduction réduit le revenu imposable, pas l'impôt directement. Plus la tranche est basse, plus l'effet est modeste.</p>
+  <p><strong>Pourquoi mon économie est-elle si faible?</strong> Parce que la déduction réduit votre revenu imposable, pas votre impôt directement. Plus votre tranche est basse, plus l'effet est modeste.</p>
 
   <h2>Pour aller plus loin</h2>
   <p>Le <a href="https://paycheckbrief.github.io/lu/impot-sur-le-revenu-2026/">barème complet</a>, le <a href="https://paycheckbrief.github.io/lu/calculateur-impot-revenu/">calculateur d'impôt</a>, les <a href="https://paycheckbrief.github.io/lu/classes-impot-et-frontaliers/">classes d'impôt</a> et le <a href="https://paycheckbrief.github.io/lu/">dossier Luxembourg</a>.</p>
@@ -211,12 +211,9 @@ var RES='Résultat';
 
 
 <!-- othercountries:start --><p class="onward-next othercountries">Other countries: <a href="https://paycheckbrief.github.io/us">United States</a><a href="https://paycheckbrief.github.io/uk">United Kingdom</a><a href="https://paycheckbrief.github.io/de">Germany</a><a href="https://paycheckbrief.github.io/ch">Switzerland</a><a href="https://paycheckbrief.github.io/ie">Ireland</a><a href="https://paycheckbrief.github.io/nl">Netherlands</a><a href="https://paycheckbrief.github.io/be">Belgium</a><a href="https://paycheckbrief.github.io/fr">France</a><a href="https://paycheckbrief.github.io/es">Spain</a><a href="https://paycheckbrief.github.io/it">Italy</a><a href="https://paycheckbrief.github.io/pl">Poland</a><a href="https://paycheckbrief.github.io/sv">Sweden</a><a href="https://paycheckbrief.github.io/dk">Denmark</a><a href="https://paycheckbrief.github.io/no">Norway</a><a href="https://paycheckbrief.github.io/fi">Finland</a><a href="https://paycheckbrief.github.io/pt">Portugal</a><a href="https://paycheckbrief.github.io/at">Austria</a><a href="https://paycheckbrief.github.io/canada">Canada</a><a href="https://paycheckbrief.github.io/australia-paycheck-calculator">Australia</a></p><!-- othercountries:end -->
+<section class="related"><div class="wrap"><h2>Related calculators</h2><div class="list"><a href="https://paycheckbrief.github.io/lu/calculateur-impot-revenu/"><h3>Income tax calculator (Luxembourg)Calculateur d'imp&ocirc;t sur le revenu 2026</h3><p>The base tariff, tax classes 1 and 2, and the average and marginal rates.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/lu/calculateur-independants/"><h3>Social contributions for the self-employed (Luxembourg)Cotisations sociales des indépendants au Luxembourg</h3><p>24.5% of professional income with a minimum contribution set at the social minimum wage: what a self-employed person in Luxembourg pays.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/lu/calculateur-tva/"><h3>VAT calculator (Luxembourg)Calculateur de TVA Luxembourg</h3><p>VAT at 17%, 14%, 8% and 3%: the net amount, the VAT and the gross amount.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/lu/classes-impot-et-frontaliers/"><h3>Classes d'impôt Luxembourg : comparer classe 1 et classe 2</h3><p>How it works out on Luxembourg’s 2026 rules, with the official source cited.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/lu/droits-succession-calculateur/"><h3>Inheritance tax calculator (Luxembourg)Calculateur de droits de succession au Luxembourg</h3><p>Inheritance duty: the base rate by relationship to the deceased and the increase scale that applies on top.</p><div class="meta">Calculator</div></a></div></div></section>
 
 <!-- countrylink:start --><p class="onward-next countryback">Country: <a href="https://paycheckbrief.github.io/lu"><img class="flag" src="/assets/flags/lu.svg" alt="" width="18" height="13" loading="lazy"> Luxembourg</a></p>
-<section class="related"><div class="wrap"><h2>Related calculators</h2><div class="list"><a href="https://paycheckbrief.github.io/lu/calculateur-impot-revenu/"><h3>Income tax calculator (Luxembourg)Calculateur d'imp&ocirc;t sur le revenu 2026</h3><p>The base tariff, tax classes 1 and 2, and the average and marginal rates.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/lu/calculateur-independants/"><h3>Social contributions for the self-employed (Luxembourg)Cotisations sociales des indépendants au Luxembourg</h3><p>24.5% of professional income with a minimum contribution set at the social minimum wage: what a self-employed person in Luxembourg pays.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/lu/calculateur-tva/"><h3>VAT calculator (Luxembourg)Calculateur de TVA Luxembourg</h3><p>VAT at 17%, 14%, 8% and 3%: the net amount, the VAT and the gross amount.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/lu/classes-impot-et-frontaliers/"><h3>Classes d'impôt Luxembourg : comparer classe 1 et classe 2</h3><p>How it works out on Luxembourg’s 2026 rules, with the official source cited.</p><div class="meta">Calculator</div></a><a href="https://paycheckbrief.github.io/lu/droits-succession-calculateur/"><h3>Inheritance tax calculator (Luxembourg)Calculateur de droits de succession au Luxembourg</h3><p>Inheritance duty: the base rate by relationship to the deceased and the increase scale that applies on top.</p><div class="meta">Calculator</div></a></div></div></section>
-<!-- onward:start -->
-<section class="related-onward"><h2>D'autres calculateurs</h2><div class="onward-list"><a href="https://paycheckbrief.github.io/fr/cotisations-salariales/"><strong>Cotisations salariales 2026</strong><span>Le detail des cotisations salariales francaises en 2026 : vieillesse, Agirc-Arrco, CEG, CET, APEC, CSG et…</span></a><a href="https://paycheckbrief.github.io/fr/impot-revenu/"><strong>Calculateur d'impôt sur le revenu 2026</strong><span>Calculez votre impot sur le revenu 2026 en France avec le barème à cinq tranches, le quotient familial et la…</span></a><a href="https://paycheckbrief.github.io/lu/frontaliers/"><strong>Travailler au Luxembourg en habitant à l'étranger</strong><span>Pour un frontalier qui travaille au Luxembourg: les cotisations sociales de 12,95 %, l'impôt luxembourgeois…</span></a><a href="https://paycheckbrief.github.io/lu/droits-succession-calculateur/"><strong>Calculateur de droits de succession au Luxembourg</strong><span>Calculer les droits de succession luxembourgeois : taux de base selon le lien de parenté et barème de…</span></a><a href="https://paycheckbrief.github.io/lu/calculateur-independants/"><strong>Cotisations sociales des indépendants au Luxembourg</strong><span>24,50 % sur le revenu professionnel, minimum cotisable au salaire social minimum: les cotisations sociales…</span></a><a href="https://paycheckbrief.github.io/lu/calculateur-tva/"><strong>Calculateur de TVA Luxembourg</strong><span>Calculer la TVA luxembourgeoise à 17 %, 14 %, 8 % ou 3 %: net, TVA et brut.</span></a></div></section>
-<!-- onward:end -->
 </main>
 
 <footer class="footer">
