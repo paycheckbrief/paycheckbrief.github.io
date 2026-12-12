@@ -105,7 +105,9 @@
     if(v.down>v.price){return {error:'The down payment is larger than the home price.'};}
     var loan=v.price-v.down;
     var fees=v.orig+v.points+v.appr+v.credit+v.title+v.record+v.other;
-    var cash=v.down+fees+v.prepaid;
+    var rolled=String(s.roll)==='1';
+    var loanAmount=rolled?loan+fees:loan;
+    var cash=rolled?(v.down+v.prepaid):(v.down+fees+v.prepaid);
     var pointsPct=loan>0?v.points/loan*100:0;
     var hero=['Cash you need at closing',money(cash)];
     var rows=[];
@@ -113,6 +115,8 @@
     rows.push(['Lender fees: origination and points',money(v.orig+v.points)]);
     rows.push(['Third-party fees: appraisal, credit, title, recording, other',money(v.appr+v.credit+v.title+v.record+v.other)]);
     rows.push(['Closing costs in total',money(fees)]);
+    rows.push(['Closing costs added to the loan',rolled?money(fees):money(0)]);
+    rows.push(['Loan amount',money(loanAmount)]);
     rows.push(['Prepaid interest and escrow',money(v.prepaid)]);
     rows.push(['Cash at closing',money(cash)]);
     rows.push(['Closing costs as a share of the price',pct(fees/v.price*100)]);
@@ -120,6 +124,7 @@
     var note=[];
     note.push('Prepaid interest and the escrow deposit are not fees: they are money set aside for the first months of interest, tax and insurance. They still leave your account at closing.');
     if(pointsPct>0){note.push('You are paying '+pct(pointsPct)+' of the loan in points. That buys a lower rate, and whether it pays off depends on how long you keep the loan.');}
+    if(rolled){note.push('The closing costs are added to the loan rather than paid at closing, so the cash you need falls by that amount and you pay interest on it for the life of the loan.');}
     var table={title:'Which lines to check against the Loan Estimate',head:['Line','What it is','Shoppable'],
       rows:[['Origination','The lender charges this for making the loan','No, but negotiable'],
             ['Points','Prepaid interest to buy a lower rate','No, but optional'],
