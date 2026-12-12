@@ -49,7 +49,7 @@ COUNTRIES = {
     "fi": ("Finland", "fi/", "fi", "Earnings-related pension and health contributions come off first, then state and municipal tax.", None),
     "pt": ("Portugal", "pt/", "pt", "Social security comes off the gross, then IRS bands with the specific deduction.", None),
     "at": ("Austria", "at/", "at", "Social insurance comes off first, then a progressive tariff, with the 13th and 14th salary taxed separately.", None),
-    "ca": ("Canada", "canada-paycheck-calculator/", "ca", "Federal tax applies with the basic personal amount, and the province adds its own tax on top.", None),
+    "ca": ("Canada", "canada/", "ca", "Federal tax applies with the basic personal amount, and the province adds its own tax on top.", None),
     "au": ("Australia", "australia-paycheck-calculator/", "au", "Resident brackets apply, with the Medicare levy and the low income offset.", None),
 }
 
