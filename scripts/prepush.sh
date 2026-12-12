@@ -26,5 +26,6 @@ python3 scripts/check-card-text.py
 python3 scripts/check-controls.py
 python3 scripts/check-filters.py
 python3 scripts/check-figures.py
+python3 scripts/check-canada-figures.py
 python3 scripts/check-masthead.py
 python3 scripts/check-lang-literals.py
