@@ -102,8 +102,11 @@ for cc, groups in sorted(by_country.items()):
                          '<option value="">Choose</option>%s</select>'
                          '<p class="calc-hint">%s</p></div>'
                          % (cc, plabel, cc, "".join(opts), pnote))
-    parts.append('<p class="calc-note">%d calculators in %d topics on this site for %s.</p>'
-                 % (total, len(groups), name))
+    # one calculator is one calculator: the note reads "1 calculator in 1 topic"
+    cw = "calculator" if total == 1 else "calculators"
+    tw = "topic" if len(groups) == 1 else "topics"
+    parts.append('<p class="calc-note">%d %s in %d %s on this site for %s.</p>'
+                 % (total, cw, len(groups), tw, name))
     for gid in [g["id"] for g in manifest["groups"] if g["id"] in groups]:
         items = groups[gid]
         # the US hub lists calculators as plain links rather than cards, so the
