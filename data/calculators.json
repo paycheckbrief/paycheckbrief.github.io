@@ -1257,7 +1257,7 @@
     {
      "url": "https://paycheckbrief.github.io/lu/calculateur-impot-revenu/",
      "title": "Income tax calculator (Luxembourg)",
-     "desc": "Luxembourg income tax: the base tariff, tax classes 1 and 2, and the average and marginal rates.",
+     "desc": "The base tariff, tax classes 1 and 2, and the average and marginal rates.",
      "native": "Calculateur d'imp&ocirc;t sur le revenu 2026",
      "topics": [
       "tax"
@@ -1266,7 +1266,7 @@
     {
      "url": "https://paycheckbrief.github.io/lu/droits-succession-calculateur/",
      "title": "Inheritance tax calculator (Luxembourg)",
-     "desc": "Luxembourg inheritance duty: the base rate by relationship to the deceased and the increase scale that applies on top.",
+     "desc": "Inheritance duty: the base rate by relationship to the deceased and the increase scale that applies on top.",
      "native": "Calculateur de droits de succession au Luxembourg",
      "topics": [
       "tax"
@@ -1293,7 +1293,7 @@
     {
      "url": "https://paycheckbrief.github.io/lu/calculateur-tva/",
      "title": "VAT calculator (Luxembourg)",
-     "desc": "Luxembourg VAT at 17%, 14%, 8% and 3%: the net amount, the VAT and the gross amount.",
+     "desc": "VAT at 17%, 14%, 8% and 3%: the net amount, the VAT and the gross amount.",
      "native": "Calculateur de TVA Luxembourg",
      "topics": [
       "tax"
