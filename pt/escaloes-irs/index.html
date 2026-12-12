@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Escalões do IRS 2026: taxas e taxa efetiva | Paycheck Brief</title>
-<meta name="description" content="Escaloes do IRS 2026: 12,5 % a 48 % em nove escaloes, rendimento coletavel, taxa efetiva e sobretaxa de solidariedade.">
+<meta name="description" content="Escaloes do IRS 2026: 12,20 % a 48 % em nove escaloes, rendimento coletavel, taxa efetiva e sobretaxa de solidariedade.">
 <link rel="canonical" href="https://paycheckbrief.github.io/pt/escaloes-irs/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Paycheck Brief">
 <meta property="og:title" content="Escalões do IRS 2026: taxas e taxa efetiva | Paycheck Brief">
-<meta property="og:description" content="Escaloes do IRS 2026: 12,5 % a 48 % em nove escaloes, rendimento coletavel, taxa efetiva e sobretaxa de solidariedade.">
+<meta property="og:description" content="Escaloes do IRS 2026: 12,20 % a 48 % em nove escaloes, rendimento coletavel, taxa efetiva e sobretaxa de solidariedade.">
 <meta property="og:url" content="https://paycheckbrief.github.io/pt/escaloes-irs/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="https://paycheckbrief.github.io/assets/icon-32.png" sizes="32x32" type="image/png">
@@ -97,7 +97,7 @@
 (function(){
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g," ");return (x<0?'&minus;':'')+p[0]+','+p[1]+' &euro;';}
   function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
-  var ESC=[[8342,0.125],[12587,0.157],[17838,0.212],[23089,0.241],[29397,0.311],[43090,0.349],[46566,0.431],[86634,0.446],[0,0.48]];
+  var ESC=[[8342,0.122],[12587,0.152],[17838,0.207],[23089,0.236],[29397,0.306],[43090,0.346],[46566,0.431],[86634,0.446],[0,0.48]];
   function calc(G){
     var ss=0.11*G, ded=Math.max(4104,ss), col=G-ded;
     var irs=0, prev=0;
@@ -130,7 +130,7 @@
     var n=parseInt(document.getElementById('meses').value,10)||14;
     if(!isFinite(m)||m<=0){showErr();return;}
     var G=m*n, r=calc(G);
-    var rates=['12,5 %','15,7 %','21,2 %','24,1 %','31,1 %','34,9 %','43,1 %','44,6 %','48,0 %'];
+    var rates=['12,20 %','15,20 %','20,70 %','23,60 %','30,60 %','34,60 %','43,1 %','44,6 %','48,0 %'];
     var h='<h2>O seu resultado</h2><div class="tablewrap"><table><tbody>';
     h+=row('Rendimento bruto anual',eur(G));
     h+=row('Rendimento colet&aacute;vel',eur(r.col));
@@ -148,7 +148,7 @@
     h+=row('Sobretaxa de solidariedade',eur(-r.sob));
     h+=row('IRS total',eur(-r.total));
     h+=row('Taxa efetiva sobre o bruto',(100*r.total/G).toFixed(2)+' %');
-    h+=row('Taxa marginal',(100*(r.col>86634?0.48:r.col>46566?0.446:r.col>43090?0.431:r.col>29397?0.349:r.col>23089?0.311:r.col>17838?0.241:r.col>12587?0.212:r.col>8342?0.157:0.125)).toFixed(1)+' %');
+    h+=row('Taxa marginal',(100*(r.col>86634?0.48:r.col>46566?0.446:r.col>43090?0.431:r.col>29397?0.346:r.col>23089?0.306:r.col>17838?0.236:r.col>12587?0.207:r.col>8342?0.152:0.122)).toFixed(1)+' %');
     h+=row('L&iacute;quido por m&ecirc;s ('+n+' pagamentos)',eur(r.net/n));
     h+='</tbody></table></div>';
     out.innerHTML=h;clearErr();out.hidden=false;
@@ -157,13 +157,13 @@
 })();
 </script>
   <p></p>
-<p>O IRS português tem nove escalões no continente, com taxas que vão de 12,5 a 48 por cento.</p>
+<p>O IRS português tem nove escalões no continente, com taxas que vão de 12,20 a 48 por cento.</p>
 <p>A taxa do escalão mais alto nunca se aplica a todo o rendimento: cada escalão tributa apenas a fatia de rendimento coletável que cai dentro dos seus limites.</p>
 <p>Perceber isto é o que separa um cálculo correto de uma estimativa com centenas de euros de erro.</p>
   <p>Este artigo explica como os escalões se aplicam, o que fica de fora, e calcula um exemplo completo para um salário de 2 500 euros por mês.</p>
   <h2>O que a calculadora tem em conta</h2>
   <p>O ponto de partida é o rendimento coletável, não o salário bruto. O rendimento coletável obtém-se subtraindo ao bruto anual a dedução específica da categoria A, de 4 104 euros, ou o valor das contribuições obrigatórias quando este é superior.</p>
-  <p>Em 2026, no continente, os limites e as taxas são os seguintes: até 8 342 euros, 12,5 por cento. De 8 342 a 12 587, 15,7 por cento. De 12 587 a 17 838, 21,2 por cento. De 17 838 a 23 089, 24,1 por cento. De 23 089 a 29 397, 31,1 por cento. De 29 397 a 43 090, 34,9 por cento. De 43 090 a 46 566, 43,1 por cento. De 46 566 a 86 634, 44,6 por cento. Acima de 86 634, 48 por cento.</p>
+  <p>Em 2026, no continente, os limites e as taxas são os seguintes: até 8 342 euros, 12,20 por cento. De 8 342 a 12 587, 15,20 por cento. De 12 587 a 17 838, 20,70 por cento. De 17 838 a 23 089, 23,60 por cento. De 23 089 a 29 397, 30,60 por cento. De 29 397 a 43 090, 34,60 por cento. De 43 090 a 46 566, 43,1 por cento. De 46 566 a 86 634, 44,6 por cento. Acima de 86 634, 48 por cento.</p>
   <p>Cada taxa aplica-se à parte do rendimento coletável que cai dentro do escalão. Uma forma simples de fazer a conta é somar, escalão a escalão, a taxa multiplicada pela largura da fatia já preenchida.</p>
   <p>Acima de 80 000 euros de rendimento coletável aplica-se ainda a sobretaxa de solidariedade: 2,5 por cento sobre a parte entre 80 000 e 250 000 euros e 5 por cento sobre a parte acima de 250 000.</p>
   <p>A contribuição para a Segurança Social, de 11 por cento, desconta-se do salário mas não entra no cálculo do IRS como dedução.</p>
@@ -174,28 +174,28 @@
   <p>A retenção na fonte mensal não está calculada. As tabelas de retenção são uma antecipação do imposto anual e não coincidem com a taxa média.</p>
   <p>Também não estão incluídos rendimentos de outras categorias, como trabalho independente, rendas, pensões ou mais-valias, que se somam ao rendimento coletável e podem empurrar o contribuinte para escalões superiores.</p>
   <h2>Fonte oficial e data de revisão</h2>
-  <p>Os escalões, os limites e as taxas vêm do folheto SFP-Taxas-2026 da Autoridade Tributária e Aduaneira, que reproduz o artigo 68.º do Código do IRS. A sobretaxa de solidariedade vem da mesma publicação. O salário mínimo de 2026, de 920 euros, consta do Decreto-Lei n.º 139/2025.</p>
-  <p>Todas as ligações foram verificadas em 10 de dezembro de 2026. O valor da dedução específica está assinalado como non-official no ficheiro de dados, porque não foi reconfirmado numa página oficial nesta verificação.</p>
+  <p>Os escalões, os limites e as taxas vêm do artigo 68.º do Código do IRS, na redação do Decreto-Lei n.º 212/2026, de 4 de novembro, que reduziu as taxas dos primeiros seis escalões para os rendimentos de 2026. A sobretaxa de solidariedade consta do folheto SFP-Taxas-2026 da Autoridade Tributária e Aduaneira. O salário mínimo de 2026, de 920 euros, consta do Decreto-Lei n.º 139/2025.</p>
+  <p>Todas as ligações foram verificadas em 12 de dezembro de 2026. O valor da dedução específica está assinalado como non-official no ficheiro de dados, porque não foi reconfirmado numa página oficial nesta verificação.</p>
   <h2>Exemplo de cálculo passo a passo</h2>
   <p>Consideremos um trabalhador do continente com 2 500 euros de salário bruto mensal em 14 prestações, ou seja, 35 000 euros por ano.</p>
   <p>Passo 1: a Segurança Social é 11 por cento de 35 000, ou seja, 3 850 euros.</p>
   <p>Passo 2: o rendimento coletável é 35 000 menos a dedução específica de 4 104, ou seja, 30 896 euros.</p>
-  <p>Passo 3: o primeiro escalão tributa 8 342 euros a 12,5 por cento, o que dá 1 042,75 euros.</p>
-  <p>Passo 4: o segundo escalão tributa 4 245 euros a 15,7 por cento, o que dá 666,47 euros.</p>
-  <p>Passo 5: o terceiro escalão tributa 5 251 euros a 21,2 por cento, o que dá 1 113,21 euros.</p>
-  <p>Passo 6: o quarto escalão tributa 5 251 euros a 24,1 por cento, o que dá 1 265,49 euros.</p>
-  <p>Passo 7: o quinto escalão tributa 6 308 euros a 31,1 por cento, o que dá 1 961,79 euros.</p>
-  <p>Passo 8: o sexto escalão tributa os restantes 1 499 euros a 34,9 por cento, o que dá 523,15 euros.</p>
-  <p>O IRS total é 6 572,86 euros. Não há sobretaxa de solidariedade, porque o rendimento coletável fica abaixo de 80 000 euros.</p>
-  <p>O líquido anual é 35 000 menos 3 850 menos 6 572,86, ou seja, 24 577,14 euros. Dividido por 14 prestações, dá 1 755,51 euros por mês. Dividido por 12, dá 2 048,10 euros. A taxa efetiva é de 29,78 por cento, muito abaixo da taxa de 34,9 por cento do último escalão utilizado.</p>
+  <p>Passo 3: o primeiro escalão tributa 8 342 euros a 12,20 por cento, o que dá 1 017,72 euros.</p>
+  <p>Passo 4: o segundo escalão tributa 4 245 euros a 15,20 por cento, o que dá 645,24 euros.</p>
+  <p>Passo 5: o terceiro escalão tributa 5 251 euros a 20,70 por cento, o que dá 1 086,96 euros.</p>
+  <p>Passo 6: o quarto escalão tributa 5 251 euros a 23,60 por cento, o que dá 1 239,24 euros.</p>
+  <p>Passo 7: o quinto escalão tributa 6 308 euros a 30,60 por cento, o que dá 1 930,25 euros.</p>
+  <p>Passo 8: o sexto escalão tributa os restantes 1 499 euros a 34,60 por cento, o que dá 518,65 euros.</p>
+  <p>O IRS total é 6 438,06 euros. Não há sobretaxa de solidariedade, porque o rendimento coletável fica abaixo de 80 000 euros.</p>
+  <p>O líquido anual é 35 000 menos 3 850 menos 6 438,06, ou seja, 24 711,94 euros. Dividido por 14 prestações, dá 1 765,14 euros por mês. Dividido por 12, dá 2 059,33 euros. A taxa efetiva é de 29,39 por cento, muito abaixo da taxa de 34,60 por cento do último escalão utilizado.</p>
   <h2>Erros comuns</h2>
   <p>O primeiro erro é multiplicar o rendimento pela taxa do escalão em que cai. Isso produz um imposto muito acima do real, porque ignora que os escalões anteriores já tributaram as fatias inferiores.</p>
   <p>O segundo erro é usar o salário bruto como rendimento coletável. A dedução específica de 4 104 euros reduz a base e, nos salários baixos, pode valer mais do que as contribuições.</p>
   <p>O terceiro erro é esquecer a sobretaxa de solidariedade em rendimentos altos. A partir de 80 000 euros de rendimento coletável há um acréscimo de 2,5 por cento.</p>
-  <p>O quarto erro é comparar a taxa efetiva com a taxa marginal. A taxa efetiva do exemplo é 29,78 por cento, mas cada euro adicional é tributado a 34,9 por cento.</p>
+  <p>O quarto erro é comparar a taxa efetiva com a taxa marginal. A taxa efetiva do exemplo é 29,39 por cento, mas cada euro adicional é tributado a 34,60 por cento.</p>
   <p>O quinto erro é usar a tabela do continente para residentes nas regiões autónomas, onde as taxas são mais baixas.</p>
   <h2>Perguntas frequentes</h2>
-  <p><strong>Quantos escalões tem o IRS em 2026?</strong> Nove no continente, com taxas entre 12,5 e 48 por cento.</p>
+  <p><strong>Quantos escalões tem o IRS em 2026?</strong> Nove no continente, com taxas entre 12,20 e 48 por cento.</p>
   <p><strong>A taxa mais alta aplica-se a todo o rendimento?</strong> Não. Cada escalão tributa apenas a fatia de rendimento coletável que cai dentro dos seus limites.</p>
   <p><strong>O que é o rendimento coletável?</strong> É o rendimento bruto menos a dedução específica da categoria A e outras deduções previstas no Código do IRS.</p>
   <p><strong>Quando se paga a sobretaxa de solidariedade?</strong> Quando o rendimento coletável ultrapassa 80 000 euros. A taxa é de 2,5 por cento até 250 000 euros e de 5 por cento acima disso.</p>
@@ -210,12 +210,12 @@
   <div class="wrap">
     <h2>Fontes</h2>
 <ul>
-      <li>Autoridade Tribut&aacute;ria, <a href="https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/Folhetos_informativos/Documents/SFP-Taxas-2026.pdf">SFP-Taxas-2026</a>: escalões e taxas do IRS 2026 no continente (12,5 / 15,7 / 21,2 / 24,1 / 31,1 / 34,9 / 43,1 / 44,6 / 48,0 %) e sobretaxa de solidariedade. Oficial.</li>
+      <li>Autoridade Tribut&aacute;ria, <a href="https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/Folhetos_informativos/Documents/SFP-Taxas-2026.pdf">SFP-Taxas-2026</a>: sobretaxa de solidariedade e restantes taxas de 2026. As taxas do artigo 68.&ordm; do C&oacute;digo do IRS foram alteradas pelo <a href="https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/legislacao/diplomas_legislativos/Documents/decreto-lei-212-2026.pdf">Decreto-Lei n.&ordm; 212/2026, de 4 de novembro</a>, que as fixa em 12,20 / 15,20 / 20,70 / 23,60 / 30,60 / 34,60 / 43,10 / 44,60 / 48,00 % para os rendimentos de 2026. Oficial.</li>
       <li>C&oacute;digo do IRS, <a href="https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/ra/Pages/irs25ra_202412.aspx">artigo 25.&ordm;</a>: dedu&ccedil;&atilde;o espec&iacute;fica da categoria A de 4 104 &euro;, ou o total das contribui&ccedil;&otilde;es obrigat&oacute;rias se forem superiores. Oficial.</li>
       <li>Decreto-Lei n.&ordm; 139/2025, <a href="https://diariodarepublica.pt/dr/detalhe/decreto-lei/139-2025-992879809">Di&aacute;rio da Rep&uacute;blica</a>: retribui&ccedil;&atilde;o m&iacute;nima mensal garantida de 920 &euro; em 2026. Oficial.</li>
       <li>Seguran&ccedil;a Social: contribui&ccedil;&atilde;o do trabalhador 11 %, da entidade empregadora 23,75 % (Guia Fiscal 2026, fonte secund&aacute;ria fi&aacute;vel).</li>
     </ul>
-    <p>Liga&ccedil;&otilde;es verificadas em 10 de dezembro de 2026. O m&iacute;nimo de exist&ecirc;ncia, as dedu&ccedil;&otilde;es &agrave; coleta (sa&uacute;de, educa&ccedil;&atilde;o, rendas, lares, PPR), as taxas dos A&ccedil;ores e da Madeira e as tabelas de reten&ccedil;&atilde;o na fonte n&atilde;o est&atilde;o inclu&iacute;dos.</p>
+    <p>Liga&ccedil;&otilde;es verificadas em 12 de dezembro de 2026. O m&iacute;nimo de exist&ecirc;ncia, as dedu&ccedil;&otilde;es &agrave; coleta (sa&uacute;de, educa&ccedil;&atilde;o, rendas, lares, PPR), as taxas dos A&ccedil;ores e da Madeira e as tabelas de reten&ccedil;&atilde;o na fonte n&atilde;o est&atilde;o inclu&iacute;dos.</p>
   </div>
 </section>
 
