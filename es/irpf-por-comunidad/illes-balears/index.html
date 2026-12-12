@@ -99,7 +99,7 @@
 <script>
 var RES='Tu cuota auton&oacute;mica';
 (function(){
-  var S=[[10000,9],[18000,11.25],[30000,14.25],[48000,17.5],[70000,19],[90000,21.75],[120000,22.75],[175000,23.75],[null,24.75]], MIN=5956.65;
+  var S=[[10000,9],[18000,11.25],[30000,14.25],[48000,17.5],[70000,19],[90000,21.75],[120000,22.75],[175000,23.75],[null,24.75]], MIN=5550;
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (x<0?'&minus;':'')+p[0]+','+p[1]+' €';}
   function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   function esc(x){var t=0,low=0;for(var i=0;i<S.length;i++){var h=S[i][0],r=S[i][1];if(x<=low)break;var top=(h===null)?x:Math.min(x,h);t+=(top-low)*r/100;low=(h===null)?x:h;}return t;}
@@ -145,7 +145,7 @@ var RES='Tu cuota auton&oacute;mica';
   <p class="calc-hint">Fuente: Ministerio de Hacienda, <em>Tributaci&oacute;n Auton&oacute;mica. Medidas 2026</em>, actualizado a 23 de septiembre de 2026. La escala est&aacute; en artículo 1 del texto refundido aprobado por el Decreto Legislativo 1/2014, en la redacción de la Ley 12/2023.</p>
 
   <h2>El m&iacute;nimo personal</h2>
-  <p>La cuota no se calcula solo con la escala. Primero se aplica a la base. Despu&eacute;s se resta la cuota que saldr&iacute;a de aplicar esa misma escala al m&iacute;nimo personal, que en Illes Balears es 5.957 &euro;.</p>
+  <p>La cuota no se calcula solo con la escala. Primero se aplica a la base. Despu&eacute;s se resta la cuota que saldr&iacute;a de aplicar esa misma escala al m&iacute;nimo personal, que en Illes Balears es 5.550 &euro;.</p>
   <p>La cuota auton&oacute;mica no se calcula solo aplicando la escala a la base. Despu&eacute;s hay que restar la cuota del m&iacute;nimo, y eso hace que no empiece a contar desde el primer euro.</p>
   <p>Los primeros euros de renta no tributan en la parte auton&oacute;mica de tu declaraci&oacute;n, y tampoco en la estatal. Y cuanto m&aacute;s alto es el m&iacute;nimo de la comunidad, m&aacute;s baja la cuota que sale de la escala.</p>
 

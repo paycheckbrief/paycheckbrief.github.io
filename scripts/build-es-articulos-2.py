@@ -61,27 +61,27 @@ DOS_MITADES = """
     <caption>Fuente: cap&iacute;tulo IV de &laquo;Tributaci&oacute;n Auton&oacute;mica. Medidas 2026&raquo;, Ministerio de Hacienda.</caption>
     <thead><tr><th>Comunidad</th><th>&Uacute;ltimo tramo</th><th>M&iacute;nimo personal</th></tr></thead>
     <tbody>
-      <tr><td data-label="Comunidad">Comunidad de Madrid</td><td data-label="Último tramo">20,50 %</td><td data-label="Mínimo personal">5.550 &euro;</td></tr>
+      <tr><td data-label="Comunidad">Comunidad de Madrid</td><td data-label="Último tramo">20,50 %</td><td data-label="Mínimo personal">5.956,65 &euro;</td></tr>
       <tr><td data-label="Comunidad">Galicia</td><td data-label="Último tramo">22,50 %</td><td data-label="Mínimo personal">5.789 &euro;</td></tr>
       <tr><td data-label="Comunidad">Catalu&ntilde;a</td><td data-label="Último tramo">25,50 %</td><td data-label="Mínimo personal">5.550 &euro;</td></tr>
       <tr><td data-label="Comunidad">Comunitat Valenciana</td><td data-label="Último tramo">29,35 %</td><td data-label="Mínimo personal">6.105 &euro;</td></tr>
     </tbody>
   </table></div>
-  <p>El m&iacute;nimo auton&oacute;mico casi siempre coincide con los 5.550 euros estatales. Las excepciones importan: la Comunitat Valenciana aplica 6.105 euros y Galicia 5.789. Un m&iacute;nimo m&aacute;s alto deja menos base gravada, y eso compensa en parte una escala m&aacute;s cara.</p>
+  <p>El m&iacute;nimo auton&oacute;mico no siempre coincide con los 5.550 euros estatales. Madrid aplica 5.956,65 euros; Asturias y la Comunitat Valenciana, 6.105; Andaluc&iacute;a, 5.790; Galicia, 5.789; y Canarias, 5.606. Un m&iacute;nimo m&aacute;s alto deja menos base gravada, y eso compensa en parte una escala m&aacute;s cara.</p>
 
   <h2>Un ejemplo con 25.000 euros de base</h2>
-  <p>Toma una base liquidable general de 25.000 euros y un m&iacute;nimo personal de 5.550. En Madrid, la escala auton&oacute;mica da una cuota de 2.035,18 euros. En Catalu&ntilde;a, con los mismos 25.000 euros, da 2.327,75. Son 292,57 euros m&aacute;s al a&ntilde;o por el mismo sueldo y la misma situaci&oacute;n familiar.</p>
-  <p>La mitad estatal no cambia: 2.305,50 euros en los dos casos. Sumando las dos cuotas, la cuota &iacute;ntegra queda en 4.340,68 euros en Madrid y en 4.633,25 en Catalu&ntilde;a.</p>
+  <p>Toma una base liquidable general de 25.000 euros. En Madrid el m&iacute;nimo personal es 5.956,65 euros y en Catalu&ntilde;a, 5.550. En Madrid, la escala auton&oacute;mica da una cuota de 2.000,62 euros. En Catalu&ntilde;a, con los mismos 25.000 euros, da 2.327,75. Son 327,13 euros m&aacute;s al a&ntilde;o por el mismo sueldo y la misma situaci&oacute;n familiar.</p>
+  <p>La mitad estatal no cambia: 2.305,50 euros en los dos casos. Sumando las dos cuotas, la cuota &iacute;ntegra queda en 4.306,12 euros en Madrid y en 4.633,25 en Catalu&ntilde;a.</p>
   <div class="tablewrap"><table data-stack>
-    <caption>C&aacute;lculo propio con las escalas de 2026: base de 25.000 euros y m&iacute;nimo personal de 5.550.</caption>
+    <caption>C&aacute;lculo propio con las escalas de 2026: base de 25.000 euros, con el m&iacute;nimo de cada comunidad (5.956,65 en Madrid y 5.550 en Catalu&ntilde;a).</caption>
     <thead><tr><th>Concepto</th><th>Madrid</th><th>Catalu&ntilde;a</th></tr></thead>
     <tbody>
       <tr><td data-label="Concepto">Cuota estatal</td><td data-label="Madrid">2.305,50 &euro;</td><td data-label="Cataluña">2.305,50 &euro;</td></tr>
-      <tr><td data-label="Concepto">Cuota auton&oacute;mica</td><td data-label="Madrid">2.035,18 &euro;</td><td data-label="Cataluña">2.327,75 &euro;</td></tr>
-      <tr><td data-label="Concepto">Cuota &iacute;ntegra</td><td data-label="Madrid">4.340,68 &euro;</td><td data-label="Cataluña">4.633,25 &euro;</td></tr>
+      <tr><td data-label="Concepto">Cuota auton&oacute;mica</td><td data-label="Madrid">2.000,62 &euro;</td><td data-label="Cataluña">2.327,75 &euro;</td></tr>
+      <tr><td data-label="Concepto">Cuota &iacute;ntegra</td><td data-label="Madrid">4.306,12 &euro;</td><td data-label="Cataluña">4.633,25 &euro;</td></tr>
     </tbody>
   </table></div>
-  <p>Con 30.000 euros de base, la misma comparaci&oacute;n da 2.675,18 euros de cuota auton&oacute;mica en Madrid y 3.127,75 en Catalu&ntilde;a. La diferencia sube a 452,57 euros porque los tramos altos de cada escala se separan m&aacute;s.</p>
+  <p>Con 30.000 euros de base, la misma comparaci&oacute;n da 2.640,62 euros de cuota auton&oacute;mica en Madrid y 3.127,75 en Catalu&ntilde;a. La diferencia sube a 487,13 euros porque los tramos altos de cada escala se separan m&aacute;s.</p>
 
   <h2>Por qu&eacute; la n&oacute;mina no refleja esa diferencia</h2>
   <p>Tu empresa no usa ninguna de estas dos escalas para calcular lo que te retiene cada mes. Usa una tercera, la del art&iacute;culo 101 de la Ley del IRPF, que va del 19 % al 47 % y es &uacute;nica para toda Espa&ntilde;a. En la n&oacute;mina no hay casilla para tu comunidad.</p>

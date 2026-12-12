@@ -99,7 +99,7 @@
 <script>
 var RES='Tu cuota auton&oacute;mica';
 (function(){
-  var S=[[13000,9.5],[21100,12],[35200,15],[60000,18.5],[null,22.5]], MIN=5550;
+  var S=[[13000,9.5],[21100,12],[35200,15],[60000,18.5],[null,22.5]], MIN=5790;
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (x<0?'&minus;':'')+p[0]+','+p[1]+' €';}
   function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   function esc(x){var t=0,low=0;for(var i=0;i<S.length;i++){var h=S[i][0],r=S[i][1];if(x<=low)break;var top=(h===null)?x:Math.min(x,h);t+=(top-low)*r/100;low=(h===null)?x:h;}return t;}
@@ -141,7 +141,7 @@ var RES='Tu cuota auton&oacute;mica';
   <p class="calc-hint">Fuente: Ministerio de Hacienda, <em>Tributaci&oacute;n Auton&oacute;mica. Medidas 2026</em>, actualizado a 23 de septiembre de 2026. La escala est&aacute; en artículo 23 de la Ley 5/2021, en la redacción del Decreto-ley 7/2022.</p>
 
   <h2>El m&iacute;nimo personal</h2>
-  <p>La cuota no se calcula solo con la escala. Primero se aplica a la base. Despu&eacute;s se resta la cuota que saldr&iacute;a de aplicar esa misma escala al m&iacute;nimo personal, que en Andalucía es 5.550 &euro;.</p>
+  <p>La cuota no se calcula solo con la escala. Primero se aplica a la base. Despu&eacute;s se resta la cuota que saldr&iacute;a de aplicar esa misma escala al m&iacute;nimo personal, que en Andalucía es 5.790 &euro;.</p>
   <p>La cuota auton&oacute;mica no se calcula solo aplicando la escala a la base. Despu&eacute;s hay que restar la cuota del m&iacute;nimo, y eso hace que no empiece a contar desde el primer euro.</p>
   <p>Los primeros euros de renta no tributan en la parte auton&oacute;mica de tu declaraci&oacute;n, y tampoco en la estatal. Y cuanto m&aacute;s alto es el m&iacute;nimo de la comunidad, m&aacute;s baja la cuota que sale de la escala.</p>
 
