@@ -558,11 +558,13 @@
     var cpp2=Math.max(0,Math.min(income,YAMPE)-YMPE)*CPP2R;
     var ei=Math.min(income,EIMAX)*EIR;
     var bpa=bpaFed(income);
-    var baseCpp=Math.min(cpp,3519.45);
+    var baseCpp=Math.min(cpp*(0.0495/0.0595),3519.45);
+    var addl=cpp-baseCpp+cpp2;
+    var taxable=Math.max(0,income-addl);
     var credit=(bpa+baseCpp+ei+Math.min(CEA,income))*LOWFED;
-    var fed=Math.max(0,bracketTax(income,D.FED.bands)-credit);
+    var fed=Math.max(0,bracketTax(taxable,D.FED.bands)-credit);
     var bpaP=provBpa(code,income);
-    var prov=Math.max(0,bracketTax(income,D[code].bands)-(bpaP+baseCpp+ei)*lowestRate(code));
+    var prov=Math.max(0,bracketTax(taxable,D[code].bands)-(bpaP+baseCpp+ei)*lowestRate(code));
     return {cpp:cpp,cpp2:cpp2,ei:ei,fed:fed,prov:prov,bpa:bpa,net:income-fed-prov-cpp-cpp2-ei};
   }
   $('calc-go').addEventListener('click',function(){
