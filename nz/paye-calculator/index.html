@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAYE calculator New Zealand 2026-27: take-home pay</title>
+<meta name="description" content="Work out New Zealand take-home pay for 2026-27: PAYE by bracket, the 1.75% ACC levy, KiwiSaver at 3.5%, the student loan at 12% and the earner credit.">
+<link rel="canonical" href="https://paycheckbrief.github.io/nz/paye-calculator/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paycheck Brief">
+<meta property="og:title" content="PAYE calculator New Zealand 2026-27: take-home pay">
+<meta property="og:description" content="Work out New Zealand take-home pay for 2026-27: PAYE by bracket, the 1.75% ACC levy, KiwiSaver at 3.5%, the student loan at 12% and the earner credit.">
+<meta property="og:url" content="https://paycheckbrief.github.io/nz/paye-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://paycheckbrief.github.io/assets/icon-180.png">
+<meta property="og:image" content="https://paycheckbrief.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=b82b70df">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "PAYE calculator New Zealand 2026-27", "url": "https://paycheckbrief.github.io/nz/paye-calculator/", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PAYE calculator New Zealand 2026-27: take-home pay", "url": "https://paycheckbrief.github.io/nz/paye-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "description": "Work out Australian take-home pay for 2026-27: resident income tax by bracket at 15%, 30%, 37% and 45%, the 2% Medicare levy, and the net weekly.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
+<script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>(function(){try{var t=localStorage.getItem("pb-theme");if(t!=="dark"&&t!=="light"){t="dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://paycheckbrief.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Countries", "item": "https://paycheckbrief.github.io/countries/"}, {"@type": "ListItem", "position": 3, "name": "New Zealand", "item": "https://paycheckbrief.github.io/nz/"}, {"@type": "ListItem", "position": 4, "name": "PAYE calculator", "item": "https://paycheckbrief.github.io/nz/paye-calculator/"}]}</script>
+</head>
+<main id="main">
+<section class="page">
+  <div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/nz/">Nz</a> <span>/</span> <span aria-current="page">PAYE calculator for New Zealand</span></nav>
+    <h1>PAYE calculator for New Zealand</h1>
+    <div class="byline">Written by <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a>. Updated December 12, 2026. Checked against Inland Revenue's 2026-27 payroll specification and ACC levy rates.</div>
+    <div class="body">
+<p class="lede">Your take-home pay is your salary minus PAYE, the ACC earners' levy, KiwiSaver and any student loan.</p>
+
+<p>This calculator works all four out for the 2026-27 tax year, which runs from 1 April 2026 to 31 March 2027, and shows the result by week, fortnight, month and year.</p>
+
+<div class="calc" id="nz-paye">
+  <div class="calc-grid">
+    <div>
+      <label for="nz-salary">Salary, a year</label>
+      <input id="nz-salary" type="number" inputmode="decimal" min="0" step="any" value="60000">
+      <span class="calc-hint">Gross pay before tax, in New Zealand dollars.</span>
+    </div>
+    <div>
+      <label for="nz-freq">Pay frequency</label>
+      <select id="nz-freq">
+        <option value="52">Weekly</option>
+        <option value="26" selected>Fortnightly</option>
+        <option value="12">Monthly</option>
+      </select>
+      <span class="calc-hint">Most New Zealand employers pay fortnightly.</span>
+    </div>
+    <div>
+      <label for="nz-code">Tax code</label>
+      <select id="nz-code">
+        <option value="M" selected>M, main job</option>
+        <option value="ME">ME, main job with the earner credit</option>
+      </select>
+      <span class="calc-hint">A second job needs a secondary code, not this one.</span>
+    </div>
+    <div>
+      <label for="nz-ks">KiwiSaver</label>
+      <select id="nz-ks">
+        <option value="0">Not in KiwiSaver</option>
+        <option value="0.035" selected>3.5%, the default</option>
+        <option value="0.04">4%</option>
+        <option value="0.06">6%</option>
+        <option value="0.08">8%</option>
+        <option value="0.10">10%</option>
+      </select>
+      <span class="calc-hint">Your employer pays at least 3.5% on top.</span>
+    </div>
+    <div>
+      <label for="nz-sl">Student loan</label>
+      <select id="nz-sl">
+        <option value="no" selected>No student loan</option>
+        <option value="yes">Repaying a student loan</option>
+      </select>
+      <span class="calc-hint">12% of pay above the annual threshold.</span>
+    </div>
+  </div>
+  <div class="calc-actions">
+    <button type="button" id="nz-go" class="calc-go">Calculate take-home pay</button>
+    <span class="calc-hint">Every figure is for a full year at this salary.</span>
+  </div>
+  <p class="calc-warn" id="nz-warn" hidden></p>
+  <div class="calc-out" id="nz-out" hidden>
+    <div class="calc-row total"><span>Take-home, a year</span><b id="o-net">&mdash;</b></div>
+    <div class="calc-row"><span id="o-perlabel">Take-home, a fortnight</span><b id="o-per">&mdash;</b></div>
+    <div class="calc-row"><span>PAYE income tax</span><b id="o-tax">&mdash;</b></div>
+    <div class="calc-row"><span>ACC earners' levy</span><b id="o-acc">&mdash;</b></div>
+    <div class="calc-row"><span>KiwiSaver, your share</span><b id="o-ks">&mdash;</b></div>
+    <div class="calc-row"><span>Student loan</span><b id="o-sl">&mdash;</b></div>
+    <div class="calc-row"><span>Earner credit</span><b id="o-credit">&mdash;</b></div>
+    <div class="calc-row"><span>Employer KiwiSaver, on top</span><b id="o-er">&mdash;</b></div>
+    <div class="calc-row"><span>Tax and levy as a share of pay</span><b id="o-share">&mdash;</b></div>
+    <div class="calc-row"><span>Tax on the next dollar, with KiwiSaver</span><b id="o-marg">&mdash;</b></div>
+  </div>
+  <p class="calc-note">Full-year figures for a tax resident with one job, no other income, no benefit and no Working for Families. The earner credit applies only to tax code ME. Lump-sum payments, holiday pay on termination, child support and voluntary deductions are not included.</p>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var nz=function(n){return '$'+Math.round(n).toLocaleString('en-NZ');};
+  var ACC_CAP=156641, ACC_RATE=0.0175, SL_THRESHOLD=24128, SL_RATE=0.12;
+  function taxAnnual(i){
+    if(i<=0) return 0;
+    if(i<=15600) return i*0.105;
+    if(i<=53500) return i*0.175-1092;
+    if(i<=78100) return i*0.30-7779.5;
+    if(i<=180000) return i*0.33-10122.5;
+    return i*0.39-20922.5;
+  }
+  function credit(i){
+    if(i<24000||i>70000) return 0;
+    if(i<=66000) return 520;
+    return Math.max(0,520-0.13*(i-66000));
+  }
+  function marginal(i,ks,sl){
+    var r=i<=15600?0.105:(i<=53500?0.175:(i<=78100?0.30:(i<=180000?0.33:0.39)));
+    var m=r+(i<ACC_CAP?ACC_RATE:0)+ks+(sl?SL_RATE:0);
+    return m;
+  }
+  $('nz-go').addEventListener('click',function(){
+    $('nz-salary').classList.remove('pb-invalid');
+    var gross=parseFloat($('nz-salary').value);
+    var per=parseInt($('nz-freq').value,10);
+    var ks=parseFloat($('nz-ks').value);
+    var sl=$('nz-sl').value==='yes';
+    var me=$('nz-code').value==='ME';
+    var warn=$('nz-warn');
+    if(!(gross>0)){$('nz-salary').classList.add('pb-invalid');warn.textContent='Enter a salary above zero.';warn.hidden=false;$('nz-out').hidden=true;return;}
+    warn.hidden=true;
+    var tax=Math.round(taxAnnual(gross));
+    var acc=Math.round(Math.min(gross,ACC_CAP)*ACC_RATE);
+    var ksv=Math.round(gross*ks);
+    var loan=sl?Math.round(Math.max(0,gross-SL_THRESHOLD)*SL_RATE):0;
+    var cred=me?Math.round(credit(gross)):0;
+    var net=gross-tax-acc-ksv-loan+cred;
+    var labels={52:'a week',26:'a fortnight',12:'a month'};
+    $('o-net').textContent=nz(net);
+    $('o-perlabel').textContent='Take-home, '+labels[per];
+    $('o-per').textContent=nz(net/per);
+    $('o-tax').textContent=nz(tax);
+    $('o-acc').textContent=nz(acc);
+    $('o-ks').textContent=ks>0?nz(ksv):'none';
+    $('o-sl').textContent=sl?nz(loan):'none';
+    $('o-credit').textContent=me?nz(cred):'not claimed';
+    $('o-er').textContent=ks>0?nz(gross*0.035):'none';
+    $('o-share').textContent=Math.round((tax+acc)/gross*1000)/10+'%';
+    $('o-marg').textContent=Math.round(marginal(gross,ks,sl)*10000)/100+'%';
+    $('nz-out').hidden=false;
+  });
+})();
+</script>
+
+<h2>How the calculation runs</h2>
+
+<p>Inland Revenue does not tax each pay packet on its own. Your employer multiplies the packet out to a yearly figure, works out the tax on that figure, then divides it back down.</p>
+
+<p>The tax on the year comes from the five-bracket scale, and each bracket charges a flat rate on the slice of income inside it. The arithmetic reduces to a rate times income minus a fixed offset.</p>
+
+<p>The ACC levy is 1.75% of your earnings up to $156,641, and it stops there. Someone earning twice the cap pays the maximum levy, not 1.75% of the lot.</p>
+
+<p>Add the tax to the levy and you have the PAYE figure. KiwiSaver and any student loan are separate deductions taken from the same gross pay.</p>
+
+<p>Rounding is the only place a calculator and a payslip can disagree.</p>
+
+<p>The method is the same at every pay frequency, and only the divisor changes: 52 for weekly pay, 26 for fortnightly and 12 for monthly.</p>
+
+<h2>Your tax code decides the credit</h2>
+
+<p>Code M is the standard code for a main job. Code ME claims the independent earner tax credit through your pay instead of at the end of the year.</p>
+
+<p>The credit is worth $10 a week while your income sits between $24,000 and $66,000. Above $66,000 it drops by 13 cents for every extra dollar, and it is gone at $70,000.</p>
+
+<p>Two jobs need a secondary code. SB, S, SH, ST and SA set the rate on the second income by your total earnings, and no credit is claimed through them.</p>
+
+<p>The code is not a preference. It tells payroll which rate applies and which credits you are claiming.</p>
+
+<h2>KiwiSaver in the same pay</h2>
+
+<p>Your contribution comes out of your gross pay at the rate you chose, 3.5% by default. Your employer must add at least the same 3.5% on top of your salary.</p>
+
+<p>The employer's share is taxed before it reaches your fund, through ESCT, at a rate set by your income. You never see that tax on your payslip.</p>
+
+<p>The government adds up to $260.72 a year to the fund of an eligible member who contributes at least $1,042.86 of their own money between 1 July and 30 June.</p>
+
+<p>Nothing about KiwiSaver changes your income tax. The two deductions are worked out separately and shown on separate lines.</p>
+
+<h2>Repaying a student loan</h2>
+
+<p>A student loan takes 12% of every dollar you earn above $24,128 in the year. The threshold is split across pay periods, so a weekly payer keeps the first part of each week free of the deduction.</p>
+
+<p>A second job has no threshold. The full 12% comes off that income, because the threshold is used up by your main job.</p>
+
+<p>If you earn under the annual threshold, you can apply for a repayment deduction exemption rather than waiting for a refund.</p>
+
+<p>Two employees on the same salary can end up with different take-home pay, and the reason is almost always one of the three deductions rather than the tax scale. A higher KiwiSaver rate, a student loan, or a second job with a secondary code all move the figure without touching the brackets.</p>
+
+<p>Payroll also has to apply the code you gave it, which is why a payslip can be right and still not match a calculator that assumed a different code.</p>
+
+<h2>A salary worked through</h2>
+
+<p>On $60,000 a year with the default KiwiSaver rate and no student loan, the income tax is $10,221 and the ACC levy is $1,050. KiwiSaver takes $2,100.</p>
+
+<div class="tablewrap"><table data-stack>
+  <thead><tr><th>Line</th><th>Amount</th></tr></thead>
+  <tbody>
+    <tr><td data-label="Line">Gross pay, a year</td><td data-label="Amount">$60,000</td></tr>
+    <tr><td data-label="Line">PAYE income tax</td><td data-label="Amount">$10,221</td></tr>
+    <tr><td data-label="Line">ACC earners' levy</td><td data-label="Amount">$1,050</td></tr>
+    <tr><td data-label="Line">KiwiSaver at 3.5%</td><td data-label="Amount">$2,100</td></tr>
+    <tr><td data-label="Line">Take-home, a year</td><td data-label="Amount">$46,629</td></tr>
+  </tbody>
+</table></div>
+
+<p>That is $1,793 a fortnight. The tax and the levy together take 18.8% of the salary, and the next dollar costs 31.75% in tax and levy, or 35.25% once KiwiSaver is counted.</p>
+
+<p>Add a student loan and another $4,305 comes off, leaving $42,324. Claim the earner credit through code ME and the deduction shrinks by the weekly credit instead.</p>
+
+<p>Payroll is not trying to hide anything.</p>
+
+<h2>Why your payslip differs</h2>
+
+<p>Payroll software truncates to the cent at each step, while this page rounds to the dollar. A few cents either way is normal and not a mistake.</p>
+
+<p>Holiday pay, overtime and a bonus are all ordinary wages, so they are taxed through the same scale. A large one-off payment can look over-taxed for that period and settle later.</p>
+
+<p>Anything your employer takes for a union fee, a staff purchase or a salary-sacrificed item comes out before the figures above, so the payslip shows less.</p>
+
+<p>If the difference is larger than a few dollars, the cause is usually a deduction this page does not model rather than an error by your employer.</p>
+
+<p>Nobody is taxed twice on the same dollar. The square-up at the end of the year settles the difference either way.</p>
+
+<p>Keep the payslips. They are the only record of what was actually withheld.</p>
+
+<h2>Questions</h2>
+
+<h3>Does the calculator include the ACC levy in PAYE?</h3>
+
+<p>It shows the levy on its own line, and the total matches the PAYE figure your employer withholds, which includes it.</p>
+
+<h3>Why is my take-home lower than the figure here?</h3>
+
+<p>Usually a higher KiwiSaver rate, a secondary tax code or a deduction this page does not model, such as child support or a salary sacrifice.</p>
+
+<h3>Can I change my KiwiSaver rate?</h3>
+
+<p>Yes, once every three months unless your employer agrees to a shorter gap. Ask payroll for the KS2 form or change it in myIR.</p>
+
+<h3>What happens above $156,641?</h3>
+
+<p>The ACC levy stops growing. Income above that line still pays income tax at 33% and then 39%, but no more levy.</p>
+
+<h2>What to do next</h2>
+
+<p>Run your own salary through the calculator, then open your last payslip and compare the PAYE line with the tax and levy here.</p>
+
+<p>If the gap is large, check the tax code and the KiwiSaver rate before anything else. Those two settings explain most differences between a calculator and a payslip.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul>
+<li>Inland Revenue, <a href="https://www.ird.govt.nz/-/media/project/ir/home/documents/digital-service-providers/software-providers/payroll-calculations-business-rules-specifications/payroll-calculations-and-business-rules-specification.pdf?modified=20260401012317">Payroll calculations and business rules specification, 1 April 2026 to 31 March 2027</a>: the annualise-and-divide method, the brackets and offsets, the $24,128 student loan threshold with its weekly $464, the ESCT scale and the 3.5% KiwiSaver rates.</li>
+<li>Inland Revenue, <a href="https://www.ird.govt.nz/income-tax/income-tax-for-individuals/tax-codes-and-tax-rates-for-individuals/tax-rates-for-individuals">Tax rates for individuals</a>: the 10.5%, 17.5%, 30%, 33% and 39% scale and the secondary codes.</li>
+<li>Inland Revenue, <a href="https://www.ird.govt.nz/acclevy">ACC earners' levy rates</a>: 1.75% from 1 April 2026, maximum earnings $156,641, maximum levy $2,741.22.</li>
+<li>Inland Revenue, <a href="https://www.ird.govt.nz/kiwisaver/kiwisaver-individuals/employee-contributions">Employee contributions</a> and <a href="https://www.ird.govt.nz/kiwisaver/kiwisaver-employers/contributions-and-deductions/employer-contributions-to-kiwisaver-and-complying-funds">Employer contributions</a>: the 3.5% default, the higher options, and the 3.5% compulsory employer rate.</li>
+<li>Inland Revenue, <a href="https://www.ird.govt.nz/kiwisaver/kiwisaver-individuals/growing-my-kiwisaver-account/getting-the-kiwisaver-government-contribution">Getting the KiwiSaver government contribution</a>: $260.72 at most, for a member contributing $1,042.86 of their own money in the year to 30 June.</li>
+<li>Inland Revenue, <a href="https://www.ird.govt.nz/student-loans/living-in-new-zealand-with-a-student-loan/repaying-my-student-loan-when-i-earn-salary-or-wages">Repaying my student loan when I earn salary or wages</a>: the 12% rate, the pay-period thresholds and the exemption for low earnings.</li>
+<li>Inland Revenue, <a href="https://www.ird.govt.nz/income-tax/income-tax-for-individuals/individual-tax-credits/independent-earner-tax-credit-ietc">Independent earner tax credit</a>: $10 a week from $24,000 to $66,000, abating at 13 cents a dollar to $70,000.</li>
+</ul>
+    </div>
+  </div>
+</section>
+
+<!-- country:start -->
+<section class="section countrypage"><div class="wrap">
+<h2><img class="flag" src="/assets/flags/au.svg" alt="" width="28" height="20" loading="lazy"> Everything in Australia</h2>
+<p class="sub">Resident brackets apply, with the Medicare levy and the low income offset.</p>
+<p class="calc-note">1 calculators in 1 topics on this site for Australia.</p>
+<h3 class="countrygroup">Salary & net pay <span class="count">1</span></h3><ul class="countrylist"><li data-c="Australia" data-cat="salary"><a href="https://paycheckbrief.github.io/australia-paycheck-calculator/">Take-home pay after tax (Australia)</a></li></ul>
+<p class="onward-next">Not sure which one? <a href="https://paycheckbrief.github.io/calculators/all/"><svg class="navsec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 15h4"/></svg>All 243 calculators</a>, grouped by what they answer.</p>
+</div></section>
+<!-- country:end -->
+
+
+<!-- othercountries:start --><p class="onward-next othercountries">Other countries: <a href="https://paycheckbrief.github.io/us">United States</a><a href="https://paycheckbrief.github.io/uk">United Kingdom</a><a href="https://paycheckbrief.github.io/de">Germany</a><a href="https://paycheckbrief.github.io/lu">Luxembourg</a><a href="https://paycheckbrief.github.io/ch">Switzerland</a><a href="https://paycheckbrief.github.io/ie">Ireland</a><a href="https://paycheckbrief.github.io/nl">Netherlands</a><a href="https://paycheckbrief.github.io/be">Belgium</a><a href="https://paycheckbrief.github.io/fr">France</a><a href="https://paycheckbrief.github.io/es">Spain</a><a href="https://paycheckbrief.github.io/it">Italy</a><a href="https://paycheckbrief.github.io/pl">Poland</a><a href="https://paycheckbrief.github.io/sv">Sweden</a><a href="https://paycheckbrief.github.io/dk">Denmark</a><a href="https://paycheckbrief.github.io/no">Norway</a><a href="https://paycheckbrief.github.io/fi">Finland</a><a href="https://paycheckbrief.github.io/pt">Portugal</a><a href="https://paycheckbrief.github.io/at">Austria</a><a href="https://paycheckbrief.github.io/canada-paycheck-calculator">Canada</a><a href="https://paycheckbrief.github.io/australia-paycheck-calculator">Australia</a></p><!-- othercountries:end -->
+
+<!-- countrylink:start --><p class="onward-next countryback">Country: <a href="https://paycheckbrief.github.io/nz"><img class="flag" src="/assets/flags/nz.svg" alt="" width="18" height="13" loading="lazy"> New Zealand</a></p>
+<!-- onward:start -->
+<section class="related-onward"><h2>More salary & net pay calculators</h2><div class="onward-list"><a href="https://paycheckbrief.github.io/paycheck-calculator/"><strong>Take-home pay after tax (US)</strong><span>Work out what your paycheck leaves after federal income tax, Social Security and Medicare. 2026 rates, every…</span></a><a href="https://paycheckbrief.github.io/net-pay-by-state-calculator/"><strong>Net pay in all 50 states</strong><span>See what the same salary leaves in every state. Enter a salary, a filing status and children, and compare…</span></a><a href="https://paycheckbrief.github.io/calculators/cost-of-living-calculator/"><strong>Cost of living calculator</strong><span>Pick two US places and a salary and see the equivalent salary and the difference, using the Bureau of…</span></a><a href="https://paycheckbrief.github.io/local-tax/new-york-city-paycheck-calculator/"><strong>New York City Paycheck Calculator: City, State and Federal Tax</strong><span>Work out what a New York City paycheck leaves after federal tax, New York State tax, the New York City…</span></a><a href="https://paycheckbrief.github.io/local-tax/philadelphia-wage-tax-calculator/"><strong>Philadelphia Wage Tax Calculator: Resident and Non-Resident</strong><span>See what the Philadelphia wage tax leaves of a paycheck: 3.735% for residents, 3.425% for non-residents, on…</span></a><a href="https://paycheckbrief.github.io/calculators/budget-calculator/"><strong>Monthly budget</strong><span>Add your monthly take-home income and your main expenses to see what is left, the share spent on needs…</span></a></div><p class="onward-next">Next: <a href="https://paycheckbrief.github.io/calculators/salary/">all 70 salary & net pay calculators</a>, with the rules each one runs on.</p></section>
+<!-- onward:end -->
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+        <p>Money systems that fit how you actually get paid. Practical guides for people paid weekly, every two weeks, or twice a month.</p>
+      </div>
+      <div>
+        <h3>Sections</h3>
+        <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+        <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+        <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+        <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+        <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+        <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+        <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+        <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      </div>
+      <div>
+        <h3>The site</h3>
+        <a href="https://paycheckbrief.github.io/calculators/">Calculators</a>
+        <a href="https://paycheckbrief.github.io/calculators/all/"><svg class="navsec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 15h4"/></svg>All calculators</a>
+        <a href="https://paycheckbrief.github.io/about/">About</a>
+        <a href="https://paycheckbrief.github.io/how-we-make-money/">How we make money</a>
+        <a href="https://paycheckbrief.github.io/editorial-policy/">Editorial policy</a>
+        <a href="https://paycheckbrief.github.io/privacy/">Privacy</a>
+        <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 Paycheck Brief</span>
+      <span>General information, not financial advice.</span>
+    </div>
+  </div>
+</footer>
+<style>.pb-invalid{border-color:var(--err) !important;box-shadow:0 0 0 3px rgba(179,38,30,.16) !important;outline:none !important}</style>
+<script>
+(function(){
+  function hideHints(btn){
+    var out=document.getElementById('calc-out'); if(!out||out.hidden) return;
+    var scope=(btn&&btn.parentNode)?btn.parentNode:document;
+    Array.prototype.forEach.call(scope.querySelectorAll('.calc-hint'),function(h){
+      if(/^Press (Calculate|the button|Build|Compare|Convert)/i.test(h.textContent.trim())) h.style.display='none';
+    });
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target; if(!t||!t.closest||!t.closest('#calc-go')) return;
+    setTimeout(function(){hideHints(t.closest('#calc-go'));},60);
+  },true);
+})();
+</script>
+<script>(function(){
+  function paint(t){
+    document.documentElement.setAttribute('data-theme',t);
+    var b=document.getElementById('themebtn');
+    if(b){b.setAttribute('aria-pressed',t==='dark'?'true':'false');
+      b.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');
+      b.setAttribute('title',t==='dark'?'Light mode':'Dark mode');}
+  }
+  function init(){
+    var b=document.getElementById('themebtn');
+    if(!b) return;
+    paint(document.documentElement.getAttribute('data-theme')||'light');
+    b.addEventListener('click',function(){
+      var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+      try{localStorage.setItem('pb-theme',next);}catch(e){}
+      paint(next);
+    });
+  }
+  if(document.readyState!=='loading') init(); else document.addEventListener('DOMContentLoaded',init);
+})();</script>
+<script>/*pb-zero-note*/
+(function(){
+  var MSG='Enter a number greater than zero.';
+  function outEl(){return document.getElementById('c-out')||document.getElementById('calc-out')||document.getElementById('out');}
+  function blank(o){
+    if(!o) return false;
+    if(o.hidden) return true;
+    var t=(o.innerText||'');
+    if(!t.replace(/\s+/g,'')) return true;
+    var d=(t.match(/\u2014/g)||[]).length;
+    return d>=3;
+  }
+  function badField(){
+    var ins=document.querySelectorAll('.calc input[type=number]');
+    for(var i=0;i<ins.length;i++){
+      var el=ins[i];
+      if(el.offsetParent===null) continue;
+      var v=String(el.value).trim();
+      if(v==='') return true;
+      var n=parseFloat(v);
+      if(!isFinite(n)||n<0) return true;
+    }
+    return false;
+  }
+  function zeroField(){
+    var ins=document.querySelectorAll('.calc input[type=number]');
+    for(var i=0;i<ins.length;i++){
+      var el=ins[i];
+      if(el.offsetParent===null) continue;
+      if(parseFloat(String(el.value).trim())===0) return true;
+    }
+    return false;
+  }
+  function otherMsg(){
+    var els=document.querySelectorAll('#c-note,.calc-error,.calc-warn,.calc-err');
+    for(var i=0;i<els.length;i++){
+      var e=els[i];
+      if(e.id==='pb-zero') continue;
+      if(e.hidden) continue;
+      if(!(e.offsetParent||e.getClientRects().length)) continue;
+      if((e.innerText||'').trim()) return true;
+    }
+    return false;
+  }
+  function note(){
+    var o=outEl();
+    if(!o||!o.parentNode) return null;
+    var n=document.getElementById('pb-zero');
+    if(!n){
+      n=document.createElement('p');
+      n.id='pb-zero'; n.className='calc-warn'; n.setAttribute('role','alert'); n.hidden=true;
+      o.parentNode.insertBefore(n,o);
+    }
+    return n;
+  }
+  function check(){
+    var o=outEl(), n=note();
+    if(!o||!n) return;
+    if(!blank(o)||otherMsg()){ n.hidden=true; return; }
+    if(badField()||zeroField()){ n.textContent=MSG; n.hidden=false; }
+    else { n.hidden=true; }
+  }
+  function later(){ setTimeout(check,0); }
+  document.addEventListener('input',later,true);
+  document.addEventListener('change',later,true);
+  document.addEventListener('click',function(e){
+    var t=e.target; if(!t||!t.closest) return;
+    if(t.closest('.calc-go')||t.closest('button[type=submit]')) later();
+  },true);
+  if(document.readyState==='complete'){ setTimeout(check,300); }
+  else { window.addEventListener('load',function(){ setTimeout(check,300); }); }
+})();
+</script>
+<script>/*pb-max-guard*/
+(function(){
+  var MSG='That figure is far above any real amount. Enter a number under 100,000,000.';
+  function show(calc){
+    var w=calc.querySelector('#c-note,.calc-error,.calc-warn,.calc-err,.calc-state-warn');
+    if(!w){w=document.createElement('p');w.className='calc-warn';
+      var b=calc.querySelector('.calc-go');
+      if(b&&b.parentNode){b.parentNode.insertBefore(w,b.nextSibling);}else{calc.appendChild(w);}}
+    w.textContent=MSG;w.hidden=false;
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t||!t.closest)return;
+    var b=t.closest('#c-go,#calc-go,.calc-go');
+    if(!b)return;
+    var calc=b.closest('.calc');
+    if(!calc)return;
+    var bad=null;
+    [].slice.call(calc.querySelectorAll('input[type=number]')).forEach(function(el){
+      if(el.offsetParent===null)return;
+      var v=parseFloat(el.value);
+      if(!isFinite(v))return;
+      if(Math.abs(v)>100000000){bad=el;}
+    });
+    if(bad){
+      e.preventDefault();e.stopImmediatePropagation();
+      bad.classList.add('pb-invalid');bad.setAttribute('aria-invalid','true');
+      show(calc);
+    }
+  },true);
+})();</script>
+<!-- nav-overlay --><script>(function(){
+  var t=document.getElementById('navtoggle'); if(!t) return;
+  function sync(){
+    document.body.classList.toggle('nav-open',t.checked);
+    if(t.checked){ window.scrollTo(0,0); }
+  }
+  t.addEventListener('change',sync); sync();
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&t.checked){t.checked=false;sync();} });
+  document.addEventListener('click',function(e){
+    if(!t.checked) return;
+    var nav=document.querySelector('.nav'); var btn=document.querySelector('.navbtn');
+    if(nav&&nav.contains(e.target)) return;
+    if(btn&&btn.contains(e.target)) return;
+    t.checked=false; sync();
+  },true);
+})();</script>
+  <script src="/assets/header-search.js?v=080c933f" defer></script>
+  <script src="/assets/nav-toggle.js?v=9b8edc2b" defer></script>
+  <script src="/assets/num-input.js?v=3e2e240e" defer></script>
+</body>
+</html>

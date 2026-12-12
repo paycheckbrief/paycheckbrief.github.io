@@ -51,6 +51,7 @@ COUNTRIES = {
     "at": ("Austria", "at/", "at", "Social insurance comes off first, then a progressive tariff, with the 13th and 14th salary taxed separately.", None),
     "ca": ("Canada", "canada/", "ca", "Federal tax applies with the basic personal amount, and the province adds its own tax on top.", None),
     "au": ("Australia", "australia-paycheck-calculator/", "au", "Resident brackets apply, with the Medicare levy and the low income offset.", None),
+    "nz": ("New Zealand", "nz/", "nz", "One income tax scale covers the whole country, with the ACC earners' levy collected through PAYE and KiwiSaver on top.", None),
 }
 
 manifest = json.load(io.open(os.path.join(ROOT, "data/calculators.json"), encoding="utf-8"))

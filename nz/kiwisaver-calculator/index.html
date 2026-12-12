@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KiwiSaver calculator 2026-27: contributions, ESCT and the top-up</title>
+<meta name="description" content="Work out what you and your employer put into KiwiSaver on a New Zealand salary in 2026-27: 3.5% each side, ESCT on the employer share, and the government top-up.">
+<link rel="canonical" href="https://paycheckbrief.github.io/nz/kiwisaver-calculator/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paycheck Brief">
+<meta property="og:title" content="KiwiSaver calculator 2026-27: contributions, ESCT and the top-up">
+<meta property="og:description" content="Work out what you and your employer put into KiwiSaver on a New Zealand salary in 2026-27: 3.5% each side, ESCT on the employer share, and the government top-up.">
+<meta property="og:url" content="https://paycheckbrief.github.io/nz/kiwisaver-calculator/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/icon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="https://paycheckbrief.github.io/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://paycheckbrief.github.io/assets/icon-180.png">
+<meta property="og:image" content="https://paycheckbrief.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=b82b70df">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "KiwiSaver calculator 2026-27", "url": "https://paycheckbrief.github.io/nz/kiwisaver-calculator/", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "KiwiSaver calculator 2026-27: contributions, ESCT and the top-up", "url": "https://paycheckbrief.github.io/nz/kiwisaver-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "description": "Work out Australian take-home pay for 2026-27: resident income tax by bracket at 15%, 30%, 37% and 45%, the 2% Medicare levy, and the net weekly.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
+<script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>(function(){try{var t=localStorage.getItem("pb-theme");if(t!=="dark"&&t!=="light"){t="dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://paycheckbrief.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Countries", "item": "https://paycheckbrief.github.io/countries/"}, {"@type": "ListItem", "position": 3, "name": "New Zealand", "item": "https://paycheckbrief.github.io/nz/"}, {"@type": "ListItem", "position": 4, "name": "KiwiSaver calculator", "item": "https://paycheckbrief.github.io/nz/kiwisaver-calculator/"}]}</script>
+</head>
+<main id="main">
+<section class="page">
+  <div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/nz/">Nz</a> <span>/</span> <span aria-current="page">KiwiSaver calculator</span></nav>
+    <h1>KiwiSaver calculator</h1>
+    <div class="byline">Written by <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a>. Updated December 12, 2026. Checked against Inland Revenue's KiwiSaver contribution rules and the 2026-27 payroll specification.</div>
+    <div class="body">
+<p class="lede">KiwiSaver takes 3.5% of your pay by default, and your employer adds at least the same amount on top of your salary.</p>
+
+<p>This calculator shows what each side puts in for the 2026-27 year, what tax the employer pays on its share, and what the government adds at the end of June.</p>
+
+<div class="calc" id="nz-ks">
+  <div class="calc-grid">
+    <div>
+      <label for="nz-ks-salary">Salary, a year</label>
+      <input id="nz-ks-salary" type="number" inputmode="decimal" min="0" step="any" value="60000">
+      <span class="calc-hint">Gross pay before tax, in New Zealand dollars.</span>
+    </div>
+    <div>
+      <label for="nz-ks-rate">Your contribution rate</label>
+      <select id="nz-ks-rate">
+        <option value="0.035" selected>3.5%, the default</option>
+        <option value="0.04">4%</option>
+        <option value="0.06">6%</option>
+        <option value="0.08">8%</option>
+        <option value="0.10">10%</option>
+      </select>
+      <span class="calc-hint">Changeable once every three months.</span>
+    </div>
+  </div>
+  <div class="calc-actions">
+    <button type="button" id="nz-ks-go" class="calc-go">Calculate contributions</button>
+    <span class="calc-hint">Full-year figures at this salary.</span>
+  </div>
+  <p class="calc-warn" id="nz-ks-warn" hidden></p>
+  <div class="calc-out" id="nz-ks-out" hidden>
+    <div class="calc-row total"><span>Into your fund, a year</span><b id="k-total">&mdash;</b></div>
+    <div class="calc-row"><span>Your contribution</span><b id="k-you">&mdash;</b></div>
+    <div class="calc-row"><span>Your contribution, a fortnight</span><b id="k-you-fort">&mdash;</b></div>
+    <div class="calc-row"><span>Employer contribution</span><b id="k-er">&mdash;</b></div>
+    <div class="calc-row"><span>ESCT on the employer share</span><b id="k-esct">&mdash;</b></div>
+    <div class="calc-row"><span>Government contribution, at most</span><b id="k-gov">&mdash;</b></div>
+    <div class="calc-row"><span>Your take-home falls by</span><b id="k-cost">&mdash;</b></div>
+  </div>
+  <p class="calc-note">The government contribution assumes you contribute at least $1,042.86 of your own money between 1 July and 30 June. The employer share assumes the 3.5% minimum and no salary sacrifice. Investment returns and fund fees are not included.</p>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var nz=function(n){return '$'+Math.round(n).toLocaleString('en-NZ');};
+  function esctRate(i){
+    if(i<=18720) return 0.105;
+    if(i<=64200) return 0.175;
+    if(i<=93720) return 0.30;
+    if(i<=216000) return 0.33;
+    return 0.39;
+  }
+  $('nz-ks-go').addEventListener('click',function(){
+    $('nz-ks-salary').classList.remove('pb-invalid');
+    var gross=parseFloat($('nz-ks-salary').value);
+    var rate=parseFloat($('nz-ks-rate').value);
+    var warn=$('nz-ks-warn');
+    if(!(gross>0)){$('nz-ks-salary').classList.add('pb-invalid');warn.textContent='Enter a salary above zero.';warn.hidden=false;$('nz-ks-out').hidden=true;return;}
+    warn.hidden=true;
+    var you=Math.round(gross*rate);
+    var er=Math.round(gross*0.035);
+    var esct=Math.round(er*esctRate(gross));
+    var gov=gross*rate>=1042.86?260.72:0;
+    $('k-total').textContent=nz(you+er-esct+gov);
+    $('k-you').textContent=nz(you);
+    $('k-you-fort').textContent=nz(you/26);
+    $('k-er').textContent=nz(er);
+    $('k-esct').textContent=nz(esct);
+    $('k-gov').textContent=nz(gov);
+    $('k-cost').textContent=nz(you);
+    $('nz-ks-out').hidden=false;
+  });
+})();
+</script>
+
+<h2>What you put in</h2>
+
+<p>Two rates decide almost everything here: yours and your employer's. Your contribution comes out of your gross pay before tax is worked out, at the rate you chose.</p>
+
+<p>The default is 3.5%, and 4%, 6%, 8% and 10% are the alternatives.</p>
+
+<p>You can change the rate once every three months through your employer or in myIR, unless your employer agrees to a shorter gap.</p>
+
+<p>Anyone who cannot afford the higher default can apply for a temporary rate reduction to 3%. The reduction lasts 12 months and has to be applied for again.</p>
+
+<p>You choose one rate. The law sets the other.</p>
+
+<h2>What your employer adds</h2>
+
+<p>The compulsory employer contribution is 3.5% of your gross pay, paid on top of your salary rather than out of it. It rises to 4% for paydays from 1 April 2028.</p>
+
+<p>That money is taxed before it reaches your fund, through ESCT. The rate follows your income: 10.5% up to $18,720, 17.5% to $64,200, 30% to $93,720, 33% to $216,000 and 39% above that.</p>
+
+<p>On $60,000 the employer pays $2,100 and $368 of ESCT, so about $1,732 reaches the fund. That tax never appears on a payslip.</p>
+
+<p>The employer share is your best return in the scheme, because it costs you nothing.</p>
+
+<h2>What the government adds</h2>
+
+<p>The government tops up the fund of an eligible member once a year. The most it will add is $260.72, and it is paid into the scheme rather than to you.</p>
+
+<p>To get the full amount you need to contribute at least $1,042.86 of your own money between 1 July and 30 June. Below that, the top-up is 50 cents for each dollar you put in.</p>
+
+<p>At the 3.5% default, anyone earning more than about $29,800 a year already clears the $1,042.86 mark.</p>
+
+<p>The top-up is small, and it arrives once a year.</p>
+
+<p>Every scheme invests in a fund, and the fund's risk level decides most of the long-run return. Fees come out of the balance each year, so half a percentage point compounds into a large difference over a working life.</p>
+
+<p>Providers are private companies supervised by the Financial Markets Authority, and the scheme's name appears on the annual statement.</p>
+
+<p>Money can normally be withdrawn at 65, and earlier only in the cases the scheme rules allow, such as a first home or significant financial hardship.</p>
+
+<h2>What it costs your take-home</h2>
+
+<p>Your own contribution is money that leaves your pay. On $60,000 at 3.5% it is $2,100 a year, or about $81 a fortnight.</p>
+
+<p>The employer's share costs you nothing from your pay, and the ESCT comes out of that share. In effect, a 3.5% contribution brings in another 2.9% from your employer once ESCT is paid.</p>
+
+<p>At 10% the same salary puts $6,000 a year into the fund from your pay, while the employer's share stays at 3.5% of salary.</p>
+
+<p>A higher rate is not a better deal for everyone. It is a decision about how much of today's pay you are willing to trade for a balance you cannot touch until 65.</p>
+
+<p>Change jobs and the scheme follows you. The balance stays with the provider, and the new employer starts contributing from the first payday.</p>
+
+<h2>A salary worked through</h2>
+
+<p>On $60,000 with the default rate, the fund receives $2,100 from you and $1,732 from your employer after ESCT, plus up to $261 from the government.</p>
+
+<div class="tablewrap"><table data-stack>
+  <thead><tr><th>Line</th><th>Amount</th></tr></thead>
+  <tbody>
+    <tr><td data-label="Line">Your contribution at 3.5%</td><td data-label="Amount">$2,100</td></tr>
+    <tr><td data-label="Line">Employer contribution at 3.5%</td><td data-label="Amount">$2,100</td></tr>
+    <tr><td data-label="Line">ESCT at 17.5%</td><td data-label="Amount">-$368</td></tr>
+    <tr><td data-label="Line">Government contribution</td><td data-label="Amount">$261</td></tr>
+    <tr><td data-label="Line">Into the fund, a year</td><td data-label="Amount">$4,093</td></tr>
+  </tbody>
+</table></div>
+
+<p>Your take-home pay is $2,100 lower than it would be without KiwiSaver. The other $1,993 is money you would never have been paid.</p>
+
+<p>Nothing in this section changes your income tax. It only decides how much of your pay is saved rather than spent.</p>
+
+<p>The balance belongs to you rather than to the employer, and it moves with the fund you chose when you joined. Switching funds is allowed at any time, and the provider has to action a switch within the period set out in its own terms.</p>
+
+<p>At 65 the balance can be withdrawn in full, or left invested and drawn down in parts, which is a decision about tax and timing rather than about the scheme itself.</p>
+
+<h2>When the rate changes</h2>
+
+<p>The default rate has been 3.5% since 1 April 2026, up from 3%. It is set to reach 4% for paydays from 1 April 2028.</p>
+
+<p>A rate change does not move the employer's minimum in the same step, so the gap between the two sides changes over time.</p>
+
+<h2>Questions</h2>
+
+<h3>Can I take a contributions holiday?</h3>
+
+<p>The old holiday has been replaced by the temporary rate reduction. You apply for it through your provider or Inland Revenue, and it runs for 12 months.</p>
+
+<h3>Is the employer contribution taxed?</h3>
+
+<p>Yes, through ESCT at a rate set by your income. The employer pays that tax out of the contribution, not you out of your pay.</p>
+
+<h3>What if I contribute less than $1,042.86 a year?</h3>
+
+<p>You still get 50 cents for each dollar you contribute. Only the maximum needs the full $1,042.86.</p>
+
+<h3>Does KiwiSaver reduce my PAYE?</h3>
+
+<p>No. It comes off after PAYE is worked out, so the tax on your salary is unchanged.</p>
+
+<h2>What to do next</h2>
+
+<p>Check the rate on your payslip against the one you think you chose. A change takes effect from the next payday after payroll processes it.</p>
+
+<p>If you are earning just above $29,800, a voluntary top-up before 30 June is the cheapest way to reach the full government contribution.</p>
+
+<h2 id="sources">Sources</h2>
+
+<ul>
+<li>Inland Revenue, <a href="https://www.ird.govt.nz/kiwisaver/kiwisaver-individuals/employee-contributions">Employee contributions</a>: the 3.5% default, the 4%, 6%, 8% and 10% options, the three-month rule and the temporary rate reduction.</li>
+<li>Inland Revenue, <a href="https://www.ird.govt.nz/kiwisaver/kiwisaver-employers/contributions-and-deductions/employer-contributions-to-kiwisaver-and-complying-funds">Employer contributions to KiwiSaver schemes</a>: the 3.5% compulsory employer contribution and the 3% floor under a temporary rate reduction.</li>
+<li>Inland Revenue, <a href="https://www.ird.govt.nz/-/media/project/ir/home/documents/digital-service-providers/software-providers/payroll-calculations-business-rules-specifications/payroll-calculations-and-business-rules-specification.pdf?modified=20260401012317">Payroll calculations and business rules specification, 1 April 2026 to 31 March 2027</a>: the 3.5% rates from 1 April 2026, the rise to 4% from 1 April 2028, and the ESCT scale from $18,720 to $216,000.</li>
+<li>Inland Revenue, <a href="https://www.ird.govt.nz/kiwisaver/kiwisaver-individuals/growing-my-kiwisaver-account/getting-the-kiwisaver-government-contribution">Getting the KiwiSaver government contribution</a>: the $260.72 maximum, the $1,042.86 contribution needed for it, and the 50 cent rate below that.</li>
+</ul>
+    </div>
+  </div>
+</section>
+
+<!-- country:start -->
+<section class="section countrypage"><div class="wrap">
+<h2><img class="flag" src="/assets/flags/au.svg" alt="" width="28" height="20" loading="lazy"> Everything in Australia</h2>
+<p class="sub">Resident brackets apply, with the Medicare levy and the low income offset.</p>
+<p class="calc-note">1 calculators in 1 topics on this site for Australia.</p>
+<h3 class="countrygroup">Salary & net pay <span class="count">1</span></h3><ul class="countrylist"><li data-c="Australia" data-cat="salary"><a href="https://paycheckbrief.github.io/australia-paycheck-calculator/">Take-home pay after tax (Australia)</a></li></ul>
+<p class="onward-next">Not sure which one? <a href="https://paycheckbrief.github.io/calculators/all/"><svg class="navsec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 15h4"/></svg>All 243 calculators</a>, grouped by what they answer.</p>
+</div></section>
+<!-- country:end -->
+
+
+<!-- othercountries:start --><p class="onward-next othercountries">Other countries: <a href="https://paycheckbrief.github.io/us">United States</a><a href="https://paycheckbrief.github.io/uk">United Kingdom</a><a href="https://paycheckbrief.github.io/de">Germany</a><a href="https://paycheckbrief.github.io/lu">Luxembourg</a><a href="https://paycheckbrief.github.io/ch">Switzerland</a><a href="https://paycheckbrief.github.io/ie">Ireland</a><a href="https://paycheckbrief.github.io/nl">Netherlands</a><a href="https://paycheckbrief.github.io/be">Belgium</a><a href="https://paycheckbrief.github.io/fr">France</a><a href="https://paycheckbrief.github.io/es">Spain</a><a href="https://paycheckbrief.github.io/it">Italy</a><a href="https://paycheckbrief.github.io/pl">Poland</a><a href="https://paycheckbrief.github.io/sv">Sweden</a><a href="https://paycheckbrief.github.io/dk">Denmark</a><a href="https://paycheckbrief.github.io/no">Norway</a><a href="https://paycheckbrief.github.io/fi">Finland</a><a href="https://paycheckbrief.github.io/pt">Portugal</a><a href="https://paycheckbrief.github.io/at">Austria</a><a href="https://paycheckbrief.github.io/canada-paycheck-calculator">Canada</a><a href="https://paycheckbrief.github.io/australia-paycheck-calculator">Australia</a></p><!-- othercountries:end -->
+
+<!-- countrylink:start --><p class="onward-next countryback">Country: <a href="https://paycheckbrief.github.io/nz"><img class="flag" src="/assets/flags/nz.svg" alt="" width="18" height="13" loading="lazy"> New Zealand</a></p>
+<!-- onward:start -->
+<section class="related-onward"><h2>More interest & savings calculators</h2><div class="onward-list"><a href="https://paycheckbrief.github.io/calculators/compound-interest-calculator/"><strong>Compound interest calculator</strong><span>See what a starting amount and a monthly contribution grow to, with the interest earned, the effective…</span></a><a href="https://paycheckbrief.github.io/calculators/savings-goal-calculator/"><strong>Savings goal</strong><span>Work out how many months of saving it takes to reach a target, with or without growth, and see how much of…</span></a><a href="https://paycheckbrief.github.io/calculators/cd-calculator/"><strong>CD earnings calculator</strong><span>See what a certificate of deposit earns at maturity from the deposit, the APY and the term, with interest…</span></a><a href="https://paycheckbrief.github.io/calculators/bond-calculator/"><strong>Bond price calculator</strong><span>Work out what a bond is worth today from its face value, coupon rate, years to maturity and the yield the…</span></a><a href="https://paycheckbrief.github.io/calculators/interest-calculator/"><strong>Interest, simple and compound</strong><span>Find the interest on a sum of money at a given rate, as simple interest or compounded yearly, monthly or…</span></a><a href="https://paycheckbrief.github.io/calculators/inflation-calculator/"><strong>Inflation</strong><span>Convert any amount between 1913 and the latest published month using the CPI-U, and see total inflation.</span></a></div><p class="onward-next">Next: <a href="https://paycheckbrief.github.io/calculators/interest-savings/">all 16 interest & savings calculators</a>, with the rules each one runs on.</p></section>
+<!-- onward:end -->
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="https://paycheckbrief.github.io/"><img class="mark" src="https://paycheckbrief.github.io/assets/logo.svg" alt="" width="30" height="30"><b>Paycheck</b> <span>Brief</span></a>
+        <p>Money systems that fit how you actually get paid. Practical guides for people paid weekly, every two weeks, or twice a month.</p>
+      </div>
+      <div>
+        <h3>Sections</h3>
+        <a href="https://paycheckbrief.github.io/paycheck/">Paycheck &amp; cash flow</a>
+        <a href="https://paycheckbrief.github.io/budgeting-systems/">Budgeting systems</a>
+        <a href="https://paycheckbrief.github.io/fees-and-banks/">Fees &amp; banks</a>
+        <a href="https://paycheckbrief.github.io/insurance/">Policies &amp; Claims</a>
+        <a href="https://paycheckbrief.github.io/money-law/">Rights &amp; Rules</a>
+        <a href="https://paycheckbrief.github.io/debt/">Debt mechanics</a>
+        <a href="https://paycheckbrief.github.io/insurance-and-paycheck/">Insurance &amp; Your Paycheck</a>
+        <a href="https://paycheckbrief.github.io/deductions-and-your-employer/">Deductions &amp; Your Employer</a>
+      </div>
+      <div>
+        <h3>The site</h3>
+        <a href="https://paycheckbrief.github.io/calculators/">Calculators</a>
+        <a href="https://paycheckbrief.github.io/calculators/all/"><svg class="navsec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 15h4"/></svg>All calculators</a>
+        <a href="https://paycheckbrief.github.io/about/">About</a>
+        <a href="https://paycheckbrief.github.io/how-we-make-money/">How we make money</a>
+        <a href="https://paycheckbrief.github.io/editorial-policy/">Editorial policy</a>
+        <a href="https://paycheckbrief.github.io/privacy/">Privacy</a>
+        <a href="https://paycheckbrief.github.io/contact/">Contact</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; 2026 Paycheck Brief</span>
+      <span>General information, not financial advice.</span>
+    </div>
+  </div>
+</footer>
+<style>.pb-invalid{border-color:var(--err) !important;box-shadow:0 0 0 3px rgba(179,38,30,.16) !important;outline:none !important}</style>
+<script>
+(function(){
+  function hideHints(btn){
+    var out=document.getElementById('calc-out'); if(!out||out.hidden) return;
+    var scope=(btn&&btn.parentNode)?btn.parentNode:document;
+    Array.prototype.forEach.call(scope.querySelectorAll('.calc-hint'),function(h){
+      if(/^Press (Calculate|the button|Build|Compare|Convert)/i.test(h.textContent.trim())) h.style.display='none';
+    });
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target; if(!t||!t.closest||!t.closest('#calc-go')) return;
+    setTimeout(function(){hideHints(t.closest('#calc-go'));},60);
+  },true);
+})();
+</script>
+<script>(function(){
+  function paint(t){
+    document.documentElement.setAttribute('data-theme',t);
+    var b=document.getElementById('themebtn');
+    if(b){b.setAttribute('aria-pressed',t==='dark'?'true':'false');
+      b.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');
+      b.setAttribute('title',t==='dark'?'Light mode':'Dark mode');}
+  }
+  function init(){
+    var b=document.getElementById('themebtn');
+    if(!b) return;
+    paint(document.documentElement.getAttribute('data-theme')||'light');
+    b.addEventListener('click',function(){
+      var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+      try{localStorage.setItem('pb-theme',next);}catch(e){}
+      paint(next);
+    });
+  }
+  if(document.readyState!=='loading') init(); else document.addEventListener('DOMContentLoaded',init);
+})();</script>
+<script>/*pb-zero-note*/
+(function(){
+  var MSG='Enter a number greater than zero.';
+  function outEl(){return document.getElementById('c-out')||document.getElementById('calc-out')||document.getElementById('out');}
+  function blank(o){
+    if(!o) return false;
+    if(o.hidden) return true;
+    var t=(o.innerText||'');
+    if(!t.replace(/\s+/g,'')) return true;
+    var d=(t.match(/\u2014/g)||[]).length;
+    return d>=3;
+  }
+  function badField(){
+    var ins=document.querySelectorAll('.calc input[type=number]');
+    for(var i=0;i<ins.length;i++){
+      var el=ins[i];
+      if(el.offsetParent===null) continue;
+      var v=String(el.value).trim();
+      if(v==='') return true;
+      var n=parseFloat(v);
+      if(!isFinite(n)||n<0) return true;
+    }
+    return false;
+  }
+  function zeroField(){
+    var ins=document.querySelectorAll('.calc input[type=number]');
+    for(var i=0;i<ins.length;i++){
+      var el=ins[i];
+      if(el.offsetParent===null) continue;
+      if(parseFloat(String(el.value).trim())===0) return true;
+    }
+    return false;
+  }
+  function otherMsg(){
+    var els=document.querySelectorAll('#c-note,.calc-error,.calc-warn,.calc-err');
+    for(var i=0;i<els.length;i++){
+      var e=els[i];
+      if(e.id==='pb-zero') continue;
+      if(e.hidden) continue;
+      if(!(e.offsetParent||e.getClientRects().length)) continue;
+      if((e.innerText||'').trim()) return true;
+    }
+    return false;
+  }
+  function note(){
+    var o=outEl();
+    if(!o||!o.parentNode) return null;
+    var n=document.getElementById('pb-zero');
+    if(!n){
+      n=document.createElement('p');
+      n.id='pb-zero'; n.className='calc-warn'; n.setAttribute('role','alert'); n.hidden=true;
+      o.parentNode.insertBefore(n,o);
+    }
+    return n;
+  }
+  function check(){
+    var o=outEl(), n=note();
+    if(!o||!n) return;
+    if(!blank(o)||otherMsg()){ n.hidden=true; return; }
+    if(badField()||zeroField()){ n.textContent=MSG; n.hidden=false; }
+    else { n.hidden=true; }
+  }
+  function later(){ setTimeout(check,0); }
+  document.addEventListener('input',later,true);
+  document.addEventListener('change',later,true);
+  document.addEventListener('click',function(e){
+    var t=e.target; if(!t||!t.closest) return;
+    if(t.closest('.calc-go')||t.closest('button[type=submit]')) later();
+  },true);
+  if(document.readyState==='complete'){ setTimeout(check,300); }
+  else { window.addEventListener('load',function(){ setTimeout(check,300); }); }
+})();
+</script>
+<script>/*pb-max-guard*/
+(function(){
+  var MSG='That figure is far above any real amount. Enter a number under 100,000,000.';
+  function show(calc){
+    var w=calc.querySelector('#c-note,.calc-error,.calc-warn,.calc-err,.calc-state-warn');
+    if(!w){w=document.createElement('p');w.className='calc-warn';
+      var b=calc.querySelector('.calc-go');
+      if(b&&b.parentNode){b.parentNode.insertBefore(w,b.nextSibling);}else{calc.appendChild(w);}}
+    w.textContent=MSG;w.hidden=false;
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t||!t.closest)return;
+    var b=t.closest('#c-go,#calc-go,.calc-go');
+    if(!b)return;
+    var calc=b.closest('.calc');
+    if(!calc)return;
+    var bad=null;
+    [].slice.call(calc.querySelectorAll('input[type=number]')).forEach(function(el){
+      if(el.offsetParent===null)return;
+      var v=parseFloat(el.value);
+      if(!isFinite(v))return;
+      if(Math.abs(v)>100000000){bad=el;}
+    });
+    if(bad){
+      e.preventDefault();e.stopImmediatePropagation();
+      bad.classList.add('pb-invalid');bad.setAttribute('aria-invalid','true');
+      show(calc);
+    }
+  },true);
+})();</script>
+<!-- nav-overlay --><script>(function(){
+  var t=document.getElementById('navtoggle'); if(!t) return;
+  function sync(){
+    document.body.classList.toggle('nav-open',t.checked);
+    if(t.checked){ window.scrollTo(0,0); }
+  }
+  t.addEventListener('change',sync); sync();
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&t.checked){t.checked=false;sync();} });
+  document.addEventListener('click',function(e){
+    if(!t.checked) return;
+    var nav=document.querySelector('.nav'); var btn=document.querySelector('.navbtn');
+    if(nav&&nav.contains(e.target)) return;
+    if(btn&&btn.contains(e.target)) return;
+    t.checked=false; sync();
+  },true);
+})();</script>
+  <script src="/assets/header-search.js?v=080c933f" defer></script>
+  <script src="/assets/nav-toggle.js?v=9b8edc2b" defer></script>
+  <script src="/assets/num-input.js?v=3e2e240e" defer></script>
+</body>
+</html>

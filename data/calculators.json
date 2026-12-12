@@ -1,12 +1,12 @@
 {
  "generated": "2026-12-11",
- "total": 243,
+ "total": 247,
  "groups": [
   {
    "id": "salary",
    "name": "Salary & net pay",
    "path": "calculators/salary/",
-   "count": 68,
+   "count": 70,
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/paycheck-calculator/",
@@ -587,6 +587,23 @@
      "topics": [
       "salary"
      ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/nz/net-to-gross-calculator/",
+     "title": "Net to gross (New Zealand)",
+     "desc": "Find the New Zealand salary that leaves a take-home figure you choose, after PAYE, the 1.75% ACC levy, KiwiSaver and any student loan.",
+     "topics": [
+      "salary",
+      "tax"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/nz/paye-calculator/",
+     "title": "Take-home pay after PAYE (New Zealand)",
+     "desc": "Work out New Zealand take-home pay for 2026-27: PAYE by bracket, the 1.75% ACC levy, KiwiSaver at 3.5%, the student loan at 12% and the earner credit.",
+     "topics": [
+      "salary"
+     ]
     }
    ],
    "guides": []
@@ -595,7 +612,7 @@
    "id": "tax",
    "name": "Taxes",
    "path": "calculators/taxes/",
-   "count": 91,
+   "count": 92,
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/income-tax-calculator/",
@@ -1364,6 +1381,14 @@
      ]
     },
     {
+     "url": "https://paycheckbrief.github.io/nz/income-tax-rates/",
+     "title": "Income tax rates (New Zealand)",
+     "desc": "The New Zealand income tax scale for 2026-27: five brackets from 10.5% to 39%, the secondary codes for a second job, and the earner credit.",
+     "topics": [
+      "tax"
+     ]
+    },
+    {
      "url": "https://paycheckbrief.github.io/germany/",
      "title": "Income tax in Germany for expats 2026",
      "desc": "German income tax for foreigners in 2026: the bands, the social contributions and ceilings, tax residency, cross-border work and what a double taxation treaty does, with a calculator.",
@@ -1900,7 +1925,7 @@
    "id": "savings",
    "name": "Interest & savings",
    "path": "calculators/interest-savings/",
-   "count": 15,
+   "count": 16,
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/calculators/compound-interest-calculator/",
@@ -2019,6 +2044,14 @@
      "title": "Savings interest calculator (Luxembourg)",
      "desc": "How savings grow with monthly payments and compound interest, and what the return comes to after tax.",
      "native": "Calculateur d&rsquo;int&eacute;r&ecirc;ts d&rsquo;&eacute;pargne",
+     "topics": [
+      "savings"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/nz/kiwisaver-calculator/",
+     "title": "KiwiSaver contributions (New Zealand)",
+     "desc": "Work out what you and your employer put into KiwiSaver on a New Zealand salary in 2026-27: 3.5% each side, ESCT on the employer share, and the government top-up.",
      "topics": [
       "savings"
      ]

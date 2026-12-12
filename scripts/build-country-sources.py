@@ -21,6 +21,7 @@ HUBS = {
     "France": "fr", "Spain": "es", "Italy": "it", "Poland": "pl", "Sweden": "sv",
     "Denmark": "dk", "Norway": "no", "Finland": "fi", "Portugal": "pt",
     "Canada": "canada-paycheck-calculator", "Australia": "australia-paycheck-calculator",
+    "New Zealand": "nz",
 }
 START = "<!-- country-sources:start -->"
 END = "<!-- country-sources:end -->"

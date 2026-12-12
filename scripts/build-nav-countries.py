@@ -23,7 +23,7 @@ COUNTRIES = [("us", "United States"), ("de", "Germany"), ("at", "Austria"), ("nl
              ("ie", "Ireland"), ("ch", "Switzerland"), ("uk", "United Kingdom"), ("be", "Belgium"),
              ("fr", "France"), ("es", "Spain"), ("it", "Italy"), ("pl", "Poland"),
              ("sv", "Sweden"), ("dk", "Denmark"), ("no", "Norway"), ("fi", "Finland"),
-             ("pt", "Portugal"), ("ca", "Canada"), ("au", "Australia")]
+             ("pt", "Portugal"), ("ca", "Canada"), ("au", "Australia"), ("nz", "New Zealand")]
 FLAG = {"uk": "gb", "sv": "se"}
 # Canada and Australia live at their own paths, not under a two-letter folder
 PATH = {"ca": "/canada-paycheck-calculator/", "au": "/australia-paycheck-calculator/"}

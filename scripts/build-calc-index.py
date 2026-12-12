@@ -56,12 +56,12 @@ US_PREFIXES = (
 COUNTRY_OF_ROOT = {"canada-paycheck-calculator": "ca", "australia-paycheck-calculator": "au",
                    "uk-paycheck-calculator": "uk"}
 COUNTRY_ORDER = ["uk", "ie", "de", "fr", "es", "it", "nl", "be", "at", "ch", "lu",
-                 "dk", "fi", "no", "pl", "pt", "sv", "ca", "au"]
+                 "dk", "fi", "no", "pl", "pt", "sv", "ca", "au", "nz"]
 COUNTRY_NAME = {"uk": "United Kingdom", "ie": "Ireland", "de": "Germany", "fr": "France",
                 "es": "Spain", "it": "Italy", "nl": "Netherlands", "be": "Belgium",
                 "at": "Austria", "ch": "Switzerland", "lu": "Luxembourg", "dk": "Denmark",
                 "fi": "Finland", "no": "Norway", "pl": "Poland", "pt": "Portugal",
-                "sv": "Sweden", "ca": "Canada", "au": "Australia"}
+                "sv": "Sweden", "ca": "Canada", "au": "Australia", "nz": "New Zealand"}
 # most-wanted first, per group
 PRIORITY = {
     "salary": ["paycheck-calculator", "net-pay-by-state-calculator", "cost-of-living", "uk-paycheck-calculator",
