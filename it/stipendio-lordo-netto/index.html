@@ -72,8 +72,8 @@
   <div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/countries/">Countries</a> <span>/</span> <a href="https://paycheckbrief.github.io/it/">Italy</a> <span>/</span> <span aria-current="page">Calcolatore stipendio lordo netto 2026</span></nav>
   <h1>Calcolatore stipendio lordo netto 2026</h1>
-    <div class="byline">Di <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a> &middot; Aggiornato il <time datetime="2026-12-10">10 December 2026</time> &middot; 8 min di lettura</div>
-  <p class="lede">Inserisci il lordo annuo e vedi il netto: contributi INPS, IRPEF per scaglioni, detrazione da lavoro dipendente e ulteriore detrazione.</p>
+    <div class="byline">Scritto da <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a>. Aggiornato il 12 dicembre 2026. Verificato su TUIR articoli 11 e 13, legge 199/2025 e circolare INPS 6/2026.</div>
+  <p class="lede">Inserisci il lordo annuo e vedi il netto: contributi INPS, IRPEF per scaglioni, detrazioni e addizionale regionale.</p>
 <div class="calc" id="calc">
   <form id="calcform" autocomplete="off">
     <div class="calc-grid">
@@ -83,22 +83,96 @@
       <label>Mensilit&agrave;
         <input type="number" id="mesi" inputmode="decimal" min="12" max="14" step="1" value="13">
       </label>
+      <label>Regione (addizionale regionale)
+        <select id="regione">
+          <option value="">Non indicata</option>
+          <option value="abruzzo">Abruzzo</option>
+          <option value="basilicata">Basilicata</option>
+          <option value="calabria">Calabria</option>
+          <option value="campania">Campania</option>
+          <option value="emilia-romagna">Emilia-Romagna</option>
+          <option value="friuli-venezia-giulia">Friuli-Venezia Giulia</option>
+          <option value="lazio">Lazio</option>
+          <option value="liguria">Liguria</option>
+          <option value="lombardia">Lombardia</option>
+          <option value="marche">Marche</option>
+          <option value="molise">Molise</option>
+          <option value="piemonte">Piemonte</option>
+          <option value="puglia">Puglia</option>
+          <option value="sardegna">Sardegna</option>
+          <option value="sicilia">Sicilia</option>
+          <option value="toscana">Toscana</option>
+          <option value="umbria">Umbria</option>
+          <option value="valle-d-aosta">Valle d'Aosta</option>
+          <option value="veneto">Veneto</option>
+          <option value="bolzano">Bolzano</option>
+          <option value="trento">Trento</option>
+        </select>
+      </label>
     </div>
     <button type="submit" class="calc-go">Calcola il netto</button>
   </form>
   <div id="out" class="calc-out single-col" hidden></div>
-  <p class="calc-hint">Contributi 9,19 % (massimale &euro; 122 295, +1 % sopra &euro; 56 224), IRPEF 23/33/43 %, detrazione lavoro dipendente e ulteriore detrazione di &euro; 1 000.</p>
+  <p class="calc-hint">Contributi 9,19 % (massimale &euro; 122 295, +1 % sopra &euro; 56 224), IRPEF 23/33/43 %, detrazioni e addizionale regionale 2026 della regione scelta.</p>
 </div>
 <script>
 var RES='Il tuo risultato';
 (function(){
+/* Italy 2026 payroll engine, employee side, private sector, no dependants.
+   Sources: TUIR art. 11 (bands, as amended by L. 199/2025 art. 1 c. 3),
+   TUIR art. 13 c. 1 and c. 1.1 (employee deduction and the 65 euro increase),
+   L. 207/2024 art. 1 cc. 4-9 (somma integrativa and ulteriore detrazione),
+   INPS circolare 6/2026 (9.19%, 56,224 and 122,295),
+   Dipartimento delle Finanze, addizionale regionale IRPEF 2026. */
+var REGIONI={
+"abruzzo":{n:"Abruzzo",b:[[28000,1.67],[50000,2.87],[0,3.33]]},
+"basilicata":{n:"Basilicata",b:[[0,1.23]]},
+"calabria":{n:"Calabria",b:[[0,1.73]]},
+"campania":{n:"Campania",b:[[15000,1.73],[28000,2.96],[50000,3.20],[0,3.33]]},
+"emilia-romagna":{n:"Emilia-Romagna",b:[[15000,1.33],[28000,1.93],[50000,2.78],[0,3.33]]},
+"friuli-venezia-giulia":{n:"Friuli-Venezia Giulia",b:[[0,1.23]],w:1,ex:15000,lo:0.70,hi:1.23},
+"lazio":{n:"Lazio",b:[[15000,1.73],[0,3.33]],w:1,ex:28000,lo:1.73,det:60,dmin:28000,dmax:30000},
+"liguria":{n:"Liguria",b:[[28000,1.23],[50000,3.18],[0,3.23]]},
+"lombardia":{n:"Lombardia",b:[[15000,1.23],[28000,1.58],[50000,1.72],[0,1.73]]},
+"marche":{n:"Marche",b:[[15000,1.23],[28000,1.53],[50000,1.70],[0,1.73]]},
+"molise":{n:"Molise",b:[[15000,2.03],[28000,2.23],[0,3.63]]},
+"piemonte":{n:"Piemonte",b:[[15000,1.62],[28000,2.68],[50000,3.31],[0,3.33]]},
+"puglia":{n:"Puglia",b:[[15000,1.33],[28000,2.13],[50000,3.23],[0,3.33]]},
+"sardegna":{n:"Sardegna",b:[[0,1.23]]},
+"sicilia":{n:"Sicilia",b:[[0,1.23]]},
+"toscana":{n:"Toscana",b:[[15000,1.42],[28000,1.43],[50000,3.32],[0,3.33]]},
+"umbria":{n:"Umbria",b:[[15000,1.73],[28000,3.02],[50000,3.12],[0,3.33]],w:1,ex:28000,lo:1.23,det:150,dmin:28000,dmax:50000},
+"valle-d-aosta":{n:"Valle d'Aosta",b:[[0,1.23]],w:1,ex:15000,lo:0,hi:1.23},
+"veneto":{n:"Veneto",b:[[0,1.23]]},
+"bolzano":{n:"Bolzano",b:[[50000,1.23],[0,1.73]],det:430.5,dmax:90000,det2:1},
+"trento":{n:"Trento",b:[[50000,1.23],[0,1.73]],exempt:30000}
+};
+function itContributi(L){var b=Math.min(L,122295),c=0.0919*b;if(L>56224)c+=0.01*(Math.min(L,122295)-56224);return c;}
+function itIrpef(x){return Math.min(x,28000)*0.23+Math.max(Math.min(x,50000)-28000,0)*0.33+Math.max(x-50000,0)*0.43;}
+function itDetrazione(R){var d;if(R<=15000)d=1955;else if(R<=28000)d=1910+1190*(28000-R)/13000;else if(R<=50000)d=1910*(50000-R)/22000;else d=0;if(R>25000&&R<=35000)d+=65;return d;}
+function itUlteriore(R){if(R<=20000)return 0;if(R<=32000)return 1000;if(R<=40000)return 1000*(40000-R)/8000;return 0;}
+function itSomma(R){if(R>20000)return 0;if(R<=8500)return 0.071*R;if(R<=15000)return 0.053*R;return 0.048*R;}
+function itAddRegionale(R,k){
+  var r=REGIONI[k];if(!r||!isFinite(R))return 0;
+  if(r.exempt&&R<=r.exempt)return 0;
+  if(r.w&&R<=r.ex)return r.lo/100*R;
+  var t=0,prev=0;
+  for(var i=0;i<r.b.length;i++){var lim=r.b[i][0]||Infinity,rate=r.b[i][1];if(R>prev)t+=(Math.min(R,lim)-prev)*rate/100;prev=lim;if(R<=lim)break;}
+  if(r.det&&(!r.dmax||R<=r.dmax)&&(!r.dmin||R>r.dmin))t-=r.det;
+  if(r.det2&&R>50000)t-=Math.min(125,125*(R-50000)/25000);
+  return Math.max(0,t);
+}
+function itCalc(L,reg){
+  var c=itContributi(L),R=L-c,lorda=itIrpef(R);
+  var det=Math.min(itDetrazione(R),lorda),ult=Math.min(itUlteriore(R),Math.max(lorda-det,0));
+  var netta=Math.max(lorda-det-ult,0),somma=itSomma(R),add=itAddRegionale(R,reg);
+  return {c:c,R:R,lorda:lorda,det:det,ult:ult,netta:netta,somma:somma,add:add,netto:L-c-netta+somma-add};
+}
+
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (x<0?'&minus;':'')+p[0]+','+p[1]+' \u20AC';}
   function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
-  function contributi(L){var b=Math.min(L,122295),c=0.0919*b;if(L>56224)c+=0.01*Math.min(L,122295)-0.01*56224;return c;}
-  function irpef(x){return Math.min(x,28000)*0.23+Math.max(Math.min(x,50000)-28000,0)*0.33+Math.max(x-50000,0)*0.43;}
-  function detrazione(R){if(R<=15000)return 1955;if(R<=28000)return 1910+1190*(28000-R)/13000;if(R<=50000)return 1910*(50000-R)/22000;return 0;}
-  function ulteriore(R){if(R<=20000)return 0;if(R<=32000)return 1000;if(R<=40000)return 1000*(40000-R)/8000;return 0;}
-  var f=document.getElementById('calcform'),out=document.getElementById('out');
+  var f=document.getElementById('calcform'),out=document.getElementById('out'),sel=document.getElementById('regione');
+  try{var q=new URLSearchParams(window.location.search).get('regione');if(q&&REGIONI[q]&&sel)sel.value=q;}catch(e){}
   function showErr(){
     if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
       if(inp){inp.classList.add('pb-invalid');inp.setAttribute('aria-invalid','true');}}
@@ -109,26 +183,26 @@ var RES='Il tuo risultato';
     if(document.querySelectorAll){var inps=document.querySelectorAll('#calcform input');
       for(var i=0;i<inps.length;i++){inps[i].classList.remove('pb-invalid');inps[i].removeAttribute('aria-invalid');}}
   }
-
   function run(ev){
     if(ev) ev.preventDefault();
     var L=parseFloat(document.getElementById('lordo').value);
     var mesi=parseFloat(document.getElementById('mesi').value)||13;
+    var reg=sel?sel.value:'';
     if(!isFinite(L)||L<=0){showErr();return;}
-    var c=contributi(L), R=L-c, lorda=irpef(R);
-    var det=Math.min(detrazione(R),lorda), ult=Math.min(ulteriore(R),Math.max(lorda-det,0));
-    var netta=Math.max(lorda-det-ult,0), netto=L-c-netta;
+    var r=itCalc(L,reg);
     var h='<h2>'+RES+'</h2><div class="tablewrap"><table><tbody>';
     h+=row('Stipendio lordo annuo',eur(L));
-    h+=row('Contributi INPS (9,19 %)',eur(-c));
-    h+=row('Reddito complessivo',eur(R));
-    h+=row('IRPEF lorda',eur(-lorda));
-    h+=row('Detrazione lavoro dipendente',eur(det));
-    h+=row('Ulteriore detrazione',eur(ult));
-    h+=row('IRPEF netta',eur(-netta));
-    h+='<tr class="total"><th>Netto annuo</th><td class=\"amt\">'+eur(netto)+'</td></tr>';
-    h+=row('Netto mensile ('+mesi+' mensilit&agrave;)',eur(netto/mesi));
-    h+=row('Pressione totale sul lordo',(100*(c+netta)/L).toFixed(2)+' %');
+    h+=row('Contributi INPS (9,19 %)',eur(-r.c));
+    h+=row('Reddito complessivo',eur(r.R));
+    h+=row('IRPEF lorda',eur(-r.lorda));
+    h+=row('Detrazione lavoro dipendente',eur(r.det));
+    h+=row('Ulteriore detrazione',eur(r.ult));
+    h+=row('IRPEF netta',eur(-r.netta));
+    if(r.somma>0.5) h+=row('Somma integrativa (esente)',eur(r.somma));
+    if(reg&&REGIONI[reg]) h+=row('Addizionale regionale ('+REGIONI[reg].n+')',eur(-r.add));
+    h+='<tr class="total"><th>Netto annuo</th><td class="amt">'+eur(r.netto)+'</td></tr>';
+    h+=row('Netto mensile ('+mesi+' mensilit&agrave;)',eur(r.netto/mesi));
+    h+=row('Pressione totale sul lordo',(100*(r.c+r.netta+r.add-r.somma)/L).toFixed(2)+' %');
     h+='</tbody></table></div>';
     out.innerHTML=h;clearErr();out.hidden=false;
   }
@@ -146,11 +220,14 @@ var RES='Il tuo risultato';
     <li>l'IRPEF lorda con gli scaglioni 2026: 23 % fino a 28 000 euro, 33 % da 28 000 a 50 000 euro, 43 % oltre 50 000 euro;</li>
     <li>la detrazione per redditi di lavoro dipendente dell'articolo 13 del TUIR: 1 955 euro fino a 15 000 euro di reddito complessivo, poi 1 910 più 1 190 per la differenza tra 28 000 e il reddito divisa per 13 000, e infine 1 910 per la differenza tra 50 000 e il reddito divisa per 22 000;</li>
     <li>l'ulteriore detrazione introdotta dalla legge di bilancio 2025: 1 000 euro tra 20 000 e 32 000 euro di reddito, in diminuzione fino a 40 000 euro;</li>
+    <li>la maggiorazione di 65 euro della detrazione da lavoro dipendente per i redditi complessivi tra 25 000 e 35 000 euro;</li>
+    <li>la somma integrativa per i redditi fino a 20 000 euro: 4,8 % del reddito di lavoro dipendente, 5,3 % fino a 15 000 euro e 7,1 % fino a 8 500 euro;</li>
+    <li>l'addizionale regionale all'IRPEF 2026 della regione scelta, con gli scaglioni, le esenzioni e le detrazioni deliberate da ogni regione;</li>
     <li>il netto annuo e il netto mensile, ripartito sulle mensilità indicate.</li>
   </ul>
   <h2>Cosa non calcola</h2>
   <ul>
-    <li>l'addizionale regionale e l'addizionale comunale all'IRPEF, che dipendono dal Comune di residenza e dalla Regione e vengono trattenute in busta paga;</li>
+    <li>l'addizionale comunale all'IRPEF, che dipende dal Comune di residenza e viene trattenuta in busta paga;</li>
     <li>i contributi di categorie con aliquote proprie, come apprendisti, dirigenti, giornalisti e lavoratori dello spettacolo;</li>
     <li>le detrazioni per familiari a carico, per altre spese e per canoni di locazione;</li>
     <li>premi di produttività soggetti a imposta sostitutiva del 5 %, straordinari, trasferte e welfare aziendale;</li>
@@ -161,28 +238,27 @@ var RES='Il tuo risultato';
   <p></p>
 <p>Le aliquote IRPEF 2026 sono quelle pubblicate dall'Agenzia delle Entrate nella pagina sulle aliquote e sul calcolo dell'IRPEF, aggiornata il 13 gennaio 2026.</p>
 <p>La seconda aliquota è scesa dal 35 al 33 % per effetto della legge di bilancio 2026, legge n. 199/2025, articolo 1, commi 3 e 4, e il beneficio è sterilizzato per i redditi complessivi oltre 200 000 euro.</p>
-  <p>Le detrazioni per lavoro dipendente e l'ulteriore detrazione sono nella circolare dell'Agenzia delle Entrate n. 4/E del 16 maggio 2025, che riproduce le formule dell'articolo 13 del TUIR.</p>
+  <p>Le detrazioni per lavoro dipendente e l'ulteriore detrazione sono nella circolare dell'Agenzia delle Entrate n. 4/E del 16 maggio 2025, che riproduce le formule dell'articolo 13 del TUIR e dell'articolo 1, commi da 4 a 9, della legge 207/2024.</p>
+  <p>Gli scaglioni dell'addizionale regionale sono quelli pubblicati dal Dipartimento delle Finanze per il 2026, con le aliquote deliberate da ogni regione o provincia autonoma.</p>
   <p>I contributi sono quelli dell'INPS: il 33 % complessivo di cui 9,19 % a carico del lavoratore, il massimale di 122 295 euro e l'aliquota aggiuntiva dell'1 % oltre 56 224 euro, pubblicati per il 2026.</p>
   <p>In Italia non esiste un salario minimo fissato per legge: i minimi retributivi si ricavano dai contratti collettivi nazionali. Lo ricorda il Ministero del Lavoro nelle sue schede.</p>
-  <p>Ultima revisione di questa pagina: 10 dicembre 2026.</p>
   <h2>Esempio calcolato passo per passo</h2>
-  <p>Caso: dipendente a tempo indeterminato del settore privato, 30 000 euro lordi annui su 13 mensilità, nessun familiare a carico, nessun altro reddito, in un Comune di cui non si calcolano le addizionali.</p>
+  <p>Caso: dipendente a tempo indeterminato del settore privato, 30 000 euro lordi annui su 13 mensilità, nessun familiare a carico, nessun altro reddito, regione non indicata.</p>
   <p><strong>Passo 1. Contributi.</strong> Il 9,19 % di 30 000 euro è 2 757 euro all'anno, cioè 212,08 euro al mese.</p>
   <p><strong>Passo 2. Reddito complessivo.</strong> 30 000 meno 2 757 dà 27 243 euro. È il reddito su cui si calcola l'IRPEF.</p>
   <p><strong>Passo 3. IRPEF lorda.</strong> Il 23 % di 27 243 euro è 6 265,89 euro. Tutto il reddito resta nel primo scaglione.</p>
-  <p><strong>Passo 4. Detrazione lavoro dipendente.</strong> Con un reddito tra 15 000 e 28 000 euro si applica la formula: 1 910 più 1 190 per (28 000 meno 27 243) diviso 13 000. La differenza è 757 euro, il rapporto dà 0,0582, quindi 69,29 euro. Detrazione: 1 979,29 euro.</p>
+  <p><strong>Passo 4. Detrazione lavoro dipendente.</strong> Con un reddito tra 15 000 e 28 000 euro si applica la formula: 1 910 più 1 190 per (28 000 meno 27 243) diviso 13 000. La differenza è 757 euro, il rapporto dà 0,0582, quindi 69,29 euro. Il reddito cade anche tra 25 000 e 35 000, dove la detrazione sale di 65 euro. Totale: 2 044,29 euro.</p>
   <p><strong>Passo 5. Ulteriore detrazione.</strong> Con un reddito tra 20 000 e 32 000 euro spettano 1 000 euro pieni.</p>
-  <p><strong>Passo 6. IRPEF netta.</strong> 6 265,89 meno 1 979,29 meno 1 000 dà 3 286,60 euro all'anno.</p>
-  <p><strong>Passo 7. Netto.</strong> 30 000 meno 2 757 meno 3 286,60 dà 23 956,40 euro all'anno, cioè 1 842,80 euro su 13 mensilità. L'IRPEF netta pesa l'11 % del lordo, i contributi il 9,19 %, e il netto è il 79,9 % del lordo, addizionali escluse.</p>
-  <p>Il file worked_example.json contiene ingressi e risultati per ripetere il calcolo con un altro codice.</p>
+  <p><strong>Passo 6. IRPEF netta.</strong> 6 265,89 meno 2 044,29 meno 1 000 dà 3 221,60 euro all'anno.</p>
+  <p><strong>Passo 7. Netto.</strong> 30 000 meno 2 757 meno 3 221,60 dà 24 021,40 euro all'anno, cioè 1 847,80 euro su 13 mensilità. L'IRPEF netta pesa il 10,7 % del lordo, i contributi il 9,19 %, e il netto è l'80,1 % del lordo, addizionale comunale esclusa.</p>
   <h2>Errori frequenti</h2>
   <p></p>
 <p>1. Applicare il 9,19 % anche al datore di lavoro. Il 23,81 % restante lo paga l'azienda e non entra nel netto del dipendente. 2. Dimenticare la detrazione da lavoro dipendente.</p>
-<p>Su 27 000 euro di reddito vale quasi 2 000 euro di imposta in meno. 3. Dimenticare l'ulteriore detrazione tra 20 000 e 40 000 euro: sono altri 1 000 euro tra 20 000 e 32 000 euro di reddito. 4.</p>
+<p>Su 27 000 euro di reddito vale quasi 2 000 euro di imposta in meno. 3. Dimenticare l'ulteriore detrazione: sono altri 1 000 euro di detrazione tra 20 000 e 32 000 euro di reddito, che scendono fino ad azzerarsi a 40 000. 4.</p>
 <p>Usare le aliquote 2025, con la seconda al 35 %. Dal 2026 la seconda aliquota è al 33 %. 5. Applicare l'aliquota più alta a tutto il reddito. Con 27 243 euro l'aliquota media IRPEF è del 12 %, non del 23 %. 6.</p>
 <p>Ignorare le addizionali. In alcune Regioni aggiungono più di un punto di imposta, e il Comune può aggiungere fino a 0,8. 7. Calcolare il netto su 12 mensilità quando il contratto ne prevede 13 o 14. Il totale annuo non cambia, cambia la rata mensile.</p>
   <h2>Domande frequenti</h2>
-  <p><strong>Quanto si trattiene dallo stipendio lordo in Italia nel 2026?</strong> Il 9,19 % di contributi INPS più l'IRPEF, che dipende dal reddito complessivo e dalle detrazioni. Su 30 000 euro lordi la trattenuta totale è di circa il 20 %, addizionali escluse.</p>
+  <p><strong>Quanto si trattiene dallo stipendio lordo in Italia nel 2026?</strong> Il 9,19 % di contributi INPS più l'IRPEF, che dipende dal reddito complessivo e dalle detrazioni. Su 30 000 euro lordi la trattenuta totale è del 19,9 %, addizionale comunale esclusa.</p>
   <p><strong>Quali sono gli scaglioni IRPEF 2026?</strong> Tre: 23 % fino a 28 000 euro, 33 % da 28 000 a 50 000 euro, 43 % oltre 50 000 euro.</p>
   <p><strong>La detrazione da lavoro dipendente spetta a tutti?</strong> Spetta ai titolari di redditi di lavoro dipendente e ad alcuni redditi assimilati. Non spetta ai pensionati, che hanno una detrazione propria.</p>
   <p><strong>Che cosa cambia con un contratto a tempo determinato?</strong> La detrazione minima sale da 690 a 1 380 euro per i redditi fino a 15 000 euro. Per il resto le regole sono le stesse.</p>
@@ -210,7 +286,7 @@ var RES='Il tuo risultato';
 
 <h2>Perch&eacute; il cedolino non coincide con questo calcolo</h2>
 <ul>
-<li><strong>Le addizionali regionali e comunali.</strong> Questo calcolatore applica l'IRPEF nazionale. Le addizionali dipendono dal comune di residenza fiscale al 1&deg; gennaio e aggiungono tipicamente qualche decimo di punto, ma in alcuni comuni molto di pi&ugrave;.</li>
+<li><strong>L'addizionale comunale.</strong> Il calcolatore applica l'addizionale regionale della regione scelta. Quella comunale dipende dal comune di residenza fiscale al 1&deg; gennaio e aggiunge da zero allo 0,8 per cento, con soglie di esenzione diverse per ogni comune.</li>
 <li><strong>Le mensilit&agrave;.</strong> Con 13 o 14 mensilit&agrave; il netto mensile cambia, il totale annuo no. Qui il mensile &egrave; calcolato su 13.</li>
 <li><strong>Il trattamento integrativo.</strong> Per i redditi bassi scatta l'ex bonus Renzi, che non &egrave; una detrazione ma un'integrazione: cambia il netto senza cambiare l'IRPEF.</li>
 <li><strong>Il massimale contributivo.</strong> Per chi &egrave; iscritto dopo il 1995 i contributi INPS si fermano a un tetto annuo. Sopra quella soglia il 9,19 per cento non si applica pi&ugrave;.</li>
@@ -227,7 +303,7 @@ var RES='Il tuo risultato';
 
 <h2>Due domande frequenti</h2>
 <p><strong>Quanto netto sono 30.000 euro di RAL?</strong> Con questo calcolatore 23.956,40 euro l'anno, cio&egrave; 1.842,80 euro su 13 mensilit&agrave;. Le trattenute sono il 20,1 per cento: 2.757 euro di INPS e 3.286,60 euro di IRPEF netta dopo le detrazioni.</p>
-<p><strong>Il netto cambia se cambio regione?</strong> S&igrave;, ma solo per le addizionali. L'IRPEF e i contributi sono nazionali: quello che cambia &egrave; l'addizionale regionale e comunale, che questo calcolatore non include.</p>
+<p><strong>Il netto cambia se cambio regione?</strong> S&igrave;, ma solo per l'addizionale regionale. L'IRPEF e i contributi sono nazionali. Con 30 000 euro lordi l'addizionale va da 369 euro in Basilicata a 708 euro in Campania, quindi il netto cambia di quasi 340 euro l'anno.</p>
 
 <section id="sources" class="page">
   <div class="wrap">
@@ -238,7 +314,7 @@ var RES='Il tuo risultato';
       <li>INPS, <a href="https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.02.lavoratori-dipendenti-limite-minimo-di-retribuzione-giornaliera-2026.html">Limite minimo di retribuzione giornaliera 2026</a>: massimale 122 295 &euro;, aliquota aggiuntiva dell'1 % sopra 56 224 &euro;. Fonte ufficiale.</li>
       <li>INPS, <a href="https://www.inps.it/it/it/inps-comunica/diritti-e-obblighi-in-materia-di-sicurezza-sociale-nell-unione-e/per-le-imprese/aliquote-contributive.html">Aliquote contributive</a>: contributo IVS a carico del dipendente 9,19 %. Fonte ufficiale.</li>
     </ul>
-    <p>Le addizionali regionale e comunale non sono incluse: variano da regione a regione e da comune a comune, e vanno aggiunte al risultato.</p>
+    <p>L'addizionale regionale &egrave; inclusa quando si sceglie la regione. Quella comunale non &egrave; inclusa: varia da comune a comune e va aggiunta al risultato.</p>
   </div>
 </section>
 <!-- othercountries:start --><p class="onward-next othercountries">Other countries: <a href="https://paycheckbrief.github.io/us">United States</a><a href="https://paycheckbrief.github.io/uk">United Kingdom</a><a href="https://paycheckbrief.github.io/de">Germany</a><a href="https://paycheckbrief.github.io/lu">Luxembourg</a><a href="https://paycheckbrief.github.io/ch">Switzerland</a><a href="https://paycheckbrief.github.io/ie">Ireland</a><a href="https://paycheckbrief.github.io/nl">Netherlands</a><a href="https://paycheckbrief.github.io/be">Belgium</a><a href="https://paycheckbrief.github.io/fr">France</a><a href="https://paycheckbrief.github.io/es">Spain</a><a href="https://paycheckbrief.github.io/it">Italy</a><a href="https://paycheckbrief.github.io/pl">Poland</a><a href="https://paycheckbrief.github.io/sv">Sweden</a><a href="https://paycheckbrief.github.io/dk">Denmark</a><a href="https://paycheckbrief.github.io/no">Norway</a><a href="https://paycheckbrief.github.io/fi">Finland</a><a href="https://paycheckbrief.github.io/pt">Portugal</a><a href="https://paycheckbrief.github.io/at">Austria</a><a href="https://paycheckbrief.github.io/canada-paycheck-calculator">Canada</a><a href="https://paycheckbrief.github.io/australia-paycheck-calculator">Australia</a></p><!-- othercountries:end -->

@@ -72,7 +72,7 @@
   <div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/countries/">Countries</a> <span>/</span> <a href="https://paycheckbrief.github.io/it/">Italy</a> <span>/</span> <span aria-current="page">Calcolatore netto lordo 2026</span></nav>
   <h1>Calcolatore netto lordo 2026</h1>
-    <div class="byline">Di <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a> &middot; Aggiornato il <time datetime="2026-12-10">10 December 2026</time> &middot; 8 min di lettura</div>
+    <div class="byline">Scritto da <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a>. Aggiornato il 12 dicembre 2026. Verificato su TUIR articoli 11 e 13, legge 199/2025 e circolare INPS 6/2026.</div>
   <p class="lede">Inserisci il netto che vuoi ottenere e scopri il lordo da chiedere, con contributi, IRPEF e detrazioni del 2026.</p>
 <div class="calc" id="calc">
   <form id="calcform" autocomplete="off">
@@ -92,20 +92,61 @@
 <script>
 var RES='Il tuo lordo';
 (function(){
+/* Italy 2026 payroll engine, employee side, private sector, no dependants.
+   Sources: TUIR art. 11 (bands, as amended by L. 199/2025 art. 1 c. 3),
+   TUIR art. 13 c. 1 and c. 1.1 (employee deduction and the 65 euro increase),
+   L. 207/2024 art. 1 cc. 4-9 (somma integrativa and ulteriore detrazione),
+   INPS circolare 6/2026 (9.19%, 56,224 and 122,295),
+   Dipartimento delle Finanze, addizionale regionale IRPEF 2026. */
+var REGIONI={
+"abruzzo":{n:"Abruzzo",b:[[28000,1.67],[50000,2.87],[0,3.33]]},
+"basilicata":{n:"Basilicata",b:[[0,1.23]]},
+"calabria":{n:"Calabria",b:[[0,1.73]]},
+"campania":{n:"Campania",b:[[15000,1.73],[28000,2.96],[50000,3.20],[0,3.33]]},
+"emilia-romagna":{n:"Emilia-Romagna",b:[[15000,1.33],[28000,1.93],[50000,2.78],[0,3.33]]},
+"friuli-venezia-giulia":{n:"Friuli-Venezia Giulia",b:[[0,1.23]],w:1,ex:15000,lo:0.70,hi:1.23},
+"lazio":{n:"Lazio",b:[[15000,1.73],[0,3.33]],w:1,ex:28000,lo:1.73,det:60,dmin:28000,dmax:30000},
+"liguria":{n:"Liguria",b:[[28000,1.23],[50000,3.18],[0,3.23]]},
+"lombardia":{n:"Lombardia",b:[[15000,1.23],[28000,1.58],[50000,1.72],[0,1.73]]},
+"marche":{n:"Marche",b:[[15000,1.23],[28000,1.53],[50000,1.70],[0,1.73]]},
+"molise":{n:"Molise",b:[[15000,2.03],[28000,2.23],[0,3.63]]},
+"piemonte":{n:"Piemonte",b:[[15000,1.62],[28000,2.68],[50000,3.31],[0,3.33]]},
+"puglia":{n:"Puglia",b:[[15000,1.33],[28000,2.13],[50000,3.23],[0,3.33]]},
+"sardegna":{n:"Sardegna",b:[[0,1.23]]},
+"sicilia":{n:"Sicilia",b:[[0,1.23]]},
+"toscana":{n:"Toscana",b:[[15000,1.42],[28000,1.43],[50000,3.32],[0,3.33]]},
+"umbria":{n:"Umbria",b:[[15000,1.73],[28000,3.02],[50000,3.12],[0,3.33]],w:1,ex:28000,lo:1.23,det:150,dmin:28000,dmax:50000},
+"valle-d-aosta":{n:"Valle d'Aosta",b:[[0,1.23]],w:1,ex:15000,lo:0,hi:1.23},
+"veneto":{n:"Veneto",b:[[0,1.23]]},
+"bolzano":{n:"Bolzano",b:[[50000,1.23],[0,1.73]],det:430.5,dmax:90000,det2:1},
+"trento":{n:"Trento",b:[[50000,1.23],[0,1.73]],exempt:30000}
+};
+function itContributi(L){var b=Math.min(L,122295),c=0.0919*b;if(L>56224)c+=0.01*(Math.min(L,122295)-56224);return c;}
+function itIrpef(x){return Math.min(x,28000)*0.23+Math.max(Math.min(x,50000)-28000,0)*0.33+Math.max(x-50000,0)*0.43;}
+function itDetrazione(R){var d;if(R<=15000)d=1955;else if(R<=28000)d=1910+1190*(28000-R)/13000;else if(R<=50000)d=1910*(50000-R)/22000;else d=0;if(R>25000&&R<=35000)d+=65;return d;}
+function itUlteriore(R){if(R<=20000)return 0;if(R<=32000)return 1000;if(R<=40000)return 1000*(40000-R)/8000;return 0;}
+function itSomma(R){if(R>20000)return 0;if(R<=8500)return 0.071*R;if(R<=15000)return 0.053*R;return 0.048*R;}
+function itAddRegionale(R,k){
+  var r=REGIONI[k];if(!r||!isFinite(R))return 0;
+  if(r.exempt&&R<=r.exempt)return 0;
+  if(r.w&&R<=r.ex)return r.lo/100*R;
+  var t=0,prev=0;
+  for(var i=0;i<r.b.length;i++){var lim=r.b[i][0]||Infinity,rate=r.b[i][1];if(R>prev)t+=(Math.min(R,lim)-prev)*rate/100;prev=lim;if(R<=lim)break;}
+  if(r.det&&(!r.dmax||R<=r.dmax)&&(!r.dmin||R>r.dmin))t-=r.det;
+  if(r.det2&&R>50000)t-=Math.min(125,125*(R-50000)/25000);
+  return Math.max(0,t);
+}
+function itCalc(L,reg){
+  var c=itContributi(L),R=L-c,lorda=itIrpef(R);
+  var det=Math.min(itDetrazione(R),lorda),ult=Math.min(itUlteriore(R),Math.max(lorda-det,0));
+  var netta=Math.max(lorda-det-ult,0),somma=itSomma(R),add=itAddRegionale(R,reg);
+  return {c:c,R:R,lorda:lorda,det:det,ult:ult,netta:netta,somma:somma,add:add,netto:L-c-netta+somma-add};
+}
+
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (x<0?'&minus;':'')+p[0]+','+p[1]+' \u20AC';}
   function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
-  function contributi(L){var b=Math.min(L,122295),c=0.0919*b;if(L>56224)c+=0.01*base_min(L);return c;
-    function base_min(x){return Math.min(x,122295);}}
-  function irpef(x){return Math.min(x,28000)*0.23+Math.max(Math.min(x,50000)-28000,0)*0.33+Math.max(x-50000,0)*0.43;}
-  function detrazione(R){if(R<=15000)return 1955;if(R<=28000)return 1910+1190*(28000-R)/13000;if(R<=50000)return 1910*(50000-R)/22000;return 0;}
-  function ulteriore(R){if(R<=20000)return 0;if(R<=32000)return 1000;if(R<=40000)return 1000*(40000-R)/8000;return 0;}
-  function calc(L){
-    var c=contributi(L), R=L-c, lorda=irpef(R);
-    var det=Math.min(detrazione(R),lorda), ult=Math.min(ulteriore(R),Math.max(lorda-det,0));
-    var netta=Math.max(lorda-det-ult,0);
-    return {c:c,R:R,lorda:lorda,det:det,ult:ult,netta:netta,netto:L-c-netta};
-  }
-  var f=document.getElementById('calcform'),out=document.getElementById('out');
+  var f=document.getElementById('calcform'),out=document.getElementById('out'),sel=document.getElementById('regione');
+  try{var q=new URLSearchParams(window.location.search).get('regione');if(q&&REGIONI[q]&&sel)sel.value=q;}catch(e){}
   function showErr(){
     if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
       if(inp){inp.classList.add('pb-invalid');inp.setAttribute('aria-invalid','true');}}
@@ -116,21 +157,28 @@ var RES='Il tuo lordo';
     if(document.querySelectorAll){var inps=document.querySelectorAll('#calcform input');
       for(var i=0;i<inps.length;i++){inps[i].classList.remove('pb-invalid');inps[i].removeAttribute('aria-invalid');}}
   }
-
+  function solve(target,reg){
+    var prev=0,cur;
+    for(var L=1;L<=250000;L+=1){cur=itCalc(L,reg).netto;if(cur>=target){var f=(target-prev)/((cur-prev)||1);return L-1+f;}prev=cur;}
+    return null;
+  }
   function run(ev){
     if(ev) ev.preventDefault();
     var target=parseFloat(document.getElementById('netto').value);
     var mesi=parseFloat(document.getElementById('mesi').value)||13;
+    var reg=sel?sel.value:'';
     if(!isFinite(target)||target<=0){showErr();return;}
-    var lo=0,hi=200000,mid,r;
-    for(var i=0;i<120;i++){mid=(lo+hi)/2;r=calc(mid);if(r.netto<target*mesi){lo=mid;}else{hi=mid;}}
-    var L=(lo+hi)/2; r=calc(L);
+    var L=solve(target*mesi,reg);
+    if(L===null){showErr();return;}
+    var r=itCalc(L,reg);
     var h='<h2>'+RES+'</h2><div class="tablewrap"><table><tbody>';
     h+=row('Netto desiderato al mese',eur(target));
-    h+='<tr class="total"><th>Lordo annuo necessario</th><td class=\"amt\">'+eur(L)+'</td></tr>';
+    h+='<tr class="total"><th>Lordo annuo necessario</th><td class="amt">'+eur(L)+'</td></tr>';
     h+=row('Lordo mensile ('+mesi+' mensilit&agrave;)',eur(L/mesi));
     h+=row('Contributi INPS',eur(-r.c));
     h+=row('IRPEF netta',eur(-r.netta));
+    if(r.somma>0.5) h+=row('Somma integrativa (esente)',eur(r.somma));
+    if(reg&&REGIONI[reg]) h+=row('Addizionale regionale ('+REGIONI[reg].n+')',eur(-r.add));
     h+=row('Controllo, netto al mese',eur(r.netto/mesi));
     h+='</tbody></table></div>';
     out.innerHTML=h;clearErr();out.hidden=false;
@@ -147,25 +195,25 @@ var RES='Il tuo lordo';
   <p>Scaglioni IRPEF e detrazioni vengono dall'Agenzia delle Entrate, con la circolare sul lavoro dipendente del 2025 e la pagina delle aliquote aggiornata al 2026. Il 9,19 % e il massimale vengono dall'INPS. Revisione del 10 dicembre 2026.</p>
   <h2>Esempio calcolato passo per passo</h2>
   <p>Vuoi 1 800 &euro; netti al mese su tredici mensilit&agrave;, cio&egrave; 23 400 &euro; netti l'anno.</p>
-  <p><strong>Lordo trovato.</strong> 29 096,91 l'anno, 2 238,22 al mese su tredici mensilit&agrave;.</p>
-  <p><strong>Contributi.</strong> 2 674,01 l'anno.</p>
-  <p><strong>Reddito complessivo.</strong> 26 422,90.</p>
-  <p><strong>IRPEF netta.</strong> 3 022,90 dopo detrazione da lavoro (2 054,37) e ulteriore detrazione (1 000,00).</p>
+  <p><strong>Lordo trovato.</strong> 28991,41 l'anno, 2230,11 al mese su tredici mensilit&agrave;.</p>
+  <p><strong>Contributi.</strong> 2664,31 l'anno.</p>
+  <p><strong>Reddito complessivo.</strong> 26327,10.</p>
+  <p><strong>IRPEF netta.</strong> 2927,10 dopo detrazione da lavoro (2128,13, compresi i 65 euro) e ulteriore detrazione (1 000,00).</p>
   <p><strong>Netto.</strong> 23 400,00 l'anno, 1 800,00 al mese. Il conto torna.</p>
-  <p>Per 1 800 &euro; netti servono circa 29 096,91 lordi, un 19.6 % in pi&ugrave;. La percentuale cresce con il reddito, ma meno che in altri paesi, grazie alle detrazioni.</p>
+  <p>Per 1 800 &euro; netti servono circa 28991,41 lordi, un 23.9 % in pi&ugrave;. La percentuale cresce con il reddito, ma meno che in altri paesi, grazie alle detrazioni.</p>
   <h2>Perch&eacute; il rapporto cambia con il reddito</h2>
   <p></p>
 <p>Fino a 15 000 &euro; di reddito la detrazione da lavoro vale 1 955 &euro; e pu&ograve; azzerare l'IRPEF: il netto &egrave; vicino al lordo meno i contributi.</p>
 <p>Tra 20 000 e 40 000 &euro; si aggiunge l'ulteriore detrazione di 1 000 &euro;, che per&ograve; si riduce sopra 32 000 &euro;. Sopra 50 000 &euro; non c'&egrave; pi&ugrave; alcuna detrazione e ogni euro in pi&ugrave; paga il 43 %.</p>
   <h2>Come cambia il lordo necessario al variare del netto</h2>
   <p></p>
-<p>La relazione non &egrave; lineare. Per 1 400 &euro; netti al mese su tredici mensilit&agrave; servono circa 22 000 &euro; lordi l'anno. Per 1 800 &euro; circa 29 100. Per 2 500 &euro; circa 47 900. Per 3 500 &euro; circa 73 000.</p>
+<p>La relazione non &egrave; lineare. Per 1 400 &euro; netti al mese su tredici mensilit&agrave; servono circa 20 800 &euro; lordi l'anno. Per 1 800 &euro; circa 29 000. Per 2 500 &euro; circa 47 900. Per 3 500 &euro; circa 73 000.</p>
 <p>Il salto tra 1 800 e 2 500 &euro; netti costa quasi 19 000 &euro; di lordo in pi&ugrave;, e tra 2 500 e 3 500 &euro; altri 25 000.</p>
   <p>Il motivo &egrave; che le detrazioni si esauriscono: fino a 40 000 &euro; di reddito l'ulteriore detrazione aiuta, poi scompare, e sopra 50 000 &euro; ogni euro in pi&ugrave; paga il 43 %. Se stai negoziando, chiedere l'aumento sotto i 50 000 &euro; di imponibile costa all'azienda meno che chiederlo sopra.</p>
   <h2>Lordo, netto e costo aziendale</h2>
   <p></p>
-<p>Il lordo non &egrave; quello che l'azienda spende: per ogni euro lordo, il datore ne paga circa 1,33 tra contributi e assicurazione. Quando si negozia un pacchetto, la domanda utile &egrave; sempre la stessa: quanto costa all'azienda e quanto arriva a te.</p>
-<p>Un aumento di 2 000 &euro; lordi costa circa 2 660 &euro; all'azienda e porta a casa circa 1 200 &euro; netti l'anno.</p>
+<p>Il lordo non &egrave; quello che l'azienda spende: sopra il lordo il datore versa il 23,81 % di contributi IVS, pi&ugrave; NASpI e INAIL, che dipendono dal settore. Quando si negozia un pacchetto, la domanda utile &egrave; sempre la stessa: quanto costa all'azienda e quanto arriva a te.</p>
+<p>Un aumento di 2 000 &euro; lordi su uno stipendio di 29 000 &euro; porta a casa circa 1218 &euro; netti l'anno, e costa all'azienda almeno 2 480 &euro; di contributi IVS.</p>
   <h2>Errori frequenti</h2>
   <p><strong>Moltiplicare il netto per 1,3.</strong> Funziona solo in una fascia ristretta di reddito.</p>
   <p><strong>Dimenticare le tredici mensilit&agrave;.</strong> Il netto mensile non &egrave; il netto annuo diviso dodici.</p>
@@ -174,10 +222,10 @@ var RES='Il tuo lordo';
   <p><strong>Confondere lordo e imponibile.</strong> Il lordo include voci che non sono imponibili, come i rimborsi spese.</p>
   <h2>Le addizionali: quanto pesano davvero</h2>
   <p></p>
-<p>Le addizionali regionali partono dall'1,23 % e arrivano al 3,33 % secondo la regione. Quelle comunali variano da zero allo 0,9 %, con soglie di esenzione diverse per ogni comune.</p>
-<p>Su un imponibile di 30 000 &euro; possono valere tra 400 e 1 200 &euro; l'anno, cio&egrave; tra 30 e 90 &euro; al mese. Se il lordo necessario calcolato qui sembra troppo basso rispetto al netto che percepisci, il motivo &egrave; quasi sempre questo.</p>
+<p>Le addizionali regionali partono dall'1,23 % e arrivano al 3,33 % secondo la regione. Quelle comunali vanno da zero allo 0,8 %, con soglie di esenzione diverse per ogni comune.</p>
+<p>Su un imponibile di 30 000 &euro; l'addizionale regionale va da 369 &euro; in Basilicata a 708 &euro; in Campania, cio&egrave; tra 28 e 54 &euro; al mese. Se il lordo necessario calcolato qui sembra troppo basso rispetto al netto che percepisci, il motivo &egrave; quasi sempre l'addizionale comunale.</p>
   <h2>Domande frequenti</h2>
-  <p><strong>Il risultato &egrave; esatto?</strong> S&igrave; per il caso standard, senza familiari a carico e senza addizionali.</p>
+  <p><strong>Il risultato &egrave; esatto?</strong> S&igrave; per il caso standard, senza familiari a carico e senza addizionale comunale.</p>
   <p><strong>Cambia con un contratto a tempo determinato?</strong> S&igrave;, la detrazione minima sale a 1 380 &euro; e il lordo necessario scende.</p>
   <p><strong>Conta il premio di produzione?</strong> Ha un'imposta sostitutiva diversa, quindi va trattato a parte.</p>
   <p><strong>E il TFR?</strong> Non entra nel netto mensile: si accantona.</p>
@@ -195,7 +243,7 @@ var RES='Il tuo lordo';
       <li>INPS, <a href="https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.02.lavoratori-dipendenti-limite-minimo-di-retribuzione-giornaliera-2026.html">Massimale e aliquota aggiuntiva 2026</a>. Fonte ufficiale.</li>
       <li>INPS, <a href="https://www.inps.it/it/it/inps-comunica/diritti-e-obblighi-in-materia-di-sicurezza-sociale-nell-unione-e/per-le-imprese/aliquote-contributive.html">Aliquote contributive</a>: 9,19 % a carico del dipendente. Fonte ufficiale.</li>
     </ul>
-    <p>Le addizionali regionale e comunale non sono incluse in nessuna delle calcolatrici di questa sezione.</p>
+    <p>L'addizionale regionale &egrave; inclusa quando si sceglie la regione. Quella comunale non &egrave; inclusa.</p>
   </div>
 </section>
 <!-- othercountries:start --><p class="onward-next othercountries">Other countries: <a href="https://paycheckbrief.github.io/us">United States</a><a href="https://paycheckbrief.github.io/uk">United Kingdom</a><a href="https://paycheckbrief.github.io/de">Germany</a><a href="https://paycheckbrief.github.io/lu">Luxembourg</a><a href="https://paycheckbrief.github.io/ch">Switzerland</a><a href="https://paycheckbrief.github.io/ie">Ireland</a><a href="https://paycheckbrief.github.io/nl">Netherlands</a><a href="https://paycheckbrief.github.io/be">Belgium</a><a href="https://paycheckbrief.github.io/fr">France</a><a href="https://paycheckbrief.github.io/es">Spain</a><a href="https://paycheckbrief.github.io/it">Italy</a><a href="https://paycheckbrief.github.io/pl">Poland</a><a href="https://paycheckbrief.github.io/sv">Sweden</a><a href="https://paycheckbrief.github.io/dk">Denmark</a><a href="https://paycheckbrief.github.io/no">Norway</a><a href="https://paycheckbrief.github.io/fi">Finland</a><a href="https://paycheckbrief.github.io/pt">Portugal</a><a href="https://paycheckbrief.github.io/at">Austria</a><a href="https://paycheckbrief.github.io/canada-paycheck-calculator">Canada</a><a href="https://paycheckbrief.github.io/australia-paycheck-calculator">Australia</a></p><!-- othercountries:end -->

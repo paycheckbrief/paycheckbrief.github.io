@@ -72,7 +72,7 @@
   <div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/countries/">Countries</a> <span>/</span> <a href="https://paycheckbrief.github.io/it/">Italy</a> <span>/</span> <span aria-current="page">Calcolatrice IRPEF 2026</span></nav>
   <h1>Calcolatrice IRPEF 2026</h1>
-    <div class="byline">Di <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a> &middot; Aggiornato il <time datetime="2026-12-10">10 December 2026</time> &middot; 8 min di lettura</div>
+    <div class="byline">Scritto da <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a>. Aggiornato il 12 dicembre 2026. Verificato su TUIR articoli 11 e 13, legge 199/2025 e circolare INPS 6/2026.</div>
   <p class="lede">L&rsquo;IRPEF non &egrave; un&rsquo;aliquota unica: tre scaglioni, due detrazioni e un&rsquo;aliquota media molto pi&ugrave; bassa di quella marginale.</p>
 <div class="calc" id="calc">
   <form id="calcform" autocomplete="off">
@@ -84,14 +84,14 @@
     <button type="submit" class="calc-go">Calcola l'IRPEF</button>
   </form>
   <div id="out" class="calc-out single-col" hidden></div>
-  <p class="calc-hint">Scaglioni 2026: 23 % fino a &euro; 28 000, 33 % fino a &euro; 50 000, 43 % sopra. Detrazione lavoro dipendente e ulteriore detrazione incluse.</p>
+  <p class="calc-hint">Scaglioni 2026: 23 % fino a &euro; 28 000, 33 % fino a &euro; 50 000, 43 % sopra. Detrazione lavoro dipendente, maggiorazione di 65 euro e ulteriore detrazione incluse.</p>
 </div>
 <script>
 var RES='La tua IRPEF';
 (function(){
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (x<0?'&minus;':'')+p[0]+','+p[1]+' \u20AC';}
   function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
-  function detrazione(R){if(R<=15000)return 1955;if(R<=28000)return 1910+1190*(28000-R)/13000;if(R<=50000)return 1910*(50000-R)/22000;return 0;}
+  function detrazione(R){var d;if(R<=15000)d=1955;else if(R<=28000)d=1910+1190*(28000-R)/13000;else if(R<=50000)d=1910*(50000-R)/22000;else d=0;if(R>25000&&R<=35000)d+=65;return d;}
   function ulteriore(R){if(R<=20000)return 0;if(R<=32000)return 1000;if(R<=40000)return 1000*(40000-R)/8000;return 0;}
   var f=document.getElementById('calcform'),out=document.getElementById('out');
   function showErr(){
@@ -137,6 +137,7 @@ var RES='La tua IRPEF';
   <ul>
     <li>l'imposta lorda con gli scaglioni 2026: 23 % fino a 28 000 euro, 33 % da 28 000 a 50 000 euro, 43 % oltre 50 000 euro;</li>
     <li>la detrazione per redditi di lavoro dipendente con le tre formule dell'articolo 13 del TUIR, compreso il minimo di 690 euro e quello di 1 380 euro per il tempo determinato;</li>
+    <li>la maggiorazione di 65 euro della detrazione per i redditi complessivi tra 25 000 e 35 000 euro;</li>
     <li>l'ulteriore detrazione della legge di bilancio 2025, 1 000 euro tra 20 000 e 32 000 euro di reddito e in diminuzione lineare fino a 40 000 euro;</li>
     <li>l'aliquota media effettiva e l'aliquota marginale, per capire quanto pesa un euro in più di reddito.</li>
   </ul>
@@ -151,12 +152,12 @@ var RES='La tua IRPEF';
   </ul>
   <h2>Fonte ufficiale e data di revisione</h2>
   <p>Le aliquote sono pubblicate dall'Agenzia delle Entrate nella pagina sulle aliquote e sul calcolo dell'IRPEF, aggiornata il 13 gennaio 2026, che indica espressamente la riduzione dal 35 al 33 % disposta dalla legge di bilancio 2026 e la sterilizzazione per i redditi oltre 200 000 euro.</p>
-  <p>Le detrazioni sono nella circolare dell'Agenzia delle Entrate n. 4/E del 16 maggio 2025, che riproduce le formule dell'articolo 13 del TUIR e l'ulteriore detrazione dell'articolo 1, commi da 4 a 9, della legge n. 207/2024.</p>
-  <p>Ultima revisione di questa pagina: 10 dicembre 2026. I link completi sono nel file delle fonti.</p>
+  <p>Le detrazioni sono nella circolare dell'Agenzia delle Entrate n. 4/E del 16 maggio 2025, che riproduce le formule dell'articolo 13 del TUIR, compresa la maggiorazione del comma 1.1, e l'ulteriore detrazione dell'articolo 1, commi da 4 a 9, della legge n. 207/2024.</p>
+  <p>I link completi sono nel blocco delle fonti in fondo alla pagina.</p>
   <h2>Esempio calcolato passo per passo</h2>
   <p></p>
 <p>Primo caso, reddito complessivo di 27 243 euro, cioè 30 000 euro lordi meno 2 757 euro di contributi. L'imposta lorda è il 23 % di 27 243, quindi 6 265,89 euro.</p>
-<p>La detrazione da lavoro dipendente vale 1 979,29 euro e l'ulteriore detrazione 1 000 euro. L'IRPEF netta è 3 286,60 euro, con un'aliquota media del 12,06 % sul reddito complessivo.</p>
+<p><p>La detrazione da lavoro dipendente vale 2 044,29 euro, compresi i 65 euro della fascia 25 000-35 000, e l'ulteriore detrazione 1 000 euro. L'IRPEF netta &egrave; 3 221,60 euro, con un'aliquota media dell'11,83 % sul reddito complessivo.</p></p>
   <p></p>
 <p>Secondo caso, reddito complessivo di 40 000 euro. L'imposta lorda è 6 440 euro sui primi 28 000 euro e 3 960 euro sui 12 000 successivi, quindi 10 400 euro.</p>
 <p>La detrazione si calcola con la formula della fascia 28 000-50 000: 1 910 per (50 000 meno 40 000) diviso 22 000, cioè 868,18 euro. L'ulteriore detrazione è pari a zero, perché si azzera esattamente a 40 000 euro.</p>
@@ -189,7 +190,7 @@ var RES='La tua IRPEF';
       <li>INPS, <a href="https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.02.lavoratori-dipendenti-limite-minimo-di-retribuzione-giornaliera-2026.html">Massimale e aliquota aggiuntiva 2026</a>. Fonte ufficiale.</li>
       <li>INPS, <a href="https://www.inps.it/it/it/inps-comunica/diritti-e-obblighi-in-materia-di-sicurezza-sociale-nell-unione-e/per-le-imprese/aliquote-contributive.html">Aliquote contributive</a>: 9,19 % a carico del dipendente. Fonte ufficiale.</li>
     </ul>
-    <p>Le addizionali regionale e comunale non sono incluse in nessuna delle calcolatrici di questa sezione.</p>
+    <p>Questa calcolatrice mostra solo l'IRPEF. L'addizionale regionale si aggiunge nelle calcolatrici del netto, dove si sceglie la regione.</p>
   </div>
 </section>
 <!-- othercountries:start --><p class="onward-next othercountries">Other countries: <a href="https://paycheckbrief.github.io/us">United States</a><a href="https://paycheckbrief.github.io/uk">United Kingdom</a><a href="https://paycheckbrief.github.io/de">Germany</a><a href="https://paycheckbrief.github.io/lu">Luxembourg</a><a href="https://paycheckbrief.github.io/ch">Switzerland</a><a href="https://paycheckbrief.github.io/ie">Ireland</a><a href="https://paycheckbrief.github.io/nl">Netherlands</a><a href="https://paycheckbrief.github.io/be">Belgium</a><a href="https://paycheckbrief.github.io/fr">France</a><a href="https://paycheckbrief.github.io/es">Spain</a><a href="https://paycheckbrief.github.io/it">Italy</a><a href="https://paycheckbrief.github.io/pl">Poland</a><a href="https://paycheckbrief.github.io/sv">Sweden</a><a href="https://paycheckbrief.github.io/dk">Denmark</a><a href="https://paycheckbrief.github.io/no">Norway</a><a href="https://paycheckbrief.github.io/fi">Finland</a><a href="https://paycheckbrief.github.io/pt">Portugal</a><a href="https://paycheckbrief.github.io/at">Austria</a><a href="https://paycheckbrief.github.io/canada-paycheck-calculator">Canada</a><a href="https://paycheckbrief.github.io/australia-paycheck-calculator">Australia</a></p><!-- othercountries:end -->
