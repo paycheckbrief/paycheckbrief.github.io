@@ -97,6 +97,24 @@
 <p>The federal ceiling for 2026 is $10,600 for single coverage and $21,200 for other than single coverage. That is a maximum, not a target: a plan can set a lower limit, and most employer plans do. High-deductible plans that work with a health savings account have their own 2026 limits, $8,500 for single coverage and $17,000 for a family.</p>
 
 <div class="ad-slot ad-slot-inline" data-ad-slot="mid-article" hidden></div>
+<h2 id="compare-two-plans">Compare two plans over a year</h2>
+<p>The same two columns as the state comparison: enter both plans from your own summary and the spending you expect, and the line underneath says which one is cheaper for that person and by how much.</p>
+<div class="calc" id="calc-widget">
+  <div class="calc-grid"><div><label for="a-prem">Plan A premium, your share, per month</label><input id="a-prem" type="number" inputmode="decimal" min="0" step="any" value="210"><span class="calc-hint">From the plan's rate sheet, not the total premium</span></div><div><label for="a-ded">Plan A deductible</label><input id="a-ded" type="number" inputmode="decimal" min="0" step="any" value="750"></div><div><label for="a-coins">Plan A coinsurance after the deductible (%)</label><input id="a-coins" type="number" inputmode="decimal" min="0" max="100" step="any" value="20"></div><div><label for="a-oop">Plan A out-of-pocket maximum</label><input id="a-oop" type="number" inputmode="decimal" min="1" step="any" value="4500"></div><div><label for="a-hsa">Plan A employer HSA or HRA money per year</label><input id="a-hsa" type="number" inputmode="decimal" min="0" step="any" value="0"><span class="calc-hint">What the employer puts in, not what you do</span></div><div><label for="b-prem">Plan B premium, your share, per month</label><input id="b-prem" type="number" inputmode="decimal" min="0" step="any" value="120"></div><div><label for="b-ded">Plan B deductible</label><input id="b-ded" type="number" inputmode="decimal" min="0" step="any" value="3500"></div><div><label for="b-coins">Plan B coinsurance after the deductible (%)</label><input id="b-coins" type="number" inputmode="decimal" min="0" max="100" step="any" value="20"></div><div><label for="b-oop">Plan B out-of-pocket maximum</label><input id="b-oop" type="number" inputmode="decimal" min="1" step="any" value="7000"></div><div><label for="b-hsa">Plan B employer HSA or HRA money per year</label><input id="b-hsa" type="number" inputmode="decimal" min="0" step="any" value="1000"></div><div><label for="spend">What you expect to spend on care this year</label><input id="spend" type="number" inputmode="decimal" min="0" step="any" value="2000"><span class="calc-hint">The allowed amount, before insurance pays</span></div><div><label for="cov">Coverage</label><select id="cov"><option value="self">Self-only</option><option value="family">Family</option></select></div></div>
+  <div class="calc-actions">
+    <button type="button" id="c-go" class="calc-go">Compare the two plans</button>
+    <span class="calc-hint">Press the button to see the result.</span>
+  </div>
+  <p class="calc-warn" id="c-note" hidden></p>
+  <div id="c-out" hidden>
+    <div class="calc-hero"><small id="o-hero-l"></small><span class="calc-big" id="o-main">&mdash;</span></div>
+    <div class="calc-out" id="o-rows" style="margin-top:12px"></div>
+    <div id="o-table"></div>
+  </div>
+  <p class="calc-note">The premiums and plan figures in the boxes are an example, not a quote. Replace them with the figures on your own plan summary and rate sheet. Nothing you type is stored or sent. It is an estimate for planning, not financial advice.</p>
+</div>
+<script src="/assets/health-plan-compare.js"></script>
+
 <h2 id="how-one-hospital-bill-splits">How one hospital bill splits</h2>
 <p>A plan with a $1,500 deductible, 20% coinsurance and an $8,500 out-of-pocket maximum. Two bills, same plan:</p>
 <div class="tablewrap"><table data-stack>
@@ -265,5 +283,6 @@
 })();</script>
   <script src="/assets/header-search.js?v=080c933f" defer></script>
   <script src="/assets/nav-toggle.js?v=9b8edc2b" defer></script>
+  <script src="/assets/num-input.js?v=3e2e240e" defer></script>
 </body>
 </html>
