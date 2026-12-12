@@ -72,7 +72,7 @@
   <div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/countries/">Countries</a> <span>/</span> <a href="https://paycheckbrief.github.io/de/">Germany</a> <span>/</span> <span aria-current="page">Nettolohn-Rechner 2026</span></nav>
   <h1><svg viewBox="0 0 5 3" aria-hidden="true" focusable="false" style="height:.62em;width:auto;vertical-align:-.04em;margin-right:.35em;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.08)"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/></svg>Nettolohn-Rechner 2026</h1>
-    <div class="byline">Von <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a> &middot; Aktualisiert <time datetime="2026-12-10">10 December 2026</time></div>
+    <div class="byline">Von <a href="https://paycheckbrief.github.io/author/mohamed-ahmed/">Mohamed Ahmed</a> &middot; Aktualisiert <time datetime="2026-12-12">12. Dezember 2026</time></div>
   <p class="lede">Bruttogehalt eingeben und sehen, was nach Lohnsteuer und Sozialversicherung &uuml;brig bleibt &mdash; nach den amtlichen Werten f&uuml;r 2026.</p>
   
 <div class="calc" id="calc">
@@ -92,20 +92,29 @@
       <label>Krankenkassen-Zusatzbeitrag (%)
         <input type="number" id="zusatz" inputmode="decimal" min="0" max="8" step="any" value="2.9">
       </label>
-      <label>Bundesland (nur f&uuml;r Pflegeversicherung)
-        <select id="land" data-default-noted="the page states the Saxony difference in the care insurance rate">
-          <option value="other" selected>alle au&szlig;er Sachsen</option>
+      <label>Bundesland (Kirchensteuersatz und Pflegeversicherung)
+        <select id="land">
+          <option value="none" selected>nicht gew&auml;hlt (bundesweit, ohne Kirchensteuer)</option>
+          <option value="bw">Baden-W&uuml;rttemberg</option>
+          <option value="by">Bayern</option>
+          <option value="be">Berlin</option>
+          <option value="bb">Brandenburg</option>
+          <option value="hb">Bremen</option>
+          <option value="hh">Hamburg</option>
+          <option value="he">Hessen</option>
+          <option value="mv">Mecklenburg-Vorpommern</option>
+          <option value="ni">Niedersachsen</option>
+          <option value="nw">Nordrhein-Westfalen</option>
+          <option value="rp">Rheinland-Pfalz</option>
+          <option value="sl">Saarland</option>
           <option value="sn">Sachsen</option>
+          <option value="st">Sachsen-Anhalt</option>
+          <option value="sh">Schleswig-Holstein</option>
+          <option value="th">Th&uuml;ringen</option>
         </select>
       </label>
       <label class="check"><input type="checkbox" id="kinderlos" checked> kinderlos (Zuschlag Pflegeversicherung)</label>
-      <label>Kirchensteuer
-        <select id="kirche">
-          <option value="0" selected>keine</option>
-          <option value="8">8 % (Bayern, Baden-W&uuml;rttemberg)</option>
-          <option value="9">9 % (alle anderen L&auml;nder)</option>
-        </select>
-      </label>
+      <label class="check"><input type="checkbox" id="kirche"> kirchensteuerpflichtig (Satz nach Bundesland)</label>
     </div>
     <button type="submit" class="calc-go">Netto berechnen</button>
   </form>
@@ -115,7 +124,9 @@
 </div>
 <script>
 (function(){
-  var BBG_KV=69750, BBG_RV=101400;
+  var BBG_KV=69750, BBG_RV=101400, FG_ALLEIN=20350, FG_ZUSAMMEN=40700;
+  var KIST_SATZ={bw:8,by:8};
+  var LAENDER={bw:'Baden-W\u00fcrttemberg',by:'Bayern',be:'Berlin',bb:'Brandenburg',hb:'Bremen',hh:'Hamburg',he:'Hessen',mv:'Mecklenburg-Vorpommern',ni:'Niedersachsen',nw:'Nordrhein-Westfalen',rp:'Rheinland-Pfalz',sl:'Saarland',sn:'Sachsen',st:'Sachsen-Anhalt',sh:'Schleswig-Holstein',th:'Th\u00fcringen'};
   function tarif(z){
     z=Math.floor(z);
     if(z<=12348) return 0;
@@ -126,10 +137,14 @@
   }
   var f=document.getElementById('calcform');
   var out=document.getElementById('out');
+  try{
+    var p=new URLSearchParams(location.search).get('land');
+    if(p&&LAENDER[p]){document.getElementById('land').value=p;}
+  }catch(e){}
   function showErr(){
     if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
       if(inp){inp.classList.add('pb-invalid');inp.setAttribute('aria-invalid','true');}}
-    out.innerHTML='<p class="calc-error" role="alert" style="color:var(--err);font-weight:600;margin:8px 0">Geben Sie eine Zahl größer als null ein, um das Ergebnis zu sehen.</p>';
+    out.innerHTML='<p class="calc-error" role="alert" style="color:var(--err);font-weight:600;margin:8px 0">Geben Sie eine Zahl gr&ouml;&szlig;er als null ein, um das Ergebnis zu sehen.</p>';
     out.hidden=false;
   }
   function clearErr(){
@@ -137,7 +152,7 @@
       for(var i=0;i<inps.length;i++){inps[i].classList.remove('pb-invalid');inps[i].removeAttribute('aria-invalid');}}
   }
 
-  function eur(x){return x.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';}
+  function eur(x){return x.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' \u20ac';}
   function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   function run(ev){
     if(ev) ev.preventDefault();
@@ -145,33 +160,42 @@
     if(!isFinite(b)||b<=0){showErr();return;}
     var zu=parseFloat(document.getElementById('zusatz').value)||0;
     var kl=document.getElementById('klasse').value;
-    var sn=document.getElementById('land').value==='sn';
+    var land=document.getElementById('land').value;
+    var sn=(land==='sn');
     var klos=document.getElementById('kinderlos').checked;
-    var kir=parseFloat(document.getElementById('kirche').value)||0;
+    var kirpfl=document.getElementById('kirche').checked;
+    var ksatz=kirpfl?(KIST_SATZ[land]||9):0;
     var bkv=Math.min(b,BBG_KV), brv=Math.min(b,BBG_RV);
     var kv=bkv*(7.3+zu/2)/100;
     var pv=bkv*((sn?2.3:1.8)+(klos?0.6:0))/100;
     var rv=brv*0.093, av=brv*0.013;
     var svs=kv+pv+rv+av;
-    var zve=Math.max(0,b-svs-1230-36);
+    var entlastung=(kl==='II')?4260:0;
+    var zve=Math.max(0,b-svs-1230-36-entlastung);
     var st=Math.floor(tarif(zve));
     if(kl==='III'){st=Math.floor(tarif(zve/2)*2);}
-    var kist=st*kir/100;
-    var netto=b-svs-st-kist;
+    var fg=(kl==='III')?FG_ZUSAMMEN:FG_ALLEIN;
+    var soli=(st<=fg)?0:Math.min(0.055*st,0.119*(st-fg));
+    var kist=st*ksatz/100;
+    var netto=b-svs-st-soli-kist;
     var h='<h2>Ergebnis</h2><table class="result"><tbody>';
     h+=row('Krankenversicherung (7,3 % + halber Zusatzbeitrag)',eur(kv));
-    h+=row('Pflegeversicherung',eur(pv));
+    h+=row('Pflegeversicherung'+(sn?' (Sachsen, 2,3 %)':''),eur(pv));
     h+=row('Rentenversicherung (9,3 %)',eur(rv));
     h+=row('Arbeitslosenversicherung (1,3 %)',eur(av));
-    h+='<tr class="sub"><th>Summe Arbeitnehmerbeitr&auml;ge</th><td class=\"amt\">'+eur(svs)+'</td></tr>';
+    h+='<tr class="sub"><th>Summe Arbeitnehmerbeitr&auml;ge</th><td class="amt">'+eur(svs)+'</td></tr>';
     h+=row('Arbeitnehmer-Pauschbetrag (&sect; 9a EStG)','&minus;'+eur(1230));
     h+=row('Sonderausgaben-Pauschbetrag (&sect; 10c EStG)','&minus;'+eur(36));
+    if(entlastung) h+=row('Entlastungsbetrag f&uuml;r Alleinerziehende (&sect; 24b EStG)','&minus;'+eur(entlastung));
     h+=row('Zu versteuerndes Einkommen (gesch&auml;tzt)',eur(zve));
     h+=row('Einkommensteuer nach &sect; 32a'+(kl==='III'?' (Splittingtarif)':''),eur(st));
-    if(kist>0) h+=row('Kirchensteuer',eur(kist));
-    h+='<tr class="total"><th>Netto pro Jahr</th><td class=\"amt\">'+eur(netto)+'</td></tr>';
-    h+='<tr class="total"><th>Netto pro Monat</th><td class=\"amt\">'+eur(netto/12)+'</td></tr>';
-    h+='</tbody></table></div><p class="calc-hint">Solidarit&auml;tszuschlag: bei diesen Geh&auml;ltern null. Er greift erst bei einer Jahres-Lohnsteuer deutlich &uuml;ber der Freigrenze.</p>';
+    h+=row('Solidarit&auml;tszuschlag (&sect;&sect; 3, 4 SolzG)',eur(soli));
+    if(kist>0) h+=row('Kirchensteuer '+ksatz+' %'+(LAENDER[land]?' ('+LAENDER[land]+')':''),eur(kist));
+    h+='<tr class="total"><th>Netto pro Jahr</th><td class="amt">'+eur(netto)+'</td></tr>';
+    h+='<tr class="total"><th>Netto pro Monat</th><td class="amt">'+eur(netto/12)+'</td></tr>';
+    h+='</tbody></table></div>';
+    h+='<p class="calc-hint">'+(soli>0?'Solidarit&auml;tszuschlag: 5,5 Prozent der Lohnsteuer, hier begrenzt auf 11,9 Prozent des Betrags &uuml;ber der Freigrenze von '+eur(fg)+' (&sect; 4 SolzG).':'Solidarit&auml;tszuschlag: null, weil die Lohnsteuer unter der Freigrenze von '+eur(fg)+' liegt (&sect; 3 SolzG).')+'</p>';
+    if(kl==='II') h+='<p class="calc-hint">Klasse II rechnet mit dem Entlastungsbetrag f&uuml;r ein Kind. Jedes weitere Kind erh&ouml;ht ihn um 240 Euro (&sect; 24b EStG).</p>';
     out.innerHTML=h; out.hidden=false;
   }
   f.addEventListener('submit',run);
@@ -180,12 +204,12 @@
 })();
 </script>
   <h2>Was der Rechner macht</h2>
-  <p>Er zieht vom Bruttogehalt die vier Arbeitnehmerbeitr&auml;ge ab und wendet auf das Ergebnis den Tarif des &sect; 32a Einkommensteuergesetz 2026 an. Die Beitragss&auml;tze sind die gesetzlichen: 7,3 Prozent Krankenversicherung plus die H&auml;lfte des Zusatzbeitrags Ihrer Kasse, 1,8 Prozent Pflegeversicherung (2,3 Prozent in Sachsen) plus 0,6 Prozent f&uuml;r Kinderlose, 9,3 Prozent Rentenversicherung und 1,3 Prozent Arbeitslosenversicherung.</p>
+  <p>Er zieht vom Bruttogehalt die vier Arbeitnehmerbeitr&auml;ge ab und wendet auf das Ergebnis den Tarif des &sect; 32a Einkommensteuergesetz 2026 an. Die Beitragss&auml;tze sind die gesetzlichen: 7,3 Prozent Krankenversicherung plus die H&auml;lfte des Zusatzbeitrags Ihrer Kasse, 1,8 Prozent Pflegeversicherung (2,3 Prozent in Sachsen) plus 0,6 Prozent f&uuml;r Kinderlose, 9,3 Prozent Rentenversicherung und 1,3 Prozent Arbeitslosenversicherung. Dazu rechnet er den Solidarit&auml;tszuschlag mit 5,5 Prozent der Lohnsteuer, begrenzt auf 11,9 Prozent des Betrags &uuml;ber der Freigrenze (&sect;&sect; 3, 4 SolzG), und die Kirchensteuer mit dem Satz des gew&auml;hlten Bundeslandes: 8 Prozent der Lohnsteuer in Bayern und Baden-W&uuml;rttemberg, 9 Prozent in den &uuml;brigen L&auml;ndern. In Klasse II zieht er den Entlastungsbetrag f&uuml;r Alleinerziehende von 4.260 Euro ab (&sect; 24b EStG).</p>
   <h2>Was er nicht macht</h2>
   <p>Er ist keine Lohnabrechnung. Arbeitnehmer-Pauschbetrag und Sonderausgaben-Pauschbetrag sind abgezogen, die Vorsorgepauschale des Lohnsteuerabzugs ist dagegen nicht nachgebildet. Deshalb liegt der echte Abzug oft ein paar Euro niedriger als diese Sch&auml;tzung. Wer den verbindlichen Wert braucht, nimmt den amtlichen Lohnsteuerrechner des Bundesfinanzministeriums. Dieser Rechner hier ist f&uuml;r die Frage gedacht, die vor der Gehaltsverhandlung kommt: was bleibt &uuml;brig.</p>
   <p>Nicht enthalten sind Werbungskosten &uuml;ber dem Arbeitnehmer-Pauschbetrag, Sonderausgaben, au&szlig;ergew&ouml;hnliche Belastungen, Kinderfreibetr&auml;ge und der Arbeitgeberzuschuss. Alle vier senken die Steuer, keiner davon l&auml;sst sich pauschal sch&auml;tzen.</p>
   <h2>Woher die Zahlen kommen</h2>
-  <p>Tarif, Rechengr&ouml;&szlig;en und Beitragss&auml;tze stammen aus den amtlichen Quellen, die unten verlinkt sind, gelesen am 10. Dezember 2026. Die Formel des &sect; 32a ist im <a href="https://paycheckbrief.github.io/de/einkommensteuer-tarif-2026/">Tarif-Artikel</a> Zeile f&uuml;r Zeile erkl&auml;rt, die Grenzen im <a href="https://paycheckbrief.github.io/de/sozialversicherungsbeitraege-2026/">Beitragsartikel</a>.</p>
+  <p>Tarif, Rechengr&ouml;&szlig;en und Beitragss&auml;tze stammen aus den amtlichen Quellen, die unten verlinkt sind, gelesen am 12. Dezember 2026. Die Formel des &sect; 32a ist im <a href="https://paycheckbrief.github.io/de/einkommensteuer-tarif-2026/">Tarif-Artikel</a> Zeile f&uuml;r Zeile erkl&auml;rt, die Grenzen im <a href="https://paycheckbrief.github.io/de/sozialversicherungsbeitraege-2026/">Beitragsartikel</a>.</p>
   <div class="sources">
   <h2>Ein Beispiel Schritt für Schritt</h2>
   <p>Nehmen wir 50.000 Euro brutto, Steuerklasse I, Zusatzbeitrag der Kasse 2,9 Prozent (Arbeitnehmeranteil 1,45 Prozent), keine Kinder, keine Kirchensteuer.</p>
@@ -225,20 +249,20 @@
 <h2>Was andere Geh&auml;lter netto ergeben</h2>
 <p>Dieselbe Rechnung f&uuml;r f&uuml;nf Bruttogeh&auml;lter, Steuerklasse I, Zusatzbeitrag 2,9 Prozent, keine Kinder, keine Kirchensteuer. Jede Zahl stammt aus dem Rechner oben:</p>
 <div class="tablewrap"><table data-stack><thead><tr><th>Brutto pro Jahr</th><th>Netto pro Jahr</th><th>Netto pro Monat</th><th>Abz&uuml;ge</th></tr></thead><tbody>
-<tr><td data-label="Brutto pro Jahr">30.000 &euro;</td><td data-label="Netto pro Jahr">21.484,00 &euro;</td><td data-label="Netto pro Monat">1.790,33 &euro;</td><td data-label="Abzüge">28,4 %</td></tr>
-<tr><td data-label="Brutto pro Jahr">45.000 &euro;</td><td data-label="Netto pro Jahr">30.046,50 &euro;</td><td data-label="Netto pro Monat">2.503,88 &euro;</td><td data-label="Abzüge">33,2 %</td></tr>
-<tr><td data-label="Brutto pro Jahr">60.000 &euro;</td><td data-label="Netto pro Jahr">38.124,00 &euro;</td><td data-label="Netto pro Monat">3.177,00 &euro;</td><td data-label="Abzüge">36,5 %</td></tr>
-<tr><td data-label="Brutto pro Jahr">80.000 &euro;</td><td data-label="Netto pro Jahr">48.797,38 &euro;</td><td data-label="Netto pro Monat">4.066,45 &euro;</td><td data-label="Abzüge">39,0 %</td></tr>
-<tr><td data-label="Brutto pro Jahr">100.000 &euro;</td><td data-label="Netto pro Jahr">59.252,38 &euro;</td><td data-label="Netto pro Monat">4.937,70 &euro;</td><td data-label="Abzüge">40,7 %</td></tr>
+<tr><td data-label="Brutto pro Jahr">30.000 &euro;</td><td data-label="Netto pro Jahr">21.350,00 &euro;</td><td data-label="Netto pro Monat">1.779,17 &euro;</td><td data-label="Abzüge">28,8 %</td></tr>
+<tr><td data-label="Brutto pro Jahr">45.000 &euro;</td><td data-label="Netto pro Jahr">29.856,50 &euro;</td><td data-label="Netto pro Monat">2.488,04 &euro;</td><td data-label="Abzüge">33,7 %</td></tr>
+<tr><td data-label="Brutto pro Jahr">60.000 &euro;</td><td data-label="Netto pro Jahr">37.886,00 &euro;</td><td data-label="Netto pro Monat">3.157,17 &euro;</td><td data-label="Abzüge">36,9 %</td></tr>
+<tr><td data-label="Brutto pro Jahr">80.000 &euro;</td><td data-label="Netto pro Jahr">48.543,88 &euro;</td><td data-label="Netto pro Monat">4.045,32 &euro;</td><td data-label="Abzüge">39,3 %</td></tr>
+<tr><td data-label="Brutto pro Jahr">100.000 &euro;</td><td data-label="Netto pro Jahr">58.740,58 &euro;</td><td data-label="Netto pro Monat">4.895,05 &euro;</td><td data-label="Abzüge">41,3 %</td></tr>
 </tbody></table></div>
-<p>Der Anteil, der weggeht, steigt mit dem Gehalt, aber langsamer als viele erwarten: von 28 Prozent bei 30.000 Euro auf 41 Prozent bei 100.000 Euro. Der Grund sind die Beitragsbemessungsgrenzen: Kranken- und Pflegeversicherung wirken nur bis 69.750 Euro Jahreslohn, Renten- und Arbeitslosenversicherung bis 101.400 Euro. Dar&uuml;ber wachsen die Sozialabz&uuml;ge nicht mehr mit.</p>
+<p>Der Anteil, der weggeht, steigt mit dem Gehalt, aber langsamer als viele erwarten: von 29 Prozent bei 30.000 Euro auf 41 Prozent bei 100.000 Euro. Der Grund sind die Beitragsbemessungsgrenzen: Kranken- und Pflegeversicherung wirken nur bis 69.750 Euro Jahreslohn, Renten- und Arbeitslosenversicherung bis 101.400 Euro. Dar&uuml;ber wachsen die Sozialabz&uuml;ge nicht mehr mit.</p>
 
 <h2>Warum die Abrechnung anders aussieht als dieser Rechner</h2>
 <ul>
 <li><strong>Die Steuerklasse.</strong> Sie verteilt den Jahresabzug &uuml;ber die Monate und &auml;ndert die Jahressumme nicht. Klasse III und V verschieben nur, die Veranlagung gleicht aus.</li>
 <li><strong>Der Zusatzbeitrag der Kasse.</strong> Er liegt je Kasse zwischen etwa 1,7 und 4 Prozent. Bei 60.000 Euro sind das mehrere hundert Euro im Jahr Unterschied.</li>
 <li><strong>Einmalzahlungen.</strong> Bonus und Weihnachtsgeld werden nach der Jahreslohnsteuertabelle versteuert. Der Abzug sieht auf so einer Abrechnung h&ouml;her aus, weil sie den Jahrestarif nachholt.</li>
-<li><strong>Midijob.</strong> Zwischen 556,01 und 2.000 Euro im Monat gelten reduzierte Beitragss&auml;tze, der Rechner hier rechnet mit den vollen S&auml;tzen.</li>
+<li><strong>Midijob.</strong> Zwischen 603,01 und 2.000 Euro im Monat gelten reduzierte Beitragss&auml;tze, der Rechner hier rechnet mit den vollen S&auml;tzen.</li>
 </ul>
 
 <h2>Was wirklich mehr Netto bringt</h2>
@@ -251,7 +275,7 @@
 <p>Was nichts bringt: die Steuerklasse als Sparmodell zu behandeln. Sie ist ein Timing-Instrument, kein Rabatt.</p>
 
 <h2>Zwei Fragen, die h&auml;ufig kommen</h2>
-<p><strong>Ist ein Midijob im Rechner richtig abgebildet?</strong> Nein. F&uuml;r Monatsgeh&auml;lter zwischen 556,01 und 2.000 Euro gelten gleitende Beitragss&auml;tze, die dieser Rechner nicht nachbildet. F&uuml;r diese F&auml;lle ist der amtliche Lohnsteuerrechner des BMF die Referenz.</p>
+<p><strong>Ist ein Midijob im Rechner richtig abgebildet?</strong> Nein. F&uuml;r Monatsgeh&auml;lter zwischen 603,01 und 2.000 Euro gelten gleitende Beitragss&auml;tze, die dieser Rechner nicht nachbildet. F&uuml;r diese F&auml;lle ist der amtliche Lohnsteuerrechner des BMF die Referenz.</p>
 <p><strong>Warum fehlt die Aktivrente?</strong> Weil sie an Bedingungen gebunden ist, die ein Jahresgehalt nicht kennt: wer nach dem Regelrentenalter weiterarbeitet, kann einen Teil der Beitr&auml;ge anders behandeln lassen. Der Rechner bleibt bei der Regelbesch&auml;ftigung.</p>
 
 
@@ -264,9 +288,12 @@
   <li>Bundesministerium f&uuml;r Gesundheit, Beitr&auml;ge der gesetzlichen Krankenversicherung (allgemeiner Beitragssatz 14,6 Prozent, durchschnittlicher Zusatzbeitragssatz 2026: 2,9 Prozent) &mdash; <a href="https://www.bundesgesundheitsministerium.de/beitraege/seite" rel="nofollow" target="_blank">bundesgesundheitsministerium.de</a></li>
   <li>Bundesministerium f&uuml;r Gesundheit, Finanzierung der Pflegeversicherung (Beitragssatz 3,6 Prozent, 4,2 Prozent f&uuml;r Kinderlose, Sachsen 2,3 Prozent Arbeitnehmeranteil) &mdash; <a href="https://www.bundesgesundheitsministerium.de/themen/pflege/online-ratgeber-pflege/die-pflegeversicherung/finanzierung" rel="nofollow" target="_blank">bundesgesundheitsministerium.de</a></li>
   <li>Deutsche Rentenversicherung, Werte der Rentenversicherung (Beitragssatz Rentenversicherung 18,6 Prozent, Arbeitslosenversicherung 2,60 Prozent) &mdash; <a href="https://www.deutsche-rentenversicherung.de/DRV/DE/Experten/Zahlen-und-Fakten/Werte-der-Rentenversicherung/werte-der-rentenversicherung_node" rel="nofollow" target="_blank">deutsche-rentenversicherung.de</a></li>
+  <li>Einkommensteuergesetz, &sect; 24b: Entlastungsbetrag f&uuml;r Alleinerziehende 4.260 Euro, je weiteres Kind 240 Euro &mdash; <a href="https://www.gesetze-im-internet.de/estg/__24b.html" rel="nofollow" target="_blank">gesetze-im-internet.de</a></li>
+  <li>Solidarit&auml;tszuschlaggesetz 1995, &sect; 3: Freigrenze 20.350 Euro (40.700 Euro bei Zusammenveranlagung), &sect; 4: Begrenzung auf 11,9 Prozent des &uuml;bersteigenden Betrags &mdash; <a href="https://www.gesetze-im-internet.de/solzg_1995/__3.html" rel="nofollow" target="_blank">gesetze-im-internet.de</a></li>
+  <li>Bundesministerium f&uuml;r Arbeit und Soziales, Midi-Jobs (&Uuml;bergangsbereich 2026: 603,01 bis 2.000 Euro im Monat) &mdash; <a href="https://www.bmas.de/DE/Soziales/Sozialversicherung/Geringfuegige-Beschaeftigung/midi-jobs.html" rel="nofollow" target="_blank">bmas.de</a></li>
   <li>Bundesministerium der Finanzen, Lohn- und Einkommensteuerrechner (amtlicher Rechner f&uuml;r den Lohnsteuerabzug) &mdash; <a href="https://www.bmf-steuerrechner.de/" rel="nofollow" target="_blank">bmf-steuerrechner.de</a></li>
 </ul>
-<p class="calc-hint">Alle Betr&auml;ge auf dieser Seite wurden am 10. Dezember 2026 aus diesen Quellen gelesen.</p>
+<p class="calc-hint">Alle Betr&auml;ge auf dieser Seite wurden am 12. Dezember 2026 aus diesen Quellen gelesen.</p>
 </div>
   </div>
 </section>
