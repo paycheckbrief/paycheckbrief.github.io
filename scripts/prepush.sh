@@ -29,3 +29,5 @@ python3 scripts/check-figures.py
 python3 scripts/check-canada-figures.py
 python3 scripts/check-masthead.py
 python3 scripts/check-lang-literals.py
+python3 scripts/build-review-list.py
+python3 scripts/check-read-dates.py
