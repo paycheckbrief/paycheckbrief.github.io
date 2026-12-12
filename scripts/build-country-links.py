@@ -11,7 +11,7 @@ COUNTRIES = [
     ("Spain", "es/", "es"), ("Italy", "it/", "it"), ("Poland", "pl/", "pl"),
     ("Sweden", "sv/", "se"), ("Denmark", "dk/", "dk"), ("Norway", "no/", "no"),
     ("Finland", "fi/", "fi"), ("Portugal", "pt/", "pt"), ("Austria", "at/", "at"),
-    ("Canada", "canada-paycheck-calculator/", "ca"), ("Australia", "australia-paycheck-calculator/", "au"),
+    ("Canada", "canada/", "ca"), ("Australia", "australia-paycheck-calculator/", "au"),
 ]
 MARK = '<!-- othercountries:start -->'
 
@@ -31,8 +31,15 @@ for name, hub, flag in COUNTRIES:
         flagged += 1
 
 # 3. every calculator page: the country hub and the other countries
-others = "".join('<a href="%s/%s">%s</a>' % (BASE, hub.rstrip('/'), name)
-                 for name, hub, flag in COUNTRIES)
+def others_for(page):
+    # a page must not list the country it is already on: the reader is there
+    mine = None
+    for name, hub, flag in COUNTRIES:
+        if page.startswith(hub):
+            mine = hub
+            break
+    return "".join('<a href="%s/%s">%s</a>' % (BASE, hub.rstrip('/'), name)
+                   for name, hub, flag in COUNTRIES if hub != mine)
 added = 0
 for p in glob.glob('**/index.html', recursive=True):
     h = io.open(p, encoding='utf-8').read()
@@ -40,7 +47,7 @@ for p in glob.glob('**/index.html', recursive=True):
         continue
     if MARK in h:
         h = re.sub(re.escape(MARK) + r'.*?<!-- othercountries:end -->', '', h, flags=re.S)
-    block = (MARK + '<p class="onward-next othercountries">Other countries: ' + others +
+    block = (MARK + '<p class="onward-next othercountries">Other countries: ' + others_for(p) +
              '</p><!-- othercountries:end -->')
     h = h.replace('</main>', block + '\n</main>', 1)
     io.open(p, 'w', encoding='utf-8').write(h)
