@@ -13,7 +13,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ASSETS = ["assets/style.css", "assets/states.js", "assets/filter-panel.js", "assets/header-search.js", "assets/nav-toggle.js", "assets/num-input.js"]
+ASSETS = ["assets/style.css", "assets/states.js", "assets/filter-panel.js", "assets/header-search.js", "assets/nav-toggle.js", "assets/num-input.js", "assets/compare-states.js"]
 
 
 def digest(rel):
