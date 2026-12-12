@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Seguran&ccedil;a Social 2026", "url": "https://paycheckbrief.github.io/pt/seguranca-social/", "inLanguage": "pt", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -95,7 +95,7 @@
 <script>
 (function(){
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g," ");return (x<0?'&minus;':'')+p[0]+','+p[1]+' &euro;';}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var ESC=[[8342,0.125],[12587,0.157],[17838,0.212],[23089,0.241],[29397,0.311],[43090,0.349],[46566,0.431],[86634,0.446],[0,0.48]];
   function calc(G){
     var ss=0.11*G, ded=Math.max(4104,ss), col=G-ded;
@@ -131,7 +131,7 @@
     var G=m*n, r=calc(G);
     var h='<h2>O seu resultado</h2><div class="tablewrap"><table><tbody>';
     h+=row('Rendimento bruto anual',eur(G));
-    h+='<tr class="total"><th>Seguran&ccedil;a Social, trabalhador 11 %</th><td>'+eur(-r.ss)+'</td></tr>';
+    h+='<tr class="total"><th>Seguran&ccedil;a Social, trabalhador 11 %</th><td class=\"amt\">'+eur(-r.ss)+'</td></tr>';
     h+=row('Por m&ecirc;s ('+n+' pagamentos)',eur(-r.ss/n));
     h+=row('Entidade empregadora 23,75 %',eur(0.2375*G));
     h+=row('Custo total para a empresa',eur(G+0.2375*G));

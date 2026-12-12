@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Calculateur net en brut 2026", "url": "https://paycheckbrief.github.io/fr/net-brut/", "inLanguage": "fr", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -99,7 +99,7 @@
 var RES='Votre brut';
 (function(){
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g," ");return (x<0?'&minus;':'')+p[0]+','+p[1]+' \u20AC';}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var PASS=48060, CEIL=192240, T2MAX=384480;
   function cot(B,cadre){
     var vieil=0.004*B+0.069*Math.min(B,PASS);
@@ -146,7 +146,7 @@ var RES='Votre brut';
     var m=(lo+hi)/2; r=full(m*12,parts,cadre);
     var h='<h2>'+RES+'</h2><div class="tablewrap"><table><tbody>';
     h+=row('Net souhait&eacute; par mois',eur(target));
-    h+='<tr class="total"><th>Brut mensuel n&eacute;cessaire</th><td>'+eur(m)+'</td></tr>';
+    h+='<tr class="total"><th>Brut mensuel n&eacute;cessaire</th><td class=\"amt\">'+eur(m)+'</td></tr>';
     h+=row('Brut annuel',eur(m*12));
     h+=row('Cotisations salariales',eur(-r.c.total));
     h+=row('Net avant imp&ocirc;t',eur(r.ns));

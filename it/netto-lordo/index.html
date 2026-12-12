@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Calcolatore netto lordo 2026", "url": "https://paycheckbrief.github.io/it/netto-lordo/", "inLanguage": "it", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -93,7 +93,7 @@
 var RES='Il tuo lordo';
 (function(){
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (x<0?'&minus;':'')+p[0]+','+p[1]+' \u20AC';}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   function contributi(L){var b=Math.min(L,122295),c=0.0919*b;if(L>56224)c+=0.01*base_min(L);return c;
     function base_min(x){return Math.min(x,122295);}}
   function irpef(x){return Math.min(x,28000)*0.23+Math.max(Math.min(x,50000)-28000,0)*0.33+Math.max(x-50000,0)*0.43;}
@@ -127,7 +127,7 @@ var RES='Il tuo lordo';
     var L=(lo+hi)/2; r=calc(L);
     var h='<h2>'+RES+'</h2><div class="tablewrap"><table><tbody>';
     h+=row('Netto desiderato al mese',eur(target));
-    h+='<tr class="total"><th>Lordo annuo necessario</th><td>'+eur(L)+'</td></tr>';
+    h+='<tr class="total"><th>Lordo annuo necessario</th><td class=\"amt\">'+eur(L)+'</td></tr>';
     h+=row('Lordo mensile ('+mesi+' mensilit&agrave;)',eur(L/mesi));
     h+=row('Contributi INPS',eur(-r.c));
     h+=row('IRPEF netta',eur(-r.netta));

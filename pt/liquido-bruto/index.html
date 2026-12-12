@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "L&iacute;quido para bruto 2026", "url": "https://paycheckbrief.github.io/pt/liquido-bruto/", "inLanguage": "pt", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -95,7 +95,7 @@
 <script>
 (function(){
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g," ");return (x<0?'&minus;':'')+p[0]+','+p[1]+' &euro;';}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var ESC=[[8342,0.125],[12587,0.157],[17838,0.212],[23089,0.241],[29397,0.311],[43090,0.349],[46566,0.431],[86634,0.446],[0,0.48]];
   function calc(G){
     var ss=0.11*G, ded=Math.max(4104,ss), col=G-ded;
@@ -132,7 +132,7 @@
     for(var i=0;i<200;i++){mid=(lo+hi)/2; if(calc(mid*n).net/n<n0) lo=mid; else hi=mid;}
     var m=(lo+hi)/2, r=calc(m*n);
     var h='<h2>O seu resultado</h2><div class="tablewrap"><table><tbody>';
-    h+='<tr class="total"><th>Bruto mensal necess&aacute;rio</th><td>'+eur(m)+'</td></tr>';
+    h+='<tr class="total"><th>Bruto mensal necess&aacute;rio</th><td class=\"amt\">'+eur(m)+'</td></tr>';
     h+=row('Bruto anual ('+n+' pagamentos)',eur(m*n));
     h+=row('Seguran&ccedil;a Social 11 %',eur(-r.ss));
     h+=row('Dedu&ccedil;&atilde;o espec&iacute;fica',eur(-r.ded));

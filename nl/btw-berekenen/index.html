@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Btw berekenen 2026: 21 % en 9 %", "url": "https://paycheckbrief.github.io/nl/btw-berekenen/", "inLanguage": "nl", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -103,7 +103,7 @@
 var RES='Uitkomst';
 (function(){
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return p[0]+','+p[1]+' \u20AC';}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var f=document.getElementById('calcform'),out=document.getElementById('out');
   function showErr(){
     if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
@@ -128,7 +128,7 @@ var RES='Uitkomst';
     var h='<h2>'+RES+'</h2><div class="tablewrap"><table><tbody>';
     h+=row('Exclusief btw',eur(excl));
     h+=row('Btw ('+(r*100).toFixed(0)+' %)',eur(btw));
-    h+='<tr class="total"><th>Inclusief btw</th><td>'+eur(incl)+'</td></tr>';
+    h+='<tr class="total"><th>Inclusief btw</th><td class=\"amt\">'+eur(incl)+'</td></tr>';
     h+=row('Aandeel btw in het inclusief bedrag',(btw/incl*100).toFixed(2).replace('.',',')+' %');
     h+='</tbody></table></div>';
     out.innerHTML=h;clearErr();out.hidden=false;

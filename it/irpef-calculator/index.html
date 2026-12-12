@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Calcolatrice IRPEF 2026", "url": "https://paycheckbrief.github.io/it/irpef-calculator/", "inLanguage": "it", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -90,7 +90,7 @@
 var RES='La tua IRPEF';
 (function(){
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (x<0?'&minus;':'')+p[0]+','+p[1]+' \u20AC';}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   function detrazione(R){if(R<=15000)return 1955;if(R<=28000)return 1910+1190*(28000-R)/13000;if(R<=50000)return 1910*(50000-R)/22000;return 0;}
   function ulteriore(R){if(R<=20000)return 0;if(R<=32000)return 1000;if(R<=40000)return 1000*(40000-R)/8000;return 0;}
   var f=document.getElementById('calcform'),out=document.getElementById('out');
@@ -120,7 +120,7 @@ var RES='La tua IRPEF';
     h+=row('IRPEF lorda',eur(lorda));
     h+=row('Detrazione lavoro dipendente',eur(-det));
     h+=row('Ulteriore detrazione',eur(-ult));
-    h+='<tr class="total"><th>IRPEF netta</th><td>'+eur(netta)+'</td></tr>';
+    h+='<tr class="total"><th>IRPEF netta</th><td class=\"amt\">'+eur(netta)+'</td></tr>';
     h+=row('Aliquota media',(100*netta/R).toFixed(2)+' %');
     h+=row('Aliquota marginale',R>50000?'43 %':R>28000?'33 %':'23 %');
     h+='</tbody></table></div>';

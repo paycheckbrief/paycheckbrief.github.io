@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Nettolohn-Rechner 2026", "url": "https://paycheckbrief.github.io/de/nettolohn-rechner", "inLanguage": "de", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -96,7 +96,7 @@
 var RES='Ergebnis';
 (function(){
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return p[0]+','+p[1]+' \u20AC';}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var UP=[13539,21992,36458,70365,104859,1000000,Infinity];
   var RT=[0,20,30,40,48,50,55];
   function tax(x){var t=0,lo=0;for(var i=0;i<UP.length;i++){var hi=UP[i];if(x>lo){t+=(Math.min(x,hi)-lo)*RT[i]/100;}lo=hi;if(x<=hi)break;}return t;}
@@ -130,7 +130,7 @@ var RES='Ergebnis';
     var base=Math.min(b,6930*12), sv=base*0.1807, t=tax(Math.max(b-sv,0));
     var h='<h2>'+RES+'</h2><div class="tablewrap"><table><tbody>';
     h+=row('Ziel: Netto pro Jahr',eur(target));
-    h+='<tr class="total"><th>Nötiges Bruttogehalt pro Jahr</th><td>'+eur(b)+'</td></tr>';
+    h+='<tr class="total"><th>Nötiges Bruttogehalt pro Jahr</th><td class=\"amt\">'+eur(b)+'</td></tr>';
     h+=row('Brutto pro Monat ('+n+' Gehälter)',eur(b/n));
     h+=row('Sozialversicherung (18,07 %)','&minus;'+eur(sv));
     h+=row('Lohnsteuer nach Tarif','&minus;'+eur(t));

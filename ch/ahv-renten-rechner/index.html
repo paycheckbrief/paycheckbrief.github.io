@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "AHV-Renten-Rechner: Altersrente nach Einkommen und Beitragsjahren", "url": "https://paycheckbrief.github.io/ch/ahv-renten-rechner/", "inLanguage": "de", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -94,7 +94,7 @@
   function eur(x){var neg=x<0;var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,"'");return 'CHF '+(neg?'-':'')+p[0]+'.'+p[1];}
   var T=[[15120,1260],[16632,1293],[18144,1326],[19656,1358],[21168,1391],[22680,1424],[24192,1457],[25704,1489],[27216,1522],[28728,1555],[30240,1588],[31752,1620],[33264,1653],[34776,1686],[36288,1719],[37800,1751],[39312,1784],[40824,1817],[42336,1850],[43848,1882],[45360,1915],[46872,1935],[48384,1956],[49896,1976],[51408,1996],[52920,2016],[54432,2036],[55944,2056],[57456,2076],[58968,2097],[60480,2117],[61992,2137],[63504,2157],[65016,2177],[66528,2197],[68040,2218],[69552,2238],[71064,2258],[72576,2278],[74088,2298],[75600,2318],[77112,2339],[78624,2359],[80136,2379],[81648,2399],[83160,2419],[84672,2439],[86184,2460],[87696,2480],[89208,2500],[90720,2520]];
   function voll(inc){var v=T[0][1];for(var i=0;i<T.length;i++){if(inc>=T[i][0]) v=T[i][1];}return v;}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var f=document.getElementById('calcform'),out=document.getElementById('out');
   function showErr(){
     if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
@@ -119,7 +119,7 @@
     h+=row('Massgebendes Jahreseinkommen',eur(inc));
     h+=row('Vollrente bei 44 Beitragsjahren',eur(v));
     h+=row('Beitragsjahre angerechnet',skala+' von 44');
-    h+='<tr class="total"><th>AHV-Altersrente pro Monat</th><td>'+eur(rente)+'</td></tr>';
+    h+='<tr class="total"><th>AHV-Altersrente pro Monat</th><td class=\"amt\">'+eur(rente)+'</td></tr>';
     h+=row('Mit 13. Altersrente pro Jahr',eur(rente*13));
     h+='</tbody></table></div>';
     h+='<p class="calc-hint">Seit 2026 wird im Dezember eine 13. Altersrente ausbezahlt, deshalb 13 statt 12 Monatsbetr&auml;ge pro Jahr. Die Rente ist brutto: Kantons- und Gemeindesteuern gehen noch ab.</p>';

@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Student loan repayment calculator: what comes off your pay", "url": "https://paycheckbrief.github.io/uk/student-loan-repayment-calculator/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -101,7 +101,7 @@
 <script>
 (function(){
   function eur(x){var neg=x<0;var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");return (neg?'-':'')+'\u00A3'+p[0]+'.'+p[1];}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var T={'1':26900,'2':29385,'4':33795,'5':25000,'pg':21000};
   var f=document.getElementById('calcform'),out=document.getElementById('out');
   function showErr(){
@@ -129,7 +129,7 @@
     h+=row('Threshold for this plan',eur(th));
     h+=row('Income above the threshold',eur(Math.max(0,sal-th)));
     h+=row('Rate',(rate*100).toFixed(0)+' %');
-    h+='<tr class="total"><th>Repaid a year</th><td>'+eur(rep)+'</td></tr>';
+    h+='<tr class="total"><th>Repaid a year</th><td class=\"amt\">'+eur(rep)+'</td></tr>';
     h+=row('Repaid a month',eur(rep/12));
     h+=row('Share of your salary',(rep/sal*100).toFixed(1)+' %');
     h+='</tbody></table></div>';

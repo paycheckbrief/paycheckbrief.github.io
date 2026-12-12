@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Kalkulator netto brutto 2026", "url": "https://paycheckbrief.github.io/pl/netto-brutto/", "inLanguage": "pl", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -89,7 +89,7 @@
 <script>
 (function(){
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g," ");return (x<0?'&minus;':'')+p[0]+','+p[1]+' z\u0142';}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   function calc(B){
     var zus=0.1371*Math.min(B,282600);
     var zdrow=0.09*(B-zus);
@@ -117,7 +117,7 @@
     for(var i=0;i<200;i++){mid=(lo+hi)/2; if(calc(mid*12).netto/12<m) lo=mid; else hi=mid;}
     var brutto=(lo+hi)/2, r=calc(brutto*12);
     var h='<h2>Tw&oacute;j wynik</h2><div class="tablewrap"><table><tbody>';
-    h+='<tr class="total"><th>Brutto miesi&eogon;cznie</th><td>'+eur(brutto)+'</td></tr>';
+    h+='<tr class="total"><th>Brutto miesi&eogon;cznie</th><td class=\"amt\">'+eur(brutto)+'</td></tr>';
     h+=row('Brutto rocznie',eur(brutto*12));
     h+=row('Sk&lstrok;adki ZUS',eur(-r.zus));
     h+=row('Sk&lstrok;adka zdrowotna',eur(-r.zdrow));

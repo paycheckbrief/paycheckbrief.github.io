@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Abgeltungsteuer-Rechner: Steuer auf Zinsen und Dividenden", "url": "https://paycheckbrief.github.io/de/abgeltungsteuer-rechner", "inLanguage": "de", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -102,7 +102,7 @@
 <script>
 (function(){
   function eur(x){var neg=x<0;var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?'-':'')+p[0]+','+p[1]+' \u20AC';}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var f=document.getElementById('calcform'),out=document.getElementById('out');
   function showErr(){
     if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
@@ -133,7 +133,7 @@
     h+=row('Abgeltungsteuer 25 %',eur(abg));
     h+=row('Solidarit&auml;tszuschlag 5,5 % darauf',eur(soli));
     if(k>0) h+=row('Kirchensteuer '+k+' % darauf',eur(kir));
-    h+='<tr class="total"><th>Steuer insgesamt</th><td>'+eur(ges)+'</td></tr>';
+    h+='<tr class="total"><th>Steuer insgesamt</th><td class=\"amt\">'+eur(ges)+'</td></tr>';
     h+=row('Netto vom Ertrag',eur(e-ges));
     h+=row('Effektiver Satz auf den ganzen Ertrag',(e>0?(ges/e*100).toFixed(2).replace('.',','):'0')+' %');
     h+='</tbody></table></div>';

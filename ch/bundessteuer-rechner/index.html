@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Bundessteuer-Rechner 2026", "url": "https://paycheckbrief.github.io/ch/bundessteuer-rechner/", "inLanguage": "de", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -91,7 +91,7 @@
   function eur(x){var neg=x<0;var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,"'");return 'CHF '+(neg?'-':'')+p[0]+'.'+p[1];}
   var BR=[[0,0,0],[18500,25.41,0.77],[33200,138.60,0.88],[43500,229.20,2.64],[58000,612.00,2.97],[76200,1152.50,5.94],[82100,1502.95,6.60],[108900,3271.75,8.80],[141500,6140.55,11.00],[185100,10936.55,13.20],[793900,91298.15,11.50]];
   function bst(x){x=Math.max(0,x);var b=BR[0];for(var i=0;i<BR.length;i++){if(x>=BR[i][0])b=BR[i];else break;}return b[1]+(x-b[0])*b[2]/100;}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var f=document.getElementById('calcform'),out=document.getElementById('out');
   function showErr(){
     if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
@@ -112,7 +112,7 @@
     var b=BR[0];for(var i=0;i<BR.length;i++){if(z>=BR[i][0])b=BR[i];else break;}
     var h='<h2>Ergebnis</h2><div class="tablewrap"><table><tbody>';
     h+=row('Steuerbares Einkommen',eur(z));
-    h+='<tr class="total"><th>Direkte Bundessteuer</th><td>'+eur(st)+'</td></tr>';
+    h+='<tr class="total"><th>Direkte Bundessteuer</th><td class=\"amt\">'+eur(st)+'</td></tr>';
     h+=row('Durchschnittssteuersatz',(st/z*100).toFixed(2)+' %');
     h+=row('Grenzsatz',b[2].toFixed(2)+' %');
     h+='</tbody></table></div>';

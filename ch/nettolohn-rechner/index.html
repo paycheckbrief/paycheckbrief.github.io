@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Nettolohn-Rechner 2026", "url": "https://paycheckbrief.github.io/ch/nettolohn-rechner/", "inLanguage": "de", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -101,7 +101,7 @@
   var BVG_ALTER={30:7,35:10,45:15,55:18};
   function bst(x){x=Math.max(0,x);var b=BR[0];for(var i=0;i<BR.length;i++){if(x>=BR[i][0])b=BR[i];else break;}return b[1]+(x-b[0])*b[2]/100;}
   function eur(x){var neg=x<0;var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,"'");return 'CHF '+(neg?'-':'')+p[0]+'.'+p[1];}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var f=document.getElementById('calcform'), out=document.getElementById('out');
   function showErr(){
     if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
@@ -132,11 +132,11 @@
     h+=row('AHV/IV/EO (5,3 %)',eur(ahv));
     h+=row('Arbeitslosenversicherung (1,1 %)',eur(alv));
     h+=row('Pensionskasse, Arbeitnehmeranteil (Alter '+(ALTER_LABEL[age]||'')+', koordinierter Lohn '+eur(koord)+')',eur(bvg));
-    h+='<tr class="sub"><th>Summe Sozialabz&uuml;ge</th><td>'+eur(svs)+'</td></tr>';
+    h+='<tr class="sub"><th>Summe Sozialabz&uuml;ge</th><td class=\"amt\">'+eur(svs)+'</td></tr>';
     h+=row('Steuerbares Einkommen (vereinfacht)',eur(zve));
     h+=row('Direkte Bundessteuer (Alleinstehende)',eur(tax));
-    h+='<tr class="total"><th>Netto pro Jahr</th><td>'+eur(netto)+'</td></tr>';
-    h+='<tr class="total"><th>Netto pro Monat (12 Zahlungen)</th><td>'+eur(netto/12)+'</td></tr>';
+    h+='<tr class="total"><th>Netto pro Jahr</th><td class=\"amt\">'+eur(netto)+'</td></tr>';
+    h+='<tr class="total"><th>Netto pro Monat (12 Zahlungen)</th><td class=\"amt\">'+eur(netto/12)+'</td></tr>';
     h+=row('Netto pro Monat (13 Zahlungen, 1/13 pro Monat)',eur(netto/13));
     h+='</tbody></table></div><p class="calc-hint">Kantons- und Gemeindesteuern fehlen hier. Sie h&auml;ngen vom Wohnort ab und liegen in der Schweiz oft &uuml;ber der Bundessteuer. Berufskosten, Versicherungspr&auml;mien und S&auml;ule 3a sind ebenfalls nicht abgezogen — sie senken das steuerbare Einkommen, das Netto ist hier also tendenziell etwas zu tief.</p>';
     out.innerHTML=h; out.hidden=false;

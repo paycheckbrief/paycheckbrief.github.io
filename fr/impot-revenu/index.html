@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Calculateur d'imp&ocirc;t sur le revenu 2026", "url": "https://paycheckbrief.github.io/fr/impot-revenu/", "inLanguage": "fr", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -93,7 +93,7 @@
 var RES='Votre imp&ocirc;t';
 (function(){
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g," ");return (x<0?'&minus;':'')+p[0]+','+p[1]+' \u20AC';}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   function bareme(q){
     return Math.max(Math.min(q,29579)-11600,0)*0.11+Math.max(Math.min(q,84577)-29579,0)*0.30
       +Math.max(Math.min(q,181917)-84577,0)*0.41+Math.max(q-181917,0)*0.45;
@@ -135,7 +135,7 @@ var RES='Votre imp&ocirc;t';
     h+=row('Tranche 45 %',eur(s5));
     h+=row('Imp&ocirc;t brut (par part x parts)',eur(taxb));
     h+=row('D&eacute;cote',eur(-dec));
-    h+='<tr class="total"><th>Imp&ocirc;t net</th><td>'+eur(tax)+'</td></tr>';
+    h+='<tr class="total"><th>Imp&ocirc;t net</th><td class=\"amt\">'+eur(tax)+'</td></tr>';
     h+=row('Par mois',eur(tax/12));
     h+=row('Taux moyen',(100*tax/rev).toFixed(2)+' %');
     h+=row('Taux marginal',q>181917?'45 %':q>84577?'41 %':q>29579?'30 %':q>11600?'11 %':'0 %');

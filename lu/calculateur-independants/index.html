@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Calculateur de TVA Luxembourg", "url": "https://paycheckbrief.github.io/lu/calculateur-tva/", "inLanguage": "fr", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -96,7 +96,7 @@
 var RES='Résultat';
 (function(){
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return p[0]+','+p[1]+' \u20AC';}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var SSM=2703.74, TIERS=901.25;
   var f=document.getElementById('calcform'),out=document.getElementById('out');
   function showErr(){
@@ -127,7 +127,7 @@ var RES='Résultat';
     h+=row('Minimum cotisable appliqué',eur(plancher));
     h+=row('Assiette mensuelle retenue',eur(assiette)+(mensuel<plancher?' (minimum)':''));
     h+=row('Taux global 2026','24,50 %');
-    h+='<tr class="total"><th>Cotisation mensuelle</th><td>'+eur(cotM)+'</td></tr>';
+    h+='<tr class="total"><th>Cotisation mensuelle</th><td class=\"amt\">'+eur(cotM)+'</td></tr>';
     h+=row('Cotisation annuelle',eur(cotA));
     h+=row('Revenu après cotisations',eur(r-cotA));
     h+=row('Poids des cotisations',(cotA/r*100).toFixed(1).replace('.',',')+' %');

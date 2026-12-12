@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Calculadora de IRPF 2026", "url": "https://paycheckbrief.github.io/es/irpf-calculadora/", "inLanguage": "es", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -90,7 +90,7 @@
 var RES='Tu retenci&oacute;n';
 (function(){
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (x<0?'&minus;':'')+p[0]+','+p[1]+' \u20AC';}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var RET=[[0,12450,0.19],[12450,20200,0.24],[20200,35200,0.30],[35200,60000,0.37],[60000,300000,0.45],[300000,null,0.47]];
   var f=document.getElementById('calcform'),out=document.getElementById('out');
   function showErr(){
@@ -119,7 +119,7 @@ var RES='Tu retenci&oacute;n';
     h+=row('Cuota &iacute;ntegra',eur(t));
     h+=row('M&iacute;nimo personal (5.550 &euro; al 19 %)',eur(-minimo));
     var cuota=Math.max(t-minimo,0);
-    h+='<tr class="total"><th>Retenci&oacute;n anual</th><td>'+eur(cuota)+'</td></tr>';
+    h+='<tr class="total"><th>Retenci&oacute;n anual</th><td class=\"amt\">'+eur(cuota)+'</td></tr>';
     h+=row('Retenci&oacute;n mensual (12 pagas)',eur(cuota/12));
     h+=row('Tipo sobre la base',(100*cuota/base).toFixed(2)+' %');
     h+='</tbody></table></div>';

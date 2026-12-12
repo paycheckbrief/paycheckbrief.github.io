@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "PRSI Calculator Ireland 2026", "url": "https://paycheckbrief.github.io/ie/prsi-calculator/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -90,7 +90,7 @@
 var RES='Result';
 (function(){
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");return p[0]+'.'+p[1]+' \u20AC';}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var f=document.getElementById('calcform'),out=document.getElementById('out');
   function showErr(){
     if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
@@ -111,12 +111,12 @@ var RES='Result';
     h+=row('Gross salary',eur(g));
     if(g<18304){
       h+=row('Weekly earnings',eur(g/52));
-      h+='<tr class="total"><th>Employee PRSI</th><td>'+eur(0)+'</td></tr>';
+      h+='<tr class="total"><th>Employee PRSI</th><td class=\"amt\">'+eur(0)+'</td></tr>';
       h+=row('Note','Weekly earnings of 352 or less are outside Class A');
     } else {
       h+=row('4.2% for January to September',eur(g*0.75*0.042));
       h+=row('4.35% for October to December',eur(g*0.25*0.0435));
-      h+='<tr class="total"><th>Employee PRSI for the year</th><td>'+eur(g*0.75*0.042+g*0.25*0.0435)+'</td></tr>';
+      h+='<tr class="total"><th>Employee PRSI for the year</th><td class=\"amt\">'+eur(g*0.75*0.042+g*0.25*0.0435)+'</td></tr>';
       h+=row('PRSI per month',eur((g*0.75*0.042+g*0.25*0.0435)/12));
       h+=row('PRSI as a share of salary',(100*(g*0.75*0.042+g*0.25*0.0435)/g).toFixed(2)+' %');
     }

@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Calculateur de salaire net 2026", "url": "https://paycheckbrief.github.io/lu/calculateur-salaire-net/", "inLanguage": "fr", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -99,7 +99,7 @@
   function tarif(x){x=Math.max(0,x);var t=0;for(var i=1;i<BR.length;i++){var a=BR[i-1][0],b=BR[i][0],r=BR[i-1][1];if(x>b){t+=(b-a)*r/100;}else{return t+(x-a)*r/100;}}return t+(x-BR[BR.length-1][0])*BR[BR.length-1][1]/100;}
   function soli(imp,base,cl){var th=(cl==='2')?300000:150000;return imp*((base>th)?0.09:0.07);}
   function eur(x){var neg=x<0;var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?'-':'')+p[0]+','+p[1]+' \u20AC';}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var f=document.getElementById('calcform'), out=document.getElementById('out');
   function showErr(){
     if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
@@ -129,8 +129,8 @@
     h+=row('Imp&ocirc;t sur le revenu'+(cl==='2'?' (splitting)':''),eur(impBase));
     h+=row('Imp&ocirc;t de solidarit&eacute; (fonds pour l&rsquo;emploi)',eur(sol));
     h+=row('Imp&ocirc;t total',eur(imp));
-    h+='<tr class="total"><th>Net par an</th><td>'+eur(net)+'</td></tr>';
-    h+='<tr class="total"><th>Net par mois (12 mois)</th><td>'+eur(net/12)+'</td></tr>';
+    h+='<tr class="total"><th>Net par an</th><td class=\"amt\">'+eur(net)+'</td></tr>';
+    h+='<tr class="total"><th>Net par mois (12 mois)</th><td class=\"amt\">'+eur(net/12)+'</td></tr>';
     h+='</tbody></table></div><p class="calc-hint">Ne sont pas d&eacute;duits: frais d\'obtention, frais de d&eacute;placement, d&eacute;penses sp&eacute;ciales, &eacute;pargne-logement et cr&eacute;dits d\'imp&ocirc;t. Ils r&eacute;duisent l\'imp&ocirc;t, donc le net r&eacute;el est g&eacute;n&eacute;ralement un peu plus &eacute;lev&eacute;.</p>';
     out.innerHTML=h; out.hidden=false;
   }

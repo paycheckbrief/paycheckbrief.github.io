@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Cotisations salariales 2026", "url": "https://paycheckbrief.github.io/fr/cotisations-salariales/", "inLanguage": "fr", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -96,7 +96,7 @@
 var RES='Vos cotisations';
 (function(){
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g," ");return (x<0?'&minus;':'')+p[0]+','+p[1]+' \u20AC';}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var PASS=48060, CEIL=192240, T2MAX=384480;
   var f=document.getElementById('calcform'),out=document.getElementById('out');
   function showErr(){
@@ -132,7 +132,7 @@ var RES='Vos cotisations';
     if(apec>0) h+=row('APEC (0,024 %)',eur(apec));
     h+=row('CSG (9,2 %)',eur(csg));
     h+=row('CRDS (0,5 %)',eur(crds));
-    h+='<tr class="total"><th>Total des cotisations</th><td>'+eur(total)+'</td></tr>';
+    h+='<tr class="total"><th>Total des cotisations</th><td class=\"amt\">'+eur(total)+'</td></tr>';
     h+=row('Par mois',eur(total/12));
     h+=row('En pourcentage du brut',(100*total/B).toFixed(2)+' %');
     h+=row('Net avant imp&ocirc;t',eur(B-total));

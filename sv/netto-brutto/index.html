@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Netto till brutto 2026", "url": "https://paycheckbrief.github.io/sv/netto-brutto/", "inLanguage": "sv", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -92,7 +92,7 @@
 <script>
 (function(){
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g," ");return (x<0?'&minus;':'')+p[0]+','+p[1]+' kr';}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var PBB=59200, SKIKT=643000, PTAK=47100;
   function grundavdrag(I){
     if(I<=0.99*PBB) return 0.423*PBB;
@@ -138,7 +138,7 @@
     for(var i=0;i<200;i++){mid=(lo+hi)/2; if(calc(mid*12,kk).netto/12<n) lo=mid; else hi=mid;}
     var m=(lo+hi)/2, r=calc(m*12,kk);
     var h='<h2>Ditt resultat</h2><div class="tablewrap"><table><tbody>';
-    h+='<tr class="total"><th>Bruttol&ouml;n per m&aring;nad</th><td>'+eur(m)+'</td></tr>';
+    h+='<tr class="total"><th>Bruttol&ouml;n per m&aring;nad</th><td class=\"amt\">'+eur(m)+'</td></tr>';
     h+=row('Bruttol&ouml;n per &aring;r',eur(m*12));
     h+=row('Grundavdrag',eur(-r.ga));
     h+=row('Kommunal skatt',eur(-r.kom));

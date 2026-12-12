@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Contributi INPS 2026", "url": "https://paycheckbrief.github.io/it/contributi-inps/", "inLanguage": "it", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -90,7 +90,7 @@
 var RES='I tuoi contributi';
 (function(){
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (x<0?'&minus;':'')+p[0]+','+p[1]+' \u20AC';}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var f=document.getElementById('calcform'),out=document.getElementById('out');
   function showErr(){
     if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
@@ -116,7 +116,7 @@ var RES='I tuoi contributi';
     h+=row('Base imponibile contributiva',eur(base));
     h+=row('Contributo IVS (9,19 %)',eur(-c1));
     if(c2>0) h+=row('Aliquota aggiuntiva (1 %)',eur(-c2));
-    h+='<tr class="total"><th>Totale contributi</th><td>'+eur(tot)+'</td></tr>';
+    h+='<tr class="total"><th>Totale contributi</th><td class=\"amt\">'+eur(tot)+'</td></tr>';
     h+=row('Al mese (13 mensilit&agrave;)',eur(tot/13));
     h+=row('Percentuale sul lordo',(100*tot/L).toFixed(2)+' %');
     if(L>122295) h+=row('Nota','Oltre il massimale di 122.295 &euro; non si versa pi&ugrave; nulla.');

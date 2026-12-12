@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Salaire net d’un couple au Luxembourg 2026 : classe 1a, classe 2 et splitting", "url": "https://paycheckbrief.github.io/lu/calculateur-salaire-couple/", "inLanguage": "fr", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -95,7 +95,7 @@
   var BR=[[0,0],[13230,8],[15435,9],[17640,10],[19845,11],[22050,12],[24255,14],[26550,16],[28845,18],[31140,20],[33435,22],[35730,24],[38025,26],[40320,28],[42615,30],[44910,32],[47205,34],[49500,36],[51795,38],[54090,39],[117450,40],[176160,41],[234870,42]];
   function tarif(x){x=Math.max(0,x);var t=0;for(var i=1;i<BR.length;i++){var a=BR[i-1][0],b=BR[i][0],r=BR[i-1][1];if(x>b){t+=(b-a)*r/100;}else{return t+(x-a)*r/100;}}return t+(x-BR[BR.length-1][0])*BR[BR.length-1][1]/100;}
   function soli(imp,base,cl){var th=(cl==='2')?300000:150000;return imp*((base>th)?0.09:0.07);}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var f=document.getElementById('calcform'),out=document.getElementById('out');
   function showErr(){
     if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
@@ -127,7 +127,7 @@
     h+=row('Revenu imposable du couple',eur(tot));
     h+=row('Imp\u00f4t si chacun \u00e9tait en classe 1, hypoth\u00e8se de comparaison (avec solidarit\u00e9)',eur(sep));
     h+=row('Imp\u00f4t de solidarit\u00e9 en classe 2',eur(solC));
-    h+='<tr class="total"><th>Imp\u00f4t en classe 2 (splitting)</th><td>'+eur(cpl)+'</td></tr>';
+    h+='<tr class="total"><th>Imp\u00f4t en classe 2 (splitting)</th><td class=\"amt\">'+eur(cpl)+'</td></tr>';
     h+=row('Gain du splitting par an',eur(sep-cpl));
     h+=row('Net du couple par an',eur(brut-cot-cpl));
     h+='<tr class="total"><th>Net du couple par mois</th><td>'+eur((brut-cot-cpl)/12)+'</td></tr>';

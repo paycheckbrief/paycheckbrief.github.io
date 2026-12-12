@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Kalkulator brutto netto 2026", "url": "https://paycheckbrief.github.io/pl/brutto-netto/", "inLanguage": "pl", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -90,7 +90,7 @@
 var RES='Tw&oacute;j wynik';
 (function(){
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g," ");return (x<0?'&minus;':'')+p[0]+','+p[1]+' z\u0142';}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var f=document.getElementById('calcform'),out=document.getElementById('out');
   function showErr(){
     if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
@@ -120,7 +120,7 @@ var RES='Tw&oacute;j wynik';
     h+=row('Sk&lstrok;adka zdrowotna (9 %)',eur(-zdrow));
     h+=row('Doch&oacute;d do opodatkowania',eur(dochod));
     h+=row('Zaliczka na PIT',eur(-pit));
-    h+='<tr class="total"><th>Netto rocznie</th><td>'+eur(netto)+'</td></tr>';
+    h+='<tr class="total"><th>Netto rocznie</th><td class=\"amt\">'+eur(netto)+'</td></tr>';
     h+=row('Netto miesi&eogon;cznie',eur(netto/12));
     h+=row('Udzia&lstrok; netto w brutto',(100*netto/B).toFixed(2)+' %');
     h+='</tbody></table></div>';

@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Calculadora de neto a bruto 2026", "url": "https://paycheckbrief.github.io/es/neto-bruto/", "inLanguage": "es", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -90,7 +90,7 @@
 var RES='Tu bruto';
 (function(){
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (x<0?'&minus;':'')+p[0]+','+p[1]+' \u20AC';}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var RET=[[0,12450,0.19],[12450,20200,0.24],[20200,35200,0.30],[35200,60000,0.37],[60000,300000,0.45],[300000,null,0.47]];
   function escala(x){var t=0;for(var i=0;i<RET.length;i++){var a=RET[i][0],b=RET[i][1],r=RET[i][2];if(x>a){var top=(b===null)?x:b;t+=(Math.min(x,top)-a)*r;}}return t;}
   function reduccion(rn){if(rn<=14852)return 7302;if(rn<19747.5)return Math.max(0,7302-1.75*(rn-14852));return 0;}
@@ -122,7 +122,7 @@ var RES='Tu bruto';
     var m=(lo+hi)/2; r=calc(m*12);
     var h='<h2>'+RES+'</h2><div class="tablewrap"><table><tbody>';
     h+=row('Neto deseado al mes',eur(target));
-    h+='<tr class="total"><th>Bruto mensual necesario</th><td>'+eur(m)+'</td></tr>';
+    h+='<tr class="total"><th>Bruto mensual necesario</th><td class=\"amt\">'+eur(m)+'</td></tr>';
     h+=row('Bruto anual',eur(m*12));
     h+=row('Cotizaciones (6,50 %)',eur(-r.ss));
     h+=row('Base para la retenci&oacute;n',eur(r.base));

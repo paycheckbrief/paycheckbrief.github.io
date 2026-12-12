@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Bruto naar netto berekenen 2026", "url": "https://paycheckbrief.github.io/nl/nettoloon-berekenen/", "inLanguage": "nl", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -90,7 +90,7 @@
 var RES='Uitkomst';
 (function(){
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return p[0]+','+p[1]+' \u20AC';}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   function schijf(x){
     var t=0;
     t+=Math.min(x,38883)*0.3575;
@@ -133,7 +133,7 @@ var RES='Uitkomst';
     h+=row('Loonheffing over de schijven',eur(t));
     h+=row('Algemene heffingskorting','&minus;'+eur(a1));
     h+=row('Arbeidskorting','&minus;'+eur(a2));
-    h+='<tr class="total"><th>Netto per jaar</th><td>'+eur(netto)+'</td></tr>';
+    h+='<tr class="total"><th>Netto per jaar</th><td class=\"amt\">'+eur(netto)+'</td></tr>';
     h+=row('Netto per maand',eur(netto/12));
     h+=row('Netto per maand inclusief 8 % vakantiegeld',eur(netto*1.08/12));
     h+=row('Effectieve druk',(100*heff/b).toFixed(1).replace('.',',')+' %');

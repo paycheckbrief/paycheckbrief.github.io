@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Calculateur de TVA Luxembourg", "url": "https://paycheckbrief.github.io/lu/calculateur-tva/", "inLanguage": "fr", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -109,7 +109,7 @@ var RES='Résultat';
 (function(){
   function eur(x){var neg=x<0;var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?'-':'')+p[0]+','+p[1]+' \u20AC';}
   function pct(x){return x.toFixed(2).replace('.',',')+' %';}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var UP=[13230,15435,17640,19845,22050,24255,26550,28845,31140,33435,35730,38025,40320,42615,44910,47205,49500,51795,54090,117450,176160,234870,Infinity];
   var RT=[0,8,9,10,11,12,14,16,18,20,22,24,26,28,30,32,34,36,38,39,40,41,42];
   function tax(x){
@@ -154,7 +154,7 @@ var RES='Résultat';
     h+=row('Revenu imposable après déductions',eur(newBase));
     h+=row('Impôt sans déductions',eur(t0));
     h+=row('Impôt avec déductions',eur(t1));
-    h+='<tr class="total"><th>Économie d\'impôt</th><td>'+eur(t0-t1)+'</td></tr>';
+    h+='<tr class="total"><th>Économie d\'impôt</th><td class=\"amt\">'+eur(t0-t1)+'</td></tr>';
     var idx=0; while(idx<UP.length && newBase>UP[idx]) idx++;
     h+=row('Taux marginal de la dernière tranche',pct(RT[Math.min(idx,RT.length-1)]));
     h+='</tbody></table></div>';

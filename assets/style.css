@@ -324,6 +324,7 @@ h1,h2,h3,p,li,td,th,figcaption,summary{overflow-wrap:break-word;word-break:norma
 .calc input:focus,.calc select:focus{outline:2px solid var(--green);outline-offset:1px}
 .calc-out table td:last-child,.calc-out table th:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 .calc-out table td:first-child,.calc-out table th:first-child{overflow-wrap:anywhere}
+.amt{white-space:nowrap;font-variant-numeric:tabular-nums}
 .calc-out[hidden]{display:none}
 .calc-out{display:block;margin-top:6px}
 .calc-out>.calc-table{width:100%}

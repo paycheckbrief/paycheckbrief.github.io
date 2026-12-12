@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Säule-3a-Rechner: Einzahlung, Steuerersparnis und Kapital", "url": "https://paycheckbrief.github.io/ch/saeule-3a-rechner/", "inLanguage": "de", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -107,7 +107,7 @@
 <script>
 (function(){
   function eur(x){var neg=x<0;var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,"'");return 'CHF '+(neg?'-':'')+p[0]+'.'+p[1];}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var f=document.getElementById('calcform'),out=document.getElementById('out');
   function showErr(){
     if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
@@ -137,10 +137,10 @@
     var einbezahlt=erlaubt*jahre;
     var h='<h2>Ergebnis</h2><div class="tablewrap"><table><tbody>';
     h+=row('H&ouml;chstbetrag in Ihrem Fall',eur(max));
-    h+='<tr class="total"><th>Abzugsf&auml;hige Einzahlung</th><td>'+eur(erlaubt)+'</td></tr>';
+    h+='<tr class="total"><th>Abzugsf&auml;hige Einzahlung</th><td class=\"amt\">'+eur(erlaubt)+'</td></tr>';
     h+=row('Steuerersparnis im Einzahlungsjahr',eur(spar));
     h+=row('Einbezahlt bis zur Pension',eur(einbezahlt));
-    h+='<tr class="total"><th>Kapital mit '+jahre+' Jahren bei '+zins+' %</th><td>'+eur(kap)+'</td></tr>';
+    h+='<tr class="total"><th>Kapital mit '+jahre+' Jahren bei '+zins+' %</th><td class=\"amt\">'+eur(kap)+'</td></tr>';
     h+=row('Davon Zins und Zinseszins',eur(kap-einbezahlt));
     h+='</tbody></table></div>';
     if(beitrag>max) h+='<p class="calc-hint">Ihre Einzahlung liegt &uuml;ber dem erlaubten H&ouml;chstbetrag. Der Rechner verwendet nur den erlaubten Teil; der Rest ist kein steuerlich abzugsf&auml;higer 3a-Beitrag.</p>';

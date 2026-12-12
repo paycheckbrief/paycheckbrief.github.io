@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Netto naar bruto calculator 2026", "url": "https://paycheckbrief.github.io/be/netto-bruto-calculator/", "inLanguage": "nl", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -93,7 +93,7 @@
 var RES='Je brutoloon';
 (function(){
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (x<0?'&minus;':'')+p[0]+','+p[1]+' \u20AC';}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   function wb(S){
     var A=0,B=0;
     if(S<=2937.93){A=127.54;}else if(S<=3403.62){A=Math.max(0,127.54-0.2739*(S-2937.93));}
@@ -132,7 +132,7 @@ var RES='Je brutoloon';
     var h='<h2>'+RES+'</h2><div class="tablewrap"><table><tbody>';
     h+=row('Gewenst netto per maand',eur(target));
     h+=row('Netto per jaar',eur(target*12));
-    h+='<tr class="total"><th>Bruto per maand</th><td>'+eur(m)+'</td></tr>';
+    h+='<tr class="total"><th>Bruto per maand</th><td class=\"amt\">'+eur(m)+'</td></tr>';
     h+=row('Bruto per jaar',eur(r.j));
     h+=row('RSZ (13,07 %)',eur(-r.rsz));
     h+=row('Werkbonus',eur(r.bonus));

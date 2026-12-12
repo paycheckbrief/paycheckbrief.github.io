@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "UK Income Tax Calculator 2026/27", "url": "https://paycheckbrief.github.io/uk/income-tax-calculator/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -91,7 +91,7 @@
 (function(){
   var PA=12570,BT=50270,HT=125140,TAPER=100000;
   function eur(x){var p=x.toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");return '\u00a3'+p[0]+'.'+p[1];}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var f=document.getElementById('calcform'),out=document.getElementById('out');
   function showErr(){
     if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
@@ -124,9 +124,9 @@
     h+=row('Basic rate 20% on '+eur(b1),eur(t1));
     if(b2>0) h+=row('Higher rate 40% on '+eur(b2),eur(t2));
     if(b3>0) h+=row('Additional rate 45% on '+eur(b3),eur(t3));
-    h+='<tr class="sub"><th>Income tax</th><td>'+eur(tax)+'</td></tr>';
+    h+='<tr class="sub"><th>Income tax</th><td class=\"amt\">'+eur(tax)+'</td></tr>';
     h+=row('National Insurance (8% + 2%)',eur(ni));
-    h+='<tr class="total"><th>Take-home before pension and student loan</th><td>'+eur(g-tax-ni)+'</td></tr>';
+    h+='<tr class="total"><th>Take-home before pension and student loan</th><td class=\"amt\">'+eur(g-tax-ni)+'</td></tr>';
     h+='</tbody></table></div>';
     h+='<p class="calc-hint">Effective income tax rate: '+eff.toFixed(2)+'% of gross. Marginal rate on the next \u00a31: '+marg+'%.</p>';
     out.innerHTML=h;clearErr();out.hidden=false;

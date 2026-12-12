@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Calculateur de TVA Luxembourg", "url": "https://paycheckbrief.github.io/lu/calculateur-tva/", "inLanguage": "fr", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -107,7 +107,7 @@
 var RES='Résultat';
 (function(){
   function eur(x){var neg=x<0;var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".");return (neg?'-':'')+p[0]+','+p[1]+' \u20AC';}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var BAR=[[10000,0],[20000,1],[30000,2],[40000,3],[50000,4],[75000,5],[100000,6],[150000,7],[200000,8],[250000,9],[380000,12],[500000,13],[620000,14],[750000,15],[870000,16],[1000000,17],[1250000,18],[1500000,19],[1750000,20],[Infinity,22]];
   var BASE={direct:[0,2.5,5],conjoint:[0,0,0],frere:[6,15,15],oncle:[9,15,15],grandoncle:[10,15,15],autre:[15,15,15]};
   var f=document.getElementById('calcform'),out=document.getElementById('out');
@@ -136,7 +136,7 @@ var RES='Résultat';
     h+=row('Taux de base',(b).toFixed(1).replace('.0','').replace('.',',')+' %');
     h+=row('Majoration',maj===0?'aucune':maj+'/10');
     h+=row('Taux applicable',taux.toFixed(2).replace('.',',')+' %');
-    h+='<tr class="total"><th>Droits de succession</th><td>'+eur(droits)+'</td></tr>';
+    h+='<tr class="total"><th>Droits de succession</th><td class=\"amt\">'+eur(droits)+'</td></tr>';
     h+=row('Net reçu',eur(v-droits));
     h+='</tbody></table></div>';
     out.innerHTML=h;clearErr();out.hidden=false;

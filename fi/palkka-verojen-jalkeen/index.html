@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Palkka verojen j&auml;lkeen 2026", "url": "https://paycheckbrief.github.io/fi/palkka-verojen-jalkeen/", "inLanguage": "fi", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -92,7 +92,7 @@
 <script>
 (function(){
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g," ");return (x<0?'&minus;':'')+p[0]+','+p[1]+' &euro;';}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var VALT=[[0,22000,0.1264],[22000,32600,0.19],[32600,40100,0.3025],[40100,52100,0.3325],[52100,0,0.375]];
   function calc(G,kunta){
     var tyel=0.073*G, tyott=0.0089*G, ennen=G-tyel-tyott;
@@ -144,7 +144,7 @@
     h+=row('Kunnallisvero ('+k.toFixed(2)+' %)',eur(-r.kunnallis));
     h+=row('Yle-vero',eur(-r.yle));
     h+=row('Ty&ouml;tulov&auml;hennys',eur(r.tt));
-    h+='<tr class="total"><th>Verot yhteens&auml;</th><td>'+eur(-r.verot)+'</td></tr>';
+    h+='<tr class="total"><th>Verot yhteens&auml;</th><td class=\"amt\">'+eur(-r.verot)+'</td></tr>';
     h+=row('Maksut yhteens&auml;',eur(-r.maksut));
     h+=row('Nettopalkka vuodessa',eur(r.netto));
     h+=row('Nettopalkka kuukaudessa',eur(r.netto/12));

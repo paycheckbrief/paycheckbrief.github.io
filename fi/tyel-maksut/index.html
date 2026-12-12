@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "TyEL ja muut maksut 2026", "url": "https://paycheckbrief.github.io/fi/tyel-maksut/", "inLanguage": "fi", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -89,7 +89,7 @@
 <script>
 (function(){
   function eur(x){var p=Math.abs(x).toFixed(2).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g," ");return (x<0?'&minus;':'')+p[0]+','+p[1]+' &euro;';}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var VALT=[[0,22000,0.1264],[22000,32600,0.19],[32600,40100,0.3025],[40100,52100,0.3325],[52100,0,0.375]];
   function calc(G,kunta){
     var tyel=0.073*G, tyott=0.0089*G, ennen=G-tyel-tyott;
@@ -132,7 +132,7 @@
     h+=row('Ty&ouml;tt&ouml;myysvakuutusmaksu 0,89 %',eur(-r.tyott));
     h+=row('Sairaanhoitomaksu 1,10 %',eur(-r.sairas));
     h+=row('P&auml;iv&auml;rahamaksu 0,88 %',eur(-r.paiv));
-    h+='<tr class="total"><th>Maksut yhteens&auml;</th><td>'+eur(-r.maksut)+'</td></tr>';
+    h+='<tr class="total"><th>Maksut yhteens&auml;</th><td class=\"amt\">'+eur(-r.maksut)+'</td></tr>';
     h+=row('Maksut kuukaudessa',eur(-r.maksut/12));
     h+=row('Maksut prosentteina bruttopalkasta',(100*r.maksut/G).toFixed(2)+' %');
     h+=row('Verotettava ansiotulo ennen v&auml;hennyst&auml;',eur(r.ennen));

@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
-<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=6beeb5b5">
+<link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=fd662bd4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Net souhaité vers brut au Luxembourg 2026", "url": "https://paycheckbrief.github.io/lu/calculateur-net-vers-brut/", "inLanguage": "fr", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -95,7 +95,7 @@
   var C=0.1295;
   function netOf(g){var b=g*(1-C);var t=tarif(b);return g-g*C-(t+soli(t,b,'1'));}
   function grossFor(net){var lo=0,hi=2000000;for(var i=0;i<200;i++){var mid=(lo+hi)/2;if(netOf(mid)<net){lo=mid;}else{hi=mid;}}return (lo+hi)/2;}
-  function row(k,v){return '<tr><th>'+k+'</th><td>'+v+'</td></tr>';}
+  function row(k,v){return '<tr><th>'+k+'</th><td class="amt">'+v+'</td></tr>';}
   var f=document.getElementById('calcform'),out=document.getElementById('out');
   function showErr(){
     if(document.querySelector){var inp=document.querySelector('#calcform input[type=number]');
@@ -118,7 +118,7 @@
     var h='<h2>R\u00e9sultat</h2><div class="tablewrap"><table><tbody>';
     h+=row('Net mensuel souhait\u00e9',eur(netM));
     h+=row('Net annuel correspondant',eur(netA));
-    h+='<tr class="total"><th>Brut annuel n\u00e9cessaire</th><td>'+eur(g)+'</td></tr>';
+    h+='<tr class="total"><th>Brut annuel n\u00e9cessaire</th><td class=\"amt\">'+eur(g)+'</td></tr>';
     h+=row('Brut mensuel',eur(g/12));
     h+=row('Cotisations sociales (12,95 %)',eur(cot));
     h+=row('Revenu imposable',eur(g*(1-C)));
