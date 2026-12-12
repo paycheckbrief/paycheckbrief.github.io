@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 251,
+ "total": 252,
  "groups": [
   {
    "id": "salary",
@@ -1959,7 +1959,7 @@
    "id": "savings",
    "name": "Interest & savings",
    "path": "calculators/interest-savings/",
-   "count": 16,
+   "count": 17,
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/calculators/compound-interest-calculator/",
@@ -2078,6 +2078,14 @@
      "title": "Savings interest calculator (Luxembourg)",
      "desc": "How savings grow with monthly payments and compound interest, and what the return comes to after tax.",
      "native": "Calculateur d&rsquo;int&eacute;r&ecirc;ts d&rsquo;&eacute;pargne",
+     "topics": [
+      "savings"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/nz/kiwisaver-government-contribution/",
+     "title": "KiwiSaver government contribution (New Zealand)",
+     "desc": "How the KiwiSaver government contribution works: 25 cents for every dollar you put in, $260.72 at most, and the $1,042.86 of own contributions needed to reach it.",
      "topics": [
       "savings"
      ]

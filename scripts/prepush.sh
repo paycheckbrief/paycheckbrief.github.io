@@ -18,6 +18,8 @@ done
 python3 scripts/fix-card-text.py --fix >/dev/null
 python3 scripts/fix-prose-patterns.py --fix >/dev/null
 python3 scripts/fix-byline.py >/dev/null
+python3 scripts/fix-byline-lang.py >/dev/null
+python3 scripts/fix-counter.py >/dev/null
 python3 scripts/check-counts.py
 python3 scripts/check-sources-links.py
 python3 scripts/check-card-text.py
