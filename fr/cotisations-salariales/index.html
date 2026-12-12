@@ -120,7 +120,7 @@ var RES='Vos cotisations';
     var base=0.9825*Math.min(B,CEIL)+Math.max(B-CEIL,0);
     var csg=0.092*base, crds=0.005*base;
     var t1=Math.min(B,PASS), t2=Math.max(Math.min(B,T2MAX)-PASS,0);
-    var arrco=0.0315*t1+0.0864*t2, ceg=0.0086*t1+0.0108*t2, cet=0.0014*t2;
+    var arrco=0.0315*t1+0.0864*t2, ceg=0.0086*t1+0.0108*t2, cet=(B>PASS?0.0014*Math.min(B,T2MAX):0);
     var apec=cadre?0.00024*Math.min(B,CEIL):0;
     var total=vieil+csg+crds+arrco+ceg+cet+apec;
     var h='<h2>'+RES+'</h2><div class="tablewrap"><table><tbody>';
@@ -143,11 +143,11 @@ var RES='Vos cotisations';
 })();
 </script>
   <h2>Ce que calcule ce calculateur</h2>
-  <p>Il d&eacute;taille les cotisations salariales fran&ccedil;aises pour un salaire brut donn&eacute;: assurance vieillesse, retraite compl&eacute;mentaire Agirc-Arrco, contribution d'&eacute;quilibre g&eacute;n&eacute;ralis&eacute;e, contribution d'&eacute;quilibre technique, APEC pour les cadres, CSG et CRDS. Le total, en euros et en pourcentage, donne le net avant imp&ocirc;t.</p>
-  <p>Chaque ligne a sa propre assiette. La vieillesse plafonn&eacute;e s'arr&ecirc;te &agrave; 4 005 &euro; par mois, la CSG et la CRDS s'appliquent sur 98,25 % du brut jusqu'&agrave; 192 240 &euro; par an puis sur 100 %, et la tranche 2 de la retraite compl&eacute;mentaire commence au plafond.</p>
+  <p>Le calculateur détaille ce que vous payez sur un brut donné: assurance vieillesse, retraite complémentaire Agirc-Arrco, contribution d'équilibre généralisée, contribution d'équilibre technique, APEC pour les cadres, CSG et CRDS. Le total, en euros et en pourcentage, vous donne le net avant impôt.</p>
+  <p>Chaque ligne a sa propre assiette. Votre cotisation vieillesse plafonnée s'arrête à 4 005 € par mois, la CSG et la CRDS portent sur 98,25 % du brut jusqu'à 192 240 € par an puis sur 100 %, et la tranche 2 commence au plafond.</p>
   <h2>Ce que ce calculateur ne fait pas</h2>
-  <p>Il ne calcule pas l'imp&ocirc;t, qui vient apr&egrave;s. Il n'inclut pas non plus les cotisations pr&eacute;voyance et mutuelle obligatoires par convention collective, la contribution au FNAL, la contribution solidarit&eacute; autonomie ni les cotisations sp&eacute;cifiques &agrave; certains statuts comme les professions lib&eacute;rales ou les intermittents.</p>
-  <p>La cotisation maladie suppl&eacute;mentaire de 1,30 % pour le Haut-Rhin, le Bas-Rhin et la Moselle n'est pas appliqu&eacute;e: elle ne concerne que trois d&eacute;partements.</p>
+  <p>Le calculateur ne calcule pas l'impôt, qui vient après. Il laisse de côté la prévoyance et la mutuelle imposées par votre convention collective, la contribution au FNAL, la contribution solidarité autonomie et les régimes particuliers, professions libérales ou intermittents.</p>
+  <p>Si vous travaillez en Alsace-Moselle, ajoutez la cotisation maladie de 1,30 % que l'Urssaf impose dans le Haut-Rhin, le Bas-Rhin et la Moselle. Le calculateur ne l'applique pas.</p>
   <h2>Les sources officielles et la date</h2>
   <p>Tous les taux viennent de la fiche Service-Public F2302, v&eacute;rifi&eacute;e le 1<sup>er</sup> janvier 2026, et de la page des taux de l'Urssaf mise &agrave; jour au 1<sup>er</sup> janvier 2026. Le plafond annuel de la S&eacute;curit&eacute; sociale est de 48 060 &euro; en 2026, soit 4 005 &euro; par mois. V&eacute;rification faite le 10 d&eacute;cembre 2026.</p>
   <h2>Un exemple chiffr&eacute;, &eacute;tape par &eacute;tape</h2>
@@ -155,12 +155,12 @@ var RES='Vos cotisations';
   <p><strong>Vieillesse.</strong> 0,40 % sur 36 000 &euro; donne 144,00 &euro;, et 6,90 % sur 36 000 &euro; (sous le plafond) donne 2 484,00 &euro;. Total 2 628,00.</p>
   <p><strong>Retraite compl&eacute;mentaire.</strong> 3,15 % sur la tranche 1 donne 1 134,00, et la CEG 0,86 % ajoute 309,60.</p>
   <p><strong>CSG et CRDS.</strong> L'assiette est 98,25 % de 36 000 &euro;, soit 35 370,00 &euro;. La CSG &agrave; 9,2 % donne 3 254,04, la CRDS &agrave; 0,5 % donne 176,85.</p>
-  <p><strong>Total.</strong> 7 502,49, soit 20,84 % du brut. Le net avant imp&ocirc;t est de 28 497,51 par an, ou 2 374,79 par mois.</p>
+  <p><strong>Total.</strong> 7 502,49, soit 20,84 % du brut. Votre net avant imp&ocirc;t est de 28 497,51 par an, soit 2 374,79 par mois.</p>
   <h2>Pourquoi la CSG compte double</h2>
   <p>La CSG de 9,2 % se d&eacute;compose en 6,8 points d&eacute;ductibles du revenu imposable et 2,4 points non d&eacute;ductibles. La CRDS, elle, n'est jamais d&eacute;ductible. C'est pourquoi le revenu net imposable n'est pas &eacute;gal au brut moins les cotisations: une partie seulement de la CSG et de la CRDS r&eacute;duit l'imp&ocirc;t.</p>
   <p>Sur notre exemple, les cotisations d&eacute;ductibles s'&eacute;l&egrave;vent &agrave; 6 476,76 au lieu de 7 502,49. L'&eacute;cart de 1 025,73 repr&eacute;sente la part non d&eacute;ductible de la CSG et la CRDS, qui ne r&eacute;duisent pas le revenu imposable.</p>
   <h2>Ce que la CSG finance et pourquoi elle est si large</h2>
-  <p>La CSG repr&eacute;sente &agrave; elle seule plus de la moiti&eacute; des cotisations salariales d'un salari&eacute; moyen. Elle finance la maladie, la famille, le fonds de solidarit&eacute; vieillesse, le ch&ocirc;mage et une partie de la dette sociale via la CRDS. Son assiette est de 98,25 % du brut parce qu'un abattement de 1,75 % repr&eacute;sente les frais professionnels.</p>
+  <p>La CSG repr&eacute;sente &agrave; elle seule 43 % des cotisations salariales d'un salari&eacute; moyen. Elle finance la maladie, la famille, le fonds de solidarit&eacute; vieillesse, le ch&ocirc;mage et une partie de la dette sociale via la CRDS. Son assiette est de 98,25 % du brut parce qu'un abattement de 1,75 % repr&eacute;sente les frais professionnels.</p>
   <p>Au-del&agrave; de 192 240 &euro; de r&eacute;mun&eacute;ration annuelle, l'assiette passe &agrave; 100 %: la CSG et la CRDS s'appliquent alors sur la totalit&eacute; du d&eacute;passement. C'est pourquoi le taux global de cotisations d'un tr&egrave;s haut salaire baisse l&eacute;g&egrave;rement au lieu de monter, un effet de bord que peu de gens connaissent.</p>
   <h2>Cinq erreurs fr&eacute;quentes</h2>
   <p><strong>Appliquer les taux sur le net.</strong> Toutes les cotisations se calculent sur le brut.</p>

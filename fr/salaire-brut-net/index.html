@@ -106,7 +106,7 @@ var RES='Votre r\u00e9sultat';
     var base=0.9825*Math.min(B,CEIL)+Math.max(B-CEIL,0);
     var csg=0.092*base, crds=0.005*base;
     var t1=Math.min(B,PASS), t2=Math.max(Math.min(B,T2MAX)-PASS,0);
-    var arrco=0.0315*t1+0.0864*t2, ceg=0.0086*t1+0.0108*t2, cet=0.0014*t2;
+    var arrco=0.0315*t1+0.0864*t2, ceg=0.0086*t1+0.0108*t2, cet=(B>PASS?0.0014*Math.min(B,T2MAX):0);
     var apec=cadre?0.00024*Math.min(B,CEIL):0;
     return {vieil:vieil,csg:csg,crds:crds,arrco:arrco,ceg:ceg,cet:cet,apec:apec,
             total:vieil+csg+crds+arrco+ceg+cet+apec,
@@ -170,25 +170,25 @@ var RES='Votre r\u00e9sultat';
   <p>Le r&eacute;sultat est annuel, puis ramen&eacute; au mois. C'est la seule fa&ccedil;on correcte de calculer en France, parce que le bar&egrave;me et l'abattement sont annuels alors que le pr&eacute;l&egrave;vement &agrave; la source est mensuel.</p>
   <h2>Ce que ce calculateur ne fait pas</h2>
   <p>La d&eacute;cote, le plafonnement du quotient familial, les r&eacute;ductions et cr&eacute;dits d'imp&ocirc;t, les frais r&eacute;els, la mutuelle, la pr&eacute;voyance, les titres-restaurant, l'&eacute;pargne salariale et l'int&eacute;ressement ne sont pas inclus. Le pr&eacute;l&egrave;vement &agrave; la source personnalis&eacute; peut aussi diff&eacute;rer du taux calcul&eacute; ici, parce qu'il tient compte des autres revenus du foyer.</p>
-  <p>Le taux de cotisations d'un cadre est l&eacute;g&egrave;rement plus &eacute;lev&eacute; &agrave; cause de l'APEC et des taux de retraite compl&eacute;mentaire. Certaines conventions collectives ajoutent une pr&eacute;voyance obligatoire, qui n'appara&icirc;t pas ici.</p>
+  <p>Un cadre paie un peu plus, parce que l'APEC ajoute 0,024 % du salaire, soit 8,64 € par an sur 36 000 €. Certaines conventions collectives ajoutent une prévoyance obligatoire, qui n'apparaît pas ici.</p>
   <h2>Les sources officielles et la date</h2>
-  <p>Les taux de cotisations viennent de la fiche Service-Public F2302, v&eacute;rifi&eacute;e le 1<sup>er</sup> janvier 2026: vieillesse 0,40 % sur tout le salaire et 6,90 % dans la limite de 4 005 &euro; par mois, CSG de 9,2 % et CRDS de 0,5 % sur 98,25 % du brut, Agirc-Arrco de 3,15 % en tranche 1 et 8,64 % en tranche 2, CEG de 0,86 % et 1,08 %, CET de 0,14 % sur la tranche 2, APEC de 0,024 % pour les cadres.</p>
+  <p>Les taux de cotisations viennent de la fiche Service-Public F2302, v&eacute;rifi&eacute;e le 1<sup>er</sup> janvier 2026: vieillesse 0,40 % sur tout le salaire et 6,90 % dans la limite de 4 005 &euro; par mois, CSG de 9,2 % et CRDS de 0,5 % sur 98,25 % du brut, Agirc-Arrco de 3,15 % en tranche 1 et 8,64 % en tranche 2, CEG de 0,86 % et 1,08 %, CET de 0,14 % sur les tranches 1 et 2 dès que le salaire dépasse le plafond, APEC de 0,024 % pour les cadres.</p>
   <p>Le bar&egrave;me vient de la fiche F1419, v&eacute;rifi&eacute;e le 12 novembre 2026: 0 % jusqu'&agrave; 11 600 &euro;, 11 % jusqu'&agrave; 29 579 &euro;, 30 % jusqu'&agrave; 84 577 &euro;, 41 % jusqu'&agrave; 181 917 &euro;, 45 % au-del&agrave;. L'abattement de 10 % est plafonn&eacute; &agrave; 14 555 &euro; selon impots.gouv.fr. Tous les chiffres sont v&eacute;rifi&eacute;s le 10 d&eacute;cembre 2026.</p>
   <h2>Un exemple chiffr&eacute;, &eacute;tape par &eacute;tape</h2>
   <p>Prenons un salaire brut de 3 000 &euro; par mois, soit 36 000,00 par an, non-cadre, une part.</p>
   <p><strong>Cotisations.</strong> Vieillesse 2 628,00, CSG 3 254,04, CRDS 176,85, Agirc-Arrco 1 134,00, CEG 309,60. Total 7 502,49, soit 20,84 % du brut.</p>
   <p><strong>Net avant imp&ocirc;t.</strong> 36 000 &euro; moins 7 502,49 donne 28 497,51.</p>
   <p><strong>Revenu imposable.</strong> On ne d&eacute;duit que la part d&eacute;ductible des cotisations, soit 6 476,76. Le revenu net imposable est de 29 523,24. L'abattement de 10 % vaut 2 952,32, donc le revenu imposable est de 26 571,00.</p>
-  <p><strong>Imp&ocirc;t.</strong> Avec une part, le quotient est 26 571,00. La tranche &agrave; 0 % couvre 11 600 &euro;, la tranche &agrave; 11 % couvre le reste: 14 971,00 &agrave; 11 %, soit 1 494,99.</p>
-  <p><strong>Net final.</strong> 28 497,51 moins 1 494,99 donne 27 002,52 par an, soit 2 250,21 par mois. Le taux moyen d'imposition est de 5.63 % du revenu imposable.</p>
+  <p><strong>Imp&ocirc;t.</strong> Avec une part, le quotient est 26 571,00. La tranche &agrave; 0 % couvre 11 600 &euro;, la tranche &agrave; 11 % couvre le reste: 14 971,00 &agrave; 11 %, soit 1 646,81. La décote s'applique alors : 897 € moins 45,25 % de 1 646,81, soit 151,82, ce qui ramène l'impôt à 1 494,99.</p>
+  <p><strong>Net final.</strong> 28 497,51 moins 1 494,99 donne 27 002,52 par an, soit 2 250,21 par mois. Le taux moyen d'imposition est de 5,63 % du revenu imposable.</p>
   <p>M&ecirc;me salaire en tant que cadre: les cotisations montent &agrave; 7 511,13 &agrave; cause de l'APEC et des taux de retraite compl&eacute;mentaire l&eacute;g&egrave;rement diff&eacute;rents, et le net apr&egrave;s imp&ocirc;t descend &agrave; 26 995,16 par an.</p>
   <h2>Le quotient familial, comment &ccedil;a marche</h2>
   <p></p>
 <p>Le revenu imposable est divis&eacute; par le nombre de parts, le bar&egrave;me est appliqu&eacute; au quotient, puis le r&eacute;sultat est multipli&eacute; par le nombre de parts.</p>
 <p>Un couple mari&eacute; avec 60 000 &euro; de revenu imposable a un quotient de 30 000 &euro;, un imp&ocirc;t par part de 2 103,99 &euro;, donc 4 207,98 &euro; au total. C'est exactement ce que donne l'exemple officiel de Service-Public.</p>
-  <p>Chaque demi-part suppl&eacute;mentaire ne divise pas l'imp&ocirc;t par deux: elle &eacute;largit le bas du bar&egrave;me, et l'avantage est plafonn&eacute;. Un c&eacute;libataire avec un enfant passe &agrave; 1,5 part. Un couple avec un enfant reste &agrave; 2 parts, parce que la demi-part du premier enfant est d&eacute;j&agrave; incluse dans le quotient du couple mari&eacute;.</p>
+  <p>Chaque demi-part suppl&eacute;mentaire ne divise pas l'imp&ocirc;t par deux: elle &eacute;largit le bas du bar&egrave;me, et l'avantage est plafonn&eacute;. Un c&eacute;libataire avec un enfant passe &agrave; 1,5 part. Un couple avec un enfant passe à 2,5 parts: deux parts pour les parents et une demi-part pour l'enfant.</p>
   <h2>Ce que la CSG finance et pourquoi elle est si large</h2>
-  <p>La CSG repr&eacute;sente &agrave; elle seule plus de la moiti&eacute; des cotisations salariales d'un salari&eacute; moyen. Elle finance la maladie, la famille, le fonds de solidarit&eacute; vieillesse, le ch&ocirc;mage et une partie de la dette sociale via la CRDS. Son assiette est de 98,25 % du brut parce qu'un abattement de 1,75 % repr&eacute;sente les frais professionnels.</p>
+  <p>La CSG repr&eacute;sente &agrave; elle seule 43 % des cotisations salariales d'un salari&eacute; moyen. Elle finance la maladie, la famille, le fonds de solidarit&eacute; vieillesse, le ch&ocirc;mage et une partie de la dette sociale via la CRDS. Son assiette est de 98,25 % du brut parce qu'un abattement de 1,75 % repr&eacute;sente les frais professionnels.</p>
   <p>Au-del&agrave; de 192 240 &euro; de r&eacute;mun&eacute;ration annuelle, l'assiette passe &agrave; 100 %: la CSG et la CRDS s'appliquent alors sur la totalit&eacute; du d&eacute;passement. C'est pourquoi le taux global de cotisations d'un tr&egrave;s haut salaire baisse l&eacute;g&egrave;rement au lieu de monter, un effet de bord que peu de gens connaissent.</p>
   <h2>Cinq erreurs fr&eacute;quentes</h2>
   <p><strong>Appliquer 22 % de cotisations.</strong> Le taux exact pour un non-cadre sous le plafond est de 20,84 % en 2026.</p>

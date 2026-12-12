@@ -106,7 +106,7 @@ var RES='Votre brut';
     var base=0.9825*Math.min(B,CEIL)+Math.max(B-CEIL,0);
     var csg=0.092*base, crds=0.005*base;
     var t1=Math.min(B,PASS), t2=Math.max(Math.min(B,T2MAX)-PASS,0);
-    var arrco=0.0315*t1+0.0864*t2, ceg=0.0086*t1+0.0108*t2, cet=0.0014*t2;
+    var arrco=0.0315*t1+0.0864*t2, ceg=0.0086*t1+0.0108*t2, cet=(B>PASS?0.0014*Math.min(B,T2MAX):0);
     var apec=cadre?0.00024*Math.min(B,CEIL):0;
     return {total:vieil+csg+crds+arrco+ceg+cet+apec, deduct:vieil+arrco+ceg+cet+apec+0.068*base};
   }
@@ -173,9 +173,9 @@ var RES='Votre brut';
   <p><strong>Net avant imp&ocirc;t.</strong> 27 789,54.</p>
   <p><strong>Imp&ocirc;t.</strong> Apr&egrave;s l'abattement, le revenu imposable est de 25 911,00. L'imp&ocirc;t brut est de 1 574,21, la d&eacute;cote de 184,67, donc 1 389,54 &agrave; payer.</p>
   <p><strong>Net final.</strong> 26 400,00 par an, soit 2 200,00 par mois. Le compte est bon.</p>
-  <p>Pour toucher 2 200 &euro; net, il faut donc demander environ 2 925,47 brut, soit 24.8 % de plus que le net. Ce ratio se d&eacute;grade quand le salaire monte: &agrave; 4 000 &euro; net, l'&eacute;cart atteint 52 %, et 57 % &agrave; 5 000 &euro; net.</p>
+  <p>Pour toucher 2 200 &euro; net, il faut donc demander environ 2 925,47 brut, soit 33 % de plus que le net. Ce ratio se d&eacute;grade quand le salaire monte: &agrave; 4 000 &euro; net, l'&eacute;cart atteint 49,5 %, et 54,2 % &agrave; 5 000 &euro; net.</p>
   <h2>Pourquoi le brut n&eacute;cessaire grimpe si vite</h2>
-  <p>Trois m&eacute;canismes se cumulent. Les cotisations prennent 20,84 % d&egrave;s le premier euro. Le bar&egrave;me ajoute 11 % puis 30 % sur les tranches suivantes. Et la d&eacute;cote, qui aide les petits salaires, dispara&icirc;t progressivement. &Agrave; partir de 2 500 &euro; net, chaque euro net suppl&eacute;mentaire co&ucirc;te entre 1,50 &euro; et 1,60 &euro; de brut.</p>
+  <p>Trois m&eacute;canismes se cumulent. Les cotisations prennent 20,84 % d&egrave;s le premier euro. Le bar&egrave;me ajoute 11 % puis 30 % sur les tranches suivantes. Et la d&eacute;cote, qui aide les petits salaires, dispara&icirc;t progressivement. &Agrave; partir de 2 500 &euro; net, chaque euro net suppl&eacute;mentaire co&ucirc;te environ 1,75 &euro; de brut.</p>
   <h2>Le pi&egrave;ge des avantages en nature</h2>
   <p></p>
 <p>Un v&eacute;hicule de fonction, des titres-restaurant, une prime de panier ou une participation &agrave; la mutuelle ne sont pas des cotisations, mais ils changent le rapport entre brut et net.</p>
