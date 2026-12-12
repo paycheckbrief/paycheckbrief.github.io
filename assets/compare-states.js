@@ -34,7 +34,15 @@
     pick.appendChild(t);
   });
   var saved = (new URLSearchParams(location.search)).get('cmp');
-  if (saved && pick.querySelector('option[value="' + saved + '"]')) pick.value = saved;
+  if (saved) {
+    var hit = pick.querySelector('option[value="' + saved + '"]');
+    if (!hit) {
+      [].slice.call(pick.options).forEach(function (o) {
+        if (!hit && o.text.toLowerCase() === saved.toLowerCase()) hit = o;
+      });
+    }
+    if (hit) pick.value = hit.value;
+  }
 
   function runFor(state) {
     var prev = sel.value;
@@ -62,6 +70,15 @@
   function render() {
     var other = pick.value;
     if (!other) return;
+    var entered = parseFloat(String(form.value).replace(/[^0-9.-]/g, '')) || 0;
+    var grid = box.querySelector('.cmp-grid');
+    var leadEl = box.querySelector('#cmp-lead');
+    if (!entered) {
+      grid.hidden = true;
+      leadEl.textContent = 'Enter a salary above and both columns fill in.';
+      return;
+    }
+    grid.hidden = false;
     var a = runFor(own);
     var b = runFor(other);
     go.click();  // leave the page's own result showing again
