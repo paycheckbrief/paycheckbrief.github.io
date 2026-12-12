@@ -149,19 +149,19 @@
 </div>
 
 <p class="lede"></p>
-<p class="lede">Connecticut withholds $2,650 of state income tax on a $60,000 salary in 2026, leaving $47,740 a year, or $1,836 every two weeks.</p>
+<p class="lede">Connecticut withholds $2,650 of your state income tax on a $60,000 salary in 2026, leaving you $47,740 a year, or $1,836 every two weeks.</p>
 <p class="lede">Connecticut is one of the few states with no percentage method at all: the Department of Revenue Services publishes tables keyed to a withholding code on Form CT-W4 instead of a rate to multiply by, and this page walks through all five steps of that calculation with the 2026 figures.</p>
 
 
     <div class="article-grid">
     <div class="body">
 <p></p>
-<p>Most states give employers a formula: subtract a standard amount, multiply what is left by a rate. Connecticut does not.</p>
+<p>Most states give employers a formula: subtract a standard amount, multiply what is left by a rate. For you, Connecticut does not.</p>
 <p>Its 2026 withholding rules open with the sentence that shapes every paycheck in the state: there is no percentage method available to determine Connecticut wage withholding. Employers either use the published tables or follow the five-step calculation, and both produce the same number.</p>
 <p></p>
 <p>Connecticut paychecks are therefore harder to check by hand than paychecks in Illinois or Pennsylvania. The state tax is not one rate on your salary.</p>
 <p>It is an initial tax from one table, plus an add-back from a second, plus a recapture from a third, all of it cut by a credit from a fourth, and each of those tables is read using your annualized salary and your Form CT-W4 code rather than your filing status alone.</p>
-<p>This page works the whole thing out for a single filer using code A, the code that covers a single person with no dependents claimed, at four salaries. Every table it uses is the 2026 version published by the Department of Revenue Services, and every figure below is the output of the same calculator embedded on this page.</p>
+<p>This page works your whole figure out for a single filer using code A, the code that covers a single person with no dependents claimed, at four salaries. Every table it uses is the 2026 version published by the Department of Revenue Services, and every figure below is the output of the same calculator embedded on this page.</p>
 
 <h2 id="work-out-your-own-take-home-in-connecticut">Work out your Connecticut take-home</h2>
 <p>The calculator below has Connecticut selected and the 2026 Connecticut tables loaded. Change the salary, the pay frequency or the year to get your own number. Connecticut withholding depends on your Form CT-W4 code rather than on filing status alone, and this calculator applies code A, which is the code a single filer with no dependents claims.</p>
@@ -252,7 +252,8 @@
       else if (sd.t === 'brk') { var br = Array.isArray(sd.b) ? sd.b : (sd.b[st] || sd.b.single || []); var b2 = gross; if (sd.std || sd.stdc) { b2 = Math.max(0, gross - stdv(sd, st, gross)); } b2 = Math.max(0, b2 - exAmt); stateTax = tax(b2, br); }
       if (stateTax !== null && sd.c) { var cr = (sd.c[st] || 0) + kids * (sd.dc || 0); stateTax = Math.max(0, stateTax - cr); }
     }
-    var net = gross - fed - ss - medTotal - (stateTax === null ? 0 : stateTax);
+    var R=function(v){return Math.round(v);};
+    var net = R(gross) - R(fed) - R(ss) - R(medTotal) - (stateTax === null ? 0 : R(stateTax));
     return { gross: gross, fed: fed, ss: ss, medTotal: medTotal, stateTax: stateTax, net: net,
              bracket: d, stateData: sd || null };
   }
@@ -340,7 +341,7 @@
 <p></p>
 <p><strong>Read this before you use the number.</strong> Connecticut withholding is keyed to the code on Form CT-W4, not to filing status. This calculator, and every figure on this page, applies code A: a single filer with no dependents claimed.</p>
 <p>Codes B, C, D and F use different tables in the Department of Revenue Services publication TPG-211, so if your Form CT-W4 shows B, C, D or F, the state tax line here is not your number.</p>
-<p>Use the tables in TPG-211 for those codes, or ask payroll which code they have on file.</p><p>The federal side of the estimate is the same everywhere: the 2026 federal standard deduction, the 2026 federal rate schedule, Social Security at 6.2% up to the wage base and Medicare at 1.45% plus the 0.9% additional tax above the threshold.</p>
+<p>Use the tables in TPG-211 for those codes, or ask your payroll which code they have on file for you.</p><p>The federal side of your estimate is the same everywhere: the 2026 federal standard deduction, the 2026 federal rate schedule, Social Security at 6.2% up to the wage base and Medicare at 1.45% plus the 0.9% additional tax above the threshold.</p>
 
 <div class="tablewrap"><table data-stack class="statetable">
 <thead><tr><th>Salary</th><th>Federal income tax</th><th>Social Security + Medicare</th><th>Connecticut tax</th><th>Take-home</th><th>Share taken</th></tr></thead>
@@ -351,19 +352,19 @@
 <tr><td data-label="Salary">$120,000</td><td data-label="Federal income tax">$17,570</td><td data-label="Social Security + Medicare">$9,180</td><td data-label="Connecticut tax">$6,275</td><td data-label="Take-home"><strong>$86,975</strong></td><td data-label="Share taken">27.5%</td></tr>
 </tbody></table></div>
 
-<p>Single filer, Form CT-W4 code A, no children, no pre-tax deductions, 26 checks, 2026 tables. The state figures are the output of the same engine as the <a href="/paycheck-calculator/">paycheck calculator</a> and match the five-step calculation in TPG-211 for code A.</p>
+<p>Your estimate assumes a single filer, Form CT-W4 code A, no children, no pre-tax deductions, 26 checks and the 2026 tables. The state figures are the output of the same engine as the <a href="/paycheck-calculator/">paycheck calculator</a> and match the five-step calculation in TPG-211 for code A.</p>
 
 <p></p>
-<p><strong>Code A is the assumption that matters.</strong> Connecticut does not withhold by filing status.</p>
-<p>It withholds by the code an employee writes on Form CT-W4: code A for a single filer with no dependents claimed, B for married filing jointly, C for married filing jointly with a working spouse, D for a filer who claims no personal exemption, and F for head of household.</p>
+<p><strong>Code A is the assumption about you that matters.</strong> Connecticut does not withhold by filing status.</p>
+<p>It withholds by the code you write on Form CT-W4: code A for a single filer with no dependents claimed, B for married filing jointly, C for married filing jointly with a working spouse, D for a filer who claims no personal exemption, and F for head of household.</p>
 <p>Each code has its own exemption table, its own initial tax table, its own add-back and recapture thresholds and its own credit table, and the numbers move a long way between them. Everything on this page is code A.</p>
 
 <h2 id="how-connecticut-withholds-without-a-percentage-method">How Connecticut withholds without a percentage method</h2>
 <p></p>
 <p>The 2026 rules from the Department of Revenue Services set out sixteen steps, and five of them do the arithmetic. First, annualize the pay: multiply the wages for one pay period by the number of pay periods in the year.</p>
-<p>Second, read the personal exemption for that annualized salary and code from Table A, and subtract it to get annualized taxable income.</p>
-<p>For code A the exemption is $12,000 at any salary up to $24,000, then falls by $1,000 for every $1,000 of salary until it is gone at $35,000, which is why the exemption line in the table below reads $0.</p>
-<p>If that is zero or less, the withholding is zero and the calculation stops there.</p>
+<p>Second, read the personal exemption for your annualized salary and code from Table A, and subtract it to get annualized taxable income.</p>
+<p>For code A your exemption is $12,000 at any salary up to $24,000, then falls by $1,000 for every $1,000 of salary until it is gone at $35,000, which is why the exemption line in the table below reads $0.</p>
+<p>If that is zero or less, your withholding is zero and the calculation stops there.</p>
 <p></p>
 <p>Third, take the initial tax from Table B.</p>
 <p>For code A the table is a short schedule with seven bands, and it is the closest thing Connecticut has to a rate table: 2% up to $10,000 of taxable income, then $200 plus 4.5% of the excess over $10,000 up to $50,000, then $2,000 plus 5.5% of the excess over $50,000 up to $100,000, and so on up to $31,250 plus 6.99% of the excess over $500,000.</p>
@@ -376,7 +377,7 @@
 <p>Fifth, multiply the total from steps three and four by one minus the decimal in Table E.</p>
 <p>That credit is a leftover of the personal exemption credit: it is 0.75 at the bottom of the salary range, falls in steps as income rises, and reaches zero at $52,500 for code A.</p>
 <p>Only salaries below that point feel it, which is why the $40,000 example below pays $1,395 rather than the $1,550 the initial tax table alone would suggest.</p>
-<p>Then divide by the number of pay periods. A biweekly employee divides by 26, a semimonthly employee by 24, a weekly employee by 52. Additional withholding requested on Form CT-W4 line 2 is added per pay period afterwards, and a reduced amount on line 3 is subtracted, with the result floored at zero.</p>
+<p>Then divide by the number of your pay periods. A biweekly employee divides by 26, a semimonthly employee by 24, a weekly employee by 52. Additional withholding requested on Form CT-W4 line 2 is added per pay period afterwards, and a reduced amount on line 3 is subtracted, with the result floored at zero.</p>
 
 <h2 id="the-thresholds-worth-knowing">The thresholds worth knowing</h2>
 <p>Three numbers decide whether the extra tables apply at all, and they are the numbers to check first when a Connecticut paycheck looks wrong. The add-back starts at $50,250 of annualized salary, the personal tax credit disappears at $52,500, and the recapture starts at $105,000. Below $50,250 the state tax is simply the initial tax from Table B.</p>
@@ -388,30 +389,30 @@
 <h2 id="the-arithmetic-on-60-000">The arithmetic on $60,000</h2>
 <p>Take a single filer on $60,000 with code A, no dependents, no pre-tax deductions and 26 paychecks.</p>
 <div class="tablewrap"><table class="statetable"><thead><tr><th>Line</th><th>Amount</th></tr></thead><tbody><tr><td data-label="Line">Gross pay</td><td data-label="Amount">$60,000</td></tr><tr><td data-label="Line">Federal income tax</td><td data-label="Amount">$5,020</td></tr><tr><td data-label="Line">Social Security and Medicare</td><td data-label="Amount">$4,590</td></tr><tr><td data-label="Line">Connecticut personal exemption, Table A at $60,000</td><td data-label="Amount">$0</td></tr><tr><td data-label="Line">Initial tax, Table B: $2,000 plus 5.5% of the $10,000 over $50,000</td><td data-label="Amount">$2,550</td></tr><tr><td data-label="Line">2% phase-out add-back, Table C: salary between $57,750 and $60,250</td><td data-label="Amount">$100</td></tr><tr><td data-label="Line">Tax recapture, Table D: none below $105,000</td><td data-label="Amount">$0</td></tr><tr><td data-label="Line">Personal tax credit, Table E: none above $52,500</td><td data-label="Amount">$0</td></tr><tr><td data-label="Line">Connecticut income tax for the year</td><td data-label="Amount">$2,650</td></tr><tr><td data-label="Line">Take-home pay for the year</td><td data-label="Amount">$47,740</td></tr><tr><td data-label="Line">Every two weeks, 26 checks</td><td data-label="Amount">$1,836</td></tr></tbody></table></div>
-<p>On $40,000 the initial tax is $200 plus 4.5% of the $30,000 over $10,000, which is $1,550. The salary is below $50,250, so there is no add-back and no recapture, but the Table E credit still applies: 0.10 at that salary, so the state tax is $1,550 × 0.90 = $1,395, and take-home is $32,925, or $1,266 every two weeks.</p>
-<p>On $90,000 the initial tax is $2,000 plus 5.5% of the $40,000 over $50,000, which is $4,200. The add-back is at its maximum of $250, the credit is gone, and the recapture has not started, so the state tax is $4,450 and take-home is $67,695, or $2,604 every two weeks.</p>
-<p>On $120,000 the initial tax is $4,750 plus 6.0% of the $20,000 over $100,000, which is $5,950. The add-back is still $250, and the recapture adds $75 because the salary falls in the $115,000 to $120,000 band. The state tax is $6,275 and take-home is $86,975, or $3,345 every two weeks.</p>
-<p>The pattern is worth noticing: between $52,500 and $105,000 of salary the Connecticut line moves at a steady 5.5 cents on every extra dollar, because the initial tax is the only part still moving. Above $105,000 the recapture makes it move slightly faster, and above $200,000 the initial tax rate itself steps up to 6.5%.</p>
+<p>On $40,000 your initial tax is $200 plus 4.5% of the $30,000 over $10,000, which is $1,550. The salary is below $50,250, so there is no add-back and no recapture, but the Table E credit still applies: 0.10 at that salary, so the state tax is $1,550 × 0.90 = $1,395, and take-home is $32,925, or $1,266 every two weeks.</p>
+<p>On $90,000 your initial tax is $2,000 plus 5.5% of the $40,000 over $50,000, which is $4,200. The add-back is at its maximum of $250, the credit is gone, and the recapture has not started, so the state tax is $4,450 and take-home is $67,695, or $2,604 every two weeks.</p>
+<p>On $120,000 your initial tax is $4,750 plus 6.0% of the $20,000 over $100,000, which is $5,950. The add-back is still $250, and the recapture adds $75 because the salary falls in the $115,000 to $120,000 band. The state tax is $6,275 and take-home is $86,975, or $3,345 every two weeks.</p>
+<p>The pattern is worth noticing for you: between $52,500 and $105,000 of salary the Connecticut line moves at a steady 5.5 cents on every extra dollar, because the initial tax is the only part still moving. Above $105,000 the recapture makes it move slightly faster, and above $200,000 the initial tax rate itself steps up to 6.5%.</p>
 
 <h2 id="the-same-salary-in-five-states">The same salary in five states</h2>
 <p>The table below runs the same $60,000 through Connecticut and four other states on this site. Federal income tax and FICA are identical in every row, so the whole difference is your state line.</p>
 <div class="tablewrap"><table data-stack class="statetable"><thead><tr><th>State</th><th>State tax on $60,000</th><th>Take-home</th><th>Difference from Connecticut</th></tr></thead><tbody><tr><td data-label="State">Connecticut</td><td data-label="State tax">$2,650</td><td data-label="Take-home">$47,740</td><td data-label="Difference">&mdash;</td></tr><tr><td data-label="State">Texas</td><td data-label="State tax">$0</td><td data-label="Take-home">$50,390</td><td data-label="Difference">+$2,650</td></tr><tr><td data-label="State">Illinois</td><td data-label="State tax">$2,825</td><td data-label="Take-home">$47,565</td><td data-label="Difference">&minus;$175</td></tr><tr><td data-label="State">Minnesota</td><td data-label="State tax">$2,557</td><td data-label="Take-home">$47,833</td><td data-label="Difference">+$93</td></tr><tr><td data-label="State">Wisconsin</td><td data-label="State tax">$2,068</td><td data-label="Take-home">$48,322</td><td data-label="Difference">+$582</td></tr></tbody></table></div>
 <p></p>
-<p>Connecticut sits in the middle of this group, and it is the only state in it whose tax is not a rate on the salary.</p>
+<p>Connecticut sits in the middle of this group for you, and it is the only state in it whose tax is not a rate on the salary.</p>
 <p>Illinois takes $179 more on the same income because its flat 4.95% applies to nearly the whole salary after a small exemption, while Minnesota and Wisconsin take less at this level because their graduated schedules reach their middle rates only on income that Connecticut taxes at 5.5% from the first dollar over $50,000.</p>
 
 <h2 id="what-this-estimate-leaves-out">What this estimate leaves out</h2>
 <p></p>
 <p>The estimate leaves out the Connecticut earned income tax credit, which is 40% of the federal credit and can be worth a few hundred dollars at this income if you have children.</p>
-<p>It leaves out the property tax credit and the credit for taxes paid to another state, both of which are claimed on the return rather than in withholding.</p>
+<p>It leaves out the property tax credit and the credit for taxes you paid to another state, both of which are claimed on the return rather than in withholding.</p>
 <p>It leaves out 401(k), health savings account and dependent care contributions, which lower the salary that reaches the withholding tables.</p>
 <p></p>
 <p>The federal side assumes the 2026 standard deduction and the 2026 rate schedules, one filer, no children and no itemised deductions. The state side assumes code A.</p>
-<p>It is a good picture of a plain salary and a poor picture of a complicated return, and it says nothing about the local property tax, which in Connecticut is set by the town and is not withheld from pay.</p>
+<p>It is a good picture of your plain salary and a poor picture of a complicated return, and it says nothing about the local property tax, which in Connecticut is set by the town and is not withheld from pay.</p>
 
 <h2 id="what-to-do-with-the-number">What to do with the number</h2>
 <p></p>
-<p>Use the biweekly figure to check a first paycheck or a raise.</p>
+<p>Use your biweekly figure to check a first paycheck or a raise.</p>
 <p>If payroll withholds more than this estimate by more than a few dollars, the usual causes are a Form CT-W4 with a different code on file, a code B or C entry for a spouse who also works, an additional amount requested on line 2 of that form, a 401(k) percentage you have not accounted for, or a pay frequency other than biweekly.</p>
 <p></p>
 <p>To change what is withheld, file a new Form CT-W4 with your employer. Connecticut allows an employee to change the code at any time, and a change usually takes effect with the next payroll run.</p>
