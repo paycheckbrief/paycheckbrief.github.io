@@ -61,7 +61,7 @@
     var prevFreq = freq ? freq.value : null;
     if (example) {
       form.value = String(example.amount);
-      if (freq) { freq.value = example.freq; freq.dispatchEvent(new Event('change', { bubbles: true })); }
+      if (freq) { freq.value = example.freq; }
     }
     sel.value = state;
     sel.dispatchEvent(new Event('change', { bubbles: true }));
@@ -75,7 +75,7 @@
     sel.dispatchEvent(new Event('change', { bubbles: true }));
     if (example) {
       form.value = prevAmount;
-      if (freq && prevFreq !== null) { freq.value = prevFreq; freq.dispatchEvent(new Event('change', { bubbles: true })); }
+      if (freq && prevFreq !== null) { freq.value = prevFreq; }
     }
     return out;
   }
@@ -88,7 +88,14 @@
     return parseFloat(String(text).replace(/[^0-9.-]/g, '')) || 0;
   }
 
+  var busy = false;
   function render() {
+    if (busy) return;
+    busy = true;
+    try { draw(); } finally { busy = false; }
+  }
+
+  function draw() {
     var other = pick.value;
     if (!other) return;
     var entered = parseFloat(String(form.value).replace(/[^0-9.-]/g, '')) || 0;
