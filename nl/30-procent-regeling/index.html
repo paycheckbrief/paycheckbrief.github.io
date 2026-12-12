@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>30%-regeling 2026: wat de vrijstelling u netto oplevert | Paycheck Brief | Paycheck Brief</title>
+<title>30%-regeling 2026: wat de vrijstelling u netto oplevert | Paycheck Brief</title>
 <meta name="description" content="Bereken wat de 30%-regeling in 2026 oplevert: vrijgestelde vergoeding, belastbaar loon, inkomstenbelasting met en zonder de regeling, en of u aan de salarisnorm voldoet.">
 <link rel="canonical" href="https://paycheckbrief.github.io/nl/30-procent-regeling/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -22,7 +22,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://paycheckbrief.github.io/assets/og.png">
 <link rel="stylesheet" href="https://paycheckbrief.github.io/assets/style.css?v=e6bf05fc">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "30%-regeling 2026", "url": "https://paycheckbrief.github.io/nl/30-procent-regeling/", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "30%-regeling 2026", "url": "https://paycheckbrief.github.io/nl/30-procent-regeling/", "inLanguage": "nl", "isPartOf": {"@type": "WebSite", "name": "Paycheck Brief", "url": "https://paycheckbrief.github.io/"}}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9898064025317595" crossorigin="anonymous"></script>
 <script data-goatcounter="https://paychecknerd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>(function(){try{var t=localStorage.getItem("pb-theme");if(t!=="dark"&&t!=="light"){t="dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
@@ -73,14 +73,14 @@
 
   <nav class="crumbs" aria-label="Breadcrumb"><a href="https://paycheckbrief.github.io/">Home</a> <span>/</span> <a href="https://paycheckbrief.github.io/countries/">Countries</a> <span>/</span> <a href="https://paycheckbrief.github.io/nl/">Netherlands</a> <span>/</span> <span aria-current="page">30%-regeling: wat de vrijstelling uw netto loon oplevert</span></nav>
   <h1>30%-regeling: wat de vrijstelling uw netto loon oplevert</h1>
-    <div class="byline">Laatst nagekeken <time datetime="2026-12-11">11 December 2026</time> &middot; 7 minuten lezen</div>
+    <div class="byline">Door Mohamed Ahmed &middot; Bijgewerkt <time datetime="2026-12-12">12 December 2026</time> &middot; 7 minuten lezen</div>
   <p class="lede">De 30%-regeling keert een deel van uw salaris onbelast uit. Hoeveel dat scheelt hangt af van uw salaris, van de vraag of u aan de salarisnorm voldoet, en van de heffingskortingen die door de vrijstelling juist omhooggaan. Deze pagina rekent het voor 2026 door, met de schijven en kortingen van dit jaar.</p>
 
 <div class="calc" id="calc-widget">
   <div class="calc-grid"><div><label for="n-gross">Bruto jaarsalaris</label><input id="n-gross" type="number" inputmode="decimal" min="0" step="any" value="80000"><span class="calc-hint">Het salaris waarop de 30%-regeling wordt toegepast</span></div><div><label for="n-other">Overig belast loon in box 1</label><input id="n-other" type="number" inputmode="decimal" min="0" step="any" value="0"><span class="calc-hint">Bijvoorbeeld een tweede dienstverband of een bonus elders</span></div><div><label for="n-age">Leeftijd en opleiding</label><select id="n-age"><option value="normal">30 jaar of ouder, of geen master</option><option value="young">Jonger dan 30 met een (buitenlandse) master</option></select></div><div><label for="n-rule">Situatie</label><select id="n-rule"><option value="with">Met de 30%-regeling</option><option value="without">Zonder de regeling, om het verschil te zien</option></select></div></div>
   <div class="calc-actions">
     <button type="button" id="c-go" class="calc-go">Bereken het netto loon</button>
-    <span class="calc-hint">Press the button to see the result.</span>
+    <span class="calc-hint">Vul een salaris in en druk op de knop.</span>
   </div>
   <p class="calc-warn" id="c-note" hidden></p>
   <div id="c-out" hidden>
@@ -88,7 +88,7 @@
     <div class="calc-out" id="o-rows" style="margin-top:12px"></div>
     <div id="o-table"></div>
   </div>
-  <p class="calc-note">De bedragen in de vakjes zijn een voorbeeld. Vul uw eigen salaris in. Er wordt niets opgeslagen of verstuurd. Nothing you type is stored or sent. It is an estimate for planning, not financial advice.</p>
+  <p class="calc-note">De bedragen in de vakjes zijn een voorbeeld. Vul uw eigen salaris in. Er wordt niets opgeslagen of verstuurd. De uitkomst is een schatting voor de planning, geen fiscaal advies.</p>
 </div>
 
 <script>
@@ -125,11 +125,13 @@
   function compute(v,s){
     var norm=(s.age==='young')?36497:48013;
     var grondslag=v.gross+v.other;
-    var vrijstelling=Math.min(0.30*Math.min(v.gross,262000),78600);
+    var ruimte=Math.max(0,v.gross-norm);
+    var vrijstelling=Math.min(0.30*Math.min(v.gross,262000),78600,ruimte);
+    var exclusief=v.gross-vrijstelling;
     var withRule=(s.rule==='with');
     var belastbaar=withRule?Math.max(0,grondslag-vrijstelling):grondslag;
     var bel=belasting(belastbaar);
-    var kortingen=ahk(belastbaar)+arbeids(grondslag);
+    var kortingen=ahk(belastbaar)+arbeids(belastbaar);
     var netto=grondslag-bel+Math.min(kortingen,bel);
     var belZ=belasting(grondslag);
     var kortZ=ahk(grondslag)+arbeids(grondslag);
@@ -149,19 +151,21 @@
     rows.push(['Zonder de regeling: netto per jaar',money(nettoZ)]);
     rows.push(['Voordeel van de regeling per jaar',money(voordeel)]);
     rows.push(['Dat is per maand',money(voordeel/12)]);
-    rows.push(['Toets: salarisnorm '+money(norm),v.gross>norm?'gehaald':'niet gehaald']);
+    rows.push(['Loon exclusief de vergoeding',money(exclusief)]);
+    rows.push(['Toets: salarisnorm '+money(norm),exclusief>=norm?'gehaald':'niet gehaald']);
     rows.push(['Effectief tarief met de regeling',grondslag>0?pct(bel/grondslag*100):'0%']);
     var tr=[], levels=[50000,60000,70000,80000,100000,150000,262000];
     levels.forEach(function(g){
-      var vrij=Math.min(0.30*Math.min(g,262000),78600);
+      var vrij=Math.min(0.30*Math.min(g,262000),78600,Math.max(0,g-norm));
       var b1=belasting(Math.max(0,g-vrij)), b2=belasting(g);
-      var n1=g-b1+Math.min(ahk(Math.max(0,g-vrij))+arbeids(g),b1);
+      var n1=g-b1+Math.min(ahk(Math.max(0,g-vrij))+arbeids(Math.max(0,g-vrij)),b1);
       var n2=g-b2+Math.min(ahk(g)+arbeids(g),b2);
       tr.push([money(g), money(n1), money(n2), money(n1-n2)]);
     });
     var table={title:'Wat de regeling oplevert bij verschillende salarissen',head:['Bruto salaris','Netto met regeling','Netto zonder','Voordeel per jaar'],rows:tr};
     var note=[];
-    if(v.gross<=norm){note.push('Het salaris is '+money(v.gross)+' en de norm is '+money(norm)+'. De regeling geldt alleen als het belastbare loon zonder de vergoeding boven de norm uitkomt. Onder de norm is er geen recht, en dan is de uitkomst hierboven niet van toepassing.');}
+    if(vrijstelling<=0){note.push('Het salaris is '+money(v.gross)+' en de salarisnorm is '+money(norm)+'. Onder die grens geldt de regeling niet, dus blijft er niets vrijgesteld.');}
+    else if(vrijstelling<0.30*v.gross-0.5){note.push('De vrijstelling is afgetopt op '+money(vrijstelling)+' en niet op 30% van het salaris, omdat het loon exclusief de vergoeding boven de salarisnorm van '+money(norm)+' moet blijven.');}
     if(v.gross>262000){note.push('Boven '+money(262000)+' bruto groeit de vrijstelling niet mee: die is gemaximeerd op '+money(78600)+' per jaar, wat neerkomt op 30% van de WNT-grens.');}
     note.push('De berekening gebruikt de schijven en heffingskortingen van 2026 en laat pensioenpremie, eigen woning en andere aftrekposten buiten beschouwing. De uitkomst is een benadering van de inkomstenbelasting, geen loonstrook.');
     return {hero:hero,rows:rows,table:table,note:note};
@@ -204,7 +208,8 @@
 
   <h2>De salarisnorm in 2026</h2>
   <p>De normale norm is een belastbaar loon van meer dan 48.013 euro. Voor iemand jonger dan 30 met een Nederlandse of gelijkgestelde buitenlandse master geldt een verlaagde norm van 36.497 euro. Voor wetenschappelijk onderzoekers bij bepaalde instellingen en voor artsen in opleiding tot specialist geldt geen salarisnorm.</p>
-  <p>De toets gaat over het loon zonder de vrijstelling. Een salaris van 70.000 euro met een vrijstelling van 21.000 euro voldoet dus aan de norm van 48.013 euro, want de toets kijkt naar de 70.000 en niet naar de 49.000 die overblijft.</p>
+  <p>De toets gaat over het loon exclusief de vrijstelling, niet over het brutobedrag. Bij 70.000 euro inclusief vergoeding blijft er met de maximale vrijstelling van 21.000 euro 49.000 euro over, en dat is boven de norm.</p>
+  <p>Zakt het loon exclusief de vergoeding onder de norm, dan is de vrijstelling niet 30% maar het bedrag dat het loon precies op de norm houdt. Bij 50.000 euro inclusief vergoeding is dat 1.987 euro, want 50.000 min 48.013 laat geen ruimte voor meer. De rekenmachine hierboven past die grens toe en laat de vrijstelling dus krimpen zodra het salaris de norm nadert.</p>
 
 
   <h2>Wie de regeling krijgt, en wie niet</h2>
@@ -212,7 +217,7 @@
   <ul>
     <li>Je bent in dienst van de werkgever die de regeling aanvraagt.</li>
     <li>Je bent een hoogopgeleide migrant met specifieke deskundigheid die op de Nederlandse arbeidsmarkt moeilijk of niet te vinden is. Daarvoor geldt de inkomensnorm.</li>
-    <li>Je voldoet aan de definitie van ingekomen werknemer: je bent vanuit het buitenland geworven of binnen een multinational naar Nederland overgeplaatst, en je hebt ten minste 16 van de 24 maanden voor de verhuizing op meer dan 150 kilometer van de Nederlandse grens gewoond.</li>
+    <li>U voldoet aan de definitie van ingekomen werknemer: u bent vanuit het buitenland geworven of binnen een multinational naar Nederland overgeplaatst, en u hebt in de 24 maanden voor uw eerste werkdag meer dan 16 maanden op meer dan 150 kilometer hemelsbreed van de Nederlandse grens gewoond.</li>
     <li>De werkgever heeft een geldige beschikking van de Belastingdienst, aangevraagd binnen vier maanden na je eerste werkdag.</li>
   </ul>
   <p></p>
@@ -220,8 +225,8 @@
 <p>De uitkomst hierboven geldt dus alleen als je aan alle vier voldoet. Zonder beschikking is er geen vrijstelling, ook niet als de berekening een bedrag laat zien.</p>
 
   <h2>Een rekenvoorbeeld</h2>
-  <p>80.000 euro bruto, alleenstaand, geen ander inkomen. Met de regeling is 24.000 euro vrijgesteld en blijft 56.000 euro belastbaar. Over dat bedrag valt in 2026 20.330 euro inkomstenbelasting, en de heffingskortingen van 4.880 euro brengen dat naar 15.450 euro. Netto blijft er dan 64.550 euro over.</p>
-  <p>Zonder de regeling is het hele bedrag belastbaar: 29.532 euro belasting, en omdat het inkomen boven 78.426 euro uitkomt valt de algemene heffingskorting weg. Netto blijft er 53.913 euro over. Het verschil van 10.636 euro per jaar is groter dan de 30% van de belasting die mensen verwachten, en dat komt door de kortingen: de vrijstelling laat ze stijgen.</p>
+  <p>80.000 euro bruto, alleenstaand, geen ander inkomen. Met de regeling is 24.000 euro vrijgesteld en blijft 56.000 euro belastbaar. Over dat bedrag valt in 2026 20.330 euro inkomstenbelasting, en de heffingskortingen van 6.442 euro brengen dat naar 13.888 euro. Netto blijft er dan 66.112 euro over.</p>
+  <p>Zonder de regeling is het hele bedrag belastbaar: 29.532 euro belasting, en omdat het inkomen boven 78.426 euro uitkomt valt de algemene heffingskorting weg. Netto blijft er 53.913 euro over. Het verschil van 12.199 euro per jaar is groter dan de 30% van de belasting die mensen verwachten, en dat komt door de kortingen: de vrijstelling laat ze stijgen.</p>
   <p>De calculator hierboven rekent beide situaties naast elkaar met uw eigen salaris, en de tabel eronder laat zien hoe het voordeel oploopt bij salarissen van 50.000 tot 262.000 euro.</p>
 
   <h2>Wat er in 2027 verandert</h2>
@@ -246,7 +251,7 @@
   <section id="sources" class="page">
   <div class="wrap">
     <h2>Bronnen en methode</h2>
-  <p>Voorwaarden en de inkomensnorm: Ondernemersplein, <a href="https://ondernemersplein.overheid.nl/personeel/aannemen/de-30-procent-regeling/" rel="nofollow" target="_blank">De 30-procentregeling</a>, met de eisen aan de ingekomen werknemer (geworven uit het buitenland of overgeplaatst binnen een multinational, en ten minste 16 van de 24 maanden voor de verhuizing op meer dan 150 kilometer van de Nederlandse grens) en de aanvraag binnen vier maanden na de eerste werkdag.</p>
+  <p>Voorwaarden en de inkomensnorm: Ondernemersplein, <a href="https://ondernemersplein.overheid.nl/personeel/aannemen/de-30-procent-regeling/" rel="nofollow" target="_blank">De 30-procentregeling</a>, met de eisen aan de ingekomen werknemer (geworven uit het buitenland of overgeplaatst binnen een multinational, en meer dan 16 van de 24 maanden voor de eerste werkdag op meer dan 150 kilometer hemelsbreed van de Nederlandse grens) en de aanvraag binnen vier maanden na de eerste werkdag.</p>
     <p>De berekening past de schijven van box 1 en de heffingskortingen van 2026 toe op het belastbare loon met en zonder de vrijstelling, en trekt de kortingen af tot maximaal de verschuldigde belasting. De vrijstelling is 30% van het loon, gemaximeerd op 78.600 euro.</p>
     <ul class="srclist">
       <li>Rijksoverheid, Expatregeling voor hoogopgeleide buitenlandse werknemers: 30% in 2025 en 2026, 27% vanaf 2027, maximum 78.600 euro en de WNT-grens van 262.000 euro &mdash; <a href="https://www.rijksoverheid.nl/themes/werk/inkomstenbelasting/belastingvoordeel-buitenlandse-werknemers" rel="nofollow" target="_blank">rijksoverheid.nl</a></li>
@@ -256,7 +261,7 @@
       <li>Belastingdienst, tabellen algemene heffingskorting en arbeidskorting 2026 &mdash; <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/algemene_heffingskorting/tabel-algemene_heffingskorting-2026" rel="nofollow" target="_blank">algemene heffingskorting</a> en <a href="https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/inkomstenbelasting/heffingskortingen_boxen_tarieven/heffingskortingen/arbeidskorting/tabel-arbeidskorting-2026" rel="nofollow" target="_blank">arbeidskorting</a></li>
     </ul>
     <p>De bedragen voor 2027 en de indexering van de normen zijn niet op deze pagina gezet omdat ze nog niet definitief zijn. De Engelse pagina van government.nl over dit onderwerp is verouderd en is hier niet gebruikt.</p>
-    <p class="reviewed">Laatst nagekeken 11 December 2026. Dit is een benadering voor planning, geen fiscaal advies.</p>
+    <p class="reviewed">Laatst nagekeken 12 December 2026. Dit is een benadering voor planning, geen fiscaal advies.</p>
   </div>
   </section>
   </div>
