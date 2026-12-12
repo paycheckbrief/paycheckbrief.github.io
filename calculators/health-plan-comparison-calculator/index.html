@@ -122,6 +122,10 @@
     var fixedA=v.aprem*12-v.ahsa, fixedB=v.bprem*12-v.bhsa;
     rows.push(['Head start before any care is used',money(Math.abs(fixedA-fixedB))+' in favour of '+(fixedA<fixedB?'Plan A':(fixedB<fixedA?'Plan B':'neither'))]);
     rows.push(['Gap between the two out-of-pocket maxima',money(Math.abs(v.aoop-v.boop))]);
+    var fam=String(s.cov)==='family';
+    var hsaLimit=fam?8750:4400, oopCap=fam?21200:10600;
+    rows.push(['HSA limit for '+(fam?'family':'self-only')+' coverage in 2026',money(hsaLimit)]);
+    rows.push(['Out-of-pocket cap for '+(fam?'family':'self-only')+' coverage in 2026',money(oopCap)]);
     var levels=[0,1000,2500,5000,10000,20000], tr=[];
     levels.forEach(function(L){
       var ca=planCost(v,'a',L), cb=planCost(v,'b',L);
@@ -145,6 +149,7 @@
       note.push('The out-of-pocket maxima are further apart ('+money(Math.abs(v.aoop-v.boop))+') than the head start ('+money(Math.abs(fixedA-fixedB))+'), so one bad year can overturn the cheaper premium.');
     }
     note.push('Employer HSA money is not cash: it pays only for qualified medical costs, and it rolls over if you do not spend it. It is counted here as a reduction in what the year costs you.');
+    note.push(fam?'The limits shown are the 2026 ones for family coverage: an HSA contribution limit of '+money(hsaLimit)+' and an out-of-pocket maximum no higher than '+money(oopCap)+' on a compliant plan.':'The limits shown are the 2026 ones for self-only coverage: an HSA contribution limit of '+money(hsaLimit)+' and an out-of-pocket maximum no higher than '+money(oopCap)+' on a compliant plan.');
     return {hero:hero,rows:rows,table:table,note:note};
   }
 
