@@ -392,7 +392,7 @@ def build_hub(header, footer):
     <p class="reviewed">Revisado el 12 de diciembre de 2026. Informaci&oacute;n general, no asesoramiento fiscal.</p>
   </div>
   </section>
-""".format(base=BASE, calc=HUB_CALC.replace("__DATA__", data),
+""".format(base=BASE, calc=HUB_CALC.replace("__DATA__", "[" + data + "]"),
            table=table, q_low=money(lowest[4]), n_low=lowest[0], q_high=money(highest[4]), n_high=highest[0],
            spread=money(highest[4] - lowest[4]), doc=DOC, updated=UPDATED,
            madrid25=money(dict((c[0], c[4]) for c in CCAA)["Comunidad de Madrid"] and [r[4] for r in rows if r[1] == "madrid"][0]),
