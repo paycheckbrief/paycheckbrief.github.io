@@ -14,6 +14,11 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARD = re.compile(r'(<a class="card"[^>]*>.*?<p[^>]*>)(.*?)(</p>)', re.S)
+# The homepage and the hub pages use a second card shape, whose description sits
+# in its own paragraph.
+CARD2 = re.compile(r'(<p class="cc-desc">)(.*?)(</p>)', re.S)
+# Third place the same helper is used: a link label cut with an ellipsis.
+LINK = re.compile(r'(<a\b[^>]*>)([^<>]{12,}?\u2026)(</a>)')
 TERMINAL = ('.', '!', '?', ':', ')')
 
 
@@ -43,8 +48,11 @@ def main(fix):
         html = io.open(p, encoding='utf-8').read()
         out = []
         pos = 0
-        for m in CARD.finditer(html):
-            new, did = repair(m.group(2))
+        for m in list(CARD.finditer(html)) + list(CARD2.finditer(html)) + list(LINK.finditer(html)):
+            text = m.group(2)
+            new, did = repair(text)
+            if not did and text.endswith('\u2026'):
+                new, did = text[:-1].rstrip(' ,;:-') + '.', True
             if did:
                 changed += 1
                 if not fix:

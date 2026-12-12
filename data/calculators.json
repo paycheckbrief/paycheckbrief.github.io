@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-11",
- "total": 255,
+ "total": 256,
  "groups": [
   {
    "id": "salary",
@@ -628,7 +628,7 @@
    "id": "tax",
    "name": "Taxes",
    "path": "calculators/taxes/",
-   "count": 97,
+   "count": 98,
    "calculators": [
     {
      "url": "https://paycheckbrief.github.io/income-tax-calculator/",
@@ -1433,6 +1433,14 @@
      "url": "https://paycheckbrief.github.io/germany/",
      "title": "Income tax in Germany for expats 2026",
      "desc": "German income tax for foreigners in 2026: the bands, the social contributions and ceilings, tax residency, cross-border work and what a double taxation treaty does, with a calculator.",
+     "topics": [
+      "tax"
+     ]
+    },
+    {
+     "url": "https://paycheckbrief.github.io/australia-land-tax/",
+     "title": "Land tax, all eight jurisdictions",
+     "desc": "Land tax across Australia for 2026-27: what it is charged on, the eight thresholds compared on $1,000,000 of land, why trusts lose the threshold and where foreign surcharges apply.",
      "topics": [
       "tax"
      ]
