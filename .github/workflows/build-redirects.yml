@@ -1,0 +1,36 @@
+name: build-redirects
+
+on:
+  push:
+    paths:
+      - 'data/redirect-map.json'
+      - 'scripts/build_redirects.py'
+      - '.github/workflows/build-redirects.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-redirects
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate one redirect page per path
+        run: python3 scripts/build_redirects.py
+      - name: Commit generated pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes to commit"
+          else
+            git commit -m "Generate per-path redirects to paycheckbrief.com"
+            git push
+          fi
